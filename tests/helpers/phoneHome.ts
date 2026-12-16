@@ -67,6 +67,7 @@ import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { phoneCardReadControls } from "./phoneCardReads";
 import { carriedHeard, raiseCarriedCard, showCarriedPast } from "./phoneCarried";
 import { awayTraffic, closeCatchUpBoard, openCatchUpBoard } from "./phoneCatchUp";
+import { raiseHeroCard, raiseRestoreCard } from "./phoneChoiceCards";
 import { controlBody } from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
@@ -2194,26 +2195,9 @@ export async function startPhoneHome(
           break;
         }
         case "POST hero-card": {
-          // INF-1892: the earlier choice now stays put aside. Give this separate
-          // entrance choice its own title so Tasks restores the card it names.
-          const title = "Choose the harbour entrance";
-          heroId = core.services.supervisor.addFirstmateCard({
-            id: "phone-hero",
-            title,
-            body: `<p>Choose which entrance to keep clear on the next chart.</p>
-              <fieldset data-inf-options-only><legend>Which entrance should stay clear?</legend>
-              <label><input type="radio" name="entrance" required value="north"> North Basin</label>
-              <label><input type="radio" name="entrance" required value="south"> South Basin</label></fieldset>
-              <p id="light"></p><script>
-              const light = theme => document.getElementById("light").textContent = theme === "dark" ? "Chart for night sailing" : "Chart for daylight sailing";
-              light(inf.theme); inf.onTheme(light);
-              </script>`,
-            actions: [
-              { id: "keep", label: "Use this entrance", default: true },
-              { id: "wait", label: "Not now" },
-            ],
-          });
-          result = { title };
+          const hero = raiseHeroCard(core);
+          heroId = hero.id;
+          result = { title: hero.title };
           break;
         }
         case "POST conversation-card":
@@ -3007,25 +2991,9 @@ export async function startPhoneHome(
         case "POST capture-reply-start":
         case "POST capture-media-start":
         case "POST capture-picture-start":
-        // A choice made only on the computer beside an ordinary one, as a lapsed sign-in's card has.
-        case "POST restore-card": {
-          const title = "The harbour sign-in lapsed";
-          core.services.supervisor.addFirstmateCard({
-            id: "phone-restore",
-            title,
-            body: "<p>Checks wait until the harbour account signs in again.</p>",
-            actions: [
-              { id: "wait", label: "Keep waiting", default: true },
-              {
-                id: "restore",
-                label: "Sign in again",
-                effect: { kind: "host", op: "restore-account", arg: "acct-harbour" },
-              },
-            ],
-          });
-          result = { title };
+        case "POST restore-card":
+          result = raiseRestoreCard(core);
           break;
-        }
         case "POST capture-page-start":
         case "POST capture-card-start":
         case "POST capture-conversation-start":
