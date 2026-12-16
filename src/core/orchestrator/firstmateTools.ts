@@ -898,6 +898,7 @@ export function buildFirstmateTools(
       // The host builds the card from the line's offer, never the
       // Firstmate, so its button does what its words say (docs/devices.md,
       // "Asking the first mate").
+      homeName: () => supervisor.homeComputerName(),
       handover: (target, offered) => {
         const home = supervisor.homeComputerName();
         const offer = namedOffer(offered, home);

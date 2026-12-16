@@ -1580,6 +1580,7 @@ devicesAddControlOnlyResult	computer
 devicesAddControlOnlyTitle		
 devicesAddControlOnlyTitleNamed	device	
 devicesAddOnlyOpen		
+devicesAddOnlyOpenOnComputer		
 devicesAddWorkOnlyResult	computer	
 devicesAddWorkOnlyTitle		
 devicesAddWorkOnlyTitleNamed	device	
@@ -1591,9 +1592,11 @@ devicesAddressCardResult	address,computer
 devicesAddressCardSetUp		
 devicesAddressCardTitle	address	
 devicesAddressFormNotNow		
-devicesAddressFormOpen	computer	
+devicesAddressFormOpen		
 devicesAddressFormOpenButton		
-devicesAddressFormSetUp	computer	
+devicesAddressFormOpenOnComputer	computer	
+devicesAddressFormSetUp		
+devicesAddressFormSetUpOver	computer	
 devicesAddressFormTitle		
 devicesAddressFormTitleNamed	device	
 devicesAppCannot	version	

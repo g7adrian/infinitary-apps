@@ -1508,7 +1508,8 @@
 "devicesAddControlOnlyResult" = "Tu primer oficial se queda en %1$@. Esa computadora puede controlarlo desde Infinitary abierto allí y no acepta trabajo.";
 "devicesAddControlOnlyTitle" = "Agregar una computadora que solo controle a tu primer oficial";
 "devicesAddControlOnlyTitleNamed" = "Agregar tu %1$@ solo para controlar a tu primer oficial";
-"devicesAddOnlyOpen" = "Abre el formulario en Infinitary en una computadora, con solo ese interruptor activado, y luego agrégala por su dirección, un enlace o un comando.";
+"devicesAddOnlyOpen" = "Abre aquí el formulario con solo ese interruptor activado y luego agrégala por su dirección, un enlace o un comando.";
+"devicesAddOnlyOpenOnComputer" = "Abre el formulario en Infinitary en una computadora, con solo ese interruptor activado, y luego agrégala por su dirección, un enlace o un comando.";
 "devicesAddWorkOnlyResult" = "Tu primer oficial se queda en %1$@. Esa computadora solo ejecuta los proyectos que le des y no puede controlar a tu primer oficial.";
 "devicesAddWorkOnlyTitle" = "Agregar una computadora que solo acepte trabajo";
 "devicesAddWorkOnlyTitleNamed" = "Agregar tu %1$@ solo para aceptar trabajo";
@@ -1520,9 +1521,11 @@
 "devicesAddressCardSetUp" = "La configuro por SSH, con tu propia clave SSH. No hace falta tener nada abierto en ella.";
 "devicesAddressCardTitle" = "Agregar la computadora en %1$@";
 "devicesAddressFormNotNow" = "Ahora no";
-"devicesAddressFormOpen" = "Abre el formulario en Infinitary en una computadora y luego escribe su dirección o elígela entre las computadoras de la red de %1$@.";
+"devicesAddressFormOpen" = "Abre el formulario aquí y luego escribe su dirección o elígela entre las computadoras de esta red.";
 "devicesAddressFormOpenButton" = "Abrir el formulario";
-"devicesAddressFormSetUp" = "La configuro desde %1$@ por SSH, con tu propia clave SSH, y la mantengo actualizada.";
+"devicesAddressFormOpenOnComputer" = "Abre el formulario en Infinitary en una computadora y luego escribe su dirección o elígela entre las computadoras de la red de %1$@.";
+"devicesAddressFormSetUp" = "La configuro desde esta computadora por SSH, con tu propia clave SSH, y la mantengo actualizada.";
+"devicesAddressFormSetUpOver" = "La configuro desde %1$@ por SSH, con tu propia clave SSH, y la mantengo actualizada.";
 "devicesAddressFormTitle" = "Agregar una computadora por su dirección";
 "devicesAddressFormTitleNamed" = "Agregar tu %1$@ por su dirección";
 "devicesAppCannot" = "Su app no puede actualizarse sola a Infinitary %1$@.";

@@ -2194,6 +2194,9 @@ export async function startPhoneHome(
           result = { title, line };
           break;
         }
+        case "POST restore-card":
+          result = raiseRestoreCard(core);
+          break;
         case "POST hero-card": {
           const hero = raiseHeroCard(core);
           heroId = hero.id;
@@ -2991,9 +2994,6 @@ export async function startPhoneHome(
         case "POST capture-reply-start":
         case "POST capture-media-start":
         case "POST capture-picture-start":
-        case "POST restore-card":
-          result = raiseRestoreCard(core);
-          break;
         case "POST capture-page-start":
         case "POST capture-card-start":
         case "POST capture-conversation-start":

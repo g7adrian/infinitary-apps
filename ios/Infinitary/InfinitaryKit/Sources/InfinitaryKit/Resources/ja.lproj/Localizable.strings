@@ -1508,7 +1508,8 @@
 "devicesAddControlOnlyResult" = "一等航海士は%1$@に残ります。そのコンピューターは、そこで開いた Infinitary から一等航海士を操作でき、作業は引き受けません。";
 "devicesAddControlOnlyTitle" = "一等航海士の操作だけを行うコンピューターを追加";
 "devicesAddControlOnlyTitleNamed" = "%1$@ を一等航海士の操作専用として追加";
-"devicesAddOnlyOpen" = "コンピューターの Infinitary で、そのスイッチだけをオンにしたフォームを開き、アドレス、リンク、コマンドのいずれかで追加してください。";
+"devicesAddOnlyOpen" = "そのスイッチだけをオンにしたフォームをここで開き、アドレス、リンク、コマンドのいずれかで追加してください。";
+"devicesAddOnlyOpenOnComputer" = "コンピューターの Infinitary で、そのスイッチだけをオンにしたフォームを開き、アドレス、リンク、コマンドのいずれかで追加してください。";
 "devicesAddWorkOnlyResult" = "一等航海士は%1$@に残ります。そのコンピューターは渡したプロジェクトだけを実行し、一等航海士は操作できません。";
 "devicesAddWorkOnlyTitle" = "作業を引き受けるだけのコンピューターを追加";
 "devicesAddWorkOnlyTitleNamed" = "%1$@ を作業の引き受け専用として追加";
@@ -1520,9 +1521,11 @@
 "devicesAddressCardSetUp" = "あなた自身の SSH キーを使い、SSH で設定します。そちらで何かを開いておく必要はありません。";
 "devicesAddressCardTitle" = "%1$@ のコンピューターを追加";
 "devicesAddressFormNotNow" = "今はしない";
-"devicesAddressFormOpen" = "コンピューターの Infinitary でフォームを開き、アドレスを入力するか、%1$@のネットワーク上のコンピューターから選んでください。";
+"devicesAddressFormOpen" = "ここでフォームを開き、アドレスを入力するか、このネットワーク上のコンピューターから選んでください。";
 "devicesAddressFormOpenButton" = "フォームを開く";
-"devicesAddressFormSetUp" = "%1$@から SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。";
+"devicesAddressFormOpenOnComputer" = "コンピューターの Infinitary でフォームを開き、アドレスを入力するか、%1$@のネットワーク上のコンピューターから選んでください。";
+"devicesAddressFormSetUp" = "このコンピューターから SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。";
+"devicesAddressFormSetUpOver" = "%1$@から SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。";
 "devicesAddressFormTitle" = "コンピューターをアドレスで追加";
 "devicesAddressFormTitleNamed" = "%1$@ をアドレスで追加";
 "devicesAppCannot" = "そのアプリは Infinitary %1$@ へ自動でアップデートできません。";

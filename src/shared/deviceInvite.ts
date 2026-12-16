@@ -28,8 +28,8 @@ export function addressFormOffer(name: string | null) {
       ? said("devicesAddressFormTitleNamed", { device: name })
       : said("devicesAddressFormTitle"),
     paragraphs: [
-      said("devicesAddressFormSetUp", { computer: PLACE_SAID.this }),
-      said("devicesAddressFormOpen", { computer: PLACE_SAID.this }),
+      said("devicesAddressFormSetUpOver", { computer: PLACE_SAID.this }),
+      said("devicesAddressFormOpenOnComputer", { computer: PLACE_SAID.this }),
     ],
     label: said("devicesAddressFormOpenButton"),
     decline: said("devicesAddressFormNotNow"),
@@ -101,7 +101,7 @@ export function abilityFormOffer(name: string | null, can: DeviceAbility, how?: 
       said(can === "work" ? "devicesAddWorkOnlyResult" : "devicesAddControlOnlyResult", {
         computer: PLACE_SAID.this,
       }),
-      said("devicesAddOnlyOpen"),
+      said("devicesAddOnlyOpenOnComputer"),
     ],
     label: said("devicesAddressFormOpenButton"),
     decline: said("devicesAddressFormNotNow"),

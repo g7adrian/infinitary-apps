@@ -1871,7 +1871,8 @@
     <string name="devicesAddControlOnlyResult">Votre second reste sur %1$s. L’autre ordinateur peut le contrôler depuis Infinitary ouvert là-bas et ne prend aucun travail.</string>
     <string name="devicesAddControlOnlyTitle">Ajouter un ordinateur qui contrôle seulement votre second</string>
     <string name="devicesAddControlOnlyTitleNamed">Ajouter votre %1$s pour seulement contrôler votre second</string>
-    <string name="devicesAddOnlyOpen">Ouvrez le formulaire dans Infinitary sur un ordinateur, avec seulement cet interrupteur activé, puis ajoutez-le par son adresse, un lien ou une commande.</string>
+    <string name="devicesAddOnlyOpen">Ouvrez le formulaire ici avec seulement cet interrupteur activé, puis ajoutez-le par son adresse, un lien ou une commande.</string>
+    <string name="devicesAddOnlyOpenOnComputer">Ouvrez le formulaire dans Infinitary sur un ordinateur, avec seulement cet interrupteur activé, puis ajoutez-le par son adresse, un lien ou une commande.</string>
     <string name="devicesAddWorkOnlyResult">Votre second reste sur %1$s. L’autre ordinateur n’exécute que les projets que vous lui confiez et ne peut pas contrôler votre second.</string>
     <string name="devicesAddWorkOnlyTitle">Ajouter un ordinateur qui prend seulement du travail</string>
     <string name="devicesAddWorkOnlyTitleNamed">Ajouter votre %1$s pour seulement prendre du travail</string>
@@ -1883,9 +1884,11 @@
     <string name="devicesAddressCardSetUp">Je le configure par SSH, avec votre propre clé SSH. Rien n’a besoin d’y être ouvert.</string>
     <string name="devicesAddressCardTitle">Ajouter l’ordinateur à %1$s</string>
     <string name="devicesAddressFormNotNow">Pas maintenant</string>
-    <string name="devicesAddressFormOpen">Ouvrez le formulaire dans Infinitary sur un ordinateur, puis tapez son adresse ou choisissez-le parmi les ordinateurs du réseau de %1$s.</string>
+    <string name="devicesAddressFormOpen">Ouvrez le formulaire ici, puis tapez son adresse ou choisissez-le parmi les ordinateurs de ce réseau.</string>
     <string name="devicesAddressFormOpenButton">Ouvrir le formulaire</string>
-    <string name="devicesAddressFormSetUp">Je le configure depuis %1$s par SSH, avec votre propre clé SSH, et je le tiens à jour.</string>
+    <string name="devicesAddressFormOpenOnComputer">Ouvrez le formulaire dans Infinitary sur un ordinateur, puis tapez son adresse ou choisissez-le parmi les ordinateurs du réseau de %1$s.</string>
+    <string name="devicesAddressFormSetUp">Je le configure depuis cet ordinateur par SSH, avec votre propre clé SSH, et je le tiens à jour.</string>
+    <string name="devicesAddressFormSetUpOver">Je le configure depuis %1$s par SSH, avec votre propre clé SSH, et je le tiens à jour.</string>
     <string name="devicesAddressFormTitle">Ajouter un ordinateur par son adresse</string>
     <string name="devicesAddressFormTitleNamed">Ajouter votre %1$s par son adresse</string>
     <string name="devicesAppCannot">Son app ne peut pas se mettre à jour seule vers Infinitary %1$s.</string>

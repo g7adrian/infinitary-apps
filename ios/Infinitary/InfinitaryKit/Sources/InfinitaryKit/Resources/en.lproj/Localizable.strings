@@ -1508,7 +1508,8 @@
 "devicesAddControlOnlyResult" = "Your first mate stays on %1$@. That computer can control it from Infinitary opened there and takes no work.";
 "devicesAddControlOnlyTitle" = "Add a computer that only controls your first mate";
 "devicesAddControlOnlyTitleNamed" = "Add your %1$@ to only control your first mate";
-"devicesAddOnlyOpen" = "Open the form in Infinitary on a computer, with only that switch on, then add it by its address, a link or a command.";
+"devicesAddOnlyOpen" = "Open the form here with only that switch on, then add it by its address, a link or a command.";
+"devicesAddOnlyOpenOnComputer" = "Open the form in Infinitary on a computer, with only that switch on, then add it by its address, a link or a command.";
 "devicesAddWorkOnlyResult" = "Your first mate stays on %1$@. That computer runs only the projects you give it and cannot control your first mate.";
 "devicesAddWorkOnlyTitle" = "Add a computer that only takes work";
 "devicesAddWorkOnlyTitleNamed" = "Add your %1$@ to only take work";
@@ -1520,9 +1521,11 @@
 "devicesAddressCardSetUp" = "I set it up over SSH, with your own SSH key. Nothing needs to be open on it.";
 "devicesAddressCardTitle" = "Add the computer at %1$@";
 "devicesAddressFormNotNow" = "Not now";
-"devicesAddressFormOpen" = "Open the form in Infinitary on a computer, then type its address or pick it from the computers on %1$@'s network.";
+"devicesAddressFormOpen" = "Open the form here, then type its address or pick it from the computers on this network.";
 "devicesAddressFormOpenButton" = "Open the form";
-"devicesAddressFormSetUp" = "I set it up from %1$@ over SSH, with your own SSH key, and keep it updated.";
+"devicesAddressFormOpenOnComputer" = "Open the form in Infinitary on a computer, then type its address or pick it from the computers on %1$@'s network.";
+"devicesAddressFormSetUp" = "I set it up from this computer over SSH, with your own SSH key, and keep it updated.";
+"devicesAddressFormSetUpOver" = "I set it up from %1$@ over SSH, with your own SSH key, and keep it updated.";
 "devicesAddressFormTitle" = "Add a computer by its address";
 "devicesAddressFormTitleNamed" = "Add your %1$@ by its address";
 "devicesAppCannot" = "Its app cannot update to Infinitary %1$@ by itself.";

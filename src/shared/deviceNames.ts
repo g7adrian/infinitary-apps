@@ -1,6 +1,6 @@
 import type { HandoverOffer } from "./actionLine";
 import type { DeviceChip, DeviceSystem } from "./devices";
-import { type Said, saidPart } from "./i18n/said.ts";
+import { englishOf, type Said, saidPart } from "./i18n/said.ts";
 
 /**
  * What a device is called (design skill `copy/Vocabulary.prompt.md`, "a
@@ -70,71 +70,46 @@ export function placesAs(fact: Said, name: string): Said {
   return moved ? { ...fact, a: fills } : fact;
 }
 
-// A private-use mark no typed name holds. Inside a "this computer" that came with
-// a name, it keeps `hereAs` from reading that name as the home.
-const KEPT = "\uE000";
-
-function withStrings<T>(value: T, change: (text: string) => string): T {
-  if (typeof value === "string") return change(value) as T;
-  if (Array.isArray(value)) return value.map((one) => withStrings(one, change)) as T;
-  if (typeof value !== "object" || value === null) return value;
-  return Object.fromEntries(
-    Object.entries(value).map(([key, one]) => [key, withStrings(one, change)]),
-  ) as T;
-}
-
 /**
- * What an offer is built from, with the names in it marked as names, so only
- * the offer's own words say this computer. `namedOffer` takes the marks out.
+ * `HERE` as an offered card's own words say it: the home's name when the card
+ * must carry one. A label put beside these words stays as it was typed.
  */
-export function keepNames<T>(value: T): T {
-  return withStrings(value, (text) =>
-    text.replace(
-      new RegExp(`${HERE.This}|${HERE.this}`, "g"),
-      (words) => `${words[0]}${KEPT}${words.slice(1)}`,
-    ),
-  );
+export function hereWords(home: string | undefined): { this: string; This: string } {
+  return home === undefined ? HERE : { this: home, This: home };
 }
 
 /**
- * A card the first mate offers, with its computer named wherever its words say
- * this computer. Phones draw a card as it is written and nothing renames it
- * for them, so the name goes in when the card is made (docs/devices.md,
- * "Asking the first mate"). With no name, the words stay. Build the offer from
- * `keepNames` values, or a device called "This computer" is renamed too.
+ * A card the first mate offers, with its computer named wherever its catalog
+ * facts say this computer. Phones draw a card as it is written and nothing
+ * renames it for them, so the name goes in when the card is made
+ * (docs/devices.md, "Asking the first mate"). Words that are not facts took the
+ * name where they were written (`hereWords`).
  */
 export function namedOffer(offer: HandoverOffer, name: string | undefined): HandoverOffer {
-  return withStrings(name === undefined ? offer : renamed(offer, name), (text) =>
-    text.replaceAll(KEPT, ""),
-  );
-}
-
-function renamed(offer: HandoverOffer, name: string): HandoverOffer {
-  const text = (words: string) => hereAs(words, name);
+  if (name === undefined) return offer;
   const fact = (said: Said) => placesAs(said, name);
+  const said = offer.said && {
+    title: fact(offer.said.title),
+    paragraphs: offer.said.paragraphs.map(fact),
+    label: fact(offer.said.label),
+    decline: fact(offer.said.decline),
+  };
+  const parts = offer.parts?.map((words) =>
+    words.map((word) => (typeof word === "string" ? word : fact(word))),
+  );
+  const english = (word: string | Said) => (typeof word === "string" ? word : englishOf(word));
   return {
     ...offer,
-    title: text(offer.title),
-    paragraphs: offer.paragraphs.map(text),
-    label: text(offer.label),
-    decline: text(offer.decline),
-    ...(offer.said
+    ...(said
       ? {
-          said: {
-            title: fact(offer.said.title),
-            paragraphs: offer.said.paragraphs.map(fact),
-            label: fact(offer.said.label),
-            decline: fact(offer.said.decline),
-          },
+          said,
+          title: englishOf(said.title),
+          paragraphs: said.paragraphs.map(englishOf),
+          label: englishOf(said.label),
+          decline: englishOf(said.decline),
         }
       : {}),
-    ...(offer.parts
-      ? {
-          parts: offer.parts.map((words) =>
-            words.map((word) => (typeof word === "string" ? text(word) : fact(word))),
-          ),
-        }
-      : {}),
+    ...(parts ? { parts, paragraphs: parts.map((words) => words.map(english).join(" ")) } : {}),
   };
 }
 
