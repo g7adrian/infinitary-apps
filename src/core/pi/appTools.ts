@@ -14,6 +14,7 @@ import {
   isProjectChange,
   OWN_WORDS_ACTIONS,
 } from "@shared/actions";
+import { keepNames } from "@shared/deviceNames";
 import type { IntegrationsView } from "@shared/integrations";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import type { KeymapSnapshot } from "@shared/keymap";
@@ -138,7 +139,10 @@ export async function handoverOffer(
   >;
   const current = line.current ? await dispatch(line.current as CoreInvokeChannel, []) : null;
   const also = line.offerReads ? await dispatch(line.offerReads, []) : undefined;
-  return line.offer(value, current, { platform, ...(also === undefined ? {} : { also }) });
+  return line.offer(keepNames(value), keepNames(current), {
+    platform,
+    ...(also === undefined ? {} : { also: keepNames(also) }),
+  });
 }
 
 /**

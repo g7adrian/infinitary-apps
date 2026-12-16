@@ -447,14 +447,18 @@ describe("FirstmateAgent", () => {
     const form = card(m.devicesAddressFormTitleNamed({ device: "Mac mini" }));
     // The card keeps its words' facts, so a view in another language words it there.
     expect(wordSaidMarks(form.body ?? "")).toContain(
-      `>${m.devicesAddressFormSetUp()}</p>\n<p data-inf-said=`,
+      `>${m.devicesAddressFormSetUp({ computer: here })}</p>\n<p data-inf-said=`,
     );
-    expect(wordSaidMarks(form.body ?? "")).toContain(`>${m.devicesAddressFormOpen()}</p>`);
+    expect(wordSaidMarks(form.body ?? "")).toContain(
+      `>${m.devicesAddressFormOpen({ computer: here })}</p>`,
+    );
     expect(wordedCardText(form.title, form.body)).toBe(
       m.devicesAddressFormTitleNamed({ device: "Mac mini" }),
     );
     inLanguage("fr", () => {
-      expect(wordSaidMarks(form.body ?? "")).toContain(`>${m.devicesAddressFormOpen()}</p>`);
+      expect(wordSaidMarks(form.body ?? "")).toContain(
+        `>${m.devicesAddressFormOpen({ computer: m.placeThisComputer() })}</p>`,
+      );
       expect(wordedCardText(form.title, form.body)).toBe(
         m.devicesAddressFormTitleNamed({ device: "Mac mini" }),
       );

@@ -71,6 +71,7 @@ class CardsMediaJourney : Journey() {
         refuseThePutAside(note)
         closeTheNote(note)
         askForTheLatePicture()
+        signInOnlyOnTheComputer()
 
         val hero = home("hero-card").getString("title")
         val heroId = home("hero-state", method = "GET").getJSONObject("card").getString("id")
@@ -231,6 +232,23 @@ class CardsMediaJourney : Journey() {
         // Back to the face, where the body and its choice are.
         turnTheCard()
         assertTrue("The face hides the back\n${dump()}", waitForGone(By.res("card-back")))
+    }
+
+    /** A sign-in restored only on the computer: its footer button names it before and at the press, and sends nothing. */
+    private fun signInOnlyOnTheComputer() {
+        val title = home("restore-card").getString("title")
+        showCard(title)
+        assertEquals("Do this in Infinitary on Test Mac mini.", textOf(reveal("the computer's line", By.res("card-computer-note"))))
+        val chosen = actWrites()
+        reveal("Sign in again", By.res("card-action-restore")).click()
+        noticeReads("Do this on Test Mac mini.", "Sign in again")
+        assertEquals("A choice only the computer makes is never sent", chosen, actWrites())
+        device.findObject(By.res("change-notice"))?.click()
+        assertTrue("The notice clears\n${dump()}", waitForGone(By.res("change-notice")))
+        // The same footer's ordinary choice does send, so the count above would have seen a send.
+        reveal("Keep waiting", By.res("card-action-wait")).click()
+        eventually("The ordinary choice never reached the computer") { (actWrites() == chosen + 1).takeIf { it } }
+        assertTrue("The answered card leaves\n${dump()}", waitForGone(By.res("card-title").text(title)))
     }
 
     private fun turnTheCard() = device.pressKeyCode(KeyEvent.KEYCODE_BACKSLASH, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)

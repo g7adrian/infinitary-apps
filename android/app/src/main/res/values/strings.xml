@@ -1799,7 +1799,7 @@
     <string name="devicesAddControlOnlyResult">Your first mate stays on %1$s. That computer can control it from Infinitary opened there and takes no work.</string>
     <string name="devicesAddControlOnlyTitle">Add a computer that only controls your first mate</string>
     <string name="devicesAddControlOnlyTitleNamed">Add your %1$s to only control your first mate</string>
-    <string name="devicesAddOnlyOpen">Open the form here with only that switch on, then add it by its address, a link or a command.</string>
+    <string name="devicesAddOnlyOpen">Open the form in Infinitary on a computer, with only that switch on, then add it by its address, a link or a command.</string>
     <string name="devicesAddWorkOnlyResult">Your first mate stays on %1$s. That computer runs only the projects you give it and cannot control your first mate.</string>
     <string name="devicesAddWorkOnlyTitle">Add a computer that only takes work</string>
     <string name="devicesAddWorkOnlyTitleNamed">Add your %1$s to only take work</string>
@@ -1811,9 +1811,9 @@
     <string name="devicesAddressCardSetUp">I set it up over SSH, with your own SSH key. Nothing needs to be open on it.</string>
     <string name="devicesAddressCardTitle">Add the computer at %1$s</string>
     <string name="devicesAddressFormNotNow">Not now</string>
-    <string name="devicesAddressFormOpen">Open the form here, then type its address or pick it from the computers on this network.</string>
+    <string name="devicesAddressFormOpen">Open the form in Infinitary on a computer, then type its address or pick it from the computers on %1$s\'s network.</string>
     <string name="devicesAddressFormOpenButton">Open the form</string>
-    <string name="devicesAddressFormSetUp">I set it up from this computer over SSH, with your own SSH key, and keep it updated.</string>
+    <string name="devicesAddressFormSetUp">I set it up from %1$s over SSH, with your own SSH key, and keep it updated.</string>
     <string name="devicesAddressFormTitle">Add a computer by its address</string>
     <string name="devicesAddressFormTitleNamed">Add your %1$s by its address</string>
     <string name="devicesAppCannot">Its app cannot update to Infinitary %1$s by itself.</string>

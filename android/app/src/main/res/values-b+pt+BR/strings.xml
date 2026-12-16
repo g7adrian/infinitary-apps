@@ -1871,7 +1871,7 @@
     <string name="devicesAddControlOnlyResult">Seu imediato fica em %1$s. Aquele computador pode controlá-lo pelo Infinitary aberto lá e não aceita trabalho.</string>
     <string name="devicesAddControlOnlyTitle">Adicionar um computador que só controla seu imediato</string>
     <string name="devicesAddControlOnlyTitleNamed">Adicionar seu %1$s só para controlar seu imediato</string>
-    <string name="devicesAddOnlyOpen">Abra o formulário aqui com só esse botão ligado e depois adicione-o pelo endereço, por um link ou por um comando.</string>
+    <string name="devicesAddOnlyOpen">Abra o formulário no Infinitary em um computador, com só esse botão ligado, e depois adicione-o pelo endereço, por um link ou por um comando.</string>
     <string name="devicesAddWorkOnlyResult">Seu imediato fica em %1$s. Aquele computador executa só os projetos que você der a ele e não pode controlar seu imediato.</string>
     <string name="devicesAddWorkOnlyTitle">Adicionar um computador que só aceita trabalho</string>
     <string name="devicesAddWorkOnlyTitleNamed">Adicionar seu %1$s só para aceitar trabalho</string>
@@ -1883,9 +1883,9 @@
     <string name="devicesAddressCardSetUp">Eu o configuro por SSH, com sua própria chave SSH. Nada precisa estar aberto nele.</string>
     <string name="devicesAddressCardTitle">Adicionar o computador em %1$s</string>
     <string name="devicesAddressFormNotNow">Agora não</string>
-    <string name="devicesAddressFormOpen">Abra o formulário aqui e depois digite o endereço dele ou escolha-o entre os computadores desta rede.</string>
+    <string name="devicesAddressFormOpen">Abra o formulário no Infinitary em um computador e depois digite o endereço dele ou escolha-o entre os computadores da rede de %1$s.</string>
     <string name="devicesAddressFormOpenButton">Abrir o formulário</string>
-    <string name="devicesAddressFormSetUp">Eu o configuro a partir deste computador por SSH, com sua própria chave SSH, e o mantenho atualizado.</string>
+    <string name="devicesAddressFormSetUp">Eu o configuro a partir de %1$s por SSH, com sua própria chave SSH, e o mantenho atualizado.</string>
     <string name="devicesAddressFormTitle">Adicionar um computador pelo endereço</string>
     <string name="devicesAddressFormTitleNamed">Adicionar seu %1$s pelo endereço</string>
     <string name="devicesAppCannot">O app dele não consegue se atualizar sozinho para o Infinitary %1$s.</string>

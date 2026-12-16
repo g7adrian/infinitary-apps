@@ -70,14 +70,46 @@ export function placesAs(fact: Said, name: string): Said {
   return moved ? { ...fact, a: fills } : fact;
 }
 
+// A private-use mark no typed name holds. Inside a "this computer" that came with
+// a name, it keeps `hereAs` from reading that name as the home.
+const KEPT = "\uE000";
+
+function withStrings<T>(value: T, change: (text: string) => string): T {
+  if (typeof value === "string") return change(value) as T;
+  if (Array.isArray(value)) return value.map((one) => withStrings(one, change)) as T;
+  if (typeof value !== "object" || value === null) return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([key, one]) => [key, withStrings(one, change)]),
+  ) as T;
+}
+
+/**
+ * What an offer is built from, with the names in it marked as names, so only
+ * the offer's own words say this computer. `namedOffer` takes the marks out.
+ */
+export function keepNames<T>(value: T): T {
+  return withStrings(value, (text) =>
+    text.replace(
+      new RegExp(`${HERE.This}|${HERE.this}`, "g"),
+      (words) => `${words[0]}${KEPT}${words.slice(1)}`,
+    ),
+  );
+}
+
 /**
  * A card the first mate offers, with its computer named wherever its words say
  * this computer. Phones draw a card as it is written and nothing renames it
  * for them, so the name goes in when the card is made (docs/devices.md,
- * "Asking the first mate"). With no name, the words stay.
+ * "Asking the first mate"). With no name, the words stay. Build the offer from
+ * `keepNames` values, or a device called "This computer" is renamed too.
  */
 export function namedOffer(offer: HandoverOffer, name: string | undefined): HandoverOffer {
-  if (name === undefined) return offer;
+  return withStrings(name === undefined ? offer : renamed(offer, name), (text) =>
+    text.replaceAll(KEPT, ""),
+  );
+}
+
+function renamed(offer: HandoverOffer, name: string): HandoverOffer {
   const text = (words: string) => hereAs(words, name);
   const fact = (said: Said) => placesAs(said, name);
   return {
