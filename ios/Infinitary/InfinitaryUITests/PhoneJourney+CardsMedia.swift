@@ -235,8 +235,9 @@ extension PhoneJourney {
         let off = back.staticTexts["card-changes-off"]
         XCTAssertTrue(off.waitForPresence(timeout: 40), app.debugDescription)
         picture("card-read-only")
-        _ = try await home("online")
+        _ = try await home("within-floor")
         XCTAssertTrue(off.waitForAbsence(timeout: 40), app.debugDescription)
+        waitUntilEnabled(back.buttons["card-action-body"])
         tapOnPhone(app.buttons["thread-return"])
         XCTAssertTrue(back.waitForAbsence(timeout: 10), "The face hides the back")
 
