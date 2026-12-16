@@ -102,6 +102,7 @@
   "phoneCardsDoThisOn": "Сделайте это на компьютере {computer}.",
   "phoneCardsKindEnded": "Завершена",
   "phoneCardsOnlyOn": "Только на {computer}",
+  "phoneCardsOnlyOnAComputer": "Только на компьютере",
   "phoneCardsPagerPast": "Прошлая карточка",
   "phoneCardsPagerPosition": "{position} из {total}",
   "phoneCardsPhotoNotAdded": "Не удалось добавить это фото. Выберите другое.",

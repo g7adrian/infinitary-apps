@@ -106,6 +106,7 @@
   "phoneCardsDoThisOn": "نفّذ هذا على {computer}.",
   "phoneCardsKindEnded": "انتهت",
   "phoneCardsOnlyOn": "فقط على {computer}",
+  "phoneCardsOnlyOnAComputer": "على حاسوب فقط",
   "phoneCardsPagerPast": "بطاقة سابقة",
   "phoneCardsPagerPosition": "{position} من {total}",
   "phoneCardsPhotoNotAdded": "تعذّرت إضافة هذه الصورة. اختر صورة أخرى.",

@@ -225,6 +225,14 @@ public enum PhoneSwipeDecision {
                 && !PhoneSecretBring.isDecision(action, on: card))
     }
 
+    /// Whether only the first mate's own computer makes an `onMac` choice: an act Settings shows only there (Secrets
+    /// opens in any window that controls it) and a Secrets decision. A controlling computer's window makes the rest.
+    public static func homeOnly(_ action: PhoneJSON) -> Bool {
+        let effect = action["effect"]
+        return effect["kind"].text == "open" ? effect["fromHome"].flag && effect["section"].text != "secrets"
+            : effect["op"].text == "secrets-decision"
+    }
+
     /// Whether an action is marked danger by typed fields (`danger: true` or `variant: "danger"`).
     public static func isDanger(_ action: PhoneJSON) -> Bool {
         action["danger"].flag || action["variant"].text == "danger"

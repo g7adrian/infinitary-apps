@@ -539,7 +539,7 @@ Android 10 cannot tie the screen lock to one signature, so there the key signs o
 A phone with no screen lock keeps no key and says to set one; removing the screen lock makes Android drop the key, and turning approvals on again offers a new one.
 Settings → Devices holds, while the computer's Secrets are set up and open, the Approves secret uses switch, the eight-digit code to compare with the computer's card, or that this phone can allow uses; turning it off is the computer's, so the phone says where.
 The enrollment card's Confirm stays the computer's: the phone says to do it there and sends nothing (`PhoneSecrets.onComputer`).
-A choice only a computer makes, a button that opens Settings or another view among them, is off under the tag "Only on {computer}" and sends nothing, as on the iPhone (`docs/ios.md`, "Cards on the phone").
+A choice only a computer makes, a button that opens Settings or another view among them, is off under its tag and sends nothing, as on the iPhone (`docs/ios.md`, "Cards on the phone").
 While the computer is in reach and lets this phone only read, the line that says so sits over every live footer that has a button, a Secrets use's and a note's Got it or Done included.
 On a use's card the phone keeps Only this time, Not now and Allow for this task, signs every row its press did not read unticked in `infinitary-secrets-decision/2`, and a cancelled prompt leaves the use waiting with a line saying nothing was confirmed.
 An ask to keep a secret draws one masked field per secret on the card's face, and a bring card one tick row per secret, sending only the pass and the ticked ids; a bring that hands kept keys to its program is signed as an Only this time is (`PhoneSecretAsk.kt`, `PhoneSecretBring.kt`).

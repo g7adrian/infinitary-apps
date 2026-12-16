@@ -3715,6 +3715,7 @@
     <string name="phoneCardsDoThisOn">Haz esto en %1$s.</string>
     <string name="phoneCardsKindEnded">Terminada</string>
     <string name="phoneCardsOnlyOn">Solo en %1$s</string>
+    <string name="phoneCardsOnlyOnAComputer">Solo en una computadora</string>
     <string name="phoneCardsPagerPast">Tarjeta anterior</string>
     <string name="phoneCardsPagerPosition">%1$s de %2$s</string>
     <string name="phoneCardsPhotoNotAdded">No se pudo agregar esta foto. Elige otra.</string>

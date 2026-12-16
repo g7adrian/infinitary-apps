@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
-    "b8726b893b1dead3"
+    "b30bf594ffc84262"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -101,7 +101,7 @@ La barre du haut comporte **Accueil**, **Tâches** et **Activité**.
 
 - **Accueil** affiche vos cartes, une à la fois ; balayez pour passer à la suivante.
   Répondez à une carte sur le téléphone comme sur votre ordinateur.
-  Un bouton qui ne fonctionne que sur un ordinateur y apparaît désactivé, sous une étiquette orange qui nomme cet ordinateur, comme **Uniquement sur Studio**.
+  Un bouton qui ne fonctionne que sur un ordinateur y apparaît désactivé, sous une étiquette orange : **Uniquement sur un ordinateur** ou, quand seul l’ordinateur de votre first mate peut le faire, son nom, comme **Uniquement sur Studio**.
 - **Tâches** liste vos tâches dans les mêmes groupes que votre ordinateur, comme **En attente de vous**, **En cours** et **En attente**.
   Touchez une tâche pour ouvrir sa carte ou sa fiche, où vous pouvez la démarrer ou la poursuivre.
 - **Activité** montre ce qui s’est passé, le plus récent en bas.

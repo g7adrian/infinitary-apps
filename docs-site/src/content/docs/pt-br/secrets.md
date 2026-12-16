@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
-    "7586e6e8359becf6"
+    "5ea981db217505c9"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -176,7 +176,7 @@ Você pode permitir um uso pelo seu iPhone ou iPad quando estiver longe do compu
 
 A partir daí, o cartão de um pedido no celular oferece **Só desta vez** e **Agora não**, e **Permitir nesta tarefa** quando o cartão oferece.
 Um computador ou telefone que não pode permitir um uso diz isso no cartão e nomeia os dispositivos que podem.
-Em um computador vinculado, os botões de permitir ficam então desativados, sob uma etiqueta laranja que nomeia esses dispositivos.
+Em um computador vinculado, os botões de permitir ficam então desativados, sob uma etiqueta laranja que diz onde cada um funciona.
 Cada Permitir pede Face ID, Touch ID ou o código do celular.
 Uma decisão que sempre permite uma execução, ou que a permite por 10 minutos, só é tomada no seu computador.
 Um Mac que controla seu imediato de outro lugar também pode aprovar usos, configurado do mesmo jeito pela linha dele.

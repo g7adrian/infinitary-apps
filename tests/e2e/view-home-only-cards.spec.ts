@@ -4,6 +4,7 @@ import { joinHome } from "../../src/core/helper/join";
 import type { Card } from "../../src/shared/cards";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
+import { countCardActs, pressAwayEveryWay } from "./awayPresses";
 import { BUILDER } from "./deviceFixtures";
 import { handoverCard, offeredCard } from "./handoverCards";
 import { askFirstmate } from "./lastTurn";
@@ -65,6 +66,7 @@ test("a card for the first mate's own computer stays up on a Mac that controls i
       "data-remote-control",
       "in-reach",
     );
+    const sent = await countCardActs(air.app);
     const cardIn = async (app: LaunchedApp) =>
       ((await app.page.evaluate(() => window.infinitary.cards.list())) as Card[]).find(
         (card) => card.title === offer.title,
@@ -83,6 +85,8 @@ test("a card for the first mate's own computer stays up on a Mac that controls i
         m.viewFromHomeOnly({ mac: "MacBook Pro" }),
       );
       await windowShot(page, test.info().outputPath("view-away-pressed.png"));
+      await pressAwayEveryWay(air.app, card.locator("[data-elsewhere-tag]"), button);
+      expect(await sent()).toBe(0);
       await expect(card.getByRole("alert")).toHaveCount(0);
       await expect(page.locator("[data-settings-column]")).toHaveCount(0);
       expect((await cardIn(pro))?.status).toBe("ready");
@@ -100,6 +104,7 @@ test("a card for the first mate's own computer stays up on a Mac that controls i
         [shown?.id ?? "", open?.id ?? ""] as const,
       );
       expect(refused).toContain(m.viewFromHomeOnlyOn({ computer: "MacBook Pro" }));
+      expect(await sent()).toBe(1);
       expect((await cardIn(pro))?.status).toBe("ready");
       await handoverCard(pro.page, offer);
     });

@@ -3471,6 +3471,7 @@
     <string name="phoneCardsDoThisOn">請在 %1$s 上進行。</string>
     <string name="phoneCardsKindEnded">已結束</string>
     <string name="phoneCardsOnlyOn">僅限 %1$s</string>
+    <string name="phoneCardsOnlyOnAComputer">僅限電腦</string>
     <string name="phoneCardsPagerPast">過去的卡片</string>
     <string name="phoneCardsPagerPosition">%1$s/%2$s</string>
     <string name="phoneCardsPhotoNotAdded">無法加入這張照片。請選擇另一張。</string>

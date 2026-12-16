@@ -397,20 +397,24 @@ export class MacApprover {
 
   /**
    * A use card's choices where this window cannot allow: every one the home
-   * offers, each allow marked with the devices that can make it. Not now is
-   * the quiet one and the allows are one run of choices, so one tag covers them.
+   * offers, each allow marked with the devices that can make it. Only this
+   * time and Allow for this task are signed by any approver; the rest save on
+   * the home alone (`act`). Not now is the quiet one, so the allows stand
+   * together after it.
    */
   private awayFromHere(actions: readonly ShownAction[]): ShownAction[] {
     const home = this.options.home();
-    const away = { places: this.answerPlaces(home), why: this.notApproving(home) };
+    const approvers = { places: this.answerPlaces(home), why: this.notApproving(home) };
+    const homeAlone = { places: [home], why: SECRET_MAC_WORDS.cannotApprove(home) };
     return actions.map((action) => {
       const answer = typeof action.id === "string" ? secretUseAnswerOf(action.id) : undefined;
       if (!answer) return action;
       if (answer === "deny") return { ...action, default: false, variant: "ghost" };
+      const signed = answer === "allow-once" || answer === "allow-task";
       return {
         ...action,
         variant: action.default ? "primary" : "secondary",
-        elsewhere: away,
+        elsewhere: signed ? approvers : homeAlone,
       };
     });
   }

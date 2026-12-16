@@ -4081,6 +4081,7 @@
     <string name="phoneCardsDoThisOn">نفّذ هذا على %1$s.</string>
     <string name="phoneCardsKindEnded">انتهت</string>
     <string name="phoneCardsOnlyOn">فقط على %1$s</string>
+    <string name="phoneCardsOnlyOnAComputer">على حاسوب فقط</string>
     <string name="phoneCardsPagerPast">بطاقة سابقة</string>
     <string name="phoneCardsPagerPosition">%1$s من %2$s</string>
     <string name="phoneCardsPhotoNotAdded">تعذّرت إضافة هذه الصورة. اختر صورة أخرى.</string>

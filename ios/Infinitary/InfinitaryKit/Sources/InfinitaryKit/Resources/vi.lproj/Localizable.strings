@@ -3102,6 +3102,7 @@
 "phoneCardsDoThisOn" = "Thực hiện việc này trên %1$@.";
 "phoneCardsKindEnded" = "Đã kết thúc";
 "phoneCardsOnlyOn" = "Chỉ trên %1$@";
+"phoneCardsOnlyOnAComputer" = "Chỉ trên máy tính";
 "phoneCardsPagerPast" = "Thẻ trước đây";
 "phoneCardsPagerPosition" = "%1$@ / %2$@";
 "phoneCardsPhotoNotAdded" = "Không thể thêm ảnh này. Hãy chọn ảnh khác.";

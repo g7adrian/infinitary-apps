@@ -3102,6 +3102,7 @@
 "phoneCardsDoThisOn" = "Сделайте это на компьютере %1$@.";
 "phoneCardsKindEnded" = "Завершена";
 "phoneCardsOnlyOn" = "Только на %1$@";
+"phoneCardsOnlyOnAComputer" = "Только на компьютере";
 "phoneCardsPagerPast" = "Прошлая карточка";
 "phoneCardsPagerPosition" = "%1$@ из %2$@";
 "phoneCardsPhotoNotAdded" = "Не удалось добавить это фото. Выберите другое.";

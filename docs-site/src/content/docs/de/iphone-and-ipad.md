@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
-    "b8726b893b1dead3"
+    "b30bf594ffc84262"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -101,7 +101,7 @@ Ab zwei Projekten konzentriert **Filter** rechts in der oberen Leiste das Telefo
 
 - **Übersicht** zeigt deine Karten, eine nach der anderen; wisch zur nächsten.
   Beantworte eine Karte auf dem Telefon, wie du es auf deinem Computer tun würdest.
-  Eine Schaltfläche, die nur auf einem Computer funktioniert, ist dort ausgegraut, unter einem orangefarbenen Schild, das den Computer nennt, etwa **Nur auf Studio**.
+  Eine Schaltfläche, die nur auf einem Computer funktioniert, ist dort ausgegraut, unter einem orangefarbenen Schild: **Nur auf einem Computer** oder, wo nur der Computer deines First Mate das kann, dessen Name, etwa **Nur auf Studio**.
 - **Aufgaben** listet deine Aufgaben in denselben Gruppen wie dein Computer auf, etwa **Wartet auf dich**, **Arbeitet** und **Eingereiht**.
   Tipp auf eine Aufgabe, um ihre Karte oder ihr Protokoll zu öffnen, wo du sie starten oder fortsetzen kannst.
 - **Aktivität** zeigt, was passiert ist, das Neueste unten.

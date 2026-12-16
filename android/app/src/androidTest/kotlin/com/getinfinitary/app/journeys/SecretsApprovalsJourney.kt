@@ -3,6 +3,7 @@ package com.getinfinitary.app.journeys
 import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
+import android.view.KeyEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
@@ -62,6 +63,16 @@ class SecretsApprovalsJourney : SecretsJourney() {
         press(allowOnComputer, "Allow for 10 minutes")
         seeText(onComputer)
         picture("secrets-use-not-set-up-pressed")
+        // The thread's side answers its own press too, once the face's notice has left.
+        assertTrue("The notice clears\n${dump()}", waitForGone(By.res("change-notice")))
+        home("card-line", body = JSONObject().put("title", unsetTitle).toString())
+        reveal("thread-cue", "the thread's latest line")
+        device.pressKeyCode(KeyEvent.KEYCODE_BACKSLASH, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
+        requireVisible(By.res("card-back"), "the card's back")
+        press(allowOnComputer, "Allow for 10 minutes on the thread's side")
+        seeText(onComputer)
+        device.pressKeyCode(KeyEvent.KEYCODE_BACKSLASH, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
+        assertTrue("The face hides the back\n${dump()}", waitForGone(By.res("card-back")))
         assertEquals("Neither press decides the use", "waiting", use(unset)?.optString("state"))
         press("approval-deny", "Not now")
         cardGone(unsetTitle)
@@ -74,7 +85,7 @@ class SecretsApprovalsJourney : SecretsJourney() {
         assertEquals("Only on Test Mac mini", wordsOf("card-elsewhere-tag"))
         home("read-only")
         assertEquals(PhoneMessages.`phoneSessionUpdatePhone`(), wordsOf("card-changes-off"))
-        assertFalse("Reading only, Not now is off\n${dump()}", requireVisible(By.res("approval-deny"), "Not now").isEnabled)
+        assertFalse("Reading only, Not now is off\n${dump()}", reveal("approval-deny", "Not now").isEnabled)
         picture("secrets-use-read-only")
         home("within-floor")
         assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("card-changes-off"), 40_000))

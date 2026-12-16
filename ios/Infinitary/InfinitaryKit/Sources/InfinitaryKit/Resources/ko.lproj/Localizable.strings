@@ -3102,6 +3102,7 @@
 "phoneCardsDoThisOn" = "%1$@에서 하세요.";
 "phoneCardsKindEnded" = "끝남";
 "phoneCardsOnlyOn" = "%1$@에서만";
+"phoneCardsOnlyOnAComputer" = "컴퓨터에서만";
 "phoneCardsPagerPast" = "지난 카드";
 "phoneCardsPagerPosition" = "%1$@/%2$@";
 "phoneCardsPhotoNotAdded" = "이 사진을 추가할 수 없어요. 다른 사진을 고르세요.";

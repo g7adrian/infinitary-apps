@@ -119,11 +119,12 @@ fun PhoneButton(
 }
 
 /**
- * Where a choice this phone cannot make is made, over its off button, so it reads before any press (design skill Button,
+ * Where a choice this phone cannot make is made, over its off button, so it reads before any press: the first mate's
+ * `computer` for a choice only it makes, null where any computer that controls it can (design skill Button,
  * "A choice made on another device"). Each press pulses it once; a phone with animations removed only keeps it.
  */
 @Composable
-internal fun ElsewhereTag(computer: String, presses: Int) {
+internal fun ElsewhereTag(computer: String?, presses: Int) {
     val palette = LocalPalette.current
     val shape = RoundedCornerShape(6.dp)
     val scale = remember { Animatable(1f) }
@@ -140,7 +141,8 @@ internal fun ElsewhereTag(computer: String, presses: Int) {
     ) {
         Icon(PhoneIcons.computer, contentDescription = null, tint = palette.warning, modifier = Modifier.size(12.dp))
         Text(
-            PhoneMessages.`phoneCardsOnlyOn`(computer = computer), color = palette.text,
+            computer?.let { PhoneMessages.`phoneCardsOnlyOn`(computer = it) } ?: PhoneMessages.`phoneCardsOnlyOnAComputer`(),
+            color = palette.text,
             style = PhoneFonts.caption.copy(fontWeight = FontWeight.Medium), modifier = Modifier.testTag("card-elsewhere-tag"),
         )
     }
@@ -152,7 +154,7 @@ internal fun ElsewhereTag(computer: String, presses: Int) {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun Elsewhere(computer: String, modifier: Modifier = Modifier, buttons: @Composable (pulse: () -> Unit) -> Unit) {
+internal fun Elsewhere(computer: String?, modifier: Modifier = Modifier, buttons: @Composable (pulse: () -> Unit) -> Unit) {
     var presses by remember { mutableIntStateOf(0) }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
         ElsewhereTag(computer, presses)

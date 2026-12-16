@@ -3229,6 +3229,7 @@ public enum PhoneMessages {
     public static func `phoneCardsDoThisOn`(`computer`: String) -> String { PhoneWords.format("phoneCardsDoThisOn", [`computer`]) }
     public static func `phoneCardsKindEnded`() -> String { PhoneWords.format("phoneCardsKindEnded", []) }
     public static func `phoneCardsOnlyOn`(`computer`: String) -> String { PhoneWords.format("phoneCardsOnlyOn", [`computer`]) }
+    public static func `phoneCardsOnlyOnAComputer`() -> String { PhoneWords.format("phoneCardsOnlyOnAComputer", []) }
     public static func `phoneCardsPagerPast`() -> String { PhoneWords.format("phoneCardsPagerPast", []) }
     public static func `phoneCardsPagerPosition`(`position`: String, `total`: String) -> String { PhoneWords.format("phoneCardsPagerPosition", [`position`, `total`]) }
     public static func `phoneCardsPhotoNotAdded`() -> String { PhoneWords.format("phoneCardsPhotoNotAdded", []) }
@@ -10955,6 +10956,7 @@ extension PhoneWords {
         "phoneCardsDoThisOn": ["computer"],
         "phoneCardsKindEnded": [],
         "phoneCardsOnlyOn": ["computer"],
+        "phoneCardsOnlyOnAComputer": [],
         "phoneCardsPagerPast": [],
         "phoneCardsPagerPosition": ["position", "total"],
         "phoneCardsPhotoNotAdded": [],

@@ -3471,6 +3471,7 @@
     <string name="phoneCardsDoThisOn">Thực hiện việc này trên %1$s.</string>
     <string name="phoneCardsKindEnded">Đã kết thúc</string>
     <string name="phoneCardsOnlyOn">Chỉ trên %1$s</string>
+    <string name="phoneCardsOnlyOnAComputer">Chỉ trên máy tính</string>
     <string name="phoneCardsPagerPast">Thẻ trước đây</string>
     <string name="phoneCardsPagerPosition">%1$s / %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Không thể thêm ảnh này. Hãy chọn ảnh khác.</string>

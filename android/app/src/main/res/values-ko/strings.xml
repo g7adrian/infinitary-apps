@@ -3471,6 +3471,7 @@
     <string name="phoneCardsDoThisOn">%1$s에서 하세요.</string>
     <string name="phoneCardsKindEnded">끝남</string>
     <string name="phoneCardsOnlyOn">%1$s에서만</string>
+    <string name="phoneCardsOnlyOnAComputer">컴퓨터에서만</string>
     <string name="phoneCardsPagerPast">지난 카드</string>
     <string name="phoneCardsPagerPosition">%1$s/%2$s</string>
     <string name="phoneCardsPhotoNotAdded">이 사진을 추가할 수 없어요. 다른 사진을 고르세요.</string>

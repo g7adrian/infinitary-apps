@@ -72,6 +72,7 @@ class CardsMediaJourney : Journey() {
         closeTheNote(note)
         askForTheLatePicture()
         signInOnlyOnTheComputer()
+        controlsOnlyOnAComputer()
 
         val hero = home("hero-card").getString("title")
         val heroId = home("hero-state", method = "GET").getJSONObject("card").getString("id")
@@ -214,44 +215,83 @@ class CardsMediaJourney : Journey() {
         picture("card-thread")
         // Open browser opens only on the computer: a tag over its off button names it before any press, on the thread's side too, and a
         // press sends no choice. The body's own choice, sent later, does (`chooseFromTheBody`).
-        assertEquals("Only on Test Mac mini", textOf(reveal("the computer's tag", By.res("card-elsewhere-tag"))))
+        // The thread side pins its buttons under the thread, outside the column `reveal` scrolls.
+        assertEquals("Only on a computer", textOf(requireVisible(By.res("card-elsewhere-tag"), "the computer's tag")))
         val chosen = actWrites()
-        reveal("Open browser", By.res("card-action-browser")).click()
+        requireVisible(By.res("card-action-browser"), "Open browser").click()
         noticeReads("Do this on Test Mac mini.", "Open browser on the thread's side")
         assertEquals("A choice only the computer makes is never sent", chosen, actWrites())
-        device.findObject(By.res("change-notice"))?.click()
         assertTrue("The notice clears\n${dump()}", waitForGone(By.res("change-notice")))
         // A computer that lets this phone only read: the foot says why its buttons are off.
         home("read-only")
-        val off = reveal("why the buttons are off", By.res("card-changes-off"), timeout = REACH_CHANGE_MS)
-        assertEquals(PhoneMessages.`phoneSessionUpdatePhone`(), textOf(off))
-        assertFalse("Reading only, the choice is off\n${dump()}", reveal("the card's default choice", By.res("card-action-body")).isEnabled)
+        // The connection drops and returns as the phone's access changes, so the line first reads out of reach.
+        eventually("The foot never said why its buttons are off", REACH_CHANGE_MS) {
+            device.findObject(By.res("card-changes-off"))?.let { textOf(it) == PhoneMessages.`phoneSessionUpdatePhone`() }?.takeIf { it }
+        }
+        assertFalse("Reading only, the choice is off\n${dump()}", requireVisible(By.res("card-action-body"), "the card's default choice").isEnabled)
         picture("card-read-only")
         home("within-floor")
         assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("card-changes-off"), REACH_CHANGE_MS))
         eventually("Full access lights the choice again", REACH_CHANGE_MS) {
-            reveal("the card's default choice", By.res("card-action-body")).isEnabled.takeIf { it }
+            device.findObject(By.res("card-action-body"))?.isEnabled?.takeIf { it }
         }
         // Back to the face, where the body and its choice are.
         turnTheCard()
         assertTrue("The face hides the back\n${dump()}", waitForGone(By.res("card-back")))
     }
 
-    /** A sign-in restored only on the computer: the tag over its off button names it before any press, the notice at the press,, and sends nothing. */
+    /** A sign-in restored on any computer: the tag over its off button says so before any press, the press names the home, and nothing is sent. */
     private fun signInOnlyOnTheComputer() {
         val title = home("restore-card").getString("title")
         showCard(title)
-        assertEquals("Only on Test Mac mini", textOf(reveal("the computer's tag", By.res("card-elsewhere-tag"))))
+        assertEquals("Only on a computer", textOf(reveal("the computer's tag", By.res("card-elsewhere-tag"))))
         val chosen = actWrites()
         reveal("Sign in again", By.res("card-action-restore")).click()
         noticeReads("Do this on Test Mac mini.", "Sign in again")
         assertEquals("A choice only the computer makes is never sent", chosen, actWrites())
-        device.findObject(By.res("change-notice"))?.click()
         assertTrue("The notice clears\n${dump()}", waitForGone(By.res("change-notice")))
         // The same footer's ordinary choice does send, so the count above would have seen a send.
         reveal("Keep waiting", By.res("card-action-wait")).click()
         eventually("The ordinary choice never reached the computer") { (actWrites() == chosen + 1).takeIf { it } }
         assertTrue("The answered card leaves\n${dump()}", waitForGone(By.res("card-title").text(title)))
+    }
+
+    /**
+     * A stopped browser's strip (the face's only) and a Settings choice (both sides) work only on a computer: the tag
+     * says so before any press, each press answers with the notice and nothing is sent.
+     */
+    private fun controlsOnlyOnAComputer() {
+        val title = home("computer-choices-card", body = """{"number":1}""").getString("title")
+        showCard(title)
+        assertEquals("Only on a computer", textOf(reveal("the computer's tag", By.res("card-elsewhere-tag"))))
+        val chosen = actWrites()
+        pressOnlyOnAComputer("card-browser", "the stopped browser's strip")
+        pressOnlyOnAComputer("card-action-settings", "Settings on the face")
+        turnTheCard()
+        requireVisible(By.res("card-back"), "the card's back")
+        requireAbsent(By.res("card-browser"), "The strip is the face's only")
+        pressPinnedOnlyOnAComputer("card-action-settings", "Settings on the thread's side")
+        turnTheCard()
+        assertTrue("The face hides the back\n${dump()}", waitForGone(By.res("card-back")))
+        assertEquals("A choice only the computer makes is never sent", chosen, actWrites())
+        // Answered, so the steps after it find their own card in front.
+        reveal("Keep waiting", By.res("card-action-keep")).click()
+        assertTrue("The answered card leaves\n${dump()}", waitForGone(By.res("card-title").text(title)))
+    }
+
+    private fun pressOnlyOnAComputer(tag: String, why: String) {
+        reveal(why, By.res(tag)).click()
+        saysWhereAndSendsNothing(why)
+    }
+
+    private fun pressPinnedOnlyOnAComputer(tag: String, why: String) {
+        requireVisible(By.res(tag), why).click()
+        saysWhereAndSendsNothing(why)
+    }
+
+    private fun saysWhereAndSendsNothing(why: String) {
+        noticeReads("Do this on Test Mac mini.", why)
+        assertTrue("The notice clears\n${dump()}", waitForGone(By.res("change-notice")))
     }
 
     private fun turnTheCard() = device.pressKeyCode(KeyEvent.KEYCODE_BACKSLASH, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)

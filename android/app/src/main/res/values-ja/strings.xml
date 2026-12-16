@@ -3471,6 +3471,7 @@
     <string name="phoneCardsDoThisOn">%1$s で操作してください。</string>
     <string name="phoneCardsKindEnded">終了</string>
     <string name="phoneCardsOnlyOn">%1$s でのみ</string>
+    <string name="phoneCardsOnlyOnAComputer">コンピューターでのみ</string>
     <string name="phoneCardsPagerPast">過去のカード</string>
     <string name="phoneCardsPagerPosition">%1$s/%2$s</string>
     <string name="phoneCardsPhotoNotAdded">この写真を追加できませんでした。別の写真を選んでください。</string>

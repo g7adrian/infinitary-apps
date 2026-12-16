@@ -3593,6 +3593,7 @@
     <string name="phoneCardsDoThisOn">Erledige das auf %1$s.</string>
     <string name="phoneCardsKindEnded">Beendet</string>
     <string name="phoneCardsOnlyOn">Nur auf %1$s</string>
+    <string name="phoneCardsOnlyOnAComputer">Nur auf einem Computer</string>
     <string name="phoneCardsPagerPast">Frühere Karte</string>
     <string name="phoneCardsPagerPosition">%1$s von %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Dieses Foto konnte nicht hinzugefügt werden. Wähl ein anderes.</string>

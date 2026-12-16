@@ -617,6 +617,21 @@ import XCTest
         reveal(allowOnComputer); tapOnPhone(allowOnComputer, repeatDiscarded: false)
         XCTAssertTrue(app.staticTexts["Do this on Test Mac mini."].waitForPresence(timeout: 10), app.debugDescription)
         picture("secrets-use-not-set-up-pressed")
+        // The thread's side answers its own press too. The first press changes the line, so the back's is the next one.
+        reveal(allowHere); tapOnPhone(allowHere, repeatDiscarded: false)
+        XCTAssertTrue(app.staticTexts["To allow here, turn on Approves secret uses in Settings. You can also allow on Test Mac mini."]
+            .waitForPresence(timeout: 10), app.debugDescription)
+        _ = try await home("card-line", body: #"{"title":"\#(unsetTitle)"}"#)
+        let cue = app.buttons["thread-cue"]
+        XCTAssertTrue(cue.waitForPresence(timeout: 10), app.debugDescription)
+        reveal(cue); tapOnPhone(cue)
+        let back = app.descendants(matching: .any).matching(identifier: "card-back").firstMatch
+        XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
+        let backOnComputer = back.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "card-action-allow-short:")).firstMatch
+        reveal(backOnComputer); tapOnPhone(backOnComputer, repeatDiscarded: false)
+        XCTAssertTrue(back.staticTexts["Do this on Test Mac mini."].waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(app.buttons["thread-return"])
+        XCTAssertTrue(back.waitForAbsence(timeout: 10), "The face hides the back")
         let untouched = try await home("secrets-state", method: "GET")
         XCTAssertEqual((untouched["uses"] as? [[String: Any]])?.first { $0["request"] as? String == unset["request"] as? String }?["state"] as? String,
             "waiting", "Neither press decides the use")

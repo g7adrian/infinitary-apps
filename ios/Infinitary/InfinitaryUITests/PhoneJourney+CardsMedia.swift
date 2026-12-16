@@ -217,7 +217,7 @@ extension PhoneJourney {
         // face and on the thread's side, and a press sends nothing.
         let actWrites: ([String: Any]) -> Int = { state in (state["calls"] as? [[String: Any]] ?? []).filter { $0["channel"] as? String == "inf:cards:act" }.count }
         let unpressed = actWrites(try await home("card-state", method: "GET"))
-        let computerTag = "Only on Test Mac mini"
+        let computerTag = "Only on a computer"
         XCTAssertEqual(app.staticTexts.matching(identifier: "card-elsewhere-tag").firstMatch.label, computerTag, app.debugDescription)
         let browser = app.buttons["card-action-browser"]
         reveal(browser); tapOnPhone(browser)
@@ -379,6 +379,35 @@ extension PhoneJourney {
         let restored = try await home("hero-state", method: "GET")
         let restoredCard = try XCTUnwrap(restored["card"] as? [String: Any])
         XCTAssertNil(restoredCard["minimized"], "The phone brings it back on the computer too")
+        // A stopped browser's strip (the face's only) and a Settings choice (both sides) work only on a computer. The tag
+        // says so before any press, each press answers on the side shown and nothing is sent. Two cards, since a card
+        // keeps its line once a press shows it.
+        let untouchedWrites = actWrites(try await home("card-state", method: "GET"))
+        func computerCard(_ number: Int) async throws {
+            let raised = try await home("computer-choices-card", body: #"{"number":\#(number)}"#)
+            showCard(try XCTUnwrap(raised["title"] as? String))
+        }
+        let told = app.staticTexts["Do this on Test Mac mini."]
+        try await computerCard(1)
+        let strip = app.buttons["card-browser"]
+        XCTAssertTrue(strip.waitForPresence(timeout: 10), app.debugDescription)
+        let tags = app.staticTexts.matching(identifier: "card-elsewhere-tag")
+        XCTAssertEqual(tags.allElementsBoundByIndex.map(\.label), [computerTag, computerTag], app.debugDescription)
+        XCTAssertFalse(told.exists)
+        reveal(strip); tapOnPhone(strip)
+        XCTAssertTrue(told.waitForPresence(timeout: 10), app.debugDescription)
+        try await computerCard(2)
+        reveal(cue); tapOnPhone(cue)
+        XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(back.buttons["card-browser"].exists, "The strip is the face's only")
+        XCTAssertFalse(told.exists)
+        let backSettings = back.buttons["card-action-settings"]
+        reveal(backSettings); tapOnPhone(backSettings)
+        XCTAssertTrue(back.staticTexts["Do this on Test Mac mini."].waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(app.buttons["thread-return"])
+        XCTAssertTrue(back.waitForAbsence(timeout: 10), "The face hides the back")
+        let afterComputerChoices = actWrites(try await home("card-state", method: "GET"))
+        XCTAssertEqual(afterComputerChoices, untouchedWrites, "A choice only the computer makes is never sent")
         // INF-4241: the phone at the largest standard type is the join-read part's to read (testJoinAndRead).
     }
 }

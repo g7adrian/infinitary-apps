@@ -300,7 +300,8 @@ struct PhoneChoiceRow: Layout {
 /// Where a choice this phone cannot make is made, over its off button, so it reads before any press (design skill
 /// Button, "A choice made on another device"). Each press pulses it once.
 struct PhoneElsewhereTag: View {
-    let computer: String
+    /// The first mate's computer, for a choice only it makes; nil where any computer that controls it can.
+    let computer: String?
     let presses: Int
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -308,14 +309,14 @@ struct PhoneElsewhereTag: View {
         let shape = RoundedRectangle(cornerRadius: 6, style: .continuous)
         HStack(spacing: 5) {
             Image(systemName: "desktopcomputer").foregroundStyle(PhoneTheme.warning)
-            Text(PhoneMessages.phoneCardsOnlyOn(computer: computer)).foregroundStyle(PhoneTheme.text)
+            Text(words).foregroundStyle(PhoneTheme.text)
         }
         .font(PhoneFont.caption.weight(.medium))
         .padding(.horizontal, PhoneTheme.space2).padding(.vertical, 3)
         .background(PhoneTheme.warning.opacity(0.14), in: shape)
         .overlay { shape.strokeBorder(PhoneTheme.warning.opacity(0.55)) }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(PhoneMessages.phoneCardsOnlyOn(computer: computer))
+        .accessibilityLabel(words)
         .accessibilityAddTraits(.isStaticText)
         .accessibilityIdentifier("card-elsewhere-tag")
         .keyframeAnimator(initialValue: 1.0, trigger: reduceMotion ? 0 : presses) { tag, scale in
@@ -325,12 +326,16 @@ struct PhoneElsewhereTag: View {
             LinearKeyframe(1.0, duration: 0.22)
         }
     }
+
+    private var words: String {
+        computer.map { PhoneMessages.phoneCardsOnlyOn(computer: $0) } ?? PhoneMessages.phoneCardsOnlyOnAComputer()
+    }
 }
 
 /// A card's choices made only elsewhere: their tag over their off buttons, at the trailing edge as the choices are.
 /// `buttons` is handed the pulse each press gives the tag.
 struct PhoneElsewhere<Buttons: View>: View {
-    let computer: String
+    let computer: String?
     @ViewBuilder let buttons: (_ pulse: @escaping () -> Void) -> Buttons
     @State private var presses = 0
 

@@ -1404,6 +1404,8 @@ struct PhoneCardPane: View {
     var backFoot: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             if let problem { Text(problem).foregroundStyle(PhoneTheme.warning) }
+            // A press on this side answers here: the face, with its own line, is hidden while the thread shows.
+            if let notice = host.notice { Text(notice).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("card-notice") }
             if takesReply { replyField(.back) }
             PhoneCarryLine(carry: carry)
             choiceRow

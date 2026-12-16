@@ -1545,15 +1545,18 @@ private fun ComputerChoices(
     enabled: Boolean,
     onChoose: (JsonElement) -> Unit,
 ) {
-    Elsewhere(computer, Modifier.padding(horizontal = PhoneTheme.space4)) { pulse ->
-        for (action in actions) {
-            PhoneButton(
-                card.label(action) ?: PhoneMessages.`phoneCardsChooseFallback`(),
-                primary = action["default"].flag, danger = action["danger"].flag,
-                enabled = enabled, tag = "card-action-${action["id"].text}", away = true,
-            ) {
-                pulse()
-                onChoose(action)
+    // A run for what any computer controlling the first mate makes, and one for what only its own makes.
+    for ((home, run) in actions.groupBy { PhoneSwipeDecision.homeOnly(it) }.toSortedMap()) {
+        Elsewhere(computer.takeIf { home }, Modifier.padding(horizontal = PhoneTheme.space4)) { pulse ->
+            for (action in run) {
+                PhoneButton(
+                    card.label(action) ?: PhoneMessages.`phoneCardsChooseFallback`(),
+                    primary = action["default"].flag, danger = action["danger"].flag,
+                    enabled = enabled, tag = "card-action-${action["id"].text}", away = true,
+                ) {
+                    pulse()
+                    onChoose(action)
+                }
             }
         }
     }

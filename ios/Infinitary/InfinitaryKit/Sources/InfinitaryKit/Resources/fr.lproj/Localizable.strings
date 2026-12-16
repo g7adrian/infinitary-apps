@@ -3102,6 +3102,7 @@
 "phoneCardsDoThisOn" = "Faites-le sur %1$@.";
 "phoneCardsKindEnded" = "Terminée";
 "phoneCardsOnlyOn" = "Uniquement sur %1$@";
+"phoneCardsOnlyOnAComputer" = "Uniquement sur un ordinateur";
 "phoneCardsPagerPast" = "Carte passée";
 "phoneCardsPagerPosition" = "%1$@ sur %2$@";
 "phoneCardsPhotoNotAdded" = "Impossible d’ajouter cette photo. Choisissez-en une autre.";

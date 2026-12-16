@@ -10,6 +10,7 @@ import {
   type SecretsView,
 } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
+import { countCardActs, pressAwayEveryWay } from "./awayPresses";
 import { handoverCard, offeredCard } from "./handoverCards";
 import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -255,8 +256,15 @@ test("Secrets opens in a window on another computer: add, forget and the row car
         name: "name-answering-devices",
         dir: test.info().outputPath("hero"),
       });
+      const sent = await countCardActs(air?.app as LaunchedApp["app"]);
       await pressKey(once, "Enter");
       await expect(page.locator("[data-icon-label]")).toContainText("MacBook Pro");
+      await pressAwayEveryWay(
+        air?.app as LaunchedApp["app"],
+        card.locator("[data-elsewhere-tag]"),
+        once,
+      );
+      expect(await sent()).toBe(0);
       const state = () =>
         pro.app.evaluate(
           (_electron, request) =>
@@ -270,6 +278,7 @@ test("Secrets opens in a window on another computer: add, forget and the row car
       expect(existsSync(ran)).toBe(false);
       await pressKey(card.getByRole("button", { name: SECRETS_WORDS.deny, exact: true }), "Enter");
       await expect.poll(state).toBe("denied");
+      expect(await sent()).toBe(1);
       await expect(card).toHaveCount(0);
       expect(existsSync(ran)).toBe(false);
     });

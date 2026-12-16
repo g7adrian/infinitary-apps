@@ -292,7 +292,7 @@ internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment
                 if (!attachment["handoff"].flag) {
                     var presses by remember { mutableIntStateOf(0) }
                     Column(horizontalAlignment = Alignment.End) {
-                        ElsewhereTag(computer, presses)
+                        ElsewhereTag(computer = null, presses)
                         PhoneButton(attachment["label"].text ?: PhoneMessages.`phoneCardOpenBrowser`(), tag = "card-browser", away = true) {
                             presses++
                             session.say(PhoneMessages.`phoneCardsDoThisOn`(computer = computer), card.id)

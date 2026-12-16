@@ -733,7 +733,7 @@ A window on a version that does not list the change gets the card without Save s
 ## Card buttons that open Settings
 
 A card's button whose click opens a Settings section is sent, and opens that section here, Devices included, with what to do on arrival, such as making a link.
-Only a first mate too old to answer it keeps the button from being sent (`doneThereWords`): the button is off under a tag, "Only on {that computer}" (`ElsewhereTag`; design skill Button, "A choice made on another device"), a press sends nothing, pulses the tag and says why as the button's rest label, and the card stays on both Macs.
+An act Settings shows only on the first mate's computer ("Settings on a view"), and a first mate too old to answer the click, keep the button from being sent (`doneThereWords`): the button is off under a tag, "Only on {that computer}" (`ElsewhereTag`; design skill Button, "A choice made on another device"), a press sends nothing, pulses the tag and says why as the button's rest label, and the card stays on both Macs.
 The card's other buttons, such as Move to Grok beside Sign in, are sent as before, and while changes are off every button is marked off.
 
 ## Unsent picks on a view

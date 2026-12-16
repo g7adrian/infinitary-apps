@@ -609,7 +609,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
       press: [SECRETS_WORDS.deny],
       away: [
         [SECRETS_WORDS.once, ["MacBook Pro", "Studio Mac"]],
-        [SECRETS_WORDS.short, ["MacBook Pro", "Studio Mac"]],
+        [SECRETS_WORDS.short, ["MacBook Pro"]],
       ],
     });
     // Not now is the quiet one, so the allows stand as one run under one tag.
