@@ -16,7 +16,6 @@ export const unopenedBrowser: HostCapabilities["browser"] = {
 function keepStoppedTideBrowser(core: Core, userData: string) {
   const id = "phone-tide-page";
   if (core.services.tasks.get(id)) return;
-  seedTask(core.services.tasks, { id, title: "Watch the tide page", status: "idle" });
   keptPagesIn((task) => join(appPathsFor(userData).crewmatesDir, task)).write(id, {
     fact: {
       state: "stopped",
@@ -29,6 +28,8 @@ function keepStoppedTideBrowser(core: Core, userData: string) {
       generation: 1,
     },
   });
+  // Seeded after the record: the home reads a changed task's browser at once, and only once.
+  seedTask(core.services.tasks, { id, title: "Watch the tide page", status: "idle" });
 }
 
 /**

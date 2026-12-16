@@ -115222,6 +115222,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Export Secrets history`;
   }
+  function secretsHomeAloneAllow(input2) {
+    const home = input2.home;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن منح هذا النوع من الإذن إلا على ${home}.`;
+      case "de":
+        return `Diese Art von Erlaubnis kann nur ${home} erteilen.`;
+      case "es":
+        return `Solo ${home} puede conceder este tipo de permiso.`;
+      case "fr":
+        return `Seul ${home} peut accorder ce type d’autorisation.`;
+      case "ja":
+        return `この種類の許可は${home}でのみ行えます。`;
+      case "ko":
+        return `이런 종류의 허용은 ${home}에서만 할 수 있어요.`;
+      case "pt-BR":
+        return `Somente ${home} pode conceder esse tipo de permissão.`;
+      case "ru":
+        return `Такое разрешение можно выдать только на ${home}.`;
+      case "vi":
+        return `Chỉ ${home} mới cấp được kiểu cho phép này.`;
+      case "zh-Hans":
+        return `只有 ${home} 能做出这类许可。`;
+      case "zh-Hant":
+        return `只有 ${home} 能授予這類許可。`;
+      case "en-XA":
+        return `[Öñļý ${home} çáñ ɱáķé ţĥîš ķîñð öƒ áļļöŵáñçé. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only ‬${home}‮ can make this kind of allowance.‬`;
+    }
+    return `Only ${home} can make this kind of allowance.`;
+  }
   function secretsKeyOpenTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -225526,6 +225558,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsEnrollConfirmReason,
     secretsEnrollHomeReason,
     secretsHistoryExportTitle,
+    secretsHomeAloneAllow,
     secretsKeyOpenTitle,
     secretsKeySaveMessage,
     secretsKeySaveTitle,
@@ -231926,6 +231959,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsEnrollConfirmReason": ["device", "home"],
     "secretsEnrollHomeReason": ["device"],
     "secretsHistoryExportTitle": [],
+    "secretsHomeAloneAllow": ["home"],
     "secretsKeyOpenTitle": [],
     "secretsKeySaveMessage": [],
     "secretsKeySaveTitle": [],
