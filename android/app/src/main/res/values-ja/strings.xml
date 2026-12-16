@@ -1728,7 +1728,8 @@
     <string name="devicesAddControlOnlyResult">一等航海士は%1$sに残ります。そのコンピューターは、そこで開いた Infinitary から一等航海士を操作でき、作業は引き受けません。</string>
     <string name="devicesAddControlOnlyTitle">一等航海士の操作だけを行うコンピューターを追加</string>
     <string name="devicesAddControlOnlyTitleNamed">%1$s を一等航海士の操作専用として追加</string>
-    <string name="devicesAddOnlyOpen">コンピューターの Infinitary で、そのスイッチだけをオンにしたフォームを開き、アドレス、リンク、コマンドのいずれかで追加してください。</string>
+    <string name="devicesAddOnlyOpen">そのスイッチだけをオンにしたフォームをここで開き、アドレス、リンク、コマンドのいずれかで追加してください。</string>
+    <string name="devicesAddOnlyOpenOnComputer">コンピューターの Infinitary で、そのスイッチだけをオンにしたフォームを開き、アドレス、リンク、コマンドのいずれかで追加してください。</string>
     <string name="devicesAddWorkOnlyResult">一等航海士は%1$sに残ります。そのコンピューターは渡したプロジェクトだけを実行し、一等航海士は操作できません。</string>
     <string name="devicesAddWorkOnlyTitle">作業を引き受けるだけのコンピューターを追加</string>
     <string name="devicesAddWorkOnlyTitleNamed">%1$s を作業の引き受け専用として追加</string>
@@ -1740,9 +1741,11 @@
     <string name="devicesAddressCardSetUp">あなた自身の SSH キーを使い、SSH で設定します。そちらで何かを開いておく必要はありません。</string>
     <string name="devicesAddressCardTitle">%1$s のコンピューターを追加</string>
     <string name="devicesAddressFormNotNow">今はしない</string>
-    <string name="devicesAddressFormOpen">コンピューターの Infinitary でフォームを開き、アドレスを入力するか、%1$sのネットワーク上のコンピューターから選んでください。</string>
+    <string name="devicesAddressFormOpen">ここでフォームを開き、アドレスを入力するか、このネットワーク上のコンピューターから選んでください。</string>
     <string name="devicesAddressFormOpenButton">フォームを開く</string>
-    <string name="devicesAddressFormSetUp">%1$sから SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。</string>
+    <string name="devicesAddressFormOpenOnComputer">コンピューターの Infinitary でフォームを開き、アドレスを入力するか、%1$sのネットワーク上のコンピューターから選んでください。</string>
+    <string name="devicesAddressFormSetUp">このコンピューターから SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。</string>
+    <string name="devicesAddressFormSetUpOver">%1$sから SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。</string>
     <string name="devicesAddressFormTitle">コンピューターをアドレスで追加</string>
     <string name="devicesAddressFormTitleNamed">%1$s をアドレスで追加</string>
     <string name="devicesAppCannot">そのアプリは Infinitary %1$s へ自動でアップデートできません。</string>

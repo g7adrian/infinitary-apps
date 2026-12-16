@@ -1728,7 +1728,8 @@
     <string name="devicesAddControlOnlyResult">일등항해사는 %1$s에 남아요. 그 컴퓨터는 그곳에서 연 Infinitary에서 일등항해사를 조작할 수 있고, 작업은 맡지 않아요.</string>
     <string name="devicesAddControlOnlyTitle">일등항해사 조작만 하는 컴퓨터 추가</string>
     <string name="devicesAddControlOnlyTitleNamed">일등항해사 조작 전용으로 %1$s 추가</string>
-    <string name="devicesAddOnlyOpen">컴퓨터의 Infinitary에서 그 스위치만 켠 상태로 양식을 열고, 주소나 링크, 명령으로 추가하세요.</string>
+    <string name="devicesAddOnlyOpen">그 스위치만 켠 상태로 여기에서 양식을 열고, 주소나 링크, 명령으로 추가하세요.</string>
+    <string name="devicesAddOnlyOpenOnComputer">컴퓨터의 Infinitary에서 그 스위치만 켠 상태로 양식을 열고, 주소나 링크, 명령으로 추가하세요.</string>
     <string name="devicesAddWorkOnlyResult">일등항해사는 %1$s에 남아요. 그 컴퓨터는 맡긴 프로젝트만 실행하고, 일등항해사를 조작할 수 없어요.</string>
     <string name="devicesAddWorkOnlyTitle">작업만 맡는 컴퓨터 추가</string>
     <string name="devicesAddWorkOnlyTitleNamed">작업 전용으로 %1$s 추가</string>
@@ -1740,9 +1741,11 @@
     <string name="devicesAddressCardSetUp">내 SSH 키를 사용해 SSH로 설정할게요. 그곳에서 아무것도 열어 둘 필요가 없어요.</string>
     <string name="devicesAddressCardTitle">%1$s의 컴퓨터 추가</string>
     <string name="devicesAddressFormNotNow">나중에</string>
-    <string name="devicesAddressFormOpen">컴퓨터의 Infinitary에서 양식을 열고 주소를 입력하거나 %1$s의 네트워크에 있는 컴퓨터 중에서 선택하세요.</string>
+    <string name="devicesAddressFormOpen">여기에서 양식을 열고 주소를 입력하거나 이 네트워크의 컴퓨터 중에서 선택하세요.</string>
     <string name="devicesAddressFormOpenButton">양식 열기</string>
-    <string name="devicesAddressFormSetUp">%1$s에서 SSH로, 내 SSH 키를 사용해 설정하고 최신으로 유지할게요.</string>
+    <string name="devicesAddressFormOpenOnComputer">컴퓨터의 Infinitary에서 양식을 열고 주소를 입력하거나 %1$s의 네트워크에 있는 컴퓨터 중에서 선택하세요.</string>
+    <string name="devicesAddressFormSetUp">이 컴퓨터에서 SSH로, 내 SSH 키를 사용해 설정하고 최신으로 유지할게요.</string>
+    <string name="devicesAddressFormSetUpOver">%1$s에서 SSH로, 내 SSH 키를 사용해 설정하고 최신으로 유지할게요.</string>
     <string name="devicesAddressFormTitle">주소로 컴퓨터 추가</string>
     <string name="devicesAddressFormTitleNamed">주소로 %1$s 추가</string>
     <string name="devicesAppCannot">그 앱은 Infinitary %1$s(으)로 스스로 업데이트할 수 없어요.</string>

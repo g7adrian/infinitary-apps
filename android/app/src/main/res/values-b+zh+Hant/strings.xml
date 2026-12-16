@@ -1728,7 +1728,8 @@
     <string name="devicesAddControlOnlyResult">你的大副留在%1$s上。那台電腦可以在那裡開啟的 Infinitary 中控制它，不接工作。</string>
     <string name="devicesAddControlOnlyTitle">加入只控制你的大副的電腦</string>
     <string name="devicesAddControlOnlyTitleNamed">加入你的 %1$s，只用來控制你的大副</string>
-    <string name="devicesAddOnlyOpen">在電腦上的 Infinitary 中打開只開啟該開關的表單，然後透過它的位址、連結或指令加入它。</string>
+    <string name="devicesAddOnlyOpen">在這裡打開只開啟該開關的表單，然後透過它的位址、連結或指令加入它。</string>
+    <string name="devicesAddOnlyOpenOnComputer">在電腦上的 Infinitary 中打開只開啟該開關的表單，然後透過它的位址、連結或指令加入它。</string>
     <string name="devicesAddWorkOnlyResult">你的大副留在%1$s上。那台電腦只執行你交給它的專案，無法控制你的大副。</string>
     <string name="devicesAddWorkOnlyTitle">加入只接工作的電腦</string>
     <string name="devicesAddWorkOnlyTitleNamed">加入你的 %1$s，只用來接工作</string>
@@ -1740,9 +1741,11 @@
     <string name="devicesAddressCardSetUp">我會透過 SSH、用你自己的 SSH 金鑰設定它。那邊不需要開著任何東西。</string>
     <string name="devicesAddressCardTitle">加入位於 %1$s 的電腦</string>
     <string name="devicesAddressFormNotNow">暫時不要</string>
-    <string name="devicesAddressFormOpen">在電腦上的 Infinitary 中打開表單，然後輸入它的位址，或從%1$s所在網路上的電腦中選擇它。</string>
+    <string name="devicesAddressFormOpen">在這裡打開表單，然後輸入它的位址，或從這個網路上的電腦中選擇它。</string>
     <string name="devicesAddressFormOpenButton">打開表單</string>
-    <string name="devicesAddressFormSetUp">我會從%1$s透過 SSH、用你自己的 SSH 金鑰設定它，並讓它保持最新。</string>
+    <string name="devicesAddressFormOpenOnComputer">在電腦上的 Infinitary 中打開表單，然後輸入它的位址，或從%1$s所在網路上的電腦中選擇它。</string>
+    <string name="devicesAddressFormSetUp">我會從這台電腦透過 SSH、用你自己的 SSH 金鑰設定它，並讓它保持最新。</string>
+    <string name="devicesAddressFormSetUpOver">我會從%1$s透過 SSH、用你自己的 SSH 金鑰設定它，並讓它保持最新。</string>
     <string name="devicesAddressFormTitle">用位址加入電腦</string>
     <string name="devicesAddressFormTitleNamed">用位址加入你的 %1$s</string>
     <string name="devicesAppCannot">它的應用程式無法自行更新到 Infinitary %1$s。</string>

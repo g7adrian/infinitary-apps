@@ -2088,7 +2088,8 @@
     <string name="devicesAddControlOnlyResult">يبقى نائب القبطان على %1$s. ويمكن لذلك الحاسوب التحكم فيه من Infinitary المفتوح هناك، ولا يأخذ أي عمل.</string>
     <string name="devicesAddControlOnlyTitle">إضافة حاسوب يتحكم في نائب القبطان فقط</string>
     <string name="devicesAddControlOnlyTitleNamed">إضافة %1$s للتحكم في نائب القبطان فقط</string>
-    <string name="devicesAddOnlyOpen">افتح النموذج في Infinitary على حاسوب، مع تشغيل ذلك المفتاح وحده، ثم أضِفه بعنوانه أو برابط أو بأمر.</string>
+    <string name="devicesAddOnlyOpen">افتح الاستمارة هنا مع تشغيل ذلك المفتاح وحده، ثم أضِفه بعنوانه أو برابط أو بأمر.</string>
+    <string name="devicesAddOnlyOpenOnComputer">افتح النموذج في Infinitary على حاسوب، مع تشغيل ذلك المفتاح وحده، ثم أضِفه بعنوانه أو برابط أو بأمر.</string>
     <string name="devicesAddWorkOnlyResult">يبقى نائب القبطان على %1$s. ولا يشغّل ذلك الحاسوب إلا المشاريع التي تعطيها له، ولا يمكنه التحكم في نائب القبطان.</string>
     <string name="devicesAddWorkOnlyTitle">إضافة حاسوب يأخذ العمل فقط</string>
     <string name="devicesAddWorkOnlyTitleNamed">إضافة %1$s ليأخذ العمل فقط</string>
@@ -2100,9 +2101,11 @@
     <string name="devicesAddressCardSetUp">أُعدّه عبر SSH، بمفتاح SSH الخاص بك. لا يلزم أن يكون شيء مفتوحًا عليه.</string>
     <string name="devicesAddressCardTitle">إضافة الحاسوب على %1$s</string>
     <string name="devicesAddressFormNotNow">ليس الآن</string>
-    <string name="devicesAddressFormOpen">افتح النموذج في Infinitary على حاسوب، ثم اكتب عنوانه أو اختره من الحواسيب على شبكة %1$s.</string>
+    <string name="devicesAddressFormOpen">افتح النموذج هنا، ثم اكتب عنوانه أو اختره من الحواسيب على هذه الشبكة.</string>
     <string name="devicesAddressFormOpenButton">فتح النموذج</string>
-    <string name="devicesAddressFormSetUp">أُعدّه من %1$s عبر SSH، بمفتاح SSH الخاص بك، وأُبقيه محدّثًا.</string>
+    <string name="devicesAddressFormOpenOnComputer">افتح النموذج في Infinitary على حاسوب، ثم اكتب عنوانه أو اختره من الحواسيب على شبكة %1$s.</string>
+    <string name="devicesAddressFormSetUp">أُعدّه من هذا الحاسوب عبر SSH، بمفتاح SSH الخاص بك، وأُبقيه محدّثًا.</string>
+    <string name="devicesAddressFormSetUpOver">أُعدّه من %1$s عبر SSH، بمفتاح SSH الخاص بك، وأُبقيه محدّثًا.</string>
     <string name="devicesAddressFormTitle">إضافة حاسوب بعنوانه</string>
     <string name="devicesAddressFormTitleNamed">إضافة %1$s بعنوانه</string>
     <string name="devicesAppCannot">لا يستطيع تطبيقه أن يُحدِّث نفسه إلى Infinitary %1$s.</string>

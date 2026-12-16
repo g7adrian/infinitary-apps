@@ -1587,6 +1587,7 @@ public enum PhoneMessages {
     public static func `devicesAddControlOnlyTitle`() -> String { PhoneWords.format("devicesAddControlOnlyTitle", []) }
     public static func `devicesAddControlOnlyTitleNamed`(`device`: String) -> String { PhoneWords.format("devicesAddControlOnlyTitleNamed", [`device`]) }
     public static func `devicesAddOnlyOpen`() -> String { PhoneWords.format("devicesAddOnlyOpen", []) }
+    public static func `devicesAddOnlyOpenOnComputer`() -> String { PhoneWords.format("devicesAddOnlyOpenOnComputer", []) }
     public static func `devicesAddWorkOnlyResult`(`computer`: String) -> String { PhoneWords.format("devicesAddWorkOnlyResult", [`computer`]) }
     public static func `devicesAddWorkOnlyTitle`() -> String { PhoneWords.format("devicesAddWorkOnlyTitle", []) }
     public static func `devicesAddWorkOnlyTitleNamed`(`device`: String) -> String { PhoneWords.format("devicesAddWorkOnlyTitleNamed", [`device`]) }
@@ -1598,9 +1599,11 @@ public enum PhoneMessages {
     public static func `devicesAddressCardSetUp`() -> String { PhoneWords.format("devicesAddressCardSetUp", []) }
     public static func `devicesAddressCardTitle`(`address`: String) -> String { PhoneWords.format("devicesAddressCardTitle", [`address`]) }
     public static func `devicesAddressFormNotNow`() -> String { PhoneWords.format("devicesAddressFormNotNow", []) }
-    public static func `devicesAddressFormOpen`(`computer`: String) -> String { PhoneWords.format("devicesAddressFormOpen", [`computer`]) }
+    public static func `devicesAddressFormOpen`() -> String { PhoneWords.format("devicesAddressFormOpen", []) }
     public static func `devicesAddressFormOpenButton`() -> String { PhoneWords.format("devicesAddressFormOpenButton", []) }
-    public static func `devicesAddressFormSetUp`(`computer`: String) -> String { PhoneWords.format("devicesAddressFormSetUp", [`computer`]) }
+    public static func `devicesAddressFormOpenOnComputer`(`computer`: String) -> String { PhoneWords.format("devicesAddressFormOpenOnComputer", [`computer`]) }
+    public static func `devicesAddressFormSetUp`() -> String { PhoneWords.format("devicesAddressFormSetUp", []) }
+    public static func `devicesAddressFormSetUpOver`(`computer`: String) -> String { PhoneWords.format("devicesAddressFormSetUpOver", [`computer`]) }
     public static func `devicesAddressFormTitle`() -> String { PhoneWords.format("devicesAddressFormTitle", []) }
     public static func `devicesAddressFormTitleNamed`(`device`: String) -> String { PhoneWords.format("devicesAddressFormTitleNamed", [`device`]) }
     public static func `devicesAppCannot`(`version`: String) -> String { PhoneWords.format("devicesAppCannot", [`version`]) }
@@ -9309,6 +9312,7 @@ extension PhoneWords {
         "devicesAddControlOnlyTitle": [],
         "devicesAddControlOnlyTitleNamed": ["device"],
         "devicesAddOnlyOpen": [],
+        "devicesAddOnlyOpenOnComputer": [],
         "devicesAddWorkOnlyResult": ["computer"],
         "devicesAddWorkOnlyTitle": [],
         "devicesAddWorkOnlyTitleNamed": ["device"],
@@ -9320,9 +9324,11 @@ extension PhoneWords {
         "devicesAddressCardSetUp": [],
         "devicesAddressCardTitle": ["address"],
         "devicesAddressFormNotNow": [],
-        "devicesAddressFormOpen": ["computer"],
+        "devicesAddressFormOpen": [],
         "devicesAddressFormOpenButton": [],
-        "devicesAddressFormSetUp": ["computer"],
+        "devicesAddressFormOpenOnComputer": ["computer"],
+        "devicesAddressFormSetUp": [],
+        "devicesAddressFormSetUpOver": ["computer"],
         "devicesAddressFormTitle": [],
         "devicesAddressFormTitleNamed": ["device"],
         "devicesAppCannot": ["version"],

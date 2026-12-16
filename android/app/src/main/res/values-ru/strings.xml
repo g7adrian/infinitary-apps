@@ -1944,7 +1944,8 @@
     <string name="devicesAddControlOnlyResult">Ваш старпом не покинет %1$s. Тот компьютер сможет управлять им из открытого там Infinitary и не будет брать работу.</string>
     <string name="devicesAddControlOnlyTitle">Добавить компьютер, который только управляет старпомом</string>
     <string name="devicesAddControlOnlyTitleNamed">Добавить %1$s, чтобы он только управлял старпомом</string>
-    <string name="devicesAddOnlyOpen">Откройте в Infinitary на компьютере форму, где включён только этот переключатель, и добавьте устройство по адресу, ссылке или команде.</string>
+    <string name="devicesAddOnlyOpen">Откройте здесь форму, где включён только этот переключатель, и добавьте компьютер по адресу, ссылке или команде.</string>
+    <string name="devicesAddOnlyOpenOnComputer">Откройте в Infinitary на компьютере форму, где включён только этот переключатель, и добавьте устройство по адресу, ссылке или команде.</string>
     <string name="devicesAddWorkOnlyResult">Ваш старпом не покинет %1$s. Тот компьютер будет выполнять только проекты, которые вы ему дадите, и не сможет управлять старпомом.</string>
     <string name="devicesAddWorkOnlyTitle">Добавить компьютер, который только берёт работу</string>
     <string name="devicesAddWorkOnlyTitleNamed">Добавить %1$s, чтобы он только брал работу</string>
@@ -1956,9 +1957,11 @@
     <string name="devicesAddressCardSetUp">Я настрою его по SSH с вашим собственным ключом SSH. Открывать на нём ничего не нужно.</string>
     <string name="devicesAddressCardTitle">Добавить компьютер по адресу %1$s</string>
     <string name="devicesAddressFormNotNow">Не сейчас</string>
-    <string name="devicesAddressFormOpen">Откройте форму в Infinitary на компьютере, затем введите адрес или выберите устройство среди компьютеров в сети, где находится %1$s.</string>
+    <string name="devicesAddressFormOpen">Откройте здесь форму, затем введите адрес компьютера или выберите его среди компьютеров в этой сети.</string>
     <string name="devicesAddressFormOpenButton">Открыть форму</string>
-    <string name="devicesAddressFormSetUp">Я настрою его по SSH с вашим собственным ключом SSH и буду поддерживать в актуальном состоянии; настройку выполнит %1$s.</string>
+    <string name="devicesAddressFormOpenOnComputer">Откройте форму в Infinitary на компьютере, затем введите адрес или выберите устройство среди компьютеров в сети, где находится %1$s.</string>
+    <string name="devicesAddressFormSetUp">Я настрою его с этого компьютера по SSH с вашим собственным ключом SSH и буду поддерживать его в актуальном состоянии.</string>
+    <string name="devicesAddressFormSetUpOver">Я настрою его по SSH с вашим собственным ключом SSH и буду поддерживать в актуальном состоянии; настройку выполнит %1$s.</string>
     <string name="devicesAddressFormTitle">Добавить компьютер по адресу</string>
     <string name="devicesAddressFormTitleNamed">Добавить компьютер %1$s по адресу</string>
     <string name="devicesAppCannot">Его приложение не может само обновиться до Infinitary %1$s.</string>
