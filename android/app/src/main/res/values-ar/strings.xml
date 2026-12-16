@@ -5808,6 +5808,7 @@
     <string name="secretsEnrollConfirmReason">السماح لـ %1$s بالموافقة على استخدامات الأسرار على %2$s</string>
     <string name="secretsEnrollHomeReason">السماح لـ %1$s بالموافقة على استخدام الأسرار.</string>
     <string name="secretsHistoryExportTitle">تصدير سجل الأسرار</string>
+    <string name="secretsHomeAloneAllow">لا يمكن منح هذا النوع من الإذن إلا على %1$s.</string>
     <string name="secretsKeyOpenTitle">اختيار مفتاح الاسترداد المنفصل الخاص به</string>
     <string name="secretsKeySaveMessage">احفظ هذا المفتاح بعيدًا عن الأرشيف. يستطيع أي شخص يملكهما معًا قراءة الأسرار المحفوظة. لا يمكن إعادة تعيين المفتاح.</string>
     <string name="secretsKeySaveTitle">حفظ مفتاح الاسترداد المنفصل</string>

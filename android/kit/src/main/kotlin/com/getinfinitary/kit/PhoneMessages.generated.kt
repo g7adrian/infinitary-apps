@@ -4501,6 +4501,7 @@ object PhoneMessages {
     fun `secretsEnrollConfirmReason`(`device`: String, `home`: String): String = PhoneWords.format("secretsEnrollConfirmReason", listOf(`device`, `home`))
     fun `secretsEnrollHomeReason`(`device`: String): String = PhoneWords.format("secretsEnrollHomeReason", listOf(`device`))
     fun `secretsHistoryExportTitle`(): String = PhoneWords.format("secretsHistoryExportTitle", listOf())
+    fun `secretsHomeAloneAllow`(`home`: String): String = PhoneWords.format("secretsHomeAloneAllow", listOf(`home`))
     fun `secretsKeyOpenTitle`(): String = PhoneWords.format("secretsKeyOpenTitle", listOf())
     fun `secretsKeySaveMessage`(): String = PhoneWords.format("secretsKeySaveMessage", listOf())
     fun `secretsKeySaveTitle`(): String = PhoneWords.format("secretsKeySaveTitle", listOf())

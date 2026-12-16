@@ -4873,6 +4873,7 @@
     <string name="secretsEnrollConfirmReason">cho %1$s duyệt các lần dùng Bí mật trên %2$s</string>
     <string name="secretsEnrollHomeReason">Cho phép %1$s duyệt việc dùng bí mật.</string>
     <string name="secretsHistoryExportTitle">Xuất lịch sử Bí mật</string>
+    <string name="secretsHomeAloneAllow">Chỉ %1$s mới cấp được kiểu cho phép này.</string>
     <string name="secretsKeyOpenTitle">Chọn khóa khôi phục riêng của tệp lưu trữ</string>
     <string name="secretsKeySaveMessage">Giữ khóa này tách biệt với tệp lưu trữ. Bất kỳ ai có cả hai đều có thể đọc các bí mật đã lưu. Khóa này không thể đặt lại.</string>
     <string name="secretsKeySaveTitle">Lưu khóa khôi phục riêng</string>

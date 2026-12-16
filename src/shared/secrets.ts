@@ -1094,6 +1094,8 @@ export const SECRET_MAC_WORDS = {
   notSetUp: (places: string) => m.secretsMacCannotAllow({ places }),
   /** Where this window cannot keep an approval key at all, as on Linux. */
   cannotApprove: (places: string) => m.secretsComputerCannotAllow({ places }),
+  /** Why Always allow and Allow for 10 minutes work nowhere but the home, whatever a window signs. */
+  homeAloneAllows: (home: string) => m.secretsHomeAloneAllow({ home }),
   saveOnHome: (home: string) => `Save a decision on ${home}. This Mac can allow only this time.`,
   /** Under a use card, while the home also reads Allow for this task signed here. */
   saveOnHomeTask: (home: string) => m.secretsMacSaveOnHomeTask({ home }),

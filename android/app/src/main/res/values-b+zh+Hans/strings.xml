@@ -4873,6 +4873,7 @@
     <string name="secretsEnrollConfirmReason">允许 %1$s 批准 %2$s 上机密的使用</string>
     <string name="secretsEnrollHomeReason">允许 %1$s 批准机密使用。</string>
     <string name="secretsHistoryExportTitle">导出机密历史记录</string>
+    <string name="secretsHomeAloneAllow">只有 %1$s 能做出这类许可。</string>
     <string name="secretsKeyOpenTitle">选择它单独的恢复密钥</string>
     <string name="secretsKeySaveMessage">请将此密钥与存档分开保管。同时拥有两者的人都能读取已保存的机密。密钥无法重置。</string>
     <string name="secretsKeySaveTitle">保存单独的恢复密钥</string>

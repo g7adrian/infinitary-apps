@@ -67,6 +67,10 @@ extension PhoneCardPane {
                 secretFields(ask).modifier(PhoneFaceOnly(angle: turnAngle))
             }
             if pick == nil { PhoneCarryLine(carry: carry).modifier(PhoneFaceOnly(angle: turnAngle)) }
+            // A press at this foot answers here, beside its button: the body scrolls under a pinned foot.
+            if let notice = host.notice {
+                Text(notice).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("card-notice").modifier(PhoneFaceOnly(angle: turnAngle))
+            }
             if pick == nil { choiceRow.modifier(PhoneFaceOnly(angle: turnAngle)) }
         }
         .padding(.horizontal, PhoneTheme.space4).padding(.top, PhoneTheme.space2).padding(.bottom, PhoneTheme.space3)

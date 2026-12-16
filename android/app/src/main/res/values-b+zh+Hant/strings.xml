@@ -4873,6 +4873,7 @@
     <string name="secretsEnrollConfirmReason">允許 %1$s 核准 %2$s 上機密的使用</string>
     <string name="secretsEnrollHomeReason">允許 %1$s 核准使用機密。</string>
     <string name="secretsHistoryExportTitle">匯出機密的歷史紀錄</string>
+    <string name="secretsHomeAloneAllow">只有 %1$s 能授予這類許可。</string>
     <string name="secretsKeyOpenTitle">選擇它另外存放的復原金鑰</string>
     <string name="secretsKeySaveMessage">請將這把金鑰和封存檔分開保管。同時擁有兩者的人就能讀取儲存的機密。金鑰無法重設。</string>
     <string name="secretsKeySaveTitle">儲存另外存放的復原金鑰</string>

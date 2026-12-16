@@ -4309,6 +4309,7 @@
 "secretsEnrollConfirmReason" = "允許 %1$@ 核准 %2$@ 上機密的使用";
 "secretsEnrollHomeReason" = "允許 %1$@ 核准使用機密。";
 "secretsHistoryExportTitle" = "匯出機密的歷史紀錄";
+"secretsHomeAloneAllow" = "只有 %1$@ 能授予這類許可。";
 "secretsKeyOpenTitle" = "選擇它另外存放的復原金鑰";
 "secretsKeySaveMessage" = "請將這把金鑰和封存檔分開保管。同時擁有兩者的人就能讀取儲存的機密。金鑰無法重設。";
 "secretsKeySaveTitle" = "儲存另外存放的復原金鑰";

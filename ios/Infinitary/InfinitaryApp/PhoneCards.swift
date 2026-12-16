@@ -1602,9 +1602,9 @@ struct PhoneCardPane: View {
             // INF-8391, the captain's "it should be close to the bottom": a merge card's strip follows the change's own
             // account, as the Mac's ends its body.
             if merges { afterMerge }
-            if let notice = host.notice { Text(notice).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("card-notice") }
             if card.value["attachment"] != .null {
-                PhoneBrowserStrip(attachment: card.value["attachment"], session: session) { host.notice = PhoneMessages.phoneCardsDoThisOn(computer: session.mac.name) }
+                PhoneBrowserStrip(attachment: card.value["attachment"], session: session) { host.stripNotice = PhoneMessages.phoneCardsDoThisOn(computer: session.mac.name) }
+                if let notice = host.stripNotice { Text(notice).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("card-strip-notice") }
             }
             if !card.isPast, CardSound.shared.clip?.cardID == card.id {
                 CardSoundStrip(sound: CardSound.shared)

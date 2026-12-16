@@ -4309,6 +4309,7 @@
 "secretsEnrollConfirmReason" = "%1$@ Nutzungen von Geheimnisse auf %2$@ freigeben lassen";
 "secretsEnrollHomeReason" = "%1$@ Geheimnisse freigeben lassen.";
 "secretsHistoryExportTitle" = "Verlauf der Geheimnisse exportieren";
+"secretsHomeAloneAllow" = "Diese Art von Erlaubnis kann nur %1$@ erteilen.";
 "secretsKeyOpenTitle" = "Den zugehörigen Wiederherstellungsschlüssel wählen";
 "secretsKeySaveMessage" = "Bewahre diesen Schlüssel getrennt vom Archiv auf. Wer beides hat, kann die gespeicherten Geheimnisse lesen. Der Schlüssel lässt sich nicht zurücksetzen.";
 "secretsKeySaveTitle" = "Separaten Wiederherstellungsschlüssel sichern";

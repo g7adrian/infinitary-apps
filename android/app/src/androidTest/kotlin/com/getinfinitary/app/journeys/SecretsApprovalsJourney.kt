@@ -58,6 +58,7 @@ class SecretsApprovalsJourney : SecretsJourney() {
         assertFalse("Only this time here needs this phone's key first", exists(By.res("approval-allow")))
         waitUntilEnabled(allowHere, "Only this time")
         picture("secrets-use-not-set-up")
+        val decisionsBefore = secretsState().getInt("decisions")
         press(allowHere, "Only this time")
         seeText(turnOn)
         press(allowOnComputer, "Allow for 10 minutes")
@@ -74,6 +75,7 @@ class SecretsApprovalsJourney : SecretsJourney() {
         device.pressKeyCode(KeyEvent.KEYCODE_BACKSLASH, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
         assertTrue("The face hides the back\n${dump()}", waitForGone(By.res("card-back")))
         assertEquals("Neither press decides the use", "waiting", use(unset)?.optString("state"))
+        assertEquals("No press sends a decision or a choice", decisionsBefore, secretsState().getInt("decisions"))
         press("approval-deny", "Not now")
         cardGone(unsetTitle)
 

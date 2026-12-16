@@ -182,7 +182,7 @@ struct PhoneBrowserStrip: View {
     var body: some View {
         PhoneBrowserRow(site: line?.site, words: line?.words ?? "",
                         button: attachment["handoff"].flag ? nil : attachment["label"].text ?? PhoneMessages.phoneCardOpenBrowser(),
-                        open: open)
+                        readOnly: !session.canChange, open: open)
         .accessibilityElement(children: .contain).accessibilityIdentifier("card-browser-strip")
         // Home draws the strip from the first cards read, and a record's read is refused until contact is in reach and
         // cut off by a reconnect. The board can land before that reach, or come back unchanged, so it alone does not say
@@ -221,6 +221,8 @@ struct PhoneBrowserRow: View {
     let site: String?
     let words: String
     let button: String?
+    /// While the phone may change nothing the button is off as every choice is: no tag and no pulse.
+    var readOnly = false
     let open: () -> Void
     @State private var presses = 0
     /// In points at the default text size, where a site of up to 27 letters stays on one line. Android's 120 would break a
@@ -261,8 +263,9 @@ struct PhoneBrowserRow: View {
 
     private func choice(_ label: String) -> some View {
         VStack(alignment: .trailing, spacing: 2) {
-            PhoneElsewhereTag(computer: nil, presses: presses)
-            Button(label) { presses += 1; open() }.buttonStyle(PhoneChoiceStyle(.secondary, away: true)).accessibilityIdentifier("card-browser")
+            if !readOnly { PhoneElsewhereTag(computer: nil, presses: presses) }
+            Button(label) { presses += 1; open() }.buttonStyle(PhoneChoiceStyle(.secondary, away: !readOnly)).disabled(readOnly)
+                .accessibilityIdentifier("card-browser")
         }
     }
 }

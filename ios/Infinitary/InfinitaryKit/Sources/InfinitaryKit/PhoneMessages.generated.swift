@@ -4501,6 +4501,7 @@ public enum PhoneMessages {
     public static func `secretsEnrollConfirmReason`(`device`: String, `home`: String) -> String { PhoneWords.format("secretsEnrollConfirmReason", [`device`, `home`]) }
     public static func `secretsEnrollHomeReason`(`device`: String) -> String { PhoneWords.format("secretsEnrollHomeReason", [`device`]) }
     public static func `secretsHistoryExportTitle`() -> String { PhoneWords.format("secretsHistoryExportTitle", []) }
+    public static func `secretsHomeAloneAllow`(`home`: String) -> String { PhoneWords.format("secretsHomeAloneAllow", [`home`]) }
     public static func `secretsKeyOpenTitle`() -> String { PhoneWords.format("secretsKeyOpenTitle", []) }
     public static func `secretsKeySaveMessage`() -> String { PhoneWords.format("secretsKeySaveMessage", []) }
     public static func `secretsKeySaveTitle`() -> String { PhoneWords.format("secretsKeySaveTitle", []) }
@@ -12228,6 +12229,7 @@ extension PhoneWords {
         "secretsEnrollConfirmReason": ["device", "home"],
         "secretsEnrollHomeReason": ["device"],
         "secretsHistoryExportTitle": [],
+        "secretsHomeAloneAllow": ["home"],
         "secretsKeyOpenTitle": [],
         "secretsKeySaveMessage": [],
         "secretsKeySaveTitle": [],

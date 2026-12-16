@@ -5247,6 +5247,7 @@
     <string name="secretsEnrollConfirmReason">permitir que %1$s apruebe usos de Secretos en %2$s</string>
     <string name="secretsEnrollHomeReason">Permitir que %1$s apruebe usos de secretos.</string>
     <string name="secretsHistoryExportTitle">Exportar el historial de Secretos</string>
+    <string name="secretsHomeAloneAllow">Solo %1$s puede conceder este tipo de permiso.</string>
     <string name="secretsKeyOpenTitle">Elegir su clave de recuperación aparte</string>
     <string name="secretsKeySaveMessage">Guarda esta clave separada del archivo. Quien tenga ambos puede leer los secretos guardados. La clave no se puede restablecer.</string>
     <string name="secretsKeySaveTitle">Guardar la clave de recuperación aparte</string>

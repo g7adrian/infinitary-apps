@@ -291,9 +291,11 @@ internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment
                 )
                 if (!attachment["handoff"].flag) {
                     var presses by remember { mutableIntStateOf(0) }
+                    // While the phone may change nothing the button is off as every choice is: no tag and no pulse.
+                    val readOnly = session.changesOff.collectAsState().value != null
                     Column(horizontalAlignment = Alignment.End) {
-                        ElsewhereTag(computer = null, presses)
-                        PhoneButton(attachment["label"].text ?: PhoneMessages.`phoneCardOpenBrowser`(), tag = "card-browser", away = true) {
+                        if (!readOnly) ElsewhereTag(computer = null, presses)
+                        PhoneButton(attachment["label"].text ?: PhoneMessages.`phoneCardOpenBrowser`(), tag = "card-browser", away = !readOnly, enabled = !readOnly) {
                             presses++
                             session.say(PhoneMessages.`phoneCardsDoThisOn`(computer = computer), card.id)
                         }

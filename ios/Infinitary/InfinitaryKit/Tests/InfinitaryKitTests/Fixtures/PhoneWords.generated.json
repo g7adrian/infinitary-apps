@@ -3508,6 +3508,7 @@
   {"said":{"m":"secretsEnrollConfirmReason","a":{"device":"‹device›","home":"‹home›"}},"words":"let ‹device› approve Secrets uses on ‹home›"},
   {"said":{"m":"secretsEnrollHomeReason","a":{"device":"‹device›"}},"words":"Let ‹device› approve Secrets uses."},
   {"said":{"m":"secretsHistoryExportTitle"},"words":"Export Secrets history"},
+  {"said":{"m":"secretsHomeAloneAllow","a":{"home":"‹home›"}},"words":"Only ‹home› can make this kind of allowance."},
   {"said":{"m":"secretsKeyOpenTitle"},"words":"Choose its separate recovery key"},
   {"said":{"m":"secretsKeySaveMessage"},"words":"Keep this key separately from the archive. Anyone with both can read the saved secrets. There is no key reset."},
   {"said":{"m":"secretsKeySaveTitle"},"words":"Save the separate recovery key"},

@@ -4873,6 +4873,7 @@
     <string name="secretsEnrollConfirmReason">%2$s のシークレットの使用を %1$s で承認できるようにする</string>
     <string name="secretsEnrollHomeReason">%1$s がシークレットの使用を承認できるようにします。</string>
     <string name="secretsHistoryExportTitle">シークレットの履歴を書き出す</string>
+    <string name="secretsHomeAloneAllow">この種類の許可は%1$sでのみ行えます。</string>
     <string name="secretsKeyOpenTitle">対応する別の復元キーを選択</string>
     <string name="secretsKeySaveMessage">このキーはアーカイブとは別に保管してください。両方を持つ人は誰でも保存されたシークレットを読めます。キーのリセットはできません。</string>
     <string name="secretsKeySaveTitle">アーカイブとは別の復元キーを保存</string>

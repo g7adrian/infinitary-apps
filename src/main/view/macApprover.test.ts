@@ -621,6 +621,12 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     expect(shown.body).toContain(
       '<p class="secret-request-window">This computer cannot approve Secrets uses. Allow this use on MacBook Pro or Studio Mac.</p>',
     );
+    // Allow for 10 minutes answers a press with its own reason: the home alone makes it, whatever a window signs.
+    expect(shown.actions.map((action) => action.elsewhere?.why)).toEqual([
+      "This computer cannot approve Secrets uses. Allow this use on MacBook Pro or Studio Mac.",
+      undefined,
+      "Only MacBook Pro can make this kind of allowance.",
+    ]);
     expect(shown.body).toContain(".secret-request .secret-request-asks { display:none; }");
   });
 

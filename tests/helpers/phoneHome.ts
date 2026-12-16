@@ -70,7 +70,7 @@ import { awayTraffic, closeCatchUpBoard, openCatchUpBoard } from "./phoneCatchUp
 import { raiseHeroCard, raiseRestoreCard } from "./phoneChoiceCards";
 import { controlBody } from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
-import { addCardLine, raiseComputerChoicesCard } from "./phoneElsewhereCards";
+import { addCardLine, raiseComputerChoicesCard, unopenedBrowser } from "./phoneElsewhereCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
 import type {
   PhoneCaretOutcome,
@@ -248,6 +248,7 @@ export async function startPhoneHome(
     presence: { getStartAtLogin: () => false, setStartAtLogin: () => {}, setShowInDock: () => {} },
     voice: { modelReady: async () => false, ensureModel: async () => {} },
     keychain: absentKeychain,
+    browser: unopenedBrowser,
     // INF-9469: keep the phone test home off the host disk so a filling CI disk never raises a warning.
     diskDiscovery: async (paths) => new Map(paths.map((path) => [path, null])),
     // INF-1109's phone approvals: real Secrets over disposable custody; this computer's confirmation counts each ask.
@@ -626,6 +627,7 @@ export async function startPhoneHome(
             "inf:cards:seen-update",
             "inf:cards:media",
             "inf:cards:minimize",
+            "inf:secrets:decide",
           ].includes(channel)
         )
           cardRequests.push({ channel, args });
@@ -1140,6 +1142,8 @@ export async function startPhoneHome(
             // The stand-in calendar received the entry exactly when this is the bearer of the invented token.
             sent: secretSends.map((header) => header === `Bearer ${SECRET_TOKEN}`),
             rows: secretUses.rows(),
+            decisions: cardRequests.filter((sent) => /secrets:decide|cards:act/.test(sent.channel))
+              .length,
             confirmed: secretConfirms,
           };
           observations.push({ check: "secrets", result });
@@ -1549,7 +1553,7 @@ export async function startPhoneHome(
           break;
         }
         case "POST computer-choices-card":
-          result = raiseComputerChoicesCard(core, await controlBody(request));
+          result = raiseComputerChoicesCard(core, userData, await controlBody(request));
           break;
         case "POST card-line":
           result = addCardLine(core, await controlBody(request));

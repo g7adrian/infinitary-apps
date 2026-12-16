@@ -5434,6 +5434,7 @@
     <string name="secretsEnrollConfirmReason">разрешить %1$s одобрять использование Секретов на компьютере %2$s</string>
     <string name="secretsEnrollHomeReason">Разрешить %1$s одобрять использование Секретов.</string>
     <string name="secretsHistoryExportTitle">Экспортировать историю Секретов</string>
+    <string name="secretsHomeAloneAllow">Такое разрешение можно выдать только на %1$s.</string>
     <string name="secretsKeyOpenTitle">Выберите отдельный ключ восстановления</string>
     <string name="secretsKeySaveMessage">Храните этот ключ отдельно от архива. Любой, у кого есть и то и другое, может прочитать сохранённые секреты. Сбросить ключ нельзя.</string>
     <string name="secretsKeySaveTitle">Сохранить отдельный ключ восстановления</string>

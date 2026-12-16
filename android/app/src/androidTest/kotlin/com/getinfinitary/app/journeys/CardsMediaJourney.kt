@@ -265,7 +265,19 @@ class CardsMediaJourney : Journey() {
         showCard(title)
         assertEquals("Only on a computer", textOf(reveal("the computer's tag", By.res("card-elsewhere-tag"))))
         val chosen = actWrites()
+        eventually("The strip never named the stopped browser") {
+            device.findObject(By.res("card-browser-line"))?.let { textOf(it) }?.takeIf { it.startsWith("tides.example.com") }
+        }
         pressOnlyOnAComputer("card-browser", "the stopped browser's strip")
+        // Reading only, the strip is off as every choice is: no tag says it works elsewhere.
+        home("read-only")
+        eventually("The foot never said why its buttons are off", REACH_CHANGE_MS) {
+            device.findObject(By.res("card-changes-off"))?.let { textOf(it) == PhoneMessages.`phoneSessionUpdatePhone`() }?.takeIf { it }
+        }
+        assertFalse("Reading only, the strip is off\n${dump()}", reveal("the stopped browser's strip", By.res("card-browser")).isEnabled)
+        requireAbsent(By.res("card-elsewhere-tag"), "Reading only, no tag")
+        home("within-floor")
+        assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("card-changes-off"), REACH_CHANGE_MS))
         pressOnlyOnAComputer("card-action-settings", "Settings on the face")
         turnTheCard()
         requireVisible(By.res("card-back"), "the card's back")

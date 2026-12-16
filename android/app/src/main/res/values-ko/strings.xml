@@ -4873,6 +4873,7 @@
     <string name="secretsEnrollConfirmReason">%1$s이(가) %2$s의 비밀 정보 사용을 승인하도록 허용</string>
     <string name="secretsEnrollHomeReason">%1$s에서 비밀 정보 사용을 승인하도록 허용해요.</string>
     <string name="secretsHistoryExportTitle">비밀 정보 기록 내보내기</string>
+    <string name="secretsHomeAloneAllow">이런 종류의 허용은 %1$s에서만 할 수 있어요.</string>
     <string name="secretsKeyOpenTitle">해당 복구 키 선택</string>
     <string name="secretsKeySaveMessage">이 키는 보관 파일과 따로 보관하세요. 둘 다 가진 사람은 저장된 비밀 정보를 읽을 수 있어요. 키를 재설정하는 방법은 없어요.</string>
     <string name="secretsKeySaveTitle">별도의 복구 키 저장</string>

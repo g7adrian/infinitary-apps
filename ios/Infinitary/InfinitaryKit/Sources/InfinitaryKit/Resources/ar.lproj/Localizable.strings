@@ -4309,6 +4309,7 @@
 "secretsEnrollConfirmReason" = "السماح لـ %1$@ بالموافقة على استخدامات الأسرار على %2$@";
 "secretsEnrollHomeReason" = "السماح لـ %1$@ بالموافقة على استخدام الأسرار.";
 "secretsHistoryExportTitle" = "تصدير سجل الأسرار";
+"secretsHomeAloneAllow" = "لا يمكن منح هذا النوع من الإذن إلا على %1$@.";
 "secretsKeyOpenTitle" = "اختيار مفتاح الاسترداد المنفصل الخاص به";
 "secretsKeySaveMessage" = "احفظ هذا المفتاح بعيدًا عن الأرشيف. يستطيع أي شخص يملكهما معًا قراءة الأسرار المحفوظة. لا يمكن إعادة تعيين المفتاح.";
 "secretsKeySaveTitle" = "حفظ مفتاح الاسترداد المنفصل";

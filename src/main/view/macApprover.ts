@@ -405,7 +405,7 @@ export class MacApprover {
   private awayFromHere(actions: readonly ShownAction[]): ShownAction[] {
     const home = this.options.home();
     const approvers = { places: this.answerPlaces(home), why: this.notApproving(home) };
-    const homeAlone = { places: [home], why: SECRET_MAC_WORDS.cannotApprove(home) };
+    const homeAlone = { places: [home], why: SECRET_MAC_WORDS.homeAloneAllows(home) };
     return actions.map((action) => {
       const answer = typeof action.id === "string" ? secretUseAnswerOf(action.id) : undefined;
       if (!answer) return action;

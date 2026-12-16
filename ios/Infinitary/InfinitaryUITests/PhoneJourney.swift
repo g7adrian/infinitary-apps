@@ -607,6 +607,7 @@ import XCTest
         XCTAssertEqual(allowOnComputer.label, "Allow for 10 minutes")
         XCTAssertFalse(app.buttons["approval-allow"].exists, "Only this time here needs this phone's key first")
         waitUntilEnabled(allowHere)
+        let decisionsBefore = try await home("secrets-state", method: "GET")["decisions"] as? Int
         // The note and three choices can leave the body less room than they take, so the whole card scrolls and its
         // choices sit below the fold until revealed; a picture reads only what is on the screen.
         reveal(allowHere)
@@ -635,6 +636,7 @@ import XCTest
         let untouched = try await home("secrets-state", method: "GET")
         XCTAssertEqual((untouched["uses"] as? [[String: Any]])?.first { $0["request"] as? String == unset["request"] as? String }?["state"] as? String,
             "waiting", "Neither press decides the use")
+        XCTAssertEqual(untouched["decisions"] as? Int, decisionsBefore, "No press sends a decision or a choice")
         reveal(denyHere); tapOnPhone(denyHere, repeatDiscarded: false)
         XCTAssertTrue(cardHeading(unsetTitle).waitForAbsence(timeout: 20), app.debugDescription)
 

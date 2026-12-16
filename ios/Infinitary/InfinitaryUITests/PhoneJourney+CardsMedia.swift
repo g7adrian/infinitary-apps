@@ -387,16 +387,26 @@ extension PhoneJourney {
             let raised = try await home("computer-choices-card", body: #"{"number":\#(number)}"#)
             showCard(try XCTUnwrap(raised["title"] as? String))
         }
-        let told = app.staticTexts["Do this on Test Mac mini."]
+        let told = app.staticTexts.matching(identifier: "card-notice").matching(NSPredicate(format: "label == %@", "Do this on Test Mac mini.")).firstMatch
         try await computerCard(1)
         let strip = app.buttons["card-browser"]
         XCTAssertTrue(strip.waitForPresence(timeout: 10), app.debugDescription)
+        let stopped = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "tides.example.com")).firstMatch
+        XCTAssertTrue(stopped.waitForPresence(timeout: 10), app.debugDescription)
         let tags = app.staticTexts.matching(identifier: "card-elsewhere-tag")
         XCTAssertEqual(tags.allElementsBoundByIndex.map(\.label), [computerTag, computerTag], app.debugDescription)
-        XCTAssertFalse(told.exists)
         reveal(strip); tapOnPhone(strip)
-        XCTAssertTrue(told.waitForPresence(timeout: 10), app.debugDescription)
-        try await computerCard(2)
+        XCTAssertTrue(app.staticTexts["card-strip-notice"].waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(app.staticTexts["card-strip-notice"].label, "Do this on Test Mac mini.")
+        XCTAssertFalse(told.exists, "The strip's answer stays by the strip")
+        // Reading only, the strip is off as every choice is: no tag says it works elsewhere.
+        _ = try await home("read-only")
+        let stripOff = app.staticTexts["card-changes-off"]
+        XCTAssertTrue(stripOff.waitForPresence(timeout: 40), app.debugDescription)
+        XCTAssertEqual(tags.count, 0, app.debugDescription)
+        XCTAssertFalse(strip.isEnabled)
+        _ = try await home("within-floor")
+        XCTAssertTrue(stripOff.waitForAbsence(timeout: 40), app.debugDescription)
         reveal(cue); tapOnPhone(cue)
         XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(back.buttons["card-browser"].exists, "The strip is the face's only")
@@ -406,6 +416,14 @@ extension PhoneJourney {
         XCTAssertTrue(back.staticTexts["Do this on Test Mac mini."].waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(app.buttons["thread-return"])
         XCTAssertTrue(back.waitForAbsence(timeout: 10), "The face hides the back")
+        // A long body under pinned choices: the answer stands beside the button, with nothing scrolled.
+        try await computerCard(2)
+        let faceSettings = app.buttons["card-action-settings"]
+        XCTAssertTrue(faceSettings.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(told.exists)
+        tapOnPhone(faceSettings)
+        XCTAssertTrue(told.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(told.isHittable, app.debugDescription)
         let afterComputerChoices = actWrites(try await home("card-state", method: "GET"))
         XCTAssertEqual(afterComputerChoices, untouchedWrites, "A choice only the computer makes is never sent")
         // INF-4241: the phone at the largest standard type is the join-read part's to read (testJoinAndRead).
