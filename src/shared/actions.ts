@@ -637,7 +637,7 @@ const actionLines = {
           cardId,
           title,
           paragraphs: [
-            "Its version of Infinitary is too old to update from here, so it needs a new command.",
+            `Its version of Infinitary is too old to update from ${HERE.this}, so it needs a new command.`,
             hereAsUser
               ? `Make the command on ${HERE.this}, then run it once in Terminal as ${userDisplayName(device.user as string)}.`
               : `Make the command on ${HERE.this}, then run it once in Terminal on ${label}.`,

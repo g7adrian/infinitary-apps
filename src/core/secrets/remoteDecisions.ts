@@ -64,7 +64,8 @@ export class SecretRemoteDecisions {
    * What a phone reads (docs/secrets.md, "Remote decisions"): its enrollment, and the uses
    * and kept-key brings (`SecretBrings.keyBrings`) waiting now as their cards describe them.
    * Only an enrolled device gets the challenge it signs; no value or rule crosses, and of
-   * the other devices only their labels, while this computer cannot confirm the person.
+   * the other devices only their labels: `allowers` always, and `approvers` too while this
+   * computer cannot confirm the person.
    */
   async approvals(device: string): Promise<SecretApprovals> {
     const view = askingView();

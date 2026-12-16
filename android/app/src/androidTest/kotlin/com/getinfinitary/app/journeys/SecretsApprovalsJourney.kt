@@ -8,6 +8,7 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiObject2
+import com.getinfinitary.kit.PhoneMessages
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -64,6 +65,27 @@ class SecretsApprovalsJourney : SecretsJourney() {
         assertEquals("Neither press decides the use", "waiting", use(unset)?.optString("state"))
         press("approval-deny", "Not now")
         cardGone(unsetTitle)
+
+        // A shared card's Not now refuses every use on the computer from a phone that is not set up. While that computer
+        // lets this phone only read, the Secrets foot says why its buttons are off.
+        val unsetRows = home("secrets-request-rows")
+        val rowsTitle = unsetRows.getString("title")
+        showDrawnCard(rowsTitle)
+        assertEquals("Do this in Infinitary on Test Mac mini.", wordsOf("card-computer-note"))
+        home("read-only")
+        assertEquals(PhoneMessages.`phoneSessionUpdatePhone`(), wordsOf("card-changes-off"))
+        picture("secrets-use-read-only")
+        home("online")
+        assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("card-changes-off"), 40_000))
+        waitUntilEnabled(By.res("approval-deny"), "Not now")
+        press("approval-deny", "Not now")
+        cardGone(rowsTitle)
+        val rowsRefused = secretsState()
+        assertEquals(
+            "The computer refused every use on the shared card",
+            listOf("denied", "denied", "denied"),
+            unsetRows.getJSONArray("requests").strings().map { ended(rowsRefused, it).getString("state") },
+        )
 
         // A bring whose program needs a kept key says, before this phone is set up, where to turn approvals on; its Bring
         // runs nothing and asks nothing of the computer, and Don't bring still ends it here.

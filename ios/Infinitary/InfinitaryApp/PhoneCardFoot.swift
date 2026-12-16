@@ -75,6 +75,10 @@ extension PhoneCardPane {
     }
 
     @ViewBuilder var choiceRow: some View {
+            // Over every live footer that has a button, so a Secrets use and a note's Got it say it too.
+            if !card.isPast, !card.actions.isEmpty || card.value["noteDone"]["label"].text != nil, let off = session.changesOffLine {
+                Text(off).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("card-changes-off")
+            }
             // INF-2794: every live note's one button, Done or Got it, where a decision's default sits.
             if card.actions.isEmpty, !card.isPast, let label = card.value["noteDone"]["label"].text {
                 PhoneChoiceRow {
@@ -96,9 +100,6 @@ extension PhoneCardPane {
                 let drawn = footerOrder.filter { !savesFromBack($0) }
                 // A past card keeps every choice in one row, so the chosen one reads where it was made.
                 let elsewhere = card.isPast ? [] : drawn.filter(onMac)
-                if !card.isPast, let off = session.changesOffLine {
-                    Text(off).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("card-changes-off")
-                }
                 if !elsewhere.isEmpty { computerChoices(elsewhere) }
                 PhoneChoiceRow {
                     // The Mac's Chat on a card with a masked field: the reply is typed on the thread's back, never beside it.
@@ -301,8 +302,14 @@ extension PhoneCardPane {
                 } else if choice == .deny && secrets.shares(card: card.id) { self.choose(action) }
                 else { decide { try await secrets.decide(choice, use, card: card.id, pass: action["id"].text, answers: host.reading["answers"].list) } } }
             PhoneCaptionLinks {
-                if let note = secrets.note(use, computer: computer) {
-                    Text(note).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("approval-note")
+                VStack(alignment: .leading, spacing: 2) {
+                    if let note = secrets.note(use, computer: computer) {
+                        Text(note).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("approval-note")
+                    }
+                    if choices.contains(where: { $0.1 == .onComputer }) {
+                        Text(PhoneMessages.phoneCardsDoThisInInfinitary(computer: computer)).font(PhoneFont.caption)
+                            .foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("card-computer-note")
+                    }
                 }
             } links: {
                 ForEach(Array(choices.enumerated()).filter { $0.element.1 == .onComputer }, id: \.offset) { _, pair in

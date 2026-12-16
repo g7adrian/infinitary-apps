@@ -31,7 +31,10 @@ export const HERE = {
  * sentence is shown where it was written, and stays as it is.
  */
 export function hereAs(text: string, name: string | null): string {
-  return name === null ? text : text.replaceAll(HERE.This, name).replaceAll(HERE.this, name);
+  // One pass with a function: a name is put in as it is, never read for `$&` or for "this computer".
+  return name === null
+    ? text
+    : text.replace(new RegExp(`${HERE.This}|${HERE.this}`, "g"), () => name);
 }
 
 /**

@@ -1163,12 +1163,14 @@ internal fun CardPage(
     /** The choices, on either side: Chat leads them on a secret ask's face, and the back leaves Save secret and Bring on the face. */
     @Composable
     fun Choices(back: Boolean) {
+        // Over every live footer that has a button, so a Secrets use and a note's Got it say it too.
+        if (!card.isPast && (card.actions.isNotEmpty() || card.value["noteDone"]["label"].text != null)) ChangesOffLine(session)
         if (use != null && secrets != null) {
             ApprovalFoot(card, use, secrets, computer, enabled && revealed, ::decide)
         } else {
             // A past card keeps every choice in one row, so the chosen one reads where it was made.
             val elsewhere = if (card.isPast) emptyList() else card.actions.filter { PhoneSwipeDecision.onMac(it, card) }
-            if (!card.isPast) ComputerChoices(card, elsewhere, computer, session, enabled && !carry.holds) {
+            if (elsewhere.isNotEmpty()) ComputerChoices(card, elsewhere, computer, enabled && !carry.holds) {
                 if (replyTyping) keyboardDown() else choose(it)
             }
             // The line names what goes with a button, so it shows only over a foot that has one.
@@ -1524,28 +1526,30 @@ private class CardSidesFocus {
     val back = Side()
 }
 
+/** Why the buttons are off while the computer lets this phone only read; out of reach is said once, by the reach line. */
+@Composable
+private fun ChangesOffLine(session: PhoneSession) {
+    val inReach = session.reach.collectAsState().value == PhoneReach.InReach
+    val off = session.changesOff.collectAsState().value.takeIf { inReach } ?: return
+    Text(off, style = PhoneFonts.caption, color = LocalPalette.current.secondary,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4).testTag("card-changes-off"))
+}
+
 /**
- * Why the buttons are off while the computer lets this phone only read, and the choices only a computer makes, as small
- * links beside the line naming it, so both read before any press; a press sends nothing and says the same
- * (docs/android.md, "Cards on the phone").
+ * The choices only a computer makes, as small links beside the line naming it, so it reads before any press; a press
+ * sends nothing and says the same (docs/android.md, "Cards on the phone").
  */
 @Composable
 private fun ComputerChoices(
     card: PhoneCard,
     actions: List<JsonElement>,
     computer: String,
-    session: PhoneSession,
     enabled: Boolean,
     onChoose: (JsonElement) -> Unit,
 ) {
     val palette = LocalPalette.current
-    val inReach = session.reach.collectAsState().value == PhoneReach.InReach
-    // Out of reach is said once, by the reach line.
-    val off = session.changesOff.collectAsState().value.takeIf { inReach }
-    if (off == null && actions.isEmpty()) return
     Column(Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-        off?.let { Text(it, style = PhoneFonts.caption, color = palette.secondary, modifier = Modifier.testTag("card-changes-off")) }
-        if (actions.isNotEmpty()) Text(PhoneMessages.`phoneCardsDoThisInInfinitary`(`computer` = computer),
+        Text(PhoneMessages.`phoneCardsDoThisInInfinitary`(`computer` = computer),
             style = PhoneFonts.caption, color = palette.secondary, modifier = Modifier.testTag("card-computer-note"))
         for (action in actions) {
             Text(
