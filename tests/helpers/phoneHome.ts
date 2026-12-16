@@ -70,6 +70,7 @@ import { awayTraffic, closeCatchUpBoard, openCatchUpBoard } from "./phoneCatchUp
 import { raiseHeroCard, raiseRestoreCard } from "./phoneChoiceCards";
 import { controlBody } from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
+import { addCardLine, raiseComputerChoicesCard } from "./phoneElsewhereCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
 import type {
   PhoneCaretOutcome,
@@ -1547,48 +1548,12 @@ export async function startPhoneHome(
           };
           break;
         }
-        // The review's computer-only controls: a stopped browser's strip, drawn on the face only, over a
-        // Settings choice drawn on both sides.
-        case "POST computer-choices-card": {
-          const { number } = JSON.parse(await controlBody(request)) as { number?: unknown };
-          if (typeof number !== "number") throw new Error("A computer-only card needs its number");
-          const title = `Watch the tide page ${number}`;
-          // A card turns to its thread only once the thread holds a line.
-          const id = core.services.supervisor.addFirstmateCard({
-            id: `phone-computer-choices-${number}`,
-            title,
-            holdsPlace: true,
-            body: "<p>The tide page opens on your computer.</p>",
-            attachment: {
-              kind: "browser",
-              label: "Open browser",
-              taskId: "phone-tide-page",
-              session: "phone-tide-session",
-              generation: 1,
-            },
-            actions: [
-              { id: "keep", label: "Keep waiting", default: true },
-              {
-                id: "settings",
-                label: "Open Settings",
-                effect: { kind: "open", target: "settings" },
-              },
-            ],
-          });
-          core.services.supervisor.cards.addMessage(id, "firstmate", "The tide page is ready.");
-          result = { title };
+        case "POST computer-choices-card":
+          result = raiseComputerChoicesCard(core, await controlBody(request));
           break;
-        }
-        // A thread line on a card already up, so a journey can turn it over.
-        case "POST card-line": {
-          const { title } = JSON.parse(await controlBody(request)) as { title?: unknown };
-          const { cards } = core.services.supervisor;
-          const card = cards.snapshot().find((one) => one.title === title);
-          if (!card) throw new Error(`No card is titled ${String(title)}`);
-          cards.addMessage(card.id, "firstmate", "This one waits for you.");
-          result = { ok: true };
+        case "POST card-line":
+          result = addCardLine(core, await controlBody(request));
           break;
-        }
         // INF-1610: a card about a long message of the captain's, which the phone draws as its "You asked" line.
         case "POST move-card":
           result = await raiseMoveCard(core, ["ar", "ja", "en"]);

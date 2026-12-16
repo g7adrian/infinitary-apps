@@ -85,7 +85,11 @@ test("a card for the first mate's own computer stays up on a Mac that controls i
         m.viewFromHomeOnly({ mac: "MacBook Pro" }),
       );
       await windowShot(page, test.info().outputPath("view-away-pressed.png"));
-      await pressAwayEveryWay(air.app, card.locator("[data-elsewhere-tag]"), button);
+      await pressAwayEveryWay(
+        (air as LaunchedApp).app,
+        card.locator("[data-elsewhere-tag]"),
+        button,
+      );
       expect(await sent()).toBe(0);
       await expect(card.getByRole("alert")).toHaveCount(0);
       await expect(page.locator("[data-settings-column]")).toHaveCount(0);
