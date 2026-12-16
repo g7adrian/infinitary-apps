@@ -157,7 +157,11 @@ export function deviceNoun(device: { system?: DeviceSystem | undefined }): Devic
  * administrator, makes users in Settings, and installs Infinitary for each
  * user apart, so that user installs it too.
  */
-export function anotherUserHere(platform: string): {
+export function anotherUserHere(
+  platform: string,
+  /** The home as the card's own words say it (`hereWords`). */
+  home: { this: string } = HERE,
+): {
   /** The sentence the question in a terminal says. */
   reads: string;
   /** The same, as Firstmate's card says it of that user. */
@@ -178,13 +182,13 @@ export function anotherUserHere(platform: string): {
   return platform === "darwin"
     ? {
         reads: `Like every user on ${HERE.this}, it can read files in your home folder, outside private folders such as Desktop and Documents.`,
-        thatUserReads: `That user, like every user on ${HERE.this}, can read files in your home folder, outside private folders such as Desktop and Documents.`,
+        thatUserReads: `That user, like every user on ${home.this}, can read files in your home folder, outside private folders such as Desktop and Documents.`,
         readsHere: "Like every user here, it can read files in your home folder.",
         makeUser: "Make the user in System Settings first.",
       }
     : {
         reads: `Like every user on ${HERE.this}, it can read the files your home folder lets other users read.`,
-        thatUserReads: `That user, like every user on ${HERE.this}, can read the files your home folder lets other users read.`,
+        thatUserReads: `That user, like every user on ${home.this}, can read the files your home folder lets other users read.`,
         readsHere:
           "Like every user here, it can read the files your home folder lets other users read.",
         makeUser: "Make the user in your desktop's settings first.",

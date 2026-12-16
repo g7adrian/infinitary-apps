@@ -420,7 +420,7 @@ const actionLines = {
           title: `Run work as another user on ${home.this}`,
           paragraphs: [
             "Its work then runs as that user, with sign-ins of its own, and cannot control your first mate.",
-            anotherUserHere(here.platform).thatUserReads,
+            anotherUserHere(here.platform, home).thatUserReads,
             `${anotherUserHere(here.platform).makeUser} Then make the command on ${home.this}, and run it once as that user.`,
           ],
           label: "Make the command",

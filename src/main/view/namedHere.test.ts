@@ -126,18 +126,21 @@ describe("the first mate's Settings-button cards in a window on another computer
   it.each([
     {
       home: "harbour-linux",
+      written: "harbour-linux",
       title: "Turn on Tailscale on harbour-linux",
       joins: "Turning on Tailscale joins harbour-linux directly",
       link: "Make a link on harbour-linux, then paste it",
     },
     {
       home: "<i>$& this computer</i>",
+      written: "&lt;i&gt;$&amp; this computer&lt;/i&gt;",
       title: "Turn on Tailscale on <i>$& this computer</i>",
       joins: "Turning on Tailscale joins &lt;i&gt;$&amp; this computer&lt;/i&gt; directly",
       link: "Make a link on &lt;i&gt;$&amp; this computer&lt;/i&gt;, then paste it",
     },
     {
       home: undefined,
+      written: "this computer",
       title: "Turn on Tailscale on this computer",
       joins: "Turning on Tailscale joins this computer directly",
       link: "Make a link on this computer, then paste it",
@@ -175,8 +178,74 @@ describe("the first mate's Settings-button cards in a window on another computer
     expect(connect?.title).toBe("Connect your This computer");
     expect(connect?.body).toContain("into Infinitary on your This computer");
     expect(`${tailscale?.body}${connect?.body}`).not.toContain("<i>");
+    for (const [how, words] of [
+      ["phone", "Your first mate stays on"],
+      ["another-user", "like every user on"],
+    ] as const) {
+      await tool?.run({ action: "device-invite", value: { how }, evidence: "the captain asked" });
+      const invite = (
+        namedHere("inf:cards:list", supervisor.cards.snapshot(), () => "Studio Mac") as Card[]
+      ).find((card) => card.id.includes("app-device-invite"));
+      expect(invite?.body).toContain(`${words} ${named.written}`);
+    }
     session.emitTurnEnd("Offered.");
     session.resolveNextPrompt();
     await tick();
+  });
+
+  // Intent: INA-8 piece B across staggered updates - a viewer whose catalog lacks the reworded
+  // facts shows the words saved beside them, which name the home and where the form opens.
+  it("keeps the add-form cards' corrected words on a viewer without their facts", async () => {
+    const places = new CaptainPlaces({
+      devices: () => [],
+      homeName: () => "Studio Mac",
+      now: () => Date.now(),
+    });
+    const { agent, session, specs, supervisor } = setup({ captainPlaces: places });
+    agent.bindAppDispatch(async (channel) =>
+      channel === "inf:policy:get" ? (UNMANAGED as never) : ([] as never),
+    );
+    await agent.converse("add my mini");
+    const tool = specs[0]?.tools.find((entry) => entry.name === "app_change");
+    const saved: string[] = [];
+    for (const value of [{ how: "address" }, { how: "link", can: "work" }]) {
+      await tool?.run({ action: "device-invite", value, evidence: "the captain asked" });
+      const card = supervisor.cards.snapshot().find((one) => one.id.includes("app-device-invite"));
+      saved.push(card?.body ?? "");
+    }
+    session.emitTurnEnd("Offered.");
+    session.resolveNextPrompt();
+    await tick();
+
+    vi.resetModules();
+    vi.doMock("@shared/i18n/messages.generated", async (original) => {
+      const catalog = await original<typeof import("@shared/i18n/messages.generated")>();
+      const MESSAGES: Record<string, unknown> = { ...catalog.MESSAGES };
+      for (const added of [
+        "devicesAddressFormSetUpOver",
+        "devicesAddressFormOpenOnComputer",
+        "devicesAddOnlyOpenOnComputer",
+      ])
+        delete MESSAGES[added];
+      return { ...catalog, MESSAGES };
+    });
+    try {
+      const older = await import("@shared/i18n/said");
+      await (await import("@shared/i18n/load")).loadLanguage("fr");
+      (await import("@shared/i18n/current")).setCurrentLanguage("fr");
+      const [address, workOnly] = saved.map((body) => older.wordSaidMarks(body));
+      expect(address).toContain(">I set it up from Studio Mac over SSH, with your own SSH key");
+      expect(address).toContain(
+        ">Open the form in Infinitary on a computer, then type its address or pick it from the computers on Studio Mac's network.<",
+      );
+      // The same viewer still words the facts it has, so the lines above are its fallback.
+      expect(workOnly).toContain(">Votre second reste sur Studio Mac");
+      expect(workOnly).toContain(
+        ">Open the form in Infinitary on a computer, with only that switch on,",
+      );
+    } finally {
+      vi.doUnmock("@shared/i18n/messages.generated");
+      vi.resetModules();
+    }
   });
 });
