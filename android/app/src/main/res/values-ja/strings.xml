@@ -3465,6 +3465,7 @@
     <string name="phoneCardsChooseFallback">選択</string>
     <string name="phoneCardsChoosePhotos">写真を選択</string>
     <string name="phoneCardsChosen">選択済み</string>
+    <string name="phoneCardsDoThisInInfinitary">%1$s の Infinitary で操作してください。</string>
     <string name="phoneCardsDoThisOn">%1$s で操作してください。</string>
     <string name="phoneCardsKindEnded">終了</string>
     <string name="phoneCardsPagerPast">過去のカード</string>
@@ -3480,7 +3481,7 @@
     <string name="phoneCardsSwipeNotSentChanged">送信されていません：カードが変わりました</string>
     <string name="phoneCardsSwipeNotSentClosed">送信されていません：カードが閉じられました</string>
     <string name="phoneCardsSwipeNotSentOutOfReach">送信されていません：コンピュータに連絡がつきません</string>
-    <string name="phoneCardsSwipeOnComputer">コンピュータで実行</string>
+    <string name="phoneCardsSwipeOnNamed">%1$s で実行</string>
     <string name="phoneCardsSwipeOtherChoices">その他の選択肢</string>
     <string name="phoneCardsSwipeOutOfReach">連絡がつきません</string>
     <string name="phoneCardsSwipeSending">送信中</string>
@@ -4860,6 +4861,7 @@
     <string name="secretsBringNote">Infinitary が自分でコマンドを実行するかファイルを読み、チェックしたものだけを保管します。ここに値は表示されません。</string>
     <string name="secretsBringPicks">取り込むシークレットにチェックを入れてください</string>
     <string name="secretsBringReplaces">すでにシークレットにあります（バージョン %1$s）。置き換えるにはチェックを入れてください。</string>
+    <string name="secretsComputerCannotAllow">このコンピュータはシークレットの使用を承認できません。%1$sでこの使用を許可してください。</string>
     <string name="secretsDeny">今はしない</string>
     <string name="secretsDevicesNeedsWindowsHello">%1$sで承認するには Windows Hello が必要です。%1$sの Windows の設定、アカウント、サインイン オプションで、PIN、指紋、または顔認証を設定してください。</string>
     <string name="secretsEnrollConfirmHere">システムが確認を求めます。</string>
@@ -4870,6 +4872,7 @@
     <string name="secretsKeyOpenTitle">対応する別の復元キーを選択</string>
     <string name="secretsKeySaveMessage">このキーはアーカイブとは別に保管してください。両方を持つ人は誰でも保存されたシークレットを読めます。キーのリセットはできません。</string>
     <string name="secretsKeySaveTitle">アーカイブとは別の復元キーを保存</string>
+    <string name="secretsMacCannotAllow">この Mac では許可できません。%1$sで許可するか、設定、デバイスでこの Mac を設定してください。</string>
     <string name="secretsMacConfirmBring">%1$s でシークレットを取り込むため、保管中のキーをプログラムに一度だけ渡す</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="other">%2$s でシークレットの使用 %1$s 件を1回だけ許可する</item>
@@ -4884,10 +4887,10 @@
     <string name="secretsMoveWaitingBody">シークレットは、このコンピューターだけが開けるように封をして一等航海士と一緒に届きました。キーチェーンがロック中か使用中だったため、まだ開いていません。このコンピューターでロックを解除してから「もう一度試す」を押してください。</string>
     <string name="secretsMoveWaitingRetry">もう一度試す</string>
     <string name="secretsMoveWaitingTitle">シークレットはこのコンピューターのキーチェーンを待っています</string>
+    <string name="secretsPcCannotAllow">この PC では許可できません。%1$sで許可するか、設定、デバイスでこの PC を設定してください。</string>
     <string name="secretsPcCode">この PC にはコード %1$s が表示されています。</string>
     <string name="secretsPcNoHello">この PC で Windows Hello を設定するまで、シークレットの使用は承認できません。Windows の設定、アカウント、サインイン オプションで PIN、指紋、または顔認証を設定するか、%1$sでこの使用を許可してください。</string>
     <string name="secretsPcNotConfirmed">何も許可されませんでした。Windows Hello でご本人を確認できませんでした。</string>
-    <string name="secretsPcNotSetUp">この PC はシークレットの使用を承認しません。設定するには、設定、デバイスでこの PC の行にある「シークレットの使用を承認」をオンにし、%1$sで確認してください。</string>
     <string name="secretsPcSaveOnHome">%1$sで決定を保存してください。この PC で許可できるのは今回のみです。</string>
     <string name="secretsPcSaveOnHomeTask">%1$sで決定を保存してください。この PC で許可できるのは今回のみか、このタスクでの許可です。</string>
     <string name="secretsRowsAllow">許可</string>
@@ -8111,6 +8114,7 @@
     <string name="viewControlOnAgain">このコンピューターから %1$s の一等航海士をまた操作できます。</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">コンピューターを追加するときにできることを選ぶには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewFromHomeOnly">これは %1$s の設定にしかありません。そちらでこのカードから選んでください。</string>
+    <string name="viewFromHomeOnlyOn">これは %1$s の設定にしかありません。そちらでこのカードから選んでください。</string>
     <string name="viewFromHomeOnlyThere">これは一等航海士のコンピューターの設定にしかありません。そちらでこのカードから選んでください。</string>
     <string name="viewGoogleUpdateThere">ここから Google にサインインするには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewHomeUpdateAskedFrom">%1$s がこのアップデートを依頼しました。</string>

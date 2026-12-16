@@ -331,7 +331,7 @@ internal fun CardDeck(
         is PhoneSwipeOutcome.PressNote -> outcome.label
         PhoneSwipeOutcome.PutAside -> card.value["corner"]["label"].text ?: PhoneMessages.`cardLeaveAside`()
         is PhoneSwipeOutcome.OpenMenu -> PhoneMessages.`phoneCardsSwipeChoose`()
-        is PhoneSwipeOutcome.Resist -> outcome.reason.words ?: PhoneSwipeWait.of(card, state, inReach)?.words
+        is PhoneSwipeOutcome.Resist -> outcome.reason.words(session.mac.value.name) ?: PhoneSwipeWait.of(card, state, inReach)?.words
     }
 
     fun pick(row: PhoneSwipeMenuRow) {

@@ -3831,6 +3831,7 @@
     <string name="phoneCardsChooseFallback">Выбрать</string>
     <string name="phoneCardsChoosePhotos">Выбрать фото</string>
     <string name="phoneCardsChosen">Выбрано</string>
+    <string name="phoneCardsDoThisInInfinitary">Сделайте это в Infinitary на компьютере %1$s.</string>
     <string name="phoneCardsDoThisOn">Сделайте это на компьютере %1$s.</string>
     <string name="phoneCardsKindEnded">Завершена</string>
     <string name="phoneCardsPagerPast">Прошлая карточка</string>
@@ -3849,7 +3850,7 @@
     <string name="phoneCardsSwipeNotSentChanged">Не отправлено: карточка изменилась</string>
     <string name="phoneCardsSwipeNotSentClosed">Не отправлено: карточка закрыта</string>
     <string name="phoneCardsSwipeNotSentOutOfReach">Не отправлено: компьютер вне досягаемости</string>
-    <string name="phoneCardsSwipeOnComputer">На компьютере</string>
+    <string name="phoneCardsSwipeOnNamed">На %1$s</string>
     <string name="phoneCardsSwipeOtherChoices">Другие варианты</string>
     <string name="phoneCardsSwipeOutOfReach">Вне досягаемости</string>
     <string name="phoneCardsSwipeSending">Отправка</string>
@@ -5421,6 +5422,7 @@
     <string name="secretsBringNote">Infinitary сам запускает команду или читает файл и сохраняет только то, что вы отметите. Значения здесь не показываются.</string>
     <string name="secretsBringPicks">Отметьте секреты, которые нужно перенести</string>
     <string name="secretsBringReplaces">Уже есть в Секретах, версия %1$s. Отметьте, чтобы заменить.</string>
+    <string name="secretsComputerCannotAllow">Этот компьютер не может одобрять использование секретов. Разрешите это использование на %1$s.</string>
     <string name="secretsDeny">Не сейчас</string>
     <string name="secretsDevicesNeedsWindowsHello">%1$s сможет одобрять только после настройки Windows Hello. На %1$s настройте PIN-код, отпечаток пальца или распознавание лица в разделе Параметры Windows → Учётные записи → Варианты входа.</string>
     <string name="secretsEnrollConfirmHere">Система попросит подтвердить.</string>
@@ -5431,6 +5433,7 @@
     <string name="secretsKeyOpenTitle">Выберите отдельный ключ восстановления</string>
     <string name="secretsKeySaveMessage">Храните этот ключ отдельно от архива. Любой, у кого есть и то и другое, может прочитать сохранённые секреты. Сбросить ключ нельзя.</string>
     <string name="secretsKeySaveTitle">Сохранить отдельный ключ восстановления</string>
+    <string name="secretsMacCannotAllow">Этот Mac не может это разрешить. Разрешите на %1$s или настройте этот Mac в разделе Настройки → Устройства.</string>
     <string name="secretsMacConfirmBring">передать сохранённые ключи программе один раз, чтобы перенести секреты на компьютере %1$s</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="one">разрешить один раз %1$s использование Секретов на компьютере %2$s</item>
@@ -5451,10 +5454,10 @@
     <string name="secretsMoveWaitingBody">Ваши Секреты переехали вместе со старпомом в запечатанном виде: открыть их может только этот компьютер. Его связка ключей была заблокирована или занята, поэтому они ещё не открыты. Разблокируйте её на этом компьютере, затем нажмите «Повторить».</string>
     <string name="secretsMoveWaitingRetry">Повторить</string>
     <string name="secretsMoveWaitingTitle">Ваши Секреты ждут доступа к связке ключей этого компьютера</string>
+    <string name="secretsPcCannotAllow">Этот ПК не может это разрешить. Разрешите на %1$s или настройте этот ПК в разделе Настройки → Устройства.</string>
     <string name="secretsPcCode">Этот ПК показывает код %1$s.</string>
     <string name="secretsPcNoHello">Этот ПК не может одобрять использование секретов, пока на нём не настроен Windows Hello. Настройте PIN-код, отпечаток пальца или распознавание лица в разделе Параметры Windows → Учётные записи → Варианты входа или разрешите это использование на %1$s.</string>
     <string name="secretsPcNotConfirmed">Ничего не разрешено. Windows Hello не подтвердил, что это вы.</string>
-    <string name="secretsPcNotSetUp">Этот ПК не одобряет использование секретов. Чтобы настроить это, включите «Одобряет использование секретов» в его строке в разделе Настройки → Устройства, а затем подтвердите на %1$s.</string>
     <string name="secretsPcSaveOnHome">Сохраните решение на %1$s. Этот ПК может разрешить только в этот раз.</string>
     <string name="secretsPcSaveOnHomeTask">Сохраните решение на %1$s. Этот ПК может разрешить только в этот раз или для этой задачи.</string>
     <string name="secretsRowsAllow">Разрешить</string>
@@ -8897,6 +8900,7 @@
     <string name="viewControlOnAgain">Этот компьютер снова может управлять вашим старпомом на компьютере %1$s.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Обновите Infinitary на компьютере %1$s, прежде чем выбирать, что может добавляемый компьютер.</string>
     <string name="viewFromHomeOnly">Этот параметр есть в Настройках только на компьютере %1$s. Выберите его там, в этой же карточке.</string>
+    <string name="viewFromHomeOnlyOn">Этот параметр есть в Настройках только на компьютере %1$s. Выберите его там, в этой же карточке.</string>
     <string name="viewFromHomeOnlyThere">Этот параметр есть в Настройках только на компьютере вашего старпома. Выберите его там, в этой же карточке.</string>
     <string name="viewGoogleUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы входить в Google отсюда.</string>
     <string name="viewHomeUpdateAskedFrom">Это обновление запрошено с устройства %1$s.</string>

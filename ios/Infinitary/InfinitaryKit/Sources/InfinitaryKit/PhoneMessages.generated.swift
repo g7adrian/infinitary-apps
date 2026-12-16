@@ -3223,6 +3223,7 @@ public enum PhoneMessages {
     public static func `phoneCardsChooseFallback`() -> String { PhoneWords.format("phoneCardsChooseFallback", []) }
     public static func `phoneCardsChoosePhotos`() -> String { PhoneWords.format("phoneCardsChoosePhotos", []) }
     public static func `phoneCardsChosen`() -> String { PhoneWords.format("phoneCardsChosen", []) }
+    public static func `phoneCardsDoThisInInfinitary`(`computer`: String) -> String { PhoneWords.format("phoneCardsDoThisInInfinitary", [`computer`]) }
     public static func `phoneCardsDoThisOn`(`computer`: String) -> String { PhoneWords.format("phoneCardsDoThisOn", [`computer`]) }
     public static func `phoneCardsKindEnded`() -> String { PhoneWords.format("phoneCardsKindEnded", []) }
     public static func `phoneCardsPagerPast`() -> String { PhoneWords.format("phoneCardsPagerPast", []) }
@@ -3236,7 +3237,7 @@ public enum PhoneMessages {
     public static func `phoneCardsSwipeNotSentChanged`() -> String { PhoneWords.format("phoneCardsSwipeNotSentChanged", []) }
     public static func `phoneCardsSwipeNotSentClosed`() -> String { PhoneWords.format("phoneCardsSwipeNotSentClosed", []) }
     public static func `phoneCardsSwipeNotSentOutOfReach`() -> String { PhoneWords.format("phoneCardsSwipeNotSentOutOfReach", []) }
-    public static func `phoneCardsSwipeOnComputer`() -> String { PhoneWords.format("phoneCardsSwipeOnComputer", []) }
+    public static func `phoneCardsSwipeOnNamed`(`computer`: String) -> String { PhoneWords.format("phoneCardsSwipeOnNamed", [`computer`]) }
     public static func `phoneCardsSwipeOtherChoices`() -> String { PhoneWords.format("phoneCardsSwipeOtherChoices", []) }
     public static func `phoneCardsSwipeOutOfReach`() -> String { PhoneWords.format("phoneCardsSwipeOutOfReach", []) }
     public static func `phoneCardsSwipeSending`() -> String { PhoneWords.format("phoneCardsSwipeSending", []) }
@@ -4488,6 +4489,7 @@ public enum PhoneMessages {
     public static func `secretsBringNote`() -> String { PhoneWords.format("secretsBringNote", []) }
     public static func `secretsBringPicks`() -> String { PhoneWords.format("secretsBringPicks", []) }
     public static func `secretsBringReplaces`(`version`: String) -> String { PhoneWords.format("secretsBringReplaces", [`version`]) }
+    public static func `secretsComputerCannotAllow`(`places`: String) -> String { PhoneWords.format("secretsComputerCannotAllow", [`places`]) }
     public static func `secretsDeny`() -> String { PhoneWords.format("secretsDeny", []) }
     public static func `secretsDevicesNeedsWindowsHello`(`name`: String) -> String { PhoneWords.format("secretsDevicesNeedsWindowsHello", [`name`]) }
     public static func `secretsEnrollConfirmHere`() -> String { PhoneWords.format("secretsEnrollConfirmHere", []) }
@@ -4498,6 +4500,7 @@ public enum PhoneMessages {
     public static func `secretsKeyOpenTitle`() -> String { PhoneWords.format("secretsKeyOpenTitle", []) }
     public static func `secretsKeySaveMessage`() -> String { PhoneWords.format("secretsKeySaveMessage", []) }
     public static func `secretsKeySaveTitle`() -> String { PhoneWords.format("secretsKeySaveTitle", []) }
+    public static func `secretsMacCannotAllow`(`places`: String) -> String { PhoneWords.format("secretsMacCannotAllow", [`places`]) }
     public static func `secretsMacConfirmBring`(`home`: String) -> String { PhoneWords.format("secretsMacConfirmBring", [`home`]) }
     public static func `secretsMacConfirmRows`(`count`: Int, `home`: String) -> String { PhoneWords.format("secretsMacConfirmRows", [`count`, `home`]) }
     public static func `secretsMacConfirmTask`(`count`: Int, `home`: String) -> String { PhoneWords.format("secretsMacConfirmTask", [`count`, `home`]) }
@@ -4508,10 +4511,10 @@ public enum PhoneMessages {
     public static func `secretsMoveWaitingBody`() -> String { PhoneWords.format("secretsMoveWaitingBody", []) }
     public static func `secretsMoveWaitingRetry`() -> String { PhoneWords.format("secretsMoveWaitingRetry", []) }
     public static func `secretsMoveWaitingTitle`() -> String { PhoneWords.format("secretsMoveWaitingTitle", []) }
+    public static func `secretsPcCannotAllow`(`places`: String) -> String { PhoneWords.format("secretsPcCannotAllow", [`places`]) }
     public static func `secretsPcCode`(`code`: String) -> String { PhoneWords.format("secretsPcCode", [`code`]) }
     public static func `secretsPcNoHello`(`home`: String) -> String { PhoneWords.format("secretsPcNoHello", [`home`]) }
     public static func `secretsPcNotConfirmed`() -> String { PhoneWords.format("secretsPcNotConfirmed", []) }
-    public static func `secretsPcNotSetUp`(`home`: String) -> String { PhoneWords.format("secretsPcNotSetUp", [`home`]) }
     public static func `secretsPcSaveOnHome`(`home`: String) -> String { PhoneWords.format("secretsPcSaveOnHome", [`home`]) }
     public static func `secretsPcSaveOnHomeTask`(`home`: String) -> String { PhoneWords.format("secretsPcSaveOnHomeTask", [`home`]) }
     public static func `secretsRowsAllow`() -> String { PhoneWords.format("secretsRowsAllow", []) }
@@ -7589,6 +7592,7 @@ public enum PhoneMessages {
     public static func `viewControlOnAgain`(`name`: String) -> String { PhoneWords.format("viewControlOnAgain", [`name`]) }
     public static func `viewDevicesAddAbilitiesUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewDevicesAddAbilitiesUpdateThere", [`mac`]) }
     public static func `viewFromHomeOnly`(`mac`: String) -> String { PhoneWords.format("viewFromHomeOnly", [`mac`]) }
+    public static func `viewFromHomeOnlyOn`(`computer`: String) -> String { PhoneWords.format("viewFromHomeOnlyOn", [`computer`]) }
     public static func `viewFromHomeOnlyThere`() -> String { PhoneWords.format("viewFromHomeOnlyThere", []) }
     public static func `viewGoogleUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewGoogleUpdateThere", [`mac`]) }
     public static func `viewHomeUpdateAskedFrom`(`name`: String) -> String { PhoneWords.format("viewHomeUpdateAskedFrom", [`name`]) }
@@ -10941,6 +10945,7 @@ extension PhoneWords {
         "phoneCardsChooseFallback": [],
         "phoneCardsChoosePhotos": [],
         "phoneCardsChosen": [],
+        "phoneCardsDoThisInInfinitary": ["computer"],
         "phoneCardsDoThisOn": ["computer"],
         "phoneCardsKindEnded": [],
         "phoneCardsPagerPast": [],
@@ -10954,7 +10959,7 @@ extension PhoneWords {
         "phoneCardsSwipeNotSentChanged": [],
         "phoneCardsSwipeNotSentClosed": [],
         "phoneCardsSwipeNotSentOutOfReach": [],
-        "phoneCardsSwipeOnComputer": [],
+        "phoneCardsSwipeOnNamed": ["computer"],
         "phoneCardsSwipeOtherChoices": [],
         "phoneCardsSwipeOutOfReach": [],
         "phoneCardsSwipeSending": [],
@@ -12206,6 +12211,7 @@ extension PhoneWords {
         "secretsBringNote": [],
         "secretsBringPicks": [],
         "secretsBringReplaces": ["version"],
+        "secretsComputerCannotAllow": ["places"],
         "secretsDeny": [],
         "secretsDevicesNeedsWindowsHello": ["name"],
         "secretsEnrollConfirmHere": [],
@@ -12216,6 +12222,7 @@ extension PhoneWords {
         "secretsKeyOpenTitle": [],
         "secretsKeySaveMessage": [],
         "secretsKeySaveTitle": [],
+        "secretsMacCannotAllow": ["places"],
         "secretsMacConfirmBring": ["home"],
         "secretsMacConfirmRows": ["count", "home"],
         "secretsMacConfirmTask": ["count", "home"],
@@ -12226,10 +12233,10 @@ extension PhoneWords {
         "secretsMoveWaitingBody": [],
         "secretsMoveWaitingRetry": [],
         "secretsMoveWaitingTitle": [],
+        "secretsPcCannotAllow": ["places"],
         "secretsPcCode": ["code"],
         "secretsPcNoHello": ["home"],
         "secretsPcNotConfirmed": [],
-        "secretsPcNotSetUp": ["home"],
         "secretsPcSaveOnHome": ["home"],
         "secretsPcSaveOnHomeTask": ["home"],
         "secretsRowsAllow": [],
@@ -15307,6 +15314,7 @@ extension PhoneWords {
         "viewControlOnAgain": ["name"],
         "viewDevicesAddAbilitiesUpdateThere": ["mac"],
         "viewFromHomeOnly": ["mac"],
+        "viewFromHomeOnlyOn": ["computer"],
         "viewFromHomeOnlyThere": [],
         "viewGoogleUpdateThere": ["mac"],
         "viewHomeUpdateAskedFrom": ["name"],

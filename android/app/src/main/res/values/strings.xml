@@ -3587,6 +3587,7 @@
     <string name="phoneCardsChooseFallback">Choose</string>
     <string name="phoneCardsChoosePhotos">Choose photos</string>
     <string name="phoneCardsChosen">Chosen</string>
+    <string name="phoneCardsDoThisInInfinitary">Do this in Infinitary on %1$s.</string>
     <string name="phoneCardsDoThisOn">Do this on %1$s.</string>
     <string name="phoneCardsKindEnded">Ended</string>
     <string name="phoneCardsPagerPast">Past card</string>
@@ -3603,7 +3604,7 @@
     <string name="phoneCardsSwipeNotSentChanged">Not sent: the card changed</string>
     <string name="phoneCardsSwipeNotSentClosed">Not sent: the card closed</string>
     <string name="phoneCardsSwipeNotSentOutOfReach">Not sent: your computer is out of reach</string>
-    <string name="phoneCardsSwipeOnComputer">On your computer</string>
+    <string name="phoneCardsSwipeOnNamed">On %1$s</string>
     <string name="phoneCardsSwipeOtherChoices">Other choices</string>
     <string name="phoneCardsSwipeOutOfReach">Out of reach</string>
     <string name="phoneCardsSwipeSending">Sending</string>
@@ -5047,6 +5048,7 @@
     <string name="secretsBringNote">Infinitary runs the command or reads the file itself and keeps only what you tick. No value is shown here.</string>
     <string name="secretsBringPicks">Tick each secret to bring</string>
     <string name="secretsBringReplaces">Already in Secrets, version %1$s. Tick to replace it.</string>
+    <string name="secretsComputerCannotAllow">This computer cannot approve Secrets uses. Allow this use on %1$s.</string>
     <string name="secretsDeny">Not now</string>
     <string name="secretsDevicesNeedsWindowsHello">%1$s needs Windows Hello before it can approve. On %1$s, set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options.</string>
     <string name="secretsEnrollConfirmHere">The system will ask you to confirm.</string>
@@ -5057,6 +5059,7 @@
     <string name="secretsKeyOpenTitle">Choose its separate recovery key</string>
     <string name="secretsKeySaveMessage">Keep this key separately from the archive. Anyone with both can read the saved secrets. There is no key reset.</string>
     <string name="secretsKeySaveTitle">Save the separate recovery key</string>
+    <string name="secretsMacCannotAllow">This Mac cannot allow this. Allow it on %1$s, or set this Mac up in Settings, Devices.</string>
     <string name="secretsMacConfirmBring">give kept keys to a program once to bring secrets on %1$s</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="one">allow %1$s Secrets use once on %2$s</item>
@@ -5073,10 +5076,10 @@
     <string name="secretsMoveWaitingBody">Your Secrets came with your first mate, sealed so only this computer can open them. Its keychain was locked or busy, so they are not open yet. Unlock it on this computer, then press Try again.</string>
     <string name="secretsMoveWaitingRetry">Try again</string>
     <string name="secretsMoveWaitingTitle">Your Secrets wait for this computer\'s keychain</string>
+    <string name="secretsPcCannotAllow">This PC cannot allow this. Allow it on %1$s, or set this PC up in Settings, Devices.</string>
     <string name="secretsPcCode">This PC shows the code %1$s.</string>
     <string name="secretsPcNoHello">This PC cannot approve Secrets uses until Windows Hello is set up on it. Set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options, or allow this use on %1$s.</string>
     <string name="secretsPcNotConfirmed">Nothing was allowed. Windows Hello did not confirm you.</string>
-    <string name="secretsPcNotSetUp">This PC does not approve Secrets uses. To set it up, turn on Approves secret uses on its row in Settings, Devices, then confirm it on %1$s.</string>
     <string name="secretsPcSaveOnHome">Save a decision on %1$s. This PC can allow only this time.</string>
     <string name="secretsPcSaveOnHomeTask">Save a decision on %1$s. This PC can allow only this time or for this task.</string>
     <string name="secretsRowsAllow">Allow</string>
@@ -8373,6 +8376,7 @@
     <string name="viewControlOnAgain">This computer can control your first mate on %1$s again.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Update Infinitary on %1$s before choosing what a computer can do as you add it.</string>
     <string name="viewFromHomeOnly">This is in Settings on %1$s only. Choose it on this card there.</string>
+    <string name="viewFromHomeOnlyOn">This is in Settings on %1$s only. Choose it on this card there.</string>
     <string name="viewFromHomeOnlyThere">This is in Settings on your first mate\'s computer only. Choose it on this card there.</string>
     <string name="viewGoogleUpdateThere">Update Infinitary on %1$s to sign in to Google from here.</string>
     <string name="viewHomeUpdateAskedFrom">%1$s asked for this update.</string>

@@ -577,6 +577,24 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     await vi.waitFor(async () => expect(await w.state(receipt.request)).toBe("completed"));
   });
 
+  // The stated need: a window that cannot allow a use names every device that can, beside its buttons, rather than
+  // promising that a yes there asks for a fingerprint or password.
+  it("names every device that can allow beside a window's buttons, and drops the confirmation promise", async () => {
+    const w = world();
+    await w.settings.put(INPUT);
+    await (await setUp(w, w.approver())).confirm();
+    await w.ask();
+    const use = w.cards.at(-1);
+    expect(use?.body).toContain('class="secret-request-asks"');
+    const linux = w.approver(false);
+    await linux.refresh();
+    const [shown] = linux.shown([use]) as [Raised];
+    expect(shown.body).toContain(
+      '<p class="secret-request-window">This computer cannot approve Secrets uses. Allow this use on MacBook Pro or Studio Mac.</p>',
+    );
+    expect(shown.body).toContain(".secret-request .secret-request-asks { display:none; }");
+  });
+
   it("brings with a kept key on its own confirmation, and a Mac not set up sends nothing", async () => {
     const w = world();
     await w.settings.put(INPUT);

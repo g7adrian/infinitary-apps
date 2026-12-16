@@ -3096,6 +3096,7 @@
 "phoneCardsChooseFallback" = "Choisir";
 "phoneCardsChoosePhotos" = "Choisir des photos";
 "phoneCardsChosen" = "Choisi";
+"phoneCardsDoThisInInfinitary" = "Faites-le dans Infinitary sur %1$@.";
 "phoneCardsDoThisOn" = "Faites-le sur %1$@.";
 "phoneCardsKindEnded" = "Terminée";
 "phoneCardsPagerPast" = "Carte passée";
@@ -3108,7 +3109,7 @@
 "phoneCardsSwipeNotSentChanged" = "Non envoyé : la carte a changé";
 "phoneCardsSwipeNotSentClosed" = "Non envoyé : la carte a été fermée";
 "phoneCardsSwipeNotSentOutOfReach" = "Non envoyé : votre ordinateur est hors de portée";
-"phoneCardsSwipeOnComputer" = "Sur votre ordinateur";
+"phoneCardsSwipeOnNamed" = "Sur %1$@";
 "phoneCardsSwipeOtherChoices" = "Autres choix";
 "phoneCardsSwipeOutOfReach" = "Hors de portée";
 "phoneCardsSwipeSending" = "Envoi";
@@ -4296,6 +4297,7 @@
 "secretsBringNote" = "Infinitary exécute la commande ou lit le fichier lui-même et ne garde que ce que vous cochez. Aucune valeur n’est affichée ici.";
 "secretsBringPicks" = "Cochez chaque secret à importer";
 "secretsBringReplaces" = "Déjà dans Secrets, version %1$@. Cochez pour le remplacer.";
+"secretsComputerCannotAllow" = "Cet ordinateur ne peut pas approuver l’utilisation des secrets. Autorisez cette utilisation sur %1$@.";
 "secretsDeny" = "Pas maintenant";
 "secretsDevicesNeedsWindowsHello" = "%1$@ a besoin de Windows Hello pour pouvoir approuver. Sur %1$@, configurez un code PIN, une empreinte ou la reconnaissance faciale dans Paramètres Windows, Comptes, Options de connexion.";
 "secretsEnrollConfirmHere" = "Le système vous demandera de confirmer.";
@@ -4306,6 +4308,7 @@
 "secretsKeyOpenTitle" = "Choisir sa clé de récupération séparée";
 "secretsKeySaveMessage" = "Conservez cette clé à l’écart de l’archive. Quiconque possède les deux peut lire les secrets enregistrés. Cette clé ne peut pas être réinitialisée.";
 "secretsKeySaveTitle" = "Enregistrer la clé de récupération séparée";
+"secretsMacCannotAllow" = "Ce Mac ne peut pas l’autoriser. Autorisez-le sur %1$@, ou configurez ce Mac dans Réglages, Appareils.";
 "secretsMacConfirmBring" = "donner une fois des clés conservées à un programme pour importer des secrets sur %1$@";
 "secretsMacHomeCannotConfirm" = "%2$@ ne peut pas confirmer que c’est vous : autorisez donc cette utilisation sur %1$@.";
 "secretsMacSaveOnHomeTask" = "Enregistrez une décision sur %1$@. Ce Mac ne peut autoriser que cette fois ou pour cette tâche.";
@@ -4314,10 +4317,10 @@
 "secretsMoveWaitingBody" = "Vos Secrets sont arrivés avec votre second, scellés pour que seul cet ordinateur puisse les ouvrir. Son trousseau était verrouillé ou occupé, ils ne sont donc pas encore ouverts. Déverrouillez-le sur cet ordinateur, puis appuyez sur Réessayer.";
 "secretsMoveWaitingRetry" = "Réessayer";
 "secretsMoveWaitingTitle" = "Vos Secrets attendent le trousseau de cet ordinateur";
+"secretsPcCannotAllow" = "Ce PC ne peut pas l’autoriser. Autorisez-le sur %1$@, ou configurez ce PC dans Réglages, Appareils.";
 "secretsPcCode" = "Ce PC affiche le code %1$@.";
 "secretsPcNoHello" = "Ce PC ne peut pas approuver l’utilisation des secrets tant que Windows Hello n’y est pas configuré. Configurez un code PIN, une empreinte ou la reconnaissance faciale dans Paramètres Windows, Comptes, Options de connexion, ou autorisez cette utilisation sur %1$@.";
 "secretsPcNotConfirmed" = "Rien n’a été autorisé. Windows Hello ne vous a pas confirmé.";
-"secretsPcNotSetUp" = "Ce PC n’approuve pas l’utilisation des secrets. Pour le configurer, activez Approuve l’utilisation des secrets sur sa ligne dans Réglages, Appareils, puis confirmez sur %1$@.";
 "secretsPcSaveOnHome" = "Enregistrez une décision sur %1$@. Ce PC ne peut autoriser que cette fois.";
 "secretsPcSaveOnHomeTask" = "Enregistrez une décision sur %1$@. Ce PC ne peut autoriser que cette fois ou pour cette tâche.";
 "secretsRowsAllow" = "Autoriser";
@@ -7322,6 +7325,7 @@
 "viewControlOnAgain" = "Cet ordinateur peut de nouveau contrôler votre second sur %1$@.";
 "viewDevicesAddAbilitiesUpdateThere" = "Mettez Infinitary à jour sur %1$@ avant de choisir ce qu’un ordinateur peut faire quand vous l’ajoutez.";
 "viewFromHomeOnly" = "Ceci ne se trouve que dans les Réglages de %1$@. Choisissez-le là-bas sur cette carte.";
+"viewFromHomeOnlyOn" = "Ceci ne se trouve que dans les Réglages sur %1$@. Choisissez-le là-bas sur cette carte.";
 "viewFromHomeOnlyThere" = "Ceci ne se trouve que dans les Réglages de l’ordinateur de votre second. Choisissez-le là-bas sur cette carte.";
 "viewGoogleUpdateThere" = "Mettez Infinitary à jour sur %1$@ pour vous connecter à Google d’ici.";
 "viewHomeUpdateAskedFrom" = "%1$@ a demandé cette mise à jour.";

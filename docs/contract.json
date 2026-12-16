@@ -122757,6 +122757,12 @@
               "type": "string"
             }
           },
+          "allowers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "brings": {
             "type": "array",
             "items": {
@@ -123060,6 +123066,12 @@
             }
           },
           "approvers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowers": {
             "type": "array",
             "items": {
               "type": "string"

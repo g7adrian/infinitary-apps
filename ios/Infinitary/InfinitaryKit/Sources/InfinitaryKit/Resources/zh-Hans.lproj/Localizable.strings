@@ -3096,6 +3096,7 @@
 "phoneCardsChooseFallback" = "选择";
 "phoneCardsChoosePhotos" = "选择照片";
 "phoneCardsChosen" = "已选择";
+"phoneCardsDoThisInInfinitary" = "请在 %1$@ 上的 Infinitary 中操作。";
 "phoneCardsDoThisOn" = "请在 %1$@ 上操作。";
 "phoneCardsKindEnded" = "已结束";
 "phoneCardsPagerPast" = "过去的卡片";
@@ -3108,7 +3109,7 @@
 "phoneCardsSwipeNotSentChanged" = "未发送：卡片已更改";
 "phoneCardsSwipeNotSentClosed" = "未发送：卡片已关闭";
 "phoneCardsSwipeNotSentOutOfReach" = "未发送：无法联系你的电脑";
-"phoneCardsSwipeOnComputer" = "在电脑上完成";
+"phoneCardsSwipeOnNamed" = "在 %1$@ 上完成";
 "phoneCardsSwipeOtherChoices" = "其他选项";
 "phoneCardsSwipeOutOfReach" = "无法联系";
 "phoneCardsSwipeSending" = "正在发送";
@@ -4296,6 +4297,7 @@
 "secretsBringNote" = "Infinitary 会自己运行命令或读取文件，只保存你勾选的内容。这里不会显示任何值。";
 "secretsBringPicks" = "勾选要导入的每项机密";
 "secretsBringReplaces" = "已在机密中，版本 %1$@。勾选即可替换。";
+"secretsComputerCannotAllow" = "这台电脑无法批准机密使用。请在 %1$@ 上允许这次使用。";
 "secretsDeny" = "暂不";
 "secretsDevicesNeedsWindowsHello" = "%1$@ 需要先设置 Windows Hello 才能批准。请在 %1$@ 的 Windows 设置、帐户、登录选项中设置 PIN、指纹或人脸。";
 "secretsEnrollConfirmHere" = "系统会请你确认。";
@@ -4306,6 +4308,7 @@
 "secretsKeyOpenTitle" = "选择它单独的恢复密钥";
 "secretsKeySaveMessage" = "请将此密钥与存档分开保管。同时拥有两者的人都能读取已保存的机密。密钥无法重置。";
 "secretsKeySaveTitle" = "保存单独的恢复密钥";
+"secretsMacCannotAllow" = "这台 Mac 无法允许此操作。请在 %1$@ 上允许，或在设置、设备中设置这台 Mac。";
 "secretsMacConfirmBring" = "在 %1$@ 上导入机密时，将保存的密钥交给程序一次";
 "secretsMacHomeCannotConfirm" = "%2$@ 无法确认是你本人，请在 %1$@ 上允许这次使用。";
 "secretsMacSaveOnHomeTask" = "请在 %1$@ 上保存决定。这台 Mac 只能允许仅此一次或在此任务中允许。";
@@ -4314,10 +4317,10 @@
 "secretsMoveWaitingBody" = "你的机密随大副一起到达，已密封，只有这台电脑能打开。它的钥匙串当时已锁定或正忙，所以还没有打开。请在这台电脑上解锁，然后按“重试”。";
 "secretsMoveWaitingRetry" = "重试";
 "secretsMoveWaitingTitle" = "你的机密正在等待这台电脑的钥匙串";
+"secretsPcCannotAllow" = "这台电脑无法允许此操作。请在 %1$@ 上允许，或在设置、设备中设置这台电脑。";
 "secretsPcCode" = "这台电脑显示的代码是 %1$@。";
 "secretsPcNoHello" = "在这台电脑上设置 Windows Hello 之前，它无法批准机密使用。请在 Windows 设置、帐户、登录选项中设置 PIN、指纹或人脸，或在 %1$@ 上允许这次使用。";
 "secretsPcNotConfirmed" = "没有允许任何内容。Windows Hello 未能确认你本人。";
-"secretsPcNotSetUp" = "这台电脑不批准机密使用。要设置，请在设置、设备中这台电脑的那一行打开“批准机密使用”，然后在 %1$@ 上确认。";
 "secretsPcSaveOnHome" = "请在 %1$@ 上保存决定。这台电脑只能允许仅此一次。";
 "secretsPcSaveOnHomeTask" = "请在 %1$@ 上保存决定。这台电脑只能允许仅此一次或在此任务中允许。";
 "secretsRowsAllow" = "允许";
@@ -7322,6 +7325,7 @@
 "viewControlOnAgain" = "这台电脑又可以控制 %1$@ 上的大副了。";
 "viewDevicesAddAbilitiesUpdateThere" = "请先更新 %1$@ 上的 Infinitary，才能在添加电脑时选择它能做什么。";
 "viewFromHomeOnly" = "这只在 %1$@ 的设置里。请在那里的这张卡片上选择。";
+"viewFromHomeOnlyOn" = "这只在 %1$@ 的设置里。请在那里的这张卡片上选择。";
 "viewFromHomeOnlyThere" = "这只在大副的电脑的设置里。请在那里的这张卡片上选择。";
 "viewGoogleUpdateThere" = "请更新 %1$@ 上的 Infinitary，才能从这里登录 Google。";
 "viewHomeUpdateAskedFrom" = "%1$@ 请求了这次更新。";

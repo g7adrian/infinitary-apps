@@ -1,3 +1,4 @@
+import type { HandoverOffer } from "./actionLine";
 import type { DeviceChip, DeviceSystem } from "./devices";
 import { type Said, saidPart } from "./i18n/said.ts";
 
@@ -64,6 +65,42 @@ export function placesAs(fact: Said, name: string): Said {
     if (fills[blank] !== fill) moved = true;
   }
   return moved ? { ...fact, a: fills } : fact;
+}
+
+/**
+ * A card the first mate offers, with its computer named wherever its words say
+ * this computer. Phones draw a card as it is written and nothing renames it
+ * for them, so the name goes in when the card is made (docs/devices.md,
+ * "Asking the first mate"). With no name, the words stay.
+ */
+export function namedOffer(offer: HandoverOffer, name: string | undefined): HandoverOffer {
+  if (name === undefined) return offer;
+  const text = (words: string) => hereAs(words, name);
+  const fact = (said: Said) => placesAs(said, name);
+  return {
+    ...offer,
+    title: text(offer.title),
+    paragraphs: offer.paragraphs.map(text),
+    label: text(offer.label),
+    decline: text(offer.decline),
+    ...(offer.said
+      ? {
+          said: {
+            title: fact(offer.said.title),
+            paragraphs: offer.said.paragraphs.map(fact),
+            label: fact(offer.said.label),
+            decline: fact(offer.said.decline),
+          },
+        }
+      : {}),
+    ...(offer.parts
+      ? {
+          parts: offer.parts.map((words) =>
+            words.map((word) => (typeof word === "string" ? text(word) : fact(word))),
+          ),
+        }
+      : {}),
+  };
 }
 
 /** The computer where your first mate lives, named from another one that does not know its name. */

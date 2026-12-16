@@ -420,7 +420,7 @@ const actionLines = {
           paragraphs: [
             "Its work then runs as that user, with sign-ins of its own, and cannot control your first mate.",
             anotherUserHere(here.platform).thatUserReads,
-            `${anotherUserHere(here.platform).makeUser} Then make the command here, and run it once as that user.`,
+            `${anotherUserHere(here.platform).makeUser} Then make the command on ${HERE.this}, and run it once as that user.`,
           ],
           label: "Make the command",
           decline: "Not now",
@@ -431,7 +431,7 @@ const actionLines = {
           cardId: "app-device-invite",
           title: name ? `Add your ${name} by a command` : `Add a ${COMPUTER.one} by a command`,
           paragraphs: [
-            `Make the command here, then run it once in Terminal on ${name ? `your ${name}` : `that ${COMPUTER.one}`}.`,
+            `Make the command on ${HERE.this}, then run it once in Terminal on ${name ? `your ${name}` : `that ${COMPUTER.one}`}.`,
             "It works once, for ten minutes, or thirty when it downloads Infinitary there. Only your click can make it, so I never see it.",
           ],
           label: "Make the command",
@@ -443,7 +443,7 @@ const actionLines = {
         title: name ? `Connect your ${name}` : `Connect a ${COMPUTER.one}`,
         paragraphs: [
           `Your first mate stays on ${HERE.this}. ${name ? `Your ${name}` : `Your other ${COMPUTER.one}`} will show it and can run work for it.`,
-          `Make a link here, then paste it into Infinitary on ${name ? `your ${name}` : `your other ${COMPUTER.one}`}.`,
+          `Make a link on ${HERE.this}, then paste it into Infinitary on ${name ? `your ${name}` : `your other ${COMPUTER.one}`}.`,
           "It works once, for ten minutes. Only your click can make it, so I never see it.",
         ],
         label: "Make a link",
@@ -639,8 +639,8 @@ const actionLines = {
           paragraphs: [
             "Its version of Infinitary is too old to update from here, so it needs a new command.",
             hereAsUser
-              ? `Make the command here, then run it once in Terminal as ${userDisplayName(device.user as string)}.`
-              : `Make the command here, then run it once in Terminal on ${label}.`,
+              ? `Make the command on ${HERE.this}, then run it once in Terminal as ${userDisplayName(device.user as string)}.`
+              : `Make the command on ${HERE.this}, then run it once in Terminal on ${label}.`,
           ],
           label: "Make the command",
           decline: "Not now",
