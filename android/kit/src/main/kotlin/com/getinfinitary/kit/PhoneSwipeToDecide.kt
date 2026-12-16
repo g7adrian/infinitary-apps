@@ -129,13 +129,12 @@ enum class PhoneSwipeBlockReason {
     Unavailable;
 
     /** The reason pill's words; Unavailable's come from [PhoneSwipeWait], or none. */
-    val words: String?
-        get() = when (this) {
-            TakesATap -> PhoneMessages.`phoneCardsSwipeTakesATap`()
-            OnComputer -> PhoneMessages.`phoneCardsSwipeOnComputer`()
-            AnswerFirst -> PhoneMessages.`phoneCardsSwipeAnswerFirst`()
-            Unavailable -> null
-        }
+    fun words(computer: String): String? = when (this) {
+        TakesATap -> PhoneMessages.`phoneCardsSwipeTakesATap`()
+        OnComputer -> PhoneMessages.`phoneCardsSwipeOnNamed`(`computer` = computer)
+        AnswerFirst -> PhoneMessages.`phoneCardsSwipeAnswerFirst`()
+        Unavailable -> null
+    }
 }
 
 /** One row of the throw's menu: the exact footer action it presses and whether it is marked danger. */

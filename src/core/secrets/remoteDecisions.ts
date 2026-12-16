@@ -124,6 +124,7 @@ export class SecretRemoteDecisions {
       ...(owner && !(await owner.protected.canConfirm())
         ? { approvers: secretApprovers(owner.protected) }
         : {}),
+      ...(owner ? { allowers: secretApprovers(owner.protected) } : {}),
       brings: owner ? (this.host.options.keyBrings?.(nonceFor) ?? []) : [],
       ...(owner ? { formats: [ROWS_DECISION_FORMAT, ROWS_DECISION_TASK] } : {}),
       ...(askingViewLists(SECRET_APPROVER_FROM_CONTROLLER)

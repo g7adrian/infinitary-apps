@@ -592,10 +592,10 @@ struct PhoneSwipeUndoCapsule: View {
 }
 
 extension PhoneSwipeBlockReason {
-    var stampWords: String? {
+    func stampWords(computer: String) -> String? {
         switch self {
         case .takesATap: PhoneMessages.phoneCardsSwipeTakesATap()
-        case .onComputer: PhoneMessages.phoneCardsSwipeOnComputer()
+        case .onComputer: PhoneMessages.phoneCardsSwipeOnNamed(computer: computer)
         case .answerFirst: PhoneMessages.phoneCardsSwipeAnswerFirst()
         case .unavailable: nil
         }
@@ -696,7 +696,7 @@ extension PhoneCards {
             let clampedOffset = moved * CGFloat(PhoneSwipeDecideMotion.heldMovesPercent)
             let p = min(1, Double(abs(moved) / line))
             // INF-11143: a card that cannot take a press right now says why: still loading, sending or out of reach.
-            let words = reason.stampWords ?? (reason == .unavailable ? PhoneSwipeWait.of(card, state, inReach: session.contact == "in-reach")?.words : nil)
+            let words = reason.stampWords(computer: session.mac.name) ?? (reason == .unavailable ? PhoneSwipeWait.of(card, state, inReach: session.contact == "in-reach")?.words : nil)
             deck.resisted = true
             deck.armed = false
             deck.offset = clampedOffset
@@ -877,7 +877,7 @@ extension PhoneCards {
         case .pressNote(let label): label
         case .putAside: card.value["corner"]["label"].text ?? PhoneMessages.cardLeaveAside()
         case .openMenu: PhoneMessages.phoneCardsSwipeChoose()
-        case .resist(let reason): reason.stampWords ?? ""
+        case .resist(let reason): reason.stampWords(computer: session.mac.name) ?? ""
         }
     }
 

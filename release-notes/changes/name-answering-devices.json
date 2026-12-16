@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "name-answering-devices",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A card says which device can answer it",
+      "body": "When a button does not work where you are reading the card, the card now names the computer or phone where it does. Phones show such a button as a link beside that line, Settings-button cards name the computer they work on, and Not now on a Secrets card refuses from any phone.",
+      "noPicture": "The change adds a line naming a device beside existing buttons; it differs by the setup's own device names.",
+      "docsSite": ["iphone-and-ipad", "secrets"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -4,6 +4,7 @@
   "viewControlOnAgain": "This computer can control your first mate on {name} again.",
   "viewDevicesAddAbilitiesUpdateThere": "Update Infinitary on {mac} before choosing what a computer can do as you add it.",
   "viewFromHomeOnly": "This is in Settings on {mac} only. Choose it on this card there.",
+  "viewFromHomeOnlyOn": "This is in Settings on {computer} only. Choose it on this card there.",
   "viewFromHomeOnlyThere": "This is in Settings on your first mate's computer only. Choose it on this card there.",
   "viewGoogleUpdateThere": "Update Infinitary on {mac} to sign in to Google from here.",
   "viewHomeUpdateAskedFrom": "{name} asked for this update.",

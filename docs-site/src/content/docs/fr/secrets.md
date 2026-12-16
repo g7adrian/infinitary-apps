@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
-    "b52e6b6584befbef"
+    "3ee76df316993a3a"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -175,6 +175,7 @@ Vous pouvez autoriser une utilisation depuis votre iPhone ou votre iPad quand vo
 4. Choisissez **Confirmer et autoriser** sur votre ordinateur, qui vous demande de confirmer.
 
 Dès lors, la carte d’une demande sur le téléphone propose **Seulement cette fois** et **Pas maintenant**, ainsi que **Autoriser pour cette tâche** quand la carte le propose.
+Un ordinateur ou un téléphone qui ne peut pas autoriser une utilisation le dit sur la carte et nomme les appareils qui le peuvent.
 Chaque autorisation demande Face ID, Touch ID ou le code du téléphone.
 Une décision qui autorise toujours une exécution, ou l’autorise pendant 10 minutes, ne se prend que sur votre ordinateur.
 Un Mac qui contrôle votre second depuis ailleurs peut aussi approuver des utilisations, configuré de la même façon depuis sa ligne.

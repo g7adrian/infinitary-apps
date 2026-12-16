@@ -93,6 +93,13 @@ extension PhoneCardPane {
             if !card.isPast, let secrets, let use = secrets.use(card: card.id, answers: host.reading["answers"].list) {
                 approvalFoot(use, secrets)
             } else if !card.actions.isEmpty {
+                let drawn = footerOrder.filter { !savesFromBack($0) }
+                // A past card keeps every choice in one row, so the chosen one reads where it was made.
+                let elsewhere = card.isPast ? [] : drawn.filter(onMac)
+                if !card.isPast, let off = session.changesOffLine {
+                    Text(off).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("card-changes-off")
+                }
+                if !elsewhere.isEmpty { computerChoices(elsewhere) }
                 PhoneChoiceRow {
                     // The Mac's Chat on a card with a masked field: the reply is typed on the thread's back, never beside it.
                     if takesReply && !showsBack && PhoneSecretAsk.of(card) != nil {
@@ -105,7 +112,7 @@ extension PhoneCardPane {
                     if asking, let count = host.reading["of"].numeric {
                         answersCount(Int(count)).layoutValue(key: PhoneChoiceRow.Leading.self, value: true)
                     }
-                    ForEach(Array(footerOrder.filter { !savesFromBack($0) }.enumerated()), id: \.offset) { _, action in
+                    ForEach(Array(drawn.filter { card.isPast || !onMac($0) }.enumerated()), id: \.offset) { _, action in
                         Button { if !endsTypingInstead() { choose(action) } } label: {
                             HStack(spacing: 6) {
                                 Text(card.label(of: action) ?? PhoneMessages.phoneCardsChooseFallback())
@@ -119,6 +126,21 @@ extension PhoneCardPane {
                     }
                 }
             }
+    }
+
+    /// The choices only a computer makes, as small links beside the line naming it, so it reads before any press; a
+    /// press sends nothing and says the same (docs/ios.md, "Cards on the phone").
+    func computerChoices(_ actions: [PhoneJSON]) -> some View {
+        PhoneCaptionLinks {
+            Text(PhoneMessages.phoneCardsDoThisInInfinitary(computer: session.mac.name)).font(PhoneFont.caption)
+                .foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("card-computer-note")
+        } links: {
+            ForEach(Array(actions.enumerated()), id: \.offset) { _, action in
+                Button(card.label(of: action) ?? PhoneMessages.phoneCardsChooseFallback()) { if !endsTypingInstead() { choose(action) } }
+                    .font(PhoneFont.caption).foregroundStyle(PhoneTheme.accent).buttonStyle(.plain)
+                    .accessibilityIdentifier("card-action-\(action["id"].text ?? "")")
+            }
+        }.disabled(host.changing || !session.canChange || !host.revealed)
     }
 
     /// The Mac's count of the picks, as a stepper through the frame's reachable questions (docs/keyboard.md, "Moving between a

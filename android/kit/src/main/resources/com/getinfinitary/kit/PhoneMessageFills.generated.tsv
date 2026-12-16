@@ -3214,6 +3214,7 @@ phoneCardsCameraNotAllowed
 phoneCardsChooseFallback		
 phoneCardsChoosePhotos		
 phoneCardsChosen		
+phoneCardsDoThisInInfinitary	computer	
 phoneCardsDoThisOn	computer	
 phoneCardsKindEnded		
 phoneCardsPagerPast		
@@ -3227,7 +3228,7 @@ phoneCardsSwipeChoose
 phoneCardsSwipeNotSentChanged		
 phoneCardsSwipeNotSentClosed		
 phoneCardsSwipeNotSentOutOfReach		
-phoneCardsSwipeOnComputer		
+phoneCardsSwipeOnNamed	computer	
 phoneCardsSwipeOtherChoices		
 phoneCardsSwipeOutOfReach		
 phoneCardsSwipeSending		
@@ -4479,6 +4480,7 @@ secretsBringCannotTooLarge
 secretsBringNote		
 secretsBringPicks		
 secretsBringReplaces	version	
+secretsComputerCannotAllow	places	
 secretsDeny		
 secretsDevicesNeedsWindowsHello	name	
 secretsEnrollConfirmHere		
@@ -4489,6 +4491,7 @@ secretsHistoryExportTitle
 secretsKeyOpenTitle		
 secretsKeySaveMessage		
 secretsKeySaveTitle		
+secretsMacCannotAllow	places	
 secretsMacConfirmBring	home	
 secretsMacConfirmRows	count,home	count
 secretsMacConfirmTask	count,home	count
@@ -4499,10 +4502,10 @@ secretsMoveReplaceReason
 secretsMoveWaitingBody		
 secretsMoveWaitingRetry		
 secretsMoveWaitingTitle		
+secretsPcCannotAllow	places	
 secretsPcCode	code	
 secretsPcNoHello	home	
 secretsPcNotConfirmed		
-secretsPcNotSetUp	home	
 secretsPcSaveOnHome	home	
 secretsPcSaveOnHomeTask	home	
 secretsRowsAllow		
@@ -7579,6 +7582,7 @@ viewBrowserHttpUpdateThere	mac
 viewControlOnAgain	name	
 viewDevicesAddAbilitiesUpdateThere	mac	
 viewFromHomeOnly	mac	
+viewFromHomeOnlyOn	computer	
 viewFromHomeOnlyThere		
 viewGoogleUpdateThere	mac	
 viewHomeUpdateAskedFrom	name	

@@ -967,6 +967,11 @@ export class CrewSupervisor {
     });
   }
 
+  /** The first mate's computer's name, for words a phone reads; undefined when unknown. */
+  homeComputerName(): string | undefined {
+    return this.options.captainPlaces?.homeComputerName?.();
+  }
+
   addFirstmateCard(input: EmittedCardInput, written?: OwnCardWrite, writer?: WritingModel): string {
     refuseStepWhen(input.requiredActions);
     if (input.requiredActions !== undefined) {

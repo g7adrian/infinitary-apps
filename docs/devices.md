@@ -2133,6 +2133,7 @@ A crewmate hears it in three places, and only while another computer or phone is
 
 The host names the places and decides one thing from them: input from a paired phone or iPad counts as the captain having left their computers, so the first mate tells each window's program (`inf:window:captain-on-phone`) and the phone hears the cards that come meanwhile (`docs/phone-push.md`, "When the computer sends").
 Whether a card needs the captain somewhere, and whether a wait can start, are the crewmate's (`docs/principles.md`, "Build the agent's reach, never its verdicts").
+The window the captain answered from says where they answered, not where a step happens: a step in a browser or another app names a computer only when the crewmate knows which one it is on, and otherwise its card asks.
 A click from a script in a card's frame names no window.
 
 ## Settings -> Devices
@@ -2269,7 +2270,7 @@ Asked to add a computer without being told which way, the first mate never picks
 It says a link suits a computer the captain sits at or a Windows PC, and a command one where they can type in Terminal but SSH is off.
 Given an address with no account name, it asks for the account name before it offers the card, since SSH would otherwise sign in with the captain's user name on this computer.
 On a Windows home its line leaves the address out and recommends a link instead (`ActionLine.lineOn`, `src/shared/actionLine.ts`; `src/core/orchestrator/firstmateAgent.addressWay.test.ts` holds both recommendations).
-Asked to connect a Mac, or to remove one, the first mate calls `app_change`, and the host files one card for the captain from typed facts, never the first mate's words (`HandoverOffer`, `src/shared/actionLine.ts`):
+Asked to connect a Mac, or to remove one, the first mate calls `app_change`, and the host files one card for the captain from typed facts, never the first mate's words (`HandoverOffer`, `src/shared/actionLine.ts`): Where those words would say "this computer", they name the first mate's computer, since a phone and another computer's window show the same card; `app_change`'s answer tells the first mate that the button works only in a computer's window, and names the computer.
 
 | Asked | The card | Its button |
 | --- | --- | --- |

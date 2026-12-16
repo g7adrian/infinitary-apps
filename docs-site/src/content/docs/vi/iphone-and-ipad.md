@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
-    "d1dac04ffb8c65a6"
+    "fb3a0525e1bc3044"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -101,6 +101,7 @@ Khi có từ hai dự án trở lên, **Lọc** ở bên phải thanh trên cùn
 
 - **Trang chủ** hiển thị thẻ của bạn, từng thẻ một; vuốt để sang thẻ tiếp theo.
   Trả lời thẻ trên điện thoại như bạn làm trên máy tính.
+  Nút chỉ hoạt động trên máy tính sẽ là một liên kết nhỏ ở đó, bên cạnh một dòng nêu tên máy tính.
 - **Tác vụ** liệt kê tác vụ của bạn theo cùng các nhóm như trên máy tính, chẳng hạn **Đang chờ bạn**, **Đang làm** và **Đang xếp hàng**.
   Chạm vào một tác vụ để mở thẻ hoặc hồ sơ của nó, nơi bạn có thể bắt đầu hoặc tiếp tục tác vụ.
 - **Hoạt động** hiển thị những gì đã xảy ra, mới nhất ở dưới cùng.

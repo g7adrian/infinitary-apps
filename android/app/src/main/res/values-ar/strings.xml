@@ -4072,6 +4072,7 @@
     <string name="phoneCardsChooseFallback">اختيار</string>
     <string name="phoneCardsChoosePhotos">اختيار صور</string>
     <string name="phoneCardsChosen">مُختار</string>
+    <string name="phoneCardsDoThisInInfinitary">نفّذ هذا في Infinitary على %1$s.</string>
     <string name="phoneCardsDoThisOn">نفّذ هذا على %1$s.</string>
     <string name="phoneCardsKindEnded">انتهت</string>
     <string name="phoneCardsPagerPast">بطاقة سابقة</string>
@@ -4092,7 +4093,7 @@
     <string name="phoneCardsSwipeNotSentChanged">لم يُرسَل: تغيّرت البطاقة</string>
     <string name="phoneCardsSwipeNotSentClosed">لم يُرسَل: أُغلقت البطاقة</string>
     <string name="phoneCardsSwipeNotSentOutOfReach">لم يُرسَل: جهاز الكمبيوتر خارج المتناول</string>
-    <string name="phoneCardsSwipeOnComputer">على جهاز الكمبيوتر</string>
+    <string name="phoneCardsSwipeOnNamed">على %1$s</string>
     <string name="phoneCardsSwipeOtherChoices">خيارات أخرى</string>
     <string name="phoneCardsSwipeOutOfReach">خارج المتناول</string>
     <string name="phoneCardsSwipeSending">جارٍ الإرسال</string>
@@ -5792,6 +5793,7 @@
     <string name="secretsBringNote">يشغّل Infinitary الأمر أو يقرأ الملف بنفسه ويحتفظ فقط بما تحدده. لا تظهر أي قيمة هنا.</string>
     <string name="secretsBringPicks">حدِّد كل سر تريد جلبه</string>
     <string name="secretsBringReplaces">موجود بالفعل في الأسرار، النسخة %1$s. حدِّده لاستبداله.</string>
+    <string name="secretsComputerCannotAllow">لا يستطيع هذا الحاسوب الموافقة على استخدام الأسرار. اسمح بهذا الاستخدام على %1$s.</string>
     <string name="secretsDeny">ليس الآن</string>
     <string name="secretsDevicesNeedsWindowsHello">يحتاج %1$s إلى Windows Hello قبل أن يستطيع الموافقة. على %1$s، اضبط رقم PIN أو بصمة أو الوجه من إعدادات Windows، الحسابات، خيارات تسجيل الدخول.</string>
     <string name="secretsEnrollConfirmHere">سيطلب منك النظام التأكيد.</string>
@@ -5802,6 +5804,7 @@
     <string name="secretsKeyOpenTitle">اختيار مفتاح الاسترداد المنفصل الخاص به</string>
     <string name="secretsKeySaveMessage">احفظ هذا المفتاح بعيدًا عن الأرشيف. يستطيع أي شخص يملكهما معًا قراءة الأسرار المحفوظة. لا يمكن إعادة تعيين المفتاح.</string>
     <string name="secretsKeySaveTitle">حفظ مفتاح الاسترداد المنفصل</string>
+    <string name="secretsMacCannotAllow">لا يستطيع هذا الـ Mac السماح بهذا. اسمح به على %1$s، أو أعدّ هذا الـ Mac من الإعدادات، الأجهزة.</string>
     <string name="secretsMacConfirmBring">إعطاء مفاتيح محفوظة لبرنامج مرة واحدة لجلب الأسرار على %1$s</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="zero">السماح مرة واحدة بـ %1$s استخدام للأسرار على %2$s</item>
@@ -5826,10 +5829,10 @@
     <string name="secretsMoveWaitingBody">وصلت أسرارك مع نائب القبطان مختومة بحيث لا يفتحها إلا هذا الحاسوب. كانت سلسلة مفاتيحه مقفلة أو مشغولة، لذا لم تُفتح بعد. افتحها على هذا الحاسوب، ثم اضغط «إعادة المحاولة».</string>
     <string name="secretsMoveWaitingRetry">إعادة المحاولة</string>
     <string name="secretsMoveWaitingTitle">أسرارك تنتظر سلسلة مفاتيح هذا الحاسوب</string>
+    <string name="secretsPcCannotAllow">لا يستطيع هذا الحاسوب السماح بهذا. اسمح به على %1$s، أو أعدّ هذا الحاسوب من الإعدادات، الأجهزة.</string>
     <string name="secretsPcCode">يعرض هذا الحاسوب الرمز %1$s.</string>
     <string name="secretsPcNoHello">لا يستطيع هذا الحاسوب الموافقة على استخدام الأسرار حتى يُضبط Windows Hello عليه. اضبط رقم PIN أو بصمة أو الوجه من إعدادات Windows، الحسابات، خيارات تسجيل الدخول، أو اسمح بهذا الاستخدام على %1$s.</string>
     <string name="secretsPcNotConfirmed">لم يُسمح بشيء. لم يؤكد Windows Hello أنك أنت.</string>
-    <string name="secretsPcNotSetUp">لا يوافق هذا الحاسوب على استخدام الأسرار. لإعداده، شغّل يوافق على استخدام الأسرار في صفّه ضمن الإعدادات، الأجهزة، ثم أكّد ذلك على %1$s.</string>
     <string name="secretsPcSaveOnHome">احفظ قرارًا على %1$s. يستطيع هذا الحاسوب السماح لهذه المرة فقط.</string>
     <string name="secretsPcSaveOnHomeTask">احفظ قرارًا على %1$s. يستطيع هذا الحاسوب السماح لهذه المرة فقط أو لهذه المهمة.</string>
     <string name="secretsRowsAllow">السماح</string>
@@ -9417,6 +9420,7 @@
     <string name="viewControlOnAgain">يمكن لهذا الحاسوب التحكم في نائب القبطان على %1$s مجددًا.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">حدّث Infinitary على %1$s قبل اختيار ما يمكن للحاسوب فعله عند إضافته.</string>
     <string name="viewFromHomeOnly">هذا موجود في الإعدادات على %1$s فقط. اختره من هذه البطاقة هناك.</string>
+    <string name="viewFromHomeOnlyOn">هذا موجود في الإعدادات على %1$s فقط. اختره من هذه البطاقة هناك.</string>
     <string name="viewFromHomeOnlyThere">هذا موجود في الإعدادات على حاسوب نائب القبطان فقط. اختره من هذه البطاقة هناك.</string>
     <string name="viewGoogleUpdateThere">حدّث Infinitary على %1$s لتسجيل الدخول إلى Google من هنا.</string>
     <string name="viewHomeUpdateAskedFrom">طلب %1$s هذا التحديث.</string>

@@ -3093,6 +3093,7 @@
 "phoneCardsChooseFallback" = "選択";
 "phoneCardsChoosePhotos" = "写真を選択";
 "phoneCardsChosen" = "選択済み";
+"phoneCardsDoThisInInfinitary" = "%1$@ の Infinitary で操作してください。";
 "phoneCardsDoThisOn" = "%1$@ で操作してください。";
 "phoneCardsKindEnded" = "終了";
 "phoneCardsPagerPast" = "過去のカード";
@@ -3105,7 +3106,7 @@
 "phoneCardsSwipeNotSentChanged" = "送信されていません：カードが変わりました";
 "phoneCardsSwipeNotSentClosed" = "送信されていません：カードが閉じられました";
 "phoneCardsSwipeNotSentOutOfReach" = "送信されていません：コンピュータに連絡がつきません";
-"phoneCardsSwipeOnComputer" = "コンピュータで実行";
+"phoneCardsSwipeOnNamed" = "%1$@ で実行";
 "phoneCardsSwipeOtherChoices" = "その他の選択肢";
 "phoneCardsSwipeOutOfReach" = "連絡がつきません";
 "phoneCardsSwipeSending" = "送信中";
@@ -4293,6 +4294,7 @@
 "secretsBringNote" = "Infinitary が自分でコマンドを実行するかファイルを読み、チェックしたものだけを保管します。ここに値は表示されません。";
 "secretsBringPicks" = "取り込むシークレットにチェックを入れてください";
 "secretsBringReplaces" = "すでにシークレットにあります（バージョン %1$@）。置き換えるにはチェックを入れてください。";
+"secretsComputerCannotAllow" = "このコンピュータはシークレットの使用を承認できません。%1$@でこの使用を許可してください。";
 "secretsDeny" = "今はしない";
 "secretsDevicesNeedsWindowsHello" = "%1$@で承認するには Windows Hello が必要です。%1$@の Windows の設定、アカウント、サインイン オプションで、PIN、指紋、または顔認証を設定してください。";
 "secretsEnrollConfirmHere" = "システムが確認を求めます。";
@@ -4303,6 +4305,7 @@
 "secretsKeyOpenTitle" = "対応する別の復元キーを選択";
 "secretsKeySaveMessage" = "このキーはアーカイブとは別に保管してください。両方を持つ人は誰でも保存されたシークレットを読めます。キーのリセットはできません。";
 "secretsKeySaveTitle" = "アーカイブとは別の復元キーを保存";
+"secretsMacCannotAllow" = "この Mac では許可できません。%1$@で許可するか、設定、デバイスでこの Mac を設定してください。";
 "secretsMacConfirmBring" = "%1$@ でシークレットを取り込むため、保管中のキーをプログラムに一度だけ渡す";
 "secretsMacHomeCannotConfirm" = "%2$@ ではご本人の確認ができません。%1$@ でこの使用を許可してください。";
 "secretsMacSaveOnHomeTask" = "%1$@で決定を保存してください。この Mac で許可できるのは今回のみか、このタスクでの許可です。";
@@ -4311,10 +4314,10 @@
 "secretsMoveWaitingBody" = "シークレットは、このコンピューターだけが開けるように封をして一等航海士と一緒に届きました。キーチェーンがロック中か使用中だったため、まだ開いていません。このコンピューターでロックを解除してから「もう一度試す」を押してください。";
 "secretsMoveWaitingRetry" = "もう一度試す";
 "secretsMoveWaitingTitle" = "シークレットはこのコンピューターのキーチェーンを待っています";
+"secretsPcCannotAllow" = "この PC では許可できません。%1$@で許可するか、設定、デバイスでこの PC を設定してください。";
 "secretsPcCode" = "この PC にはコード %1$@ が表示されています。";
 "secretsPcNoHello" = "この PC で Windows Hello を設定するまで、シークレットの使用は承認できません。Windows の設定、アカウント、サインイン オプションで PIN、指紋、または顔認証を設定するか、%1$@でこの使用を許可してください。";
 "secretsPcNotConfirmed" = "何も許可されませんでした。Windows Hello でご本人を確認できませんでした。";
-"secretsPcNotSetUp" = "この PC はシークレットの使用を承認しません。設定するには、設定、デバイスでこの PC の行にある「シークレットの使用を承認」をオンにし、%1$@で確認してください。";
 "secretsPcSaveOnHome" = "%1$@で決定を保存してください。この PC で許可できるのは今回のみです。";
 "secretsPcSaveOnHomeTask" = "%1$@で決定を保存してください。この PC で許可できるのは今回のみか、このタスクでの許可です。";
 "secretsRowsAllow" = "許可";
@@ -7318,6 +7321,7 @@
 "viewControlOnAgain" = "このコンピューターから %1$@ の一等航海士をまた操作できます。";
 "viewDevicesAddAbilitiesUpdateThere" = "コンピューターを追加するときにできることを選ぶには、%1$@ の Infinitary をアップデートしてください。";
 "viewFromHomeOnly" = "これは %1$@ の設定にしかありません。そちらでこのカードから選んでください。";
+"viewFromHomeOnlyOn" = "これは %1$@ の設定にしかありません。そちらでこのカードから選んでください。";
 "viewFromHomeOnlyThere" = "これは一等航海士のコンピューターの設定にしかありません。そちらでこのカードから選んでください。";
 "viewGoogleUpdateThere" = "ここから Google にサインインするには、%1$@ の Infinitary をアップデートしてください。";
 "viewHomeUpdateAskedFrom" = "%1$@ がこのアップデートを依頼しました。";

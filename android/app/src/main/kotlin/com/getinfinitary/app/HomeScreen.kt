@@ -143,6 +143,7 @@ import com.getinfinitary.kit.PhoneSecretBring
 import com.getinfinitary.kit.PhoneSecrets
 import com.getinfinitary.kit.PhoneSession
 import com.getinfinitary.kit.PhoneSwipeCardState
+import com.getinfinitary.kit.PhoneSwipeDecision
 import com.getinfinitary.kit.PhoneSwipeOutcome
 import com.getinfinitary.kit.PhoneShown
 import com.getinfinitary.kit.PhoneStandby
@@ -1028,7 +1029,7 @@ internal fun CardPage(
     }
 
     fun choose(action: JsonElement) {
-        if (PhoneSecrets.onComputer(action, card)) { session.say(PhoneMessages.`phoneCardsDoThisOn`(`computer` = computer), card.id); return }
+        if (PhoneSwipeDecision.onMac(action, card)) { session.say(PhoneMessages.`phoneCardsDoThisOn`(`computer` = computer), card.id); return }
         if (ask != null && PhoneSecretAsk.isKeep(action)) { deck?.flush?.invoke(); keepSecrets(ask); return }
         if (bring != null && PhoneSecretBring.isBring(action)) { deck?.flush?.invoke(); bringSecrets(bring); return }
         prepareChoice(action)?.let(::pressNow)
@@ -1161,6 +1162,11 @@ internal fun CardPage(
         if (use != null && secrets != null) {
             ApprovalFoot(card, use, secrets, computer, enabled, ::decide)
         } else {
+            // A past card keeps every choice in one row, so the chosen one reads where it was made.
+            val elsewhere = if (card.isPast) emptyList() else card.actions.filter { PhoneSwipeDecision.onMac(it, card) }
+            if (!card.isPast) ComputerChoices(card, elsewhere, computer, session, enabled && !carry.holds) {
+                if (replyTyping) keyboardDown() else choose(it)
+            }
             // The line names what goes with a button, so it shows only over a foot that has one.
             if (card.actions.isNotEmpty() || card.value["noteDone"]["label"].text != null) CarriedLine(carry)
             CardChoices(
@@ -1173,7 +1179,7 @@ internal fun CardPage(
                     { PhoneButton(PhoneCardWords.chat, enabled = refusal == null, tag = "card-chat") { focusTo = true; turned = true } }
                 } else null,
                 onStep = if (drawsBody) { step, unpicked -> stepQuestion(step, unpicked, keyboard = false) } else null,
-                omitted = { back && ((ask != null && PhoneSecretAsk.isKeep(it)) || (bring != null && PhoneSecretBring.isBring(it))) },
+                omitted = { it in elsewhere || (back && ((ask != null && PhoneSecretAsk.isKeep(it)) || (bring != null && PhoneSecretBring.isBring(it)))) },
             )
         }
     }
@@ -1512,6 +1518,39 @@ private class CardSidesFocus {
     }
     val face = Side()
     val back = Side()
+}
+
+/**
+ * Why the buttons are off while the computer lets this phone only read, and the choices only a computer makes, as small
+ * links beside the line naming it, so both read before any press; a press sends nothing and says the same
+ * (docs/android.md, "Cards on the phone").
+ */
+@Composable
+private fun ComputerChoices(
+    card: PhoneCard,
+    actions: List<JsonElement>,
+    computer: String,
+    session: PhoneSession,
+    enabled: Boolean,
+    onChoose: (JsonElement) -> Unit,
+) {
+    val palette = LocalPalette.current
+    val inReach = session.reach.collectAsState().value == PhoneReach.InReach
+    // Out of reach is said once, by the reach line.
+    val off = session.changesOff.collectAsState().value.takeIf { inReach }
+    if (off == null && actions.isEmpty()) return
+    Column(Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
+        off?.let { Text(it, style = PhoneFonts.caption, color = palette.secondary, modifier = Modifier.testTag("card-changes-off")) }
+        if (actions.isNotEmpty()) Text(PhoneMessages.`phoneCardsDoThisInInfinitary`(`computer` = computer),
+            style = PhoneFonts.caption, color = palette.secondary, modifier = Modifier.testTag("card-computer-note"))
+        for (action in actions) {
+            Text(
+                card.label(action) ?: PhoneMessages.`phoneCardsChooseFallback`(), style = PhoneFonts.caption, color = palette.accent,
+                modifier = Modifier.clickable(enabled = enabled, role = Role.Button) { onChoose(action) }
+                    .padding(vertical = PhoneTheme.space2).testTag("card-action-${action["id"].text}"),
+            )
+        }
+    }
 }
 
 /**
