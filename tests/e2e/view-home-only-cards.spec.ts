@@ -86,7 +86,7 @@ test("a card for the first mate's own computer stays up on a Mac that controls i
           ),
         [shown?.id ?? "", open?.id ?? ""] as const,
       );
-      expect(refused).toContain(m.viewFromHomeOnlyThere());
+      expect(refused).toContain(m.viewFromHomeOnlyOn({ computer: "MacBook Pro" }));
       expect((await cardIn(pro))?.status).toBe("ready");
       await handoverCard(pro.page, offer);
     });
