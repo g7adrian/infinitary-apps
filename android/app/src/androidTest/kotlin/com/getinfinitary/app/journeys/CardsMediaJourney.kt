@@ -227,8 +227,11 @@ class CardsMediaJourney : Journey() {
         assertEquals(PhoneMessages.`phoneSessionUpdatePhone`(), textOf(off))
         assertFalse("Reading only, the choice is off\n${dump()}", reveal("the card's default choice", By.res("card-action-body")).isEnabled)
         picture("card-read-only")
-        home("online")
+        home("within-floor")
         assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("card-changes-off"), REACH_CHANGE_MS))
+        eventually("Full access lights the choice again", REACH_CHANGE_MS) {
+            reveal("the card's default choice", By.res("card-action-body")).isEnabled.takeIf { it }
+        }
         // Back to the face, where the body and its choice are.
         turnTheCard()
         assertTrue("The face hides the back\n${dump()}", waitForGone(By.res("card-back")))

@@ -76,8 +76,9 @@ class SecretsApprovalsJourney : SecretsJourney() {
         assertEquals(PhoneMessages.`phoneSessionUpdatePhone`(), wordsOf("card-changes-off"))
         assertFalse("Reading only, Not now is off\n${dump()}", requireVisible(By.res("approval-deny"), "Not now").isEnabled)
         picture("secrets-use-read-only")
-        home("online")
+        home("within-floor")
         assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("card-changes-off"), 40_000))
+        waitUntilEnabled(By.res("approval-deny"), "Not now")
         // Out of reach the reach line says why, and the footer does not say it twice.
         home("offline")
         requireVisible(By.res("reach-line"), "the reach line", 40_000)
