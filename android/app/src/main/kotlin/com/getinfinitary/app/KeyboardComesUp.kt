@@ -79,6 +79,7 @@ private class KeyboardAsks(private val keyboard: SoftKeyboard, private val scope
             // Seen up at any moment is enough: a keyboard the person closes meanwhile stays closed.
             val came = withTimeoutOrNull(KEYBOARD_ASKED_AGAIN_MS) { while (!keyboard.up(view)) delay(KEYBOARD_LOOK_MS) }
             if (came != null || !view.hasWindowFocus()) return@launch
+            android.util.Log.i("KBPROBE", "asked again")
             keyboard.hide(view)
             keyboard.show(view)
         }

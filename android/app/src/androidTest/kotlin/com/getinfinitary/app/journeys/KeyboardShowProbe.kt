@@ -58,7 +58,7 @@ abstract class KeyboardDelays : KeyboardJourney() {
     }
 
     /** `field` and `hide` read where to press now. */
-    protected fun sweep(name: String, field: () -> Rect?, hide: () -> Rect?, rounds: Int = 3) {
+    protected fun sweep(name: String, field: () -> Rect?, hide: (() -> Rect?)?, delays: LongProgression, rounds: Int) {
         val start = field() ?: error("no field")
         tapAt(start.centerX(), start.centerY())
         check(waitUp(true, 15_000) != null) { "the first keyboard never came up\n${dump()}" }
@@ -72,10 +72,20 @@ abstract class KeyboardDelays : KeyboardJourney() {
             "wait 8 s more" to { SystemClock.sleep(4_000) },
             "tap after 10 s" to { field()!!.let { tapAt(it.centerX(), it.centerY()) } },
         )
-        for (round in 1..rounds) for (delay in 600L..1300L step 20L) {
+        for (round in 1..rounds) for (delay in delays) {
             SystemClock.sleep(700)
-            val button = hide() ?: error("no hide button\n${dump()}")
-            val hid = tapAt(button.centerX(), button.centerY())
+            val hid: Long
+            if (hide == null) {
+                hid = SystemClock.uptimeMillis()
+                for (action in listOf(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.ACTION_UP))
+                    instrumentation.uiAutomation.injectInputEvent(android.view.KeyEvent(hid, SystemClock.uptimeMillis(), action, android.view.KeyEvent.KEYCODE_BACK, 0), true)
+            } else {
+                var button = hide()
+                val from = SystemClock.uptimeMillis()
+                while (button == null && SystemClock.uptimeMillis() - from < 10_000) { SystemClock.sleep(50); button = hide() }
+                if (button == null) error("no hide button\n${dump()}")
+                hid = tapAt(button.centerX(), button.centerY())
+            }
             SystemClock.sleep(maxOf(0, hid + delay - 120 - SystemClock.uptimeMillis()))
             val at = field() ?: error("no field after hide\n${dump()}")
             val stillUp = up()
@@ -87,7 +97,7 @@ abstract class KeyboardDelays : KeyboardJourney() {
             stalls += 1
             say("$line STALLED")
             // Each stall starts from another remedy, so each is tried on an untouched stall.
-            val first = (stalls - 1) % 6
+            val first = 4
             val order = listOf(first) + remedies.indices.filter { it != first }
             for (index in order) {
                 val (what, act) = remedies[index]
@@ -117,7 +127,12 @@ class KeyboardShowProbe : KeyboardDelays() {
         waitForLook("the message box") { it.part("message-input")?.shown?.isEmpty == false }
         SystemClock.sleep(3_000)
         try {
-            sweep("app", { look()?.part("message-input")?.shown }, { look()?.part("hide-keyboard")?.shown?.takeIf { !it.isEmpty } })
+            val tablet = androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("shape") == "tablet"
+            val delays = if (tablet) 1000L..1260L step 10L else 820L..930L step 10L
+            val field = { look()?.part("message-input")?.shown }
+            sweep("button", field, { look()?.part("hide-keyboard")?.shown?.takeIf { !it.isEmpty } }, delays, if (tablet) 4 else 9)
+            back(); SystemClock.sleep(1_500)
+            sweep("back", field, null, if (tablet) 900L..1260L step 10L else 780L..930L step 10L, if (tablet) 2 else 5)
         } catch (error: IllegalStateException) { fail("PROBE ended early: ${error.message}") }
         report()
     }
@@ -138,10 +153,12 @@ class KeyboardPlainProbe : KeyboardDelays() {
     }
 
     @Test fun plain() {
+        for (scale in listOf("window_animation_scale", "transition_animation_scale", "animator_duration_scale")) device.executeShellCommand("settings put global $scale 1")
+        SystemClock.sleep(1_000)
         instrumentation.targetContext.startActivity(Intent(instrumentation.targetContext, PlainKeyboardActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         SystemClock.sleep(4_000)
         try {
-            sweep("plain", { where(PlainKeyboardActivity.FIELD) }, { where(PlainKeyboardActivity.HIDE) })
+            sweep("plain", { where(PlainKeyboardActivity.FIELD) }, { where(PlainKeyboardActivity.HIDE) }, 700L..1500L step 20L, 4)
         } catch (error: IllegalStateException) { fail("PROBE ended early: ${error.message}") }
         report()
     }
