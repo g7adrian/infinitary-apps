@@ -1592,9 +1592,9 @@ devicesAddressCardResult	address,computer
 devicesAddressCardSetUp		
 devicesAddressCardTitle	address	
 devicesAddressFormNotNow		
-devicesAddressFormOpen		
+devicesAddressFormOpen	computer	
 devicesAddressFormOpenButton		
-devicesAddressFormSetUp		
+devicesAddressFormSetUp	computer	
 devicesAddressFormTitle		
 devicesAddressFormTitleNamed	device	
 devicesAppCannot	version	

@@ -55639,33 +55639,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function devicesAddOnlyOpen() {
     switch (currentLanguage()) {
       case "ar":
-        return `افتح الاستمارة هنا مع تشغيل ذلك المفتاح وحده، ثم أضِفه بعنوانه أو برابط أو بأمر.`;
+        return `افتح النموذج في Infinitary على حاسوب، مع تشغيل ذلك المفتاح وحده، ثم أضِفه بعنوانه أو برابط أو بأمر.`;
       case "de":
-        return `Öffne hier das Formular, in dem nur dieser Schalter an ist, dann füg ihn über seine Adresse, einen Link oder einen Befehl hinzu.`;
+        return `Öffne das Formular in Infinitary auf einem Computer, in dem nur dieser Schalter an ist, dann füg ihn über seine Adresse, einen Link oder einen Befehl hinzu.`;
       case "es":
-        return `Abre aquí el formulario con solo ese interruptor activado y luego agrégala por su dirección, un enlace o un comando.`;
+        return `Abre el formulario en Infinitary en una computadora, con solo ese interruptor activado, y luego agrégala por su dirección, un enlace o un comando.`;
       case "fr":
-        return `Ouvrez le formulaire ici avec seulement cet interrupteur activé, puis ajoutez-le par son adresse, un lien ou une commande.`;
+        return `Ouvrez le formulaire dans Infinitary sur un ordinateur, avec seulement cet interrupteur activé, puis ajoutez-le par son adresse, un lien ou une commande.`;
       case "ja":
-        return `そのスイッチだけをオンにしたフォームをここで開き、アドレス、リンク、コマンドのいずれかで追加してください。`;
+        return `コンピューターの Infinitary で、そのスイッチだけをオンにしたフォームを開き、アドレス、リンク、コマンドのいずれかで追加してください。`;
       case "ko":
-        return `그 스위치만 켠 상태로 여기에서 양식을 열고, 주소나 링크, 명령으로 추가하세요.`;
+        return `컴퓨터의 Infinitary에서 그 스위치만 켠 상태로 양식을 열고, 주소나 링크, 명령으로 추가하세요.`;
       case "pt-BR":
-        return `Abra o formulário aqui com só esse botão ligado e depois adicione-o pelo endereço, por um link ou por um comando.`;
+        return `Abra o formulário no Infinitary em um computador, com só esse botão ligado, e depois adicione-o pelo endereço, por um link ou por um comando.`;
       case "ru":
-        return `Откройте здесь форму, где включён только этот переключатель, и добавьте компьютер по адресу, ссылке или команде.`;
+        return `Откройте в Infinitary на компьютере форму, где включён только этот переключатель, и добавьте устройство по адресу, ссылке или команде.`;
       case "vi":
-        return `Mở biểu mẫu tại đây với chỉ công tắc đó được bật, sau đó thêm máy bằng địa chỉ, liên kết hoặc lệnh.`;
+        return `Mở biểu mẫu trong Infinitary trên một máy tính, với chỉ công tắc đó được bật, sau đó thêm máy bằng địa chỉ, liên kết hoặc lệnh.`;
       case "zh-Hans":
-        return `在这里打开只开启该开关的表单，然后通过它的地址、链接或命令添加它。`;
+        return `在电脑上的 Infinitary 中打开只开启该开关的表单，然后通过它的地址、链接或命令添加它。`;
       case "zh-Hant":
-        return `在這裡打開只開啟該開關的表單，然後透過它的位址、連結或指令加入它。`;
+        return `在電腦上的 Infinitary 中打開只開啟該開關的表單，然後透過它的位址、連結或指令加入它。`;
       case "en-XA":
-        return `[Öþéñ ţĥé ƒöŕɱ ĥéŕé ŵîţĥ öñļý ţĥáţ šŵîţçĥ öñ, ţĥéñ áðð îţ ƀý îţš áððŕéšš, á ļîñķ öŕ á çöɱɱáñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öþéñ ţĥé ƒöŕɱ îñ Îñƒîñîţáŕý öñ á çöɱþûţéŕ, ŵîţĥ öñļý ţĥáţ šŵîţçĥ öñ, ţĥéñ áðð îţ ƀý îţš áððŕéšš, á ļîñķ öŕ á çöɱɱáñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Open the form here with only that switch on, then add it by its address, a link or a command.‬`;
+        return `‮Open the form in Infinitary on a computer, with only that switch on, then add it by its address, a link or a command.‬`;
     }
-    return `Open the form here with only that switch on, then add it by its address, a link or a command.`;
+    return `Open the form in Infinitary on a computer, with only that switch on, then add it by its address, a link or a command.`;
   }
   function devicesAddWorkOnlyResult(input2) {
     const computer = input2.computer;
@@ -56014,36 +56014,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not now`;
   }
-  function devicesAddressFormOpen() {
+  function devicesAddressFormOpen(input2) {
+    const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
-        return `افتح النموذج هنا، ثم اكتب عنوانه أو اختره من الحواسيب على هذه الشبكة.`;
+        return `افتح النموذج في Infinitary على حاسوب، ثم اكتب عنوانه أو اختره من الحواسيب على شبكة ${computer}.`;
       case "de":
-        return `Öffne hier das Formular, dann gib seine Adresse ein oder wähl ihn aus den Computern in diesem Netzwerk.`;
+        return `Öffne das Formular in Infinitary auf einem Computer, dann gib seine Adresse ein oder wähl ihn aus den Computern im Netzwerk von ${computer}.`;
       case "es":
-        return `Abre el formulario aquí y luego escribe su dirección o elígela entre las computadoras de esta red.`;
+        return `Abre el formulario en Infinitary en una computadora y luego escribe su dirección o elígela entre las computadoras de la red de ${computer}.`;
       case "fr":
-        return `Ouvrez le formulaire ici, puis tapez son adresse ou choisissez-le parmi les ordinateurs de ce réseau.`;
+        return `Ouvrez le formulaire dans Infinitary sur un ordinateur, puis tapez son adresse ou choisissez-le parmi les ordinateurs du réseau de ${computer}.`;
       case "ja":
-        return `ここでフォームを開き、アドレスを入力するか、このネットワーク上のコンピューターから選んでください。`;
+        return `コンピューターの Infinitary でフォームを開き、アドレスを入力するか、${computer}のネットワーク上のコンピューターから選んでください。`;
       case "ko":
-        return `여기에서 양식을 열고 주소를 입력하거나 이 네트워크의 컴퓨터 중에서 선택하세요.`;
+        return `컴퓨터의 Infinitary에서 양식을 열고 주소를 입력하거나 ${computer}의 네트워크에 있는 컴퓨터 중에서 선택하세요.`;
       case "pt-BR":
-        return `Abra o formulário aqui e depois digite o endereço dele ou escolha-o entre os computadores desta rede.`;
+        return `Abra o formulário no Infinitary em um computador e depois digite o endereço dele ou escolha-o entre os computadores da rede de ${computer}.`;
       case "ru":
-        return `Откройте здесь форму, затем введите адрес компьютера или выберите его среди компьютеров в этой сети.`;
+        return `Откройте форму в Infinitary на компьютере, затем введите адрес или выберите устройство среди компьютеров в сети, где находится ${computer}.`;
       case "vi":
-        return `Mở biểu mẫu tại đây, sau đó nhập địa chỉ hoặc chọn máy từ các máy tính trên mạng này.`;
+        return `Mở biểu mẫu trong Infinitary trên một máy tính, sau đó nhập địa chỉ hoặc chọn máy từ các máy tính trên mạng của ${computer}.`;
       case "zh-Hans":
-        return `在这里打开表单，然后输入它的地址，或从这个网络上的电脑中选择它。`;
+        return `在电脑上的 Infinitary 中打开表单，然后输入它的地址，或从${computer}所在网络上的电脑中选择它。`;
       case "zh-Hant":
-        return `在這裡打開表單，然後輸入它的位址，或從這個網路上的電腦中選擇它。`;
+        return `在電腦上的 Infinitary 中打開表單，然後輸入它的位址，或從${computer}所在網路上的電腦中選擇它。`;
       case "en-XA":
-        return `[Öþéñ ţĥé ƒöŕɱ ĥéŕé, ţĥéñ ţýþé îţš áððŕéšš öŕ þîçķ îţ ƒŕöɱ ţĥé çöɱþûţéŕš öñ ţĥîš ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öþéñ ţĥé ƒöŕɱ îñ Îñƒîñîţáŕý öñ á çöɱþûţéŕ, ţĥéñ ţýþé îţš áððŕéšš öŕ þîçķ îţ ƒŕöɱ ţĥé çöɱþûţéŕš öñ ${computer}'š ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Open the form here, then type its address or pick it from the computers on this network.‬`;
+        return `‮Open the form in Infinitary on a computer, then type its address or pick it from the computers on ‬${computer}‮'s network.‬`;
     }
-    return `Open the form here, then type its address or pick it from the computers on this network.`;
+    return `Open the form in Infinitary on a computer, then type its address or pick it from the computers on ${computer}'s network.`;
   }
   function devicesAddressFormOpenButton() {
     switch (currentLanguage()) {
@@ -56076,36 +56077,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open the form`;
   }
-  function devicesAddressFormSetUp() {
+  function devicesAddressFormSetUp(input2) {
+    const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
-        return `أُعدّه من هذا الحاسوب عبر SSH، بمفتاح SSH الخاص بك، وأُبقيه محدّثًا.`;
+        return `أُعدّه من ${computer} عبر SSH، بمفتاح SSH الخاص بك، وأُبقيه محدّثًا.`;
       case "de":
-        return `Ich richte ihn von diesem Computer aus über SSH mit deinem eigenen SSH-Schlüssel ein und halte ihn aktuell.`;
+        return `Ich richte ihn von ${computer} aus über SSH mit deinem eigenen SSH-Schlüssel ein und halte ihn aktuell.`;
       case "es":
-        return `La configuro desde esta computadora por SSH, con tu propia clave SSH, y la mantengo actualizada.`;
+        return `La configuro desde ${computer} por SSH, con tu propia clave SSH, y la mantengo actualizada.`;
       case "fr":
-        return `Je le configure depuis cet ordinateur par SSH, avec votre propre clé SSH, et je le tiens à jour.`;
+        return `Je le configure depuis ${computer} par SSH, avec votre propre clé SSH, et je le tiens à jour.`;
       case "ja":
-        return `このコンピューターから SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。`;
+        return `${computer}から SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。`;
       case "ko":
-        return `이 컴퓨터에서 SSH로, 내 SSH 키를 사용해 설정하고 최신으로 유지할게요.`;
+        return `${computer}에서 SSH로, 내 SSH 키를 사용해 설정하고 최신으로 유지할게요.`;
       case "pt-BR":
-        return `Eu o configuro a partir deste computador por SSH, com sua própria chave SSH, e o mantenho atualizado.`;
+        return `Eu o configuro a partir de ${computer} por SSH, com sua própria chave SSH, e o mantenho atualizado.`;
       case "ru":
-        return `Я настрою его с этого компьютера по SSH с вашим собственным ключом SSH и буду поддерживать его в актуальном состоянии.`;
+        return `Я настрою его по SSH с вашим собственным ключом SSH и буду поддерживать в актуальном состоянии; настройку выполнит ${computer}.`;
       case "vi":
-        return `Tôi thiết lập máy đó từ máy tính này qua SSH, bằng khóa SSH của chính bạn, và giữ cho máy đó luôn cập nhật.`;
+        return `Tôi thiết lập máy đó từ ${computer} qua SSH, bằng khóa SSH của chính bạn, và giữ cho máy đó luôn cập nhật.`;
       case "zh-Hans":
-        return `我会从这台电脑通过 SSH、用你自己的 SSH 密钥设置它，并让它保持最新。`;
+        return `我会从${computer}通过 SSH、用你自己的 SSH 密钥设置它，并让它保持最新。`;
       case "zh-Hant":
-        return `我會從這台電腦透過 SSH、用你自己的 SSH 金鑰設定它，並讓它保持最新。`;
+        return `我會從${computer}透過 SSH、用你自己的 SSH 金鑰設定它，並讓它保持最新。`;
       case "en-XA":
-        return `[Î šéţ îţ ûþ ƒŕöɱ ţĥîš çöɱþûţéŕ öṽéŕ ŠŠĤ, ŵîţĥ ýöûŕ öŵñ ŠŠĤ ķéý, áñð ķééþ îţ ûþðáţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Î šéţ îţ ûþ ƒŕöɱ ${computer} öṽéŕ ŠŠĤ, ŵîţĥ ýöûŕ öŵñ ŠŠĤ ķéý, áñð ķééþ îţ ûþðáţéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮I set it up from this computer over SSH, with your own SSH key, and keep it updated.‬`;
+        return `‮I set it up from ‬${computer}‮ over SSH, with your own SSH key, and keep it updated.‬`;
     }
-    return `I set it up from this computer over SSH, with your own SSH key, and keep it updated.`;
+    return `I set it up from ${computer} over SSH, with your own SSH key, and keep it updated.`;
   }
   function devicesAddressFormTitle() {
     switch (currentLanguage()) {
@@ -230295,9 +230297,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesAddressCardSetUp": [],
     "devicesAddressCardTitle": ["address"],
     "devicesAddressFormNotNow": [],
-    "devicesAddressFormOpen": [],
+    "devicesAddressFormOpen": ["computer"],
     "devicesAddressFormOpenButton": [],
-    "devicesAddressFormSetUp": [],
+    "devicesAddressFormSetUp": ["computer"],
     "devicesAddressFormTitle": [],
     "devicesAddressFormTitleNamed": ["device"],
     "devicesAppCannot": ["version"],

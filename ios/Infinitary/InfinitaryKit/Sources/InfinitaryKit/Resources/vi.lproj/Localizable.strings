@@ -1509,7 +1509,7 @@
 "devicesAddControlOnlyResult" = "Thuyền phó của bạn vẫn ở trên %1$@. Máy tính kia có thể điều khiển thuyền phó từ Infinitary mở ở đó và không nhận công việc.";
 "devicesAddControlOnlyTitle" = "Thêm máy tính chỉ để điều khiển thuyền phó của bạn";
 "devicesAddControlOnlyTitleNamed" = "Thêm %1$@ của bạn chỉ để điều khiển thuyền phó";
-"devicesAddOnlyOpen" = "Mở biểu mẫu tại đây với chỉ công tắc đó được bật, sau đó thêm máy bằng địa chỉ, liên kết hoặc lệnh.";
+"devicesAddOnlyOpen" = "Mở biểu mẫu trong Infinitary trên một máy tính, với chỉ công tắc đó được bật, sau đó thêm máy bằng địa chỉ, liên kết hoặc lệnh.";
 "devicesAddWorkOnlyResult" = "Thuyền phó của bạn vẫn ở trên %1$@. Máy tính kia chỉ chạy các dự án bạn giao cho nó và không thể điều khiển thuyền phó của bạn.";
 "devicesAddWorkOnlyTitle" = "Thêm máy tính chỉ để nhận công việc";
 "devicesAddWorkOnlyTitleNamed" = "Thêm %1$@ của bạn chỉ để nhận công việc";
@@ -1521,9 +1521,9 @@
 "devicesAddressCardSetUp" = "Tôi thiết lập máy đó qua SSH bằng khóa SSH của chính bạn. Không cần mở gì trên máy đó cả.";
 "devicesAddressCardTitle" = "Thêm máy tính tại %1$@";
 "devicesAddressFormNotNow" = "Để sau";
-"devicesAddressFormOpen" = "Mở biểu mẫu tại đây, sau đó nhập địa chỉ hoặc chọn máy từ các máy tính trên mạng này.";
+"devicesAddressFormOpen" = "Mở biểu mẫu trong Infinitary trên một máy tính, sau đó nhập địa chỉ hoặc chọn máy từ các máy tính trên mạng của %1$@.";
 "devicesAddressFormOpenButton" = "Mở biểu mẫu";
-"devicesAddressFormSetUp" = "Tôi thiết lập máy đó từ máy tính này qua SSH, bằng khóa SSH của chính bạn, và giữ cho máy đó luôn cập nhật.";
+"devicesAddressFormSetUp" = "Tôi thiết lập máy đó từ %1$@ qua SSH, bằng khóa SSH của chính bạn, và giữ cho máy đó luôn cập nhật.";
 "devicesAddressFormTitle" = "Thêm máy tính theo địa chỉ";
 "devicesAddressFormTitleNamed" = "Thêm %1$@ của bạn theo địa chỉ";
 "devicesAppCannot" = "Ứng dụng trên máy đó không thể tự cập nhật lên Infinitary %1$@.";

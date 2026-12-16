@@ -1800,7 +1800,7 @@
     <string name="devicesAddControlOnlyResult">Dein erster Offizier bleibt auf %1$s. Der andere Computer kann ihn über das dort geöffnete Infinitary steuern und übernimmt keine Arbeit.</string>
     <string name="devicesAddControlOnlyTitle">Einen Computer hinzufügen, der nur deinen ersten Offizier steuert</string>
     <string name="devicesAddControlOnlyTitleNamed">Deinen %1$s nur zum Steuern deines ersten Offiziers hinzufügen</string>
-    <string name="devicesAddOnlyOpen">Öffne hier das Formular, in dem nur dieser Schalter an ist, dann füg ihn über seine Adresse, einen Link oder einen Befehl hinzu.</string>
+    <string name="devicesAddOnlyOpen">Öffne das Formular in Infinitary auf einem Computer, in dem nur dieser Schalter an ist, dann füg ihn über seine Adresse, einen Link oder einen Befehl hinzu.</string>
     <string name="devicesAddWorkOnlyResult">Dein erster Offizier bleibt auf %1$s. Der andere Computer führt nur die Projekte aus, die du ihm gibst, und kann deinen ersten Offizier nicht steuern.</string>
     <string name="devicesAddWorkOnlyTitle">Einen Computer hinzufügen, der nur Arbeit übernimmt</string>
     <string name="devicesAddWorkOnlyTitleNamed">Deinen %1$s nur zum Übernehmen von Arbeit hinzufügen</string>
@@ -1812,9 +1812,9 @@
     <string name="devicesAddressCardSetUp">Ich richte ihn über SSH mit deinem eigenen SSH-Schlüssel ein. Dort muss nichts geöffnet sein.</string>
     <string name="devicesAddressCardTitle">Den Computer unter %1$s hinzufügen</string>
     <string name="devicesAddressFormNotNow">Nicht jetzt</string>
-    <string name="devicesAddressFormOpen">Öffne hier das Formular, dann gib seine Adresse ein oder wähl ihn aus den Computern in diesem Netzwerk.</string>
+    <string name="devicesAddressFormOpen">Öffne das Formular in Infinitary auf einem Computer, dann gib seine Adresse ein oder wähl ihn aus den Computern im Netzwerk von %1$s.</string>
     <string name="devicesAddressFormOpenButton">Formular öffnen</string>
-    <string name="devicesAddressFormSetUp">Ich richte ihn von diesem Computer aus über SSH mit deinem eigenen SSH-Schlüssel ein und halte ihn aktuell.</string>
+    <string name="devicesAddressFormSetUp">Ich richte ihn von %1$s aus über SSH mit deinem eigenen SSH-Schlüssel ein und halte ihn aktuell.</string>
     <string name="devicesAddressFormTitle">Einen Computer über seine Adresse hinzufügen</string>
     <string name="devicesAddressFormTitleNamed">Deinen %1$s über seine Adresse hinzufügen</string>
     <string name="devicesAppCannot">Seine App kann sich nicht selbst auf Infinitary %1$s aktualisieren.</string>

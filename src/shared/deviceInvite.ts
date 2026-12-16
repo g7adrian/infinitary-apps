@@ -27,7 +27,10 @@ export function addressFormOffer(name: string | null) {
     title: name
       ? said("devicesAddressFormTitleNamed", { device: name })
       : said("devicesAddressFormTitle"),
-    paragraphs: [said("devicesAddressFormSetUp"), said("devicesAddressFormOpen")],
+    paragraphs: [
+      said("devicesAddressFormSetUp", { computer: PLACE_SAID.this }),
+      said("devicesAddressFormOpen", { computer: PLACE_SAID.this }),
+    ],
     label: said("devicesAddressFormOpenButton"),
     decline: said("devicesAddressFormNotNow"),
   };

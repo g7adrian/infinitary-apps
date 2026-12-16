@@ -156,7 +156,7 @@ describe("the first mate's Settings-button cards in a window on another computer
     const tool = specs[0]?.tools.find((entry) => entry.name === "app_change");
     for (const [action, value] of [
       ["device-tailscale", { enabled: true }],
-      ["device-invite", {}],
+      ["device-invite", { name: "This computer" }],
     ] as const)
       await tool?.run({ action, value, evidence: "the captain asked" });
 
@@ -171,6 +171,9 @@ describe("the first mate's Settings-button cards in a window on another computer
     expect(tailscale?.title).toBe(named.title);
     expect(tailscale?.body).toContain(named.joins);
     expect(connect?.body).toContain(named.link);
+    // A device's own name is its name, never read as the first mate's computer.
+    expect(connect?.title).toBe("Connect your This computer");
+    expect(connect?.body).toContain("into Infinitary on your This computer");
     expect(`${tailscale?.body}${connect?.body}`).not.toContain("<i>");
     session.emitTurnEnd("Offered.");
     session.resolveNextPrompt();

@@ -1728,7 +1728,7 @@
     <string name="devicesAddControlOnlyResult">Thuyền phó của bạn vẫn ở trên %1$s. Máy tính kia có thể điều khiển thuyền phó từ Infinitary mở ở đó và không nhận công việc.</string>
     <string name="devicesAddControlOnlyTitle">Thêm máy tính chỉ để điều khiển thuyền phó của bạn</string>
     <string name="devicesAddControlOnlyTitleNamed">Thêm %1$s của bạn chỉ để điều khiển thuyền phó</string>
-    <string name="devicesAddOnlyOpen">Mở biểu mẫu tại đây với chỉ công tắc đó được bật, sau đó thêm máy bằng địa chỉ, liên kết hoặc lệnh.</string>
+    <string name="devicesAddOnlyOpen">Mở biểu mẫu trong Infinitary trên một máy tính, với chỉ công tắc đó được bật, sau đó thêm máy bằng địa chỉ, liên kết hoặc lệnh.</string>
     <string name="devicesAddWorkOnlyResult">Thuyền phó của bạn vẫn ở trên %1$s. Máy tính kia chỉ chạy các dự án bạn giao cho nó và không thể điều khiển thuyền phó của bạn.</string>
     <string name="devicesAddWorkOnlyTitle">Thêm máy tính chỉ để nhận công việc</string>
     <string name="devicesAddWorkOnlyTitleNamed">Thêm %1$s của bạn chỉ để nhận công việc</string>
@@ -1740,9 +1740,9 @@
     <string name="devicesAddressCardSetUp">Tôi thiết lập máy đó qua SSH bằng khóa SSH của chính bạn. Không cần mở gì trên máy đó cả.</string>
     <string name="devicesAddressCardTitle">Thêm máy tính tại %1$s</string>
     <string name="devicesAddressFormNotNow">Để sau</string>
-    <string name="devicesAddressFormOpen">Mở biểu mẫu tại đây, sau đó nhập địa chỉ hoặc chọn máy từ các máy tính trên mạng này.</string>
+    <string name="devicesAddressFormOpen">Mở biểu mẫu trong Infinitary trên một máy tính, sau đó nhập địa chỉ hoặc chọn máy từ các máy tính trên mạng của %1$s.</string>
     <string name="devicesAddressFormOpenButton">Mở biểu mẫu</string>
-    <string name="devicesAddressFormSetUp">Tôi thiết lập máy đó từ máy tính này qua SSH, bằng khóa SSH của chính bạn, và giữ cho máy đó luôn cập nhật.</string>
+    <string name="devicesAddressFormSetUp">Tôi thiết lập máy đó từ %1$s qua SSH, bằng khóa SSH của chính bạn, và giữ cho máy đó luôn cập nhật.</string>
     <string name="devicesAddressFormTitle">Thêm máy tính theo địa chỉ</string>
     <string name="devicesAddressFormTitleNamed">Thêm %1$s của bạn theo địa chỉ</string>
     <string name="devicesAppCannot">Ứng dụng trên máy đó không thể tự cập nhật lên Infinitary %1$s.</string>

@@ -3007,6 +3007,25 @@ export async function startPhoneHome(
         case "POST capture-reply-start":
         case "POST capture-media-start":
         case "POST capture-picture-start":
+        // A choice made only on the computer beside an ordinary one, as a lapsed sign-in's card has.
+        case "POST restore-card": {
+          const title = "The harbour sign-in lapsed";
+          core.services.supervisor.addFirstmateCard({
+            id: "phone-restore",
+            title,
+            body: "<p>Checks wait until the harbour account signs in again.</p>",
+            actions: [
+              { id: "wait", label: "Keep waiting", default: true },
+              {
+                id: "restore",
+                label: "Sign in again",
+                effect: { kind: "host", op: "restore-account", arg: "acct-harbour" },
+              },
+            ],
+          });
+          result = { title };
+          break;
+        }
         case "POST capture-page-start":
         case "POST capture-card-start":
         case "POST capture-conversation-start":
