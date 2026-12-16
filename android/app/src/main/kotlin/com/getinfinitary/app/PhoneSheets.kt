@@ -85,7 +85,7 @@ fun PhoneSheet(
         val typing = WindowInsets.isImeVisible && holds.value && !itself.value
         LaunchedEffect(typing) { if (typing && state.hasPartiallyExpandedState) scope.launch { state.expand() } }
         SheetBlur(frosted)
-        content()
+        KeyboardComesUp { content() }
     }
 }
 
