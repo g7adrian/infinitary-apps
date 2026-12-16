@@ -20890,7 +20890,7 @@ ${events}` : prompt;
     This: "This computer"
   };
   function hereAs(text, name) {
-    return name === null ? text : text.replaceAll(HERE.This, name).replaceAll(HERE.this, name);
+    return name === null ? text : text.replace(new RegExp(`${HERE.This}|${HERE.this}`, "g"), () => name);
   }
   const COMPUTER = {
     one: "computer"
