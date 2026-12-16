@@ -153,6 +153,8 @@ export const ANDROID_PARTS = [
   // The keyboard's room over a card (docs/android.md, "Home cards"): these parts read the screen through `KeyboardJourney`,
   // which only they read, and the card's body through `CardBodyJourney`, which only they and `cards-reads` read.
   { name: "keyboard-pinned", test: "com.getinfinitary.app.journeys.KeyboardPinnedJourney", iphone: "keyboard-pinned", owns: [KEYBOARD_PROBE, CARD_BODY] },
+  { name: "keyboard-probe", test: "com.getinfinitary.app.journeys.KeyboardShowProbe", devices: ["tablet"], why: "probe" },
+  { name: "keyboard-probe-plain", test: "com.getinfinitary.app.journeys.KeyboardPlainProbe", devices: ["tablet"], why: "probe" },
   { name: "keyboard-ways-out", test: "com.getinfinitary.app.journeys.KeyboardWaysOutJourney", iphone: "keyboard-ways-out", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "body-field", test: "com.getinfinitary.app.journeys.BodyFieldJourney", iphone: "body-field", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "keyboard-scrolling", test: "com.getinfinitary.app.journeys.KeyboardScrollingJourney", iphone: "keyboard-scrolling", owns: [KEYBOARD_PROBE, CARD_BODY], devices: ["tablet"], why: "the tablet's keyboard takes about half its wide window, and a flick of the card above it must close the keyboard" },
