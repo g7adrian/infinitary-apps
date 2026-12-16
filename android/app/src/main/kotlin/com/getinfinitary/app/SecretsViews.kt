@@ -183,6 +183,10 @@ internal fun ApprovalFoot(
         secrets.note(use, computer)?.let {
             Text(it, style = PhoneFonts.caption, color = palette.secondary, modifier = Modifier.testTag("approval-note"))
         }
+        if (choices.any { it.second == PhoneSecrets.Choice.OnComputer }) {
+            Text(PhoneMessages.`phoneCardsDoThisInInfinitary`(`computer` = computer), style = PhoneFonts.caption,
+                color = palette.secondary, modifier = Modifier.testTag("card-computer-note"))
+        }
         for ((action, choice) in choices.filter { it.second == PhoneSecrets.Choice.OnComputer }) {
             Text(
                 card.label(action) ?: PhoneMessages.`phoneCardsChooseFallback`(), style = PhoneFonts.caption, color = palette.accent,

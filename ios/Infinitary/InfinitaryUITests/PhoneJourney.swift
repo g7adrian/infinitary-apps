@@ -623,6 +623,22 @@ import XCTest
         reveal(denyHere); tapOnPhone(denyHere, repeatDiscarded: false)
         XCTAssertTrue(cardHeading(unsetTitle).waitForAbsence(timeout: 20), app.debugDescription)
 
+        // A shared card's Not now refuses every use on the computer from a phone that is not set up.
+        let unsetRows = try await home("secrets-request-rows")
+        let rowsTitle = try XCTUnwrap(unsetRows["title"] as? String)
+        showCard(rowsTitle)
+        XCTAssertTrue(denyHere.waitForPresence(timeout: 20), app.debugDescription)
+        XCTAssertEqual(app.staticTexts.matching(identifier: "card-computer-note").firstMatch.label,
+                       "Do this in Infinitary on Test Mac mini.", app.debugDescription)
+        waitUntilEnabled(denyHere)
+        reveal(denyHere); tapOnPhone(denyHere, repeatDiscarded: false)
+        XCTAssertTrue(cardHeading(rowsTitle).waitForAbsence(timeout: 20), app.debugDescription)
+        let rowsRefused = try await home("secrets-state", method: "GET")
+        let rowsEnds = try XCTUnwrap(unsetRows["requests"] as? [String]).map { request in
+            (rowsRefused["history"] as? [[String: Any]])?.first { $0["request"] as? String == request }?["state"] as? String
+        }
+        XCTAssertEqual(rowsEnds, ["denied", "denied", "denied"], "The computer refused every use on the shared card")
+
         // INF-7282's approved plan, part 2 (option B, the captain: "Also on the phone, with Face ID, as its Allow once
         // works"). A bring whose program needs a kept key says, before this phone is set up, where to turn approvals
         // on; its Bring runs nothing and asks nothing of the computer, and Don't bring still ends it here.

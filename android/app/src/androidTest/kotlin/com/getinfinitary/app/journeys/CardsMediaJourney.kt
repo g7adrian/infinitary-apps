@@ -13,6 +13,7 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.UiObject2
+import com.getinfinitary.kit.PhoneMessages
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -210,6 +211,23 @@ class CardsMediaJourney : Journey() {
         reveal("the thread's latest line on the face", By.res("thread-cue")).click()
         reveal("the answer that landed in the thread", line)
         picture("card-thread")
+        // Open browser opens only on the computer: the line names it before any press, on the thread's side too, and a
+        // press sends no choice. The body's own choice, sent later, does (`chooseFromTheBody`).
+        assertEquals("Do this in Infinitary on Test Mac mini.", textOf(reveal("the computer's line", By.res("card-computer-note"))))
+        val chosen = actWrites()
+        reveal("Open browser", By.res("card-action-browser")).click()
+        noticeReads("Do this on Test Mac mini.", "Open browser on the thread's side")
+        assertEquals("A choice only the computer makes is never sent", chosen, actWrites())
+        device.findObject(By.res("change-notice"))?.click()
+        assertTrue("The notice clears\n${dump()}", waitForGone(By.res("change-notice")))
+        // A computer that lets this phone only read: the foot says why its buttons are off.
+        home("read-only")
+        val off = reveal("why the buttons are off", By.res("card-changes-off"), timeout = REACH_CHANGE_MS)
+        assertEquals(PhoneMessages.`phoneSessionUpdatePhone`(), textOf(off))
+        assertFalse("Reading only, the choice is off\n${dump()}", reveal("the card's default choice", By.res("card-action-body")).isEnabled)
+        picture("card-read-only")
+        home("online")
+        assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("card-changes-off"), REACH_CHANGE_MS))
         // Back to the face, where the body and its choice are.
         turnTheCard()
         assertTrue("The face hides the back\n${dump()}", waitForGone(By.res("card-back")))

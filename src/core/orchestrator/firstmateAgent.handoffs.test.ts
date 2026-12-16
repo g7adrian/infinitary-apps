@@ -108,7 +108,7 @@ describe("FirstmateAgent", () => {
     const opened = await change("secrets-page", { page: area.value });
     const card = shown(`Open ${area.label} in Secrets`);
     expect(opened?.text).toBe(
-      `Settings button offered on ${card.id}. It works only in Infinitary's window on harbour-linux.`,
+      `Settings button offered on ${card.id}. It works in Infinitary's window on harbour-linux, or in another computer's window that shows Secrets, not on a phone.`,
     );
     const open = card.actions.find((action) => action.default);
     expect(() =>
@@ -410,7 +410,7 @@ describe("FirstmateAgent", () => {
     expect((await change("device-update", { deviceId: "builder-1" })).text).toMatch(/offered on/);
     const byCommand = card("Update Infinitary on Running as Builder");
     expect(byCommand.body).toBe(
-      "<p>Its version of Infinitary is too old to update from here, so it needs a new command.</p>\n<p>Make the command on this computer, then run it once in Terminal as Builder.</p>",
+      "<p>Its version of Infinitary is too old to update from this computer, so it needs a new command.</p>\n<p>Make the command on this computer, then run it once in Terminal as Builder.</p>",
     );
     expect(byCommand.actions.find((action) => action.default)).toMatchObject({
       label: "Make the command",

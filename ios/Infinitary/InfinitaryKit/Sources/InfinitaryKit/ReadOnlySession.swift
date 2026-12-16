@@ -194,9 +194,6 @@ import Observation
         guard reach == "in-reach", messagesWhileReading else { return nil }
         return PhoneUpdate.side(phone: PhoneContract.version, computer: homeVersion).hearsWords
     }
-    /// Why the buttons are off while the computer lets this phone only read, said beside them; out of reach is said
-    /// once, by the reach line.
-    public var changesOffLine: String? { contact == "in-reach" && access != "full" ? changeRefusal : nil }
     public var changeRefusal: String? {
         if contact != "in-reach" { return PhoneMessages.phoneSessionOutOfReach() }
         if access != "full" { return PhoneUpdate.side(phone: PhoneContract.version, computer: homeVersion).words }

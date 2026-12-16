@@ -180,9 +180,15 @@ struct PhoneBrowserStrip: View {
     @State private var line: (site: String?, words: String)?
 
     var body: some View {
-        PhoneBrowserRow(site: line?.site, words: line?.words ?? "",
-                        button: attachment["handoff"].flag ? nil : attachment["label"].text ?? PhoneMessages.phoneCardOpenBrowser(),
-                        open: open)
+        VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+            PhoneBrowserRow(site: line?.site, words: line?.words ?? "",
+                            button: attachment["handoff"].flag ? nil : attachment["label"].text ?? PhoneMessages.phoneCardOpenBrowser(),
+                            open: open)
+            if !attachment["handoff"].flag {
+                Text(PhoneMessages.phoneCardsDoThisInInfinitary(computer: session.mac.name)).font(PhoneFont.caption)
+                    .foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("card-browser-computer")
+            }
+        }
         .accessibilityElement(children: .contain).accessibilityIdentifier("card-browser-strip")
         // Home draws the strip from the first cards read, and a record's read is refused until contact is in reach and
         // cut off by a reconnect. The board can land before that reach, or come back unchanged, so it alone does not say

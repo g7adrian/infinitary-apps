@@ -942,9 +942,14 @@ export function buildFirstmateTools(
         // captain to press it on a phone.
         const computer = home ?? HOME.the;
         const fromHome = offer.arrival && "fromHome" in offer.arrival && offer.arrival.fromHome;
-        const where = fromHome
-          ? `only in Infinitary's window on ${computer}`
-          : `only in Infinitary's window on a computer, not on a phone; the first mate's computer is ${computer}`;
+        // Secrets also opens from a paired window that has its page (`cardActions.ts`).
+        const secrets =
+          offer.arrival && "section" in offer.arrival && offer.arrival.section === "secrets";
+        const where = secrets
+          ? `in Infinitary's window on ${computer}, or in another computer's window that shows Secrets, not on a phone`
+          : fromHome
+            ? `only in Infinitary's window on ${computer}`
+            : `only in Infinitary's window on a computer, not on a phone; the first mate's computer is ${computer}`;
         return `Settings button offered on ${id}. It works ${where}.`;
       },
       // The setup card is the host's own, written from the checked

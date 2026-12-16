@@ -3,9 +3,10 @@ import { HERE } from "@shared/deviceNames";
 import type { FeedLine } from "@shared/feed";
 import { englishOf, wordedLine } from "@shared/i18n/said";
 import type { CoreInvokeChannel } from "@shared/ipc";
+import { UNMANAGED } from "@shared/managedPolicy";
 import type { TaskDetail } from "@shared/tasks";
 import type { TimelineReading } from "@shared/timeline";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   CAPTAIN,
   ownCards,
@@ -15,7 +16,13 @@ import {
   pastUpdateCard,
   RUNS_HERE,
 } from "../../../tests/helpers/firstMatesOwnWords";
+import { fakeClockEachTest, setup, tick } from "../../../tests/helpers/firstmateHarness";
+import { CaptainPlaces } from "../../core/devices/captainPlaces";
 import { namedHere } from "./namedHere";
+
+vi.mock("../../core/utilityQos", async (importOriginal) =>
+  (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
+);
 
 // The approved plan (INF-3674, piece 3): a line saved as a fact is worded
 // where it is shown, but a line a computer that controls the first mate
@@ -109,5 +116,64 @@ describe("the first mate's own record, cards and places on a computer that contr
     expect(named).toMatchObject({ text: movedThere, saidHere: true });
     // Worded again in the window's language from its fact, it still names that computer.
     expect(named && wordedLine(named)).toBe(movedThere);
+  });
+});
+
+// The plan's reproduction: a Tailscale and a Connect card the first mate offered read "this computer" and "here" on
+// another computer's window, which renames only the cards the host wrote itself, so the name goes in as they are made.
+describe("the first mate's Settings-button cards in a window on another computer", () => {
+  fakeClockEachTest();
+  it.each([
+    {
+      home: "harbour-linux",
+      title: "Turn on Tailscale on harbour-linux",
+      joins: "Turning on Tailscale joins harbour-linux directly",
+      link: "Make a link on harbour-linux, then paste it",
+    },
+    {
+      home: "<i>$& this computer</i>",
+      title: "Turn on Tailscale on <i>$& this computer</i>",
+      joins: "Turning on Tailscale joins &lt;i&gt;$&amp; this computer&lt;/i&gt; directly",
+      link: "Make a link on &lt;i&gt;$&amp; this computer&lt;/i&gt;, then paste it",
+    },
+    {
+      home: undefined,
+      title: "Turn on Tailscale on this computer",
+      joins: "Turning on Tailscale joins this computer directly",
+      link: "Make a link on this computer, then paste it",
+    },
+  ])("reads where to press, with the first mate's computer named $home", async (named) => {
+    const places = new CaptainPlaces({
+      devices: () => [],
+      ...(named.home ? { homeName: () => named.home } : {}),
+      now: () => Date.now(),
+    });
+    const { agent, session, specs, supervisor } = setup({ captainPlaces: places });
+    agent.bindAppDispatch(async (channel) =>
+      channel === "inf:policy:get" ? (UNMANAGED as never) : ([] as never),
+    );
+    await agent.converse("turn on Tailscale and connect another computer");
+    const tool = specs[0]?.tools.find((entry) => entry.name === "app_change");
+    for (const [action, value] of [
+      ["device-tailscale", { enabled: true }],
+      ["device-invite", {}],
+    ] as const)
+      await tool?.run({ action, value, evidence: "the captain asked" });
+
+    const shown = namedHere(
+      "inf:cards:list",
+      supervisor.cards.snapshot(),
+      () => named.home ?? "Studio Mac",
+    ) as Card[];
+    const [tailscale, connect] = ["app-device-tailscale", "app-device-invite"].map((id) =>
+      shown.find((card) => card.id.includes(id)),
+    );
+    expect(tailscale?.title).toBe(named.title);
+    expect(tailscale?.body).toContain(named.joins);
+    expect(connect?.body).toContain(named.link);
+    expect(`${tailscale?.body}${connect?.body}`).not.toContain("<i>");
+    session.emitTurnEnd("Offered.");
+    session.resolveNextPrompt();
+    await tick();
   });
 });
