@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
-    "fb3a0525e1bc3044"
+    "b8726b893b1dead3"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -101,7 +101,7 @@ Con dos proyectos o más, **Filtro** a la derecha de la barra superior centra el
 
 - **Inicio** muestra tus tarjetas, una a la vez; desliza para pasar a la siguiente.
   Responde una tarjeta en el teléfono como lo harías en tu computadora.
-  Un botón que solo funciona en una computadora aparece allí como un enlace pequeño, junto a una línea que nombra la computadora.
+  Un botón que solo funciona en una computadora aparece allí desactivado, bajo una etiqueta naranja que nombra esa computadora, como **Solo en Studio**.
 - **Tareas** enumera tus tareas en los mismos grupos que tu computadora, como **Esperándote**, **Trabajando** y **En cola**.
   Toca una tarea para abrir su tarjeta o su registro, donde puedes iniciarla o continuarla.
 - **Actividad** muestra lo que pasó, lo más reciente abajo.

@@ -362,6 +362,12 @@ export class MacApprover {
                 : `${shown.body}<p>${escapeCardText(this.notApproving(this.options.home()))}</p>`,
             };
       if (!shown.id.startsWith(SECRET_USE_CARD) || !Array.isArray(shown.actions)) return card;
+      // Where nothing here allows, each allow stays in its place, marked with
+      // where it works; where no device can allow at all there is no place to name.
+      const elsewhere =
+        !this.approves && !this.noApprover()
+          ? this.awayFromHere(shown.actions as ShownAction[])
+          : undefined;
       const offered = (shown.actions as ShownAction[]).filter((action) => {
         const answer = typeof action.id === "string" ? secretUseAnswerOf(action.id) : undefined;
         return (
@@ -378,13 +384,43 @@ export class MacApprover {
       return {
         ...shown,
         body: `${shown.body}${this.noteUnderUse(task)}`,
-        actions: offered.map((action, i) =>
-          i === 0
-            ? { ...action, default: true, variant: "primary" }
-            : { ...action, default: false, variant: "ghost" },
-        ),
+        actions:
+          elsewhere ??
+          offered.map((action, i) =>
+            i === 0
+              ? { ...action, default: true, variant: "primary" }
+              : { ...action, default: false, variant: "ghost" },
+          ),
       };
     });
+  }
+
+  /**
+   * A use card's choices where this window cannot allow: every one the home
+   * offers, each allow marked with the devices that can make it. Not now is
+   * the quiet one and the allows are one run of choices, so one tag covers them.
+   */
+  private awayFromHere(actions: readonly ShownAction[]): ShownAction[] {
+    const home = this.options.home();
+    const away = { places: this.answerPlaces(home), why: this.notApproving(home) };
+    return actions.map((action) => {
+      const answer = typeof action.id === "string" ? secretUseAnswerOf(action.id) : undefined;
+      if (!answer) return action;
+      if (answer === "deny") return { ...action, default: false, variant: "ghost" };
+      return {
+        ...action,
+        variant: action.default ? "primary" : "secondary",
+        elsewhere: away,
+      };
+    });
+  }
+
+  /**
+   * The devices that can allow while this window cannot: the enrolled ones
+   * alone where the home cannot confirm the person, and otherwise the home too.
+   */
+  private answerPlaces(home: string): string[] {
+    return this.approvers?.length ? [...this.approvers] : [home, ...this.allowers];
   }
 
   /**
@@ -426,7 +462,7 @@ export class MacApprover {
   private notApproving(home: string): string {
     if (this.approvers?.length) return SECRET_MAC_WORDS.homeCannotConfirm(home, this.approvers);
     // The home can confirm here, so it and every enrolled device allow.
-    const places = formatList([home, ...this.allowers], "or");
+    const places = formatList(this.answerPlaces(home), "or");
     if (!this.approver()) return SECRET_MAC_WORDS.cannotApprove(places);
     return this.lacks === "windows-hello"
       ? SECRET_PC_WORDS.noHello(places)

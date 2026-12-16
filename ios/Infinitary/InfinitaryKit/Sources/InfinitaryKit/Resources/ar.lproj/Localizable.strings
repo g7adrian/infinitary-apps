@@ -3099,9 +3099,9 @@
 "phoneCardsChooseFallback" = "اختيار";
 "phoneCardsChoosePhotos" = "اختيار صور";
 "phoneCardsChosen" = "مُختار";
-"phoneCardsDoThisInInfinitary" = "نفّذ هذا في Infinitary على %1$@.";
 "phoneCardsDoThisOn" = "نفّذ هذا على %1$@.";
 "phoneCardsKindEnded" = "انتهت";
+"phoneCardsOnlyOn" = "فقط على %1$@";
 "phoneCardsPagerPast" = "بطاقة سابقة";
 "phoneCardsPagerPosition" = "%1$@ من %2$@";
 "phoneCardsPhotoNotAdded" = "تعذّرت إضافة هذه الصورة. اختر صورة أخرى.";
@@ -7359,6 +7359,7 @@
 "viewHomeUpdateWaitingFor" = "في انتظار أن تُنهي %1$@ ما يعمل الآن.";
 "viewLineControlOff" = "لا يمكن التحكم فيه من هنا";
 "viewModelCheckUpdateThere" = "حدّث Infinitary على %1$@ قبل التحقق من نماذج جديدة هنا.";
+"viewOnlyOn" = "فقط على %1$@";
 "viewOwnListOutOfReach" = "%1$@ خارج المتناول. حاول مرة أخرى عند عودته.";
 "viewPillControlOff" = "يأخذ هذا الحاسوب العمل لنائب القبطان على %1$@، لكنه لا يستطيع التحكم فيه. للتحكم فيه من هنا، فعّل يمكنه التحكم في نائب القبطان لهذا الحاسوب من الإعدادات ← الأجهزة على %1$@.";
 "viewPillNewer" = "يستخدم %1$@ إصدارًا أحدث من Infinitary. حدّث Infinitary على هذا الكمبيوتر لإجراء تغييرات.";

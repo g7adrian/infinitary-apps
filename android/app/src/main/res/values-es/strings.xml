@@ -3712,9 +3712,9 @@
     <string name="phoneCardsChooseFallback">Elegir</string>
     <string name="phoneCardsChoosePhotos">Elegir fotos</string>
     <string name="phoneCardsChosen">Elegida</string>
-    <string name="phoneCardsDoThisInInfinitary">Haz esto en Infinitary en %1$s.</string>
     <string name="phoneCardsDoThisOn">Haz esto en %1$s.</string>
     <string name="phoneCardsKindEnded">Terminada</string>
+    <string name="phoneCardsOnlyOn">Solo en %1$s</string>
     <string name="phoneCardsPagerPast">Tarjeta anterior</string>
     <string name="phoneCardsPagerPosition">%1$s de %2$s</string>
     <string name="phoneCardsPhotoNotAdded">No se pudo agregar esta foto. Elige otra.</string>
@@ -8672,6 +8672,7 @@
     <string name="viewHomeUpdateWaitingFor">Esperando a que %1$s termine lo que está ejecutando.</string>
     <string name="viewLineControlOff">no se puede controlar desde aquí</string>
     <string name="viewModelCheckUpdateThere">Actualiza Infinitary en %1$s antes de buscar modelos nuevos aquí.</string>
+    <string name="viewOnlyOn">Solo en %1$s</string>
     <string name="viewOwnListOutOfReach">%1$s está fuera de alcance. Vuelve a intentarlo cuando vuelva.</string>
     <string name="viewPillControlOff">Esta computadora acepta trabajo para tu primer oficial en %1$s. No puede controlarlo. Para controlarlo desde aquí, activa Puede controlar a tu primer oficial para esta computadora en Configuración → Dispositivos en %1$s.</string>
     <string name="viewPillNewer">%1$s tiene una versión más reciente de Infinitary. Actualiza Infinitary en esta computadora para hacer cambios.</string>

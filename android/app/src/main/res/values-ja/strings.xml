@@ -3468,9 +3468,9 @@
     <string name="phoneCardsChooseFallback">選択</string>
     <string name="phoneCardsChoosePhotos">写真を選択</string>
     <string name="phoneCardsChosen">選択済み</string>
-    <string name="phoneCardsDoThisInInfinitary">%1$s の Infinitary で操作してください。</string>
     <string name="phoneCardsDoThisOn">%1$s で操作してください。</string>
     <string name="phoneCardsKindEnded">終了</string>
+    <string name="phoneCardsOnlyOn">%1$s でのみ</string>
     <string name="phoneCardsPagerPast">過去のカード</string>
     <string name="phoneCardsPagerPosition">%1$s/%2$s</string>
     <string name="phoneCardsPhotoNotAdded">この写真を追加できませんでした。別の写真を選んでください。</string>
@@ -8148,6 +8148,7 @@
     <string name="viewHomeUpdateWaitingFor">%1$s が実行中の処理を終えるのを待っています。</string>
     <string name="viewLineControlOff">ここからは操作できません</string>
     <string name="viewModelCheckUpdateThere">ここで新しいモデルを確認するには、%1$s の Infinitary をアップデートしてください。</string>
+    <string name="viewOnlyOn">%1$s でのみ</string>
     <string name="viewOwnListOutOfReach">%1$s と連絡がつきません。連絡がついたら、もう一度お試しください。</string>
     <string name="viewPillControlOff">このコンピューターは %1$s の一等航海士のために作業を引き受けています。操作はできません。ここから操作するには、%1$s の「設定 → デバイス」でこのコンピューターの「一等航海士を操作できる」をオンにしてください。</string>
     <string name="viewPillNewer">%1$s では新しいバージョンの Infinitary が使われています。変更するには、このコンピュータの Infinitary を更新してください。</string>

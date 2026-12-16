@@ -3099,9 +3099,9 @@
 "phoneCardsChooseFallback" = "选择";
 "phoneCardsChoosePhotos" = "选择照片";
 "phoneCardsChosen" = "已选择";
-"phoneCardsDoThisInInfinitary" = "请在 %1$@ 上的 Infinitary 中操作。";
 "phoneCardsDoThisOn" = "请在 %1$@ 上操作。";
 "phoneCardsKindEnded" = "已结束";
+"phoneCardsOnlyOn" = "仅限 %1$@";
 "phoneCardsPagerPast" = "过去的卡片";
 "phoneCardsPagerPosition" = "第 %1$@ 张，共 %2$@ 张";
 "phoneCardsPhotoNotAdded" = "无法添加这张照片。请换一张。";
@@ -7359,6 +7359,7 @@
 "viewHomeUpdateWaitingFor" = "正在等待 %1$@ 完成正在运行的内容。";
 "viewLineControlOff" = "无法从这里控制";
 "viewModelCheckUpdateThere" = "请先更新 %1$@ 上的 Infinitary，再在这里检查新模型。";
+"viewOnlyOn" = "仅限 %1$@";
 "viewOwnListOutOfReach" = "%1$@ 无法联系。恢复联系后请重试。";
 "viewPillControlOff" = "这台电脑为 %1$@ 上的大副接工作，但不能控制它。要从这里控制，请在 %1$@ 的“设置 → 设备”中为这台电脑打开“可以控制你的大副”。";
 "viewPillNewer" = "%1$@ 上的 Infinitary 版本较新。请更新这台电脑上的 Infinitary 后再进行更改。";

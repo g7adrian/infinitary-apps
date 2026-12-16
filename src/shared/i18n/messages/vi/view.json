@@ -35,6 +35,7 @@
   "viewHomeUpdateWaitingFor": "Đang chờ {tasks} hoàn tất phần đang chạy.",
   "viewLineControlOff": "không điều khiển được từ đây",
   "viewModelCheckUpdateThere": "Cập nhật Infinitary trên {mac} trước khi kiểm tra mô hình mới ở đây.",
+  "viewOnlyOn": "Chỉ trên {places}",
   "viewOwnListOutOfReach": "{mac} đang ngoài tầm với. Hãy thử lại khi máy trở lại.",
   "viewPillControlOff": "Máy tính này nhận công việc cho thuyền phó của bạn trên {name}. Máy không điều khiển được thuyền phó. Để điều khiển từ đây, hãy bật Có thể điều khiển thuyền phó của bạn cho máy tính này trong Cài đặt → Thiết bị trên {name}.",
   "viewPillNewer": "{name} đang chạy bản Infinitary mới hơn. Hãy cập nhật Infinitary trên máy tính này để thực hiện thay đổi.",

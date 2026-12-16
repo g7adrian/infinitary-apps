@@ -3468,9 +3468,9 @@
     <string name="phoneCardsChooseFallback">선택</string>
     <string name="phoneCardsChoosePhotos">사진 선택</string>
     <string name="phoneCardsChosen">선택됨</string>
-    <string name="phoneCardsDoThisInInfinitary">%1$s의 Infinitary에서 하세요.</string>
     <string name="phoneCardsDoThisOn">%1$s에서 하세요.</string>
     <string name="phoneCardsKindEnded">끝남</string>
+    <string name="phoneCardsOnlyOn">%1$s에서만</string>
     <string name="phoneCardsPagerPast">지난 카드</string>
     <string name="phoneCardsPagerPosition">%1$s/%2$s</string>
     <string name="phoneCardsPhotoNotAdded">이 사진을 추가할 수 없어요. 다른 사진을 고르세요.</string>
@@ -8148,6 +8148,7 @@
     <string name="viewHomeUpdateWaitingFor">%1$s이 실행 중인 일을 마치기를 기다리고 있어요.</string>
     <string name="viewLineControlOff">여기서 조작할 수 없음</string>
     <string name="viewModelCheckUpdateThere">여기서 새 모델을 확인하려면 %1$s의 Infinitary를 업데이트하세요.</string>
+    <string name="viewOnlyOn">%1$s에서만</string>
     <string name="viewOwnListOutOfReach">%1$s에 연락이 닿지 않습니다. 다시 연락이 닿으면 다시 시도하세요.</string>
     <string name="viewPillControlOff">이 컴퓨터는 %1$s의 일등항해사를 위해 작업을 맡아요. 조작은 할 수 없어요. 여기서 조작하려면 %1$s의 설정 → 기기에서 이 컴퓨터의 일등항해사를 조작할 수 있음을 켜세요.</string>
     <string name="viewPillNewer">%1$s에서 더 최신 버전의 Infinitary를 사용하고 있습니다. 변경하려면 이 컴퓨터의 Infinitary를 업데이트하세요.</string>

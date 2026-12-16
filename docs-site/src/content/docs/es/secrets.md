@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
-    "3ee76df316993a3a"
+    "7586e6e8359becf6"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -176,6 +176,7 @@ Puedes permitir un uso desde tu iPhone o iPad mientras estás lejos de tu comput
 
 A partir de entonces, la tarjeta de una petición en el teléfono ofrece **Solo esta vez** y **Ahora no**, y **Permitir para esta tarea** cuando la tarjeta lo ofrece.
 Una computadora o un teléfono que no puede permitir un uso lo dice en la tarjeta y nombra los dispositivos que sí pueden.
+En una computadora vinculada, los botones para permitir aparecen entonces desactivados, bajo una etiqueta naranja que nombra esos dispositivos.
 Cada permiso pide Face ID, Touch ID o el código del teléfono.
 Una decisión que siempre permite una ejecución, o que la permite durante 10 minutos, solo se toma en tu computadora.
 Una Mac que controla a tu primer oficial desde otro lugar también puede aprobar usos, configurada de la misma forma desde su fila.

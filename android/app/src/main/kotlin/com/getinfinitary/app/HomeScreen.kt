@@ -1166,10 +1166,11 @@ internal fun CardPage(
         // Over every live footer that has a button, so a Secrets use and a note's Got it say it too.
         if (!card.isPast && (card.actions.isNotEmpty() || card.value["noteDone"]["label"].text != null)) ChangesOffLine(session)
         if (use != null && secrets != null) {
-            ApprovalFoot(card, use, secrets, computer, enabled && revealed, ::decide)
+            ApprovalFoot(card, use, secrets, computer, enabled && revealed, tags = refusal == null, onChoose = ::decide)
         } else {
-            // A past card keeps every choice in one row, so the chosen one reads where it was made.
-            val elsewhere = if (card.isPast) emptyList() else card.actions.filter { PhoneSwipeDecision.onMac(it, card) }
+            // A past card keeps every choice in one row, so the chosen one reads where it was made; a phone that may only
+            // read keeps them there too, off under its own line.
+            val elsewhere = if (card.isPast || refusal != null) emptyList() else card.actions.filter { PhoneSwipeDecision.onMac(it, card) }
             if (elsewhere.isNotEmpty()) ComputerChoices(card, elsewhere, computer, enabled && !carry.holds) {
                 if (replyTyping) keyboardDown() else choose(it)
             }
@@ -1535,10 +1536,7 @@ private fun ChangesOffLine(session: PhoneSession) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4).testTag("card-changes-off"))
 }
 
-/**
- * The choices only a computer makes, as small links beside the line naming it, so it reads before any press; a press
- * sends nothing and says the same (docs/android.md, "Cards on the phone").
- */
+/** The choices only a computer makes: off under a tag naming it; a press sends nothing and says the same. */
 @Composable
 private fun ComputerChoices(
     card: PhoneCard,
@@ -1547,16 +1545,16 @@ private fun ComputerChoices(
     enabled: Boolean,
     onChoose: (JsonElement) -> Unit,
 ) {
-    val palette = LocalPalette.current
-    Column(Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-        Text(PhoneMessages.`phoneCardsDoThisInInfinitary`(`computer` = computer),
-            style = PhoneFonts.caption, color = palette.secondary, modifier = Modifier.testTag("card-computer-note"))
+    Elsewhere(computer, Modifier.padding(horizontal = PhoneTheme.space4)) { pulse ->
         for (action in actions) {
-            Text(
-                card.label(action) ?: PhoneMessages.`phoneCardsChooseFallback`(), style = PhoneFonts.caption, color = palette.accent,
-                modifier = Modifier.clickable(enabled = enabled, role = Role.Button) { onChoose(action) }
-                    .padding(vertical = PhoneTheme.space2).testTag("card-action-${action["id"].text}"),
-            )
+            PhoneButton(
+                card.label(action) ?: PhoneMessages.`phoneCardsChooseFallback`(),
+                primary = action["default"].flag, danger = action["danger"].flag,
+                enabled = enabled, tag = "card-action-${action["id"].text}", away = true,
+            ) {
+                pulse()
+                onChoose(action)
+            }
         }
     }
 }

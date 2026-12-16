@@ -3226,9 +3226,9 @@ public enum PhoneMessages {
     public static func `phoneCardsChooseFallback`() -> String { PhoneWords.format("phoneCardsChooseFallback", []) }
     public static func `phoneCardsChoosePhotos`() -> String { PhoneWords.format("phoneCardsChoosePhotos", []) }
     public static func `phoneCardsChosen`() -> String { PhoneWords.format("phoneCardsChosen", []) }
-    public static func `phoneCardsDoThisInInfinitary`(`computer`: String) -> String { PhoneWords.format("phoneCardsDoThisInInfinitary", [`computer`]) }
     public static func `phoneCardsDoThisOn`(`computer`: String) -> String { PhoneWords.format("phoneCardsDoThisOn", [`computer`]) }
     public static func `phoneCardsKindEnded`() -> String { PhoneWords.format("phoneCardsKindEnded", []) }
+    public static func `phoneCardsOnlyOn`(`computer`: String) -> String { PhoneWords.format("phoneCardsOnlyOn", [`computer`]) }
     public static func `phoneCardsPagerPast`() -> String { PhoneWords.format("phoneCardsPagerPast", []) }
     public static func `phoneCardsPagerPosition`(`position`: String, `total`: String) -> String { PhoneWords.format("phoneCardsPagerPosition", [`position`, `total`]) }
     public static func `phoneCardsPhotoNotAdded`() -> String { PhoneWords.format("phoneCardsPhotoNotAdded", []) }
@@ -7626,6 +7626,7 @@ public enum PhoneMessages {
     public static func `viewHomeUpdateWaitingFor`(`tasks`: String) -> String { PhoneWords.format("viewHomeUpdateWaitingFor", [`tasks`]) }
     public static func `viewLineControlOff`() -> String { PhoneWords.format("viewLineControlOff", []) }
     public static func `viewModelCheckUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewModelCheckUpdateThere", [`mac`]) }
+    public static func `viewOnlyOn`(`places`: String) -> String { PhoneWords.format("viewOnlyOn", [`places`]) }
     public static func `viewOwnListOutOfReach`(`mac`: String) -> String { PhoneWords.format("viewOwnListOutOfReach", [`mac`]) }
     public static func `viewPillControlOff`(`name`: String) -> String { PhoneWords.format("viewPillControlOff", [`name`]) }
     public static func `viewPillNewer`(`name`: String) -> String { PhoneWords.format("viewPillNewer", [`name`]) }
@@ -10951,9 +10952,9 @@ extension PhoneWords {
         "phoneCardsChooseFallback": [],
         "phoneCardsChoosePhotos": [],
         "phoneCardsChosen": [],
-        "phoneCardsDoThisInInfinitary": ["computer"],
         "phoneCardsDoThisOn": ["computer"],
         "phoneCardsKindEnded": [],
+        "phoneCardsOnlyOn": ["computer"],
         "phoneCardsPagerPast": [],
         "phoneCardsPagerPosition": ["position", "total"],
         "phoneCardsPhotoNotAdded": [],
@@ -15351,6 +15352,7 @@ extension PhoneWords {
         "viewHomeUpdateWaitingFor": ["tasks"],
         "viewLineControlOff": [],
         "viewModelCheckUpdateThere": ["mac"],
+        "viewOnlyOn": ["places"],
         "viewOwnListOutOfReach": ["mac"],
         "viewPillControlOff": ["name"],
         "viewPillNewer": ["name"],

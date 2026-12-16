@@ -3220,9 +3220,9 @@ phoneCardsCameraNotAllowed
 phoneCardsChooseFallback		
 phoneCardsChoosePhotos		
 phoneCardsChosen		
-phoneCardsDoThisInInfinitary	computer	
 phoneCardsDoThisOn	computer	
 phoneCardsKindEnded		
+phoneCardsOnlyOn	computer	
 phoneCardsPagerPast		
 phoneCardsPagerPosition	position,total	
 phoneCardsPhotoNotAdded		
@@ -7620,6 +7620,7 @@ viewHomeUpdateTryAgain
 viewHomeUpdateWaitingFor	tasks	
 viewLineControlOff		
 viewModelCheckUpdateThere	mac	
+viewOnlyOn	places	
 viewOwnListOutOfReach	mac	
 viewPillControlOff	name	
 viewPillNewer	name	

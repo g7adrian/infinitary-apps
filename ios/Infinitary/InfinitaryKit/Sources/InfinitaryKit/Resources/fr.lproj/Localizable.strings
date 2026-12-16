@@ -3099,9 +3099,9 @@
 "phoneCardsChooseFallback" = "Choisir";
 "phoneCardsChoosePhotos" = "Choisir des photos";
 "phoneCardsChosen" = "Choisi";
-"phoneCardsDoThisInInfinitary" = "Faites-le dans Infinitary sur %1$@.";
 "phoneCardsDoThisOn" = "Faites-le sur %1$@.";
 "phoneCardsKindEnded" = "Terminée";
+"phoneCardsOnlyOn" = "Uniquement sur %1$@";
 "phoneCardsPagerPast" = "Carte passée";
 "phoneCardsPagerPosition" = "%1$@ sur %2$@";
 "phoneCardsPhotoNotAdded" = "Impossible d’ajouter cette photo. Choisissez-en une autre.";
@@ -7359,6 +7359,7 @@
 "viewHomeUpdateWaitingFor" = "En attente que %1$@ termine ce qui est en cours.";
 "viewLineControlOff" = "ne peut pas être contrôlé d’ici";
 "viewModelCheckUpdateThere" = "Mettez à jour Infinitary sur %1$@ avant de rechercher de nouveaux modèles ici.";
+"viewOnlyOn" = "Uniquement sur %1$@";
 "viewOwnListOutOfReach" = "%1$@ est hors de portée. Réessayez une fois qu’il est de retour.";
 "viewPillControlOff" = "Cet ordinateur prend du travail pour votre second sur %1$@. Il ne peut pas le contrôler. Pour le contrôler d’ici, activez Peut contrôler votre second pour cet ordinateur dans Réglages → Appareils sur %1$@.";
 "viewPillNewer" = "%1$@ utilise une version plus récente d’Infinitary. Mettez Infinitary à jour sur cet ordinateur pour apporter des modifications.";

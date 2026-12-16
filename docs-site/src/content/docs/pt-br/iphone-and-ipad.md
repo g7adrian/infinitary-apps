@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
-    "fb3a0525e1bc3044"
+    "b8726b893b1dead3"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -101,7 +101,7 @@ Com dois projetos ou mais, **Filtro** à direita da barra superior foca o celula
 
 - **Início** mostra seus cartões, um de cada vez; deslize para ir ao próximo.
   Responda a um cartão no celular como faria no computador.
-  Um botão que só funciona em um computador aparece ali como um link pequeno, ao lado de uma linha que diz o nome do computador.
+  Um botão que só funciona em um computador aparece ali desativado, sob uma etiqueta laranja que diz o nome desse computador, como **Só em Studio**.
 - **Tarefas** lista suas tarefas nos mesmos grupos do seu computador, como **Aguardando você**, **Trabalhando** e **Na fila**.
   Toque em uma tarefa para abrir o cartão ou o registro dela, onde você pode iniciá-la ou continuá-la.
 - **Atividade** mostra o que aconteceu, com o mais recente embaixo.

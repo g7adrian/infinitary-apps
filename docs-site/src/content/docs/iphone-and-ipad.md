@@ -62,7 +62,7 @@ With two projects or more, **Filter** at the right of the top bar focuses the ph
 
 - **Home** shows your cards, one at a time; swipe to the next.
   Answer a card on the phone as you would on your computer.
-  A button that works only on a computer is a small link there, beside a line naming the computer.
+  A button that works only on a computer is drawn off there, under an orange tag naming that computer, such as **Only on Studio**.
 - **Tasks** lists your tasks in the same groups as your computer, such as **Waiting on you**, **Working** and **Queued**.
   Tap a task to open its card or its record, where you can start or continue it.
 - **Activity** shows what happened, newest at the bottom.

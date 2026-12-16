@@ -71,7 +71,7 @@ class SecretsApprovalsJourney : SecretsJourney() {
         val unsetRows = home("secrets-request-rows")
         val rowsTitle = unsetRows.getString("title")
         showDrawnCard(rowsTitle)
-        assertEquals("Do this in Infinitary on Test Mac mini.", wordsOf("card-computer-note"))
+        assertEquals("Only on Test Mac mini", wordsOf("card-elsewhere-tag"))
         home("read-only")
         assertEquals(PhoneMessages.`phoneSessionUpdatePhone`(), wordsOf("card-changes-off"))
         assertFalse("Reading only, Not now is off\n${dump()}", requireVisible(By.res("approval-deny"), "Not now").isEnabled)

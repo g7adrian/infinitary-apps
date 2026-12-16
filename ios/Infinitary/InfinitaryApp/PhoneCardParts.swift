@@ -180,15 +180,9 @@ struct PhoneBrowserStrip: View {
     @State private var line: (site: String?, words: String)?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-            PhoneBrowserRow(site: line?.site, words: line?.words ?? "",
-                            button: attachment["handoff"].flag ? nil : attachment["label"].text ?? PhoneMessages.phoneCardOpenBrowser(),
-                            open: open)
-            if !attachment["handoff"].flag {
-                Text(PhoneMessages.phoneCardsDoThisInInfinitary(computer: session.mac.name)).font(PhoneFont.caption)
-                    .foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("card-browser-computer")
-            }
-        }
+        PhoneBrowserRow(site: line?.site, words: line?.words ?? "",
+                        button: attachment["handoff"].flag ? nil : attachment["label"].text ?? PhoneMessages.phoneCardOpenBrowser(),
+                        computer: session.mac.name, open: open)
         .accessibilityElement(children: .contain).accessibilityIdentifier("card-browser-strip")
         // Home draws the strip from the first cards read, and a record's read is refused until contact is in reach and
         // cut off by a reconnect. The board can land before that reach, or come back unchanged, so it alone does not say
@@ -227,7 +221,10 @@ struct PhoneBrowserRow: View {
     let site: String?
     let words: String
     let button: String?
+    /// The computer the browser is on, and the only place it opens.
+    let computer: String
     let open: () -> Void
+    @State private var presses = 0
     /// In points at the default text size, where a site of up to 27 letters stays on one line. Android's 120 would break a
     /// site of 18 letters beside the button of a 402 point iPhone.
     @ScaledMetric(relativeTo: .caption) private var lineRoom: CGFloat = 200
@@ -265,7 +262,10 @@ struct PhoneBrowserRow: View {
     }
 
     private func choice(_ label: String) -> some View {
-        Button(label, action: open).buttonStyle(PhoneChoiceStyle(.secondary)).accessibilityIdentifier("card-browser")
+        VStack(alignment: .trailing, spacing: 2) {
+            PhoneElsewhereTag(computer: computer, presses: presses)
+            Button(label) { presses += 1; open() }.buttonStyle(PhoneChoiceStyle(.secondary, away: true)).accessibilityIdentifier("card-browser")
+        }
     }
 }
 

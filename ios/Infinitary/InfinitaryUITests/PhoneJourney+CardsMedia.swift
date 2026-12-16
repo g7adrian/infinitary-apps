@@ -213,18 +213,18 @@ extension PhoneJourney {
         try await pressPhoneKey("\\", modifiers: .command, in: app)
         XCTAssertTrue(waitForPhonePredicate(NSPredicate { _, _ in cue.value as? String == "\(sent.count + 1) messages" }, object: cue, timeout: 10) == .completed,
                       app.debugDescription)
-        // Open browser opens only on the computer: its line names that computer before any press, on the face and on
-        // the thread's side, and a press sends nothing.
+        // Open browser opens only on the computer: a tag over its off button names that computer before any press, on the
+        // face and on the thread's side, and a press sends nothing.
         let actWrites: ([String: Any]) -> Int = { state in (state["calls"] as? [[String: Any]] ?? []).filter { $0["channel"] as? String == "inf:cards:act" }.count }
         let unpressed = actWrites(try await home("card-state", method: "GET"))
-        let computerLine = "Do this in Infinitary on Test Mac mini."
-        XCTAssertEqual(app.staticTexts.matching(identifier: "card-computer-note").firstMatch.label, computerLine, app.debugDescription)
+        let computerTag = "Only on Test Mac mini"
+        XCTAssertEqual(app.staticTexts.matching(identifier: "card-elsewhere-tag").firstMatch.label, computerTag, app.debugDescription)
         let browser = app.buttons["card-action-browser"]
         reveal(browser); tapOnPhone(browser)
         XCTAssertTrue(app.staticTexts["Do this on Test Mac mini."].waitForPresence(timeout: 10))
         tapOnPhone(cue)
         XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertEqual(back.staticTexts["card-computer-note"].label, computerLine, app.debugDescription)
+        XCTAssertEqual(back.staticTexts.matching(identifier: "card-elsewhere-tag").firstMatch.label, computerTag, app.debugDescription)
         let backBrowser = back.buttons["card-action-browser"]
         reveal(backBrowser); tapOnPhone(backBrowser)
         picture("card-thread-computer-choice")

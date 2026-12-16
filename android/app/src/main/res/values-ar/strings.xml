@@ -4078,9 +4078,9 @@
     <string name="phoneCardsChooseFallback">اختيار</string>
     <string name="phoneCardsChoosePhotos">اختيار صور</string>
     <string name="phoneCardsChosen">مُختار</string>
-    <string name="phoneCardsDoThisInInfinitary">نفّذ هذا في Infinitary على %1$s.</string>
     <string name="phoneCardsDoThisOn">نفّذ هذا على %1$s.</string>
     <string name="phoneCardsKindEnded">انتهت</string>
+    <string name="phoneCardsOnlyOn">فقط على %1$s</string>
     <string name="phoneCardsPagerPast">بطاقة سابقة</string>
     <string name="phoneCardsPagerPosition">%1$s من %2$s</string>
     <string name="phoneCardsPhotoNotAdded">تعذّرت إضافة هذه الصورة. اختر صورة أخرى.</string>
@@ -9458,6 +9458,7 @@
     <string name="viewHomeUpdateWaitingFor">في انتظار أن تُنهي %1$s ما يعمل الآن.</string>
     <string name="viewLineControlOff">لا يمكن التحكم فيه من هنا</string>
     <string name="viewModelCheckUpdateThere">حدّث Infinitary على %1$s قبل التحقق من نماذج جديدة هنا.</string>
+    <string name="viewOnlyOn">فقط على %1$s</string>
     <string name="viewOwnListOutOfReach">%1$s خارج المتناول. حاول مرة أخرى عند عودته.</string>
     <string name="viewPillControlOff">يأخذ هذا الحاسوب العمل لنائب القبطان على %1$s، لكنه لا يستطيع التحكم فيه. للتحكم فيه من هنا، فعّل يمكنه التحكم في نائب القبطان لهذا الحاسوب من الإعدادات ← الأجهزة على %1$s.</string>
     <string name="viewPillNewer">يستخدم %1$s إصدارًا أحدث من Infinitary. حدّث Infinitary على هذا الكمبيوتر لإجراء تغييرات.</string>

@@ -3590,9 +3590,9 @@
     <string name="phoneCardsChooseFallback">Choose</string>
     <string name="phoneCardsChoosePhotos">Choose photos</string>
     <string name="phoneCardsChosen">Chosen</string>
-    <string name="phoneCardsDoThisInInfinitary">Do this in Infinitary on %1$s.</string>
     <string name="phoneCardsDoThisOn">Do this on %1$s.</string>
     <string name="phoneCardsKindEnded">Ended</string>
+    <string name="phoneCardsOnlyOn">Only on %1$s</string>
     <string name="phoneCardsPagerPast">Past card</string>
     <string name="phoneCardsPagerPosition">%1$s of %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Could not add this photo. Choose another.</string>
@@ -8410,6 +8410,7 @@
     <string name="viewHomeUpdateWaitingFor">Waiting for %1$s to finish what is running.</string>
     <string name="viewLineControlOff">cannot be controlled from here</string>
     <string name="viewModelCheckUpdateThere">Update Infinitary on %1$s before checking for new models here.</string>
+    <string name="viewOnlyOn">Only on %1$s</string>
     <string name="viewOwnListOutOfReach">%1$s is out of reach. Try again once it is back.</string>
     <string name="viewPillControlOff">This computer takes work for your first mate on %1$s. It cannot control it. To control it from here, turn on Can control your first mate for this computer in Settings → Devices on %1$s.</string>
     <string name="viewPillNewer">%1$s has a newer Infinitary. Update Infinitary on this computer to make changes.</string>

@@ -628,8 +628,8 @@ import XCTest
         let rowsTitle = try XCTUnwrap(unsetRows["title"] as? String)
         showCard(rowsTitle)
         XCTAssertTrue(denyHere.waitForPresence(timeout: 20), app.debugDescription)
-        XCTAssertEqual(app.staticTexts.matching(identifier: "card-computer-note").firstMatch.label,
-                       "Do this in Infinitary on Test Mac mini.", app.debugDescription)
+        XCTAssertEqual(app.staticTexts.matching(identifier: "card-elsewhere-tag").firstMatch.label,
+                       "Only on Test Mac mini", app.debugDescription)
         waitUntilEnabled(denyHere)
         reveal(denyHere); tapOnPhone(denyHere, repeatDiscarded: false)
         XCTAssertTrue(cardHeading(rowsTitle).waitForAbsence(timeout: 20), app.debugDescription)

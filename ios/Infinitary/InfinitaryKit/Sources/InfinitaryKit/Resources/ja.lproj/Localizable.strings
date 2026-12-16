@@ -3099,9 +3099,9 @@
 "phoneCardsChooseFallback" = "選択";
 "phoneCardsChoosePhotos" = "写真を選択";
 "phoneCardsChosen" = "選択済み";
-"phoneCardsDoThisInInfinitary" = "%1$@ の Infinitary で操作してください。";
 "phoneCardsDoThisOn" = "%1$@ で操作してください。";
 "phoneCardsKindEnded" = "終了";
+"phoneCardsOnlyOn" = "%1$@ でのみ";
 "phoneCardsPagerPast" = "過去のカード";
 "phoneCardsPagerPosition" = "%1$@/%2$@";
 "phoneCardsPhotoNotAdded" = "この写真を追加できませんでした。別の写真を選んでください。";
@@ -7359,6 +7359,7 @@
 "viewHomeUpdateWaitingFor" = "%1$@ が実行中の処理を終えるのを待っています。";
 "viewLineControlOff" = "ここからは操作できません";
 "viewModelCheckUpdateThere" = "ここで新しいモデルを確認するには、%1$@ の Infinitary をアップデートしてください。";
+"viewOnlyOn" = "%1$@ でのみ";
 "viewOwnListOutOfReach" = "%1$@ と連絡がつきません。連絡がついたら、もう一度お試しください。";
 "viewPillControlOff" = "このコンピューターは %1$@ の一等航海士のために作業を引き受けています。操作はできません。ここから操作するには、%1$@ の「設定 → デバイス」でこのコンピューターの「一等航海士を操作できる」をオンにしてください。";
 "viewPillNewer" = "%1$@ では新しいバージョンの Infinitary が使われています。変更するには、このコンピュータの Infinitary を更新してください。";

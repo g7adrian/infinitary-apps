@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -289,8 +290,13 @@ internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment
                     modifier = Modifier.testTag("card-browser-line"),
                 )
                 if (!attachment["handoff"].flag) {
-                    PhoneButton(attachment["label"].text ?: PhoneMessages.`phoneCardOpenBrowser`(), tag = "card-browser") {
-                        session.say(PhoneMessages.`phoneCardsDoThisOn`(computer = computer), card.id)
+                    var presses by remember { mutableIntStateOf(0) }
+                    Column(horizontalAlignment = Alignment.End) {
+                        ElsewhereTag(computer, presses)
+                        PhoneButton(attachment["label"].text ?: PhoneMessages.`phoneCardOpenBrowser`(), tag = "card-browser", away = true) {
+                            presses++
+                            session.say(PhoneMessages.`phoneCardsDoThisOn`(computer = computer), card.id)
+                        }
                     }
                 }
             },
@@ -315,10 +321,6 @@ internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment
                 if (beside) button?.placeRelative(width - button.width, (height - button.height) / 2)
                 else button.placeRelative(0, words + under)
             }
-        }
-        if (!attachment["handoff"].flag) {
-            Text(PhoneMessages.`phoneCardsDoThisInInfinitary`(computer = computer), style = PhoneFonts.caption,
-                color = palette.secondary, modifier = Modifier.testTag("card-browser-computer"))
         }
     }
 }

@@ -4,11 +4,20 @@
       "id": "name-answering-devices",
       "kind": "fix",
       "area": "cards",
-      "title": "A card says which device can answer it",
-      "body": "When a button does not work where you are reading the card, the card now names the computer or phone where it does. Phones show such a button as a link beside that line, Settings-button cards name the computer they work on, and Not now on a Secrets card refuses from any phone.",
-      "noPicture": "The change adds a line naming a device beside existing buttons; it differs by the setup's own device names.",
-      "docsSite": ["iphone-and-ipad", "secrets"],
-      "provenance": { "origin": "change" }
+      "title": "Buttons your device can't press are marked, and name the device that can",
+      "body": "A button that does not work where you are reading the card is now dimmed under an orange tag such as \"Only on Studio\", on computers, iPhone, iPad and Android, so you see it before you press. Settings-button cards name the computer they work on, and Not now on a Secrets card refuses from any phone.",
+      "picture": {
+        "dark": "name-answering-devices-dark.webp",
+        "light": "name-answering-devices-light.webp",
+        "alt": "A Secrets card on a linked computer: its allow buttons are dimmed under an orange tag reading Only on MacBook Pro."
+      },
+      "docsSite": [
+        "iphone-and-ipad",
+        "secrets"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

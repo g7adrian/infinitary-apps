@@ -212,9 +212,9 @@ class CardsMediaJourney : Journey() {
         reveal("the thread's latest line on the face", By.res("thread-cue")).click()
         reveal("the answer that landed in the thread", line)
         picture("card-thread")
-        // Open browser opens only on the computer: the line names it before any press, on the thread's side too, and a
+        // Open browser opens only on the computer: a tag over its off button names it before any press, on the thread's side too, and a
         // press sends no choice. The body's own choice, sent later, does (`chooseFromTheBody`).
-        assertEquals("Do this in Infinitary on Test Mac mini.", textOf(reveal("the computer's line", By.res("card-computer-note"))))
+        assertEquals("Only on Test Mac mini", textOf(reveal("the computer's tag", By.res("card-elsewhere-tag"))))
         val chosen = actWrites()
         reveal("Open browser", By.res("card-action-browser")).click()
         noticeReads("Do this on Test Mac mini.", "Open browser on the thread's side")
@@ -237,11 +237,11 @@ class CardsMediaJourney : Journey() {
         assertTrue("The face hides the back\n${dump()}", waitForGone(By.res("card-back")))
     }
 
-    /** A sign-in restored only on the computer: its footer button names it before and at the press, and sends nothing. */
+    /** A sign-in restored only on the computer: the tag over its off button names it before any press, the notice at the press,, and sends nothing. */
     private fun signInOnlyOnTheComputer() {
         val title = home("restore-card").getString("title")
         showCard(title)
-        assertEquals("Do this in Infinitary on Test Mac mini.", textOf(reveal("the computer's line", By.res("card-computer-note"))))
+        assertEquals("Only on Test Mac mini", textOf(reveal("the computer's tag", By.res("card-elsewhere-tag"))))
         val chosen = actWrites()
         reveal("Sign in again", By.res("card-action-restore")).click()
         noticeReads("Do this on Test Mac mini.", "Sign in again")

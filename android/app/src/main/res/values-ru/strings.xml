@@ -3834,9 +3834,9 @@
     <string name="phoneCardsChooseFallback">Выбрать</string>
     <string name="phoneCardsChoosePhotos">Выбрать фото</string>
     <string name="phoneCardsChosen">Выбрано</string>
-    <string name="phoneCardsDoThisInInfinitary">Сделайте это в Infinitary на компьютере %1$s.</string>
     <string name="phoneCardsDoThisOn">Сделайте это на компьютере %1$s.</string>
     <string name="phoneCardsKindEnded">Завершена</string>
+    <string name="phoneCardsOnlyOn">Только на %1$s</string>
     <string name="phoneCardsPagerPast">Прошлая карточка</string>
     <string name="phoneCardsPagerPosition">%1$s из %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Не удалось добавить это фото. Выберите другое.</string>
@@ -8934,6 +8934,7 @@
     <string name="viewHomeUpdateWaitingFor">Ожидание, пока завершится текущая работа: %1$s.</string>
     <string name="viewLineControlOff">отсюда управлять нельзя</string>
     <string name="viewModelCheckUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы проверять новые модели отсюда.</string>
+    <string name="viewOnlyOn">Только на %1$s</string>
     <string name="viewOwnListOutOfReach">Компьютер %1$s вне досягаемости. Попробуйте снова, когда он вернётся.</string>
     <string name="viewPillControlOff">Этот компьютер берёт задачи для вашего старпома на компьютере %1$s, но не может им управлять. Чтобы управлять им отсюда, включите для этого компьютера «Может управлять вашим старпомом» в разделе Настройки → Устройства на компьютере %1$s.</string>
     <string name="viewPillNewer">На компьютере %1$s более новая версия Infinitary. Обновите Infinitary на этом компьютере, чтобы вносить изменения.</string>

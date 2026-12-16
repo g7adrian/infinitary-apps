@@ -3099,9 +3099,9 @@
 "phoneCardsChooseFallback" = "Выбрать";
 "phoneCardsChoosePhotos" = "Выбрать фото";
 "phoneCardsChosen" = "Выбрано";
-"phoneCardsDoThisInInfinitary" = "Сделайте это в Infinitary на компьютере %1$@.";
 "phoneCardsDoThisOn" = "Сделайте это на компьютере %1$@.";
 "phoneCardsKindEnded" = "Завершена";
+"phoneCardsOnlyOn" = "Только на %1$@";
 "phoneCardsPagerPast" = "Прошлая карточка";
 "phoneCardsPagerPosition" = "%1$@ из %2$@";
 "phoneCardsPhotoNotAdded" = "Не удалось добавить это фото. Выберите другое.";
@@ -7359,6 +7359,7 @@
 "viewHomeUpdateWaitingFor" = "Ожидание, пока завершится текущая работа: %1$@.";
 "viewLineControlOff" = "отсюда управлять нельзя";
 "viewModelCheckUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы проверять новые модели отсюда.";
+"viewOnlyOn" = "Только на %1$@";
 "viewOwnListOutOfReach" = "Компьютер %1$@ вне досягаемости. Попробуйте снова, когда он вернётся.";
 "viewPillControlOff" = "Этот компьютер берёт задачи для вашего старпома на компьютере %1$@, но не может им управлять. Чтобы управлять им отсюда, включите для этого компьютера «Может управлять вашим старпомом» в разделе Настройки → Устройства на компьютере %1$@.";
 "viewPillNewer" = "На компьютере %1$@ более новая версия Infinitary. Обновите Infinitary на этом компьютере, чтобы вносить изменения.";

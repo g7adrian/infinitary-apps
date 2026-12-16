@@ -3099,9 +3099,9 @@
 "phoneCardsChooseFallback" = "Wählen";
 "phoneCardsChoosePhotos" = "Fotos auswählen";
 "phoneCardsChosen" = "Gewählt";
-"phoneCardsDoThisInInfinitary" = "Erledige das in Infinitary auf %1$@.";
 "phoneCardsDoThisOn" = "Erledige das auf %1$@.";
 "phoneCardsKindEnded" = "Beendet";
+"phoneCardsOnlyOn" = "Nur auf %1$@";
 "phoneCardsPagerPast" = "Frühere Karte";
 "phoneCardsPagerPosition" = "%1$@ von %2$@";
 "phoneCardsPhotoNotAdded" = "Dieses Foto konnte nicht hinzugefügt werden. Wähl ein anderes.";
@@ -7359,6 +7359,7 @@
 "viewHomeUpdateWaitingFor" = "Warte darauf, dass %1$@ beendet, was gerade läuft.";
 "viewLineControlOff" = "kann von hier nicht gesteuert werden";
 "viewModelCheckUpdateThere" = "Aktualisiere Infinitary auf %1$@, bevor du hier nach neuen Modellen suchst.";
+"viewOnlyOn" = "Nur auf %1$@";
 "viewOwnListOutOfReach" = "%1$@ ist außer Reichweite. Versuche es erneut, sobald er wieder erreichbar ist.";
 "viewPillControlOff" = "Dieser Computer übernimmt Arbeit für deinen ersten Offizier auf %1$@. Er kann ihn nicht steuern. Um ihn von hier zu steuern, schalte auf %1$@ unter Einstellungen → Geräte für diesen Computer Kann deinen ersten Offizier steuern ein.";
 "viewPillNewer" = "Auf %1$@ läuft eine neuere Version von Infinitary. Aktualisiere Infinitary auf diesem Computer, um Änderungen vorzunehmen.";

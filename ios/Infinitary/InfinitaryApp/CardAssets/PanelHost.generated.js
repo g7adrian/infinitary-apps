@@ -219402,6 +219402,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} before checking for new models here.`;
   }
+  function viewOnlyOn(input2) {
+    const places = input2.places;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فقط على ${places}`;
+      case "de":
+        return `Nur auf ${places}`;
+      case "es":
+        return `Solo en ${places}`;
+      case "fr":
+        return `Uniquement sur ${places}`;
+      case "ja":
+        return `${places} でのみ`;
+      case "ko":
+        return `${places}에서만`;
+      case "pt-BR":
+        return `Só em ${places}`;
+      case "ru":
+        return `Только на ${places}`;
+      case "vi":
+        return `Chỉ trên ${places}`;
+      case "zh-Hans":
+        return `仅限 ${places}`;
+      case "zh-Hant":
+        return `僅限 ${places}`;
+      case "en-XA":
+        return `[Öñļý öñ ${places} ~~~]`;
+      case "ar-XB":
+        return `‮Only on ‬${places}`;
+    }
+    return `Only on ${places}`;
+  }
   function viewOwnListOutOfReach(input2) {
     const mac = input2.mac;
     switch (currentLanguage()) {
@@ -228856,6 +228888,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewHomeUpdateWaitingFor,
     viewLineControlOff,
     viewModelCheckUpdateThere,
+    viewOnlyOn,
     viewOwnListOutOfReach,
     viewPillControlOff,
     viewPillNewer,
@@ -235255,6 +235288,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewHomeUpdateWaitingFor": ["tasks"],
     "viewLineControlOff": [],
     "viewModelCheckUpdateThere": ["mac"],
+    "viewOnlyOn": ["places"],
     "viewOwnListOutOfReach": ["mac"],
     "viewPillControlOff": ["name"],
     "viewPillNewer": ["name"],
@@ -238626,7 +238660,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The choice says no to every other one (INF-3108); a decision with none gets `withAppDecline`'s. */
     declines: literal(true).optional(),
     /** A put-off ("Not until…", INF-3846 piece 3): the host keeps the card and raises it again (`./putOff`). */
-    until: putOffUntilSchema.optional()
+    until: putOffUntilSchema.optional(),
+    /**
+     * Set only by the window showing the card, never by its author: this
+     * device cannot make the choice. `places` are the devices that can and
+     * `why` is the sentence naming them.
+     */
+    elsewhere: object({ places: array(string()).min(1), why: string() }).optional()
   });
   const cardDemoSchema = strictObject({
     /** The copy's minted id, `<taskId>-<32 hex>`; its file is `<id>.<kind>`. */

@@ -3468,9 +3468,9 @@
     <string name="phoneCardsChooseFallback">选择</string>
     <string name="phoneCardsChoosePhotos">选择照片</string>
     <string name="phoneCardsChosen">已选择</string>
-    <string name="phoneCardsDoThisInInfinitary">请在 %1$s 上的 Infinitary 中操作。</string>
     <string name="phoneCardsDoThisOn">请在 %1$s 上操作。</string>
     <string name="phoneCardsKindEnded">已结束</string>
+    <string name="phoneCardsOnlyOn">仅限 %1$s</string>
     <string name="phoneCardsPagerPast">过去的卡片</string>
     <string name="phoneCardsPagerPosition">第 %1$s 张，共 %2$s 张</string>
     <string name="phoneCardsPhotoNotAdded">无法添加这张照片。请换一张。</string>
@@ -8148,6 +8148,7 @@
     <string name="viewHomeUpdateWaitingFor">正在等待 %1$s 完成正在运行的内容。</string>
     <string name="viewLineControlOff">无法从这里控制</string>
     <string name="viewModelCheckUpdateThere">请先更新 %1$s 上的 Infinitary，再在这里检查新模型。</string>
+    <string name="viewOnlyOn">仅限 %1$s</string>
     <string name="viewOwnListOutOfReach">%1$s 无法联系。恢复联系后请重试。</string>
     <string name="viewPillControlOff">这台电脑为 %1$s 上的大副接工作，但不能控制它。要从这里控制，请在 %1$s 的“设置 → 设备”中为这台电脑打开“可以控制你的大副”。</string>
     <string name="viewPillNewer">%1$s 上的 Infinitary 版本较新。请更新这台电脑上的 Infinitary 后再进行更改。</string>

@@ -3099,9 +3099,9 @@
 "phoneCardsChooseFallback" = "Escolher";
 "phoneCardsChoosePhotos" = "Escolher fotos";
 "phoneCardsChosen" = "Escolhido";
-"phoneCardsDoThisInInfinitary" = "Faça isso no Infinitary em %1$@.";
 "phoneCardsDoThisOn" = "Faça isso em %1$@.";
 "phoneCardsKindEnded" = "Encerrado";
+"phoneCardsOnlyOn" = "Só em %1$@";
 "phoneCardsPagerPast" = "Cartão anterior";
 "phoneCardsPagerPosition" = "%1$@ de %2$@";
 "phoneCardsPhotoNotAdded" = "Não foi possível adicionar esta foto. Escolha outra.";
@@ -7359,6 +7359,7 @@
 "viewHomeUpdateWaitingFor" = "Esperando %1$@ terminar o que está rodando.";
 "viewLineControlOff" = "não pode ser controlado daqui";
 "viewModelCheckUpdateThere" = "Atualize o Infinitary em %1$@ antes de verificar novos modelos aqui.";
+"viewOnlyOn" = "Só em %1$@";
 "viewOwnListOutOfReach" = "%1$@ está fora de alcance. Tente de novo quando ele voltar.";
 "viewPillControlOff" = "Este computador aceita trabalho para seu imediato em %1$@. Ele não pode controlá-lo. Para controlá-lo daqui, ative Pode controlar seu imediato para este computador em Ajustes → Dispositivos em %1$@.";
 "viewPillNewer" = "%1$@ tem uma versão mais recente do Infinitary. Atualize o Infinitary neste computador para fazer alterações.";

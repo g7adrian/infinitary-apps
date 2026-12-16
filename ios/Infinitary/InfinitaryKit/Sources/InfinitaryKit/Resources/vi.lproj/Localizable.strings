@@ -3099,9 +3099,9 @@
 "phoneCardsChooseFallback" = "Chọn";
 "phoneCardsChoosePhotos" = "Chọn ảnh";
 "phoneCardsChosen" = "Đã chọn";
-"phoneCardsDoThisInInfinitary" = "Thực hiện việc này trong Infinitary trên %1$@.";
 "phoneCardsDoThisOn" = "Thực hiện việc này trên %1$@.";
 "phoneCardsKindEnded" = "Đã kết thúc";
+"phoneCardsOnlyOn" = "Chỉ trên %1$@";
 "phoneCardsPagerPast" = "Thẻ trước đây";
 "phoneCardsPagerPosition" = "%1$@ / %2$@";
 "phoneCardsPhotoNotAdded" = "Không thể thêm ảnh này. Hãy chọn ảnh khác.";
@@ -7359,6 +7359,7 @@
 "viewHomeUpdateWaitingFor" = "Đang chờ %1$@ hoàn tất phần đang chạy.";
 "viewLineControlOff" = "không điều khiển được từ đây";
 "viewModelCheckUpdateThere" = "Cập nhật Infinitary trên %1$@ trước khi kiểm tra mô hình mới ở đây.";
+"viewOnlyOn" = "Chỉ trên %1$@";
 "viewOwnListOutOfReach" = "%1$@ đang ngoài tầm với. Hãy thử lại khi máy trở lại.";
 "viewPillControlOff" = "Máy tính này nhận công việc cho thuyền phó của bạn trên %1$@. Máy không điều khiển được thuyền phó. Để điều khiển từ đây, hãy bật Có thể điều khiển thuyền phó của bạn cho máy tính này trong Cài đặt → Thiết bị trên %1$@.";
 "viewPillNewer" = "%1$@ đang chạy bản Infinitary mới hơn. Hãy cập nhật Infinitary trên máy tính này để thực hiện thay đổi.";
