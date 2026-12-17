@@ -477,6 +477,7 @@ export function StackedCard({
     ));
   // While changes are off every button is off at once, so none is tagged.
   const elsewhereOf = (action: CardAction) => (offWords ? null : awayOf(thisMac, action));
+  const anyTagged = card.actions.some((action) => elsewhereOf(action));
   const drawGroup = (
     group: { key: string; actions: readonly CardAction[] },
     index: number,
@@ -493,8 +494,8 @@ export function StackedCard({
       style={{
         display: choicesIn ? "contents" : "flex",
         // A tagged run stands taller than a button, which keeps its height at the row's foot.
-        alignItems: "flex-end",
-        alignSelf: "flex-end",
+        // Only then: an untagged row's buttons share one top, however their labels wrap.
+        ...(anyTagged ? { alignItems: "flex-end", alignSelf: "flex-end" } : {}),
         gap: "var(--space-2)",
         flexWrap: choicesIn ? "wrap" : "nowrap",
         justifyContent: "flex-end",
