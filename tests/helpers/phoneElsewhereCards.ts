@@ -82,7 +82,9 @@ function raisePinnedCard(core: Core, title: string) {
     replies: false,
     title,
     body: `<p><a data-inf-entry="f-7tide2">Open the tide note</a></p>${tides}`,
-    actions: [{ id: "keep", label: "Keep waiting", variant: "primary", default: true, declines: true }],
+    actions: [
+      { id: "keep", label: "Keep waiting", variant: "primary", default: true, declines: true },
+    ],
   });
   return { title };
 }
