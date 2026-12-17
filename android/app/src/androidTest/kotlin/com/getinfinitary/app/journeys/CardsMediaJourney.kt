@@ -226,12 +226,12 @@ class CardsMediaJourney : Journey() {
         home("read-only")
         // The connection drops and returns as the phone's access changes, so the line first reads out of reach.
         eventually("The foot never said why its buttons are off", REACH_CHANGE_MS) {
-            device.findObject(By.res("card-changes-off"))?.let { textOf(it) == PhoneMessages.`phoneSessionUpdatePhone`() }?.takeIf { it }
+            device.findObject(By.res("changes-off"))?.let { textOf(it) == PhoneMessages.`phoneSessionUpdatePhone`() }?.takeIf { it }
         }
         assertFalse("Reading only, the choice is off\n${dump()}", requireVisible(By.res("card-action-body"), "the card's default choice").isEnabled)
         picture("card-read-only")
         home("within-floor")
-        assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("card-changes-off"), REACH_CHANGE_MS))
+        assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("changes-off"), REACH_CHANGE_MS))
         eventually("Full access lights the choice again", REACH_CHANGE_MS) {
             device.findObject(By.res("card-action-body"))?.isEnabled?.takeIf { it }
         }
@@ -272,12 +272,13 @@ class CardsMediaJourney : Journey() {
         // Reading only, the strip is off as every choice is: no tag says it works elsewhere.
         home("read-only")
         eventually("The foot never said why its buttons are off", REACH_CHANGE_MS) {
-            revealOrNull(listOf(By.res("card-changes-off")))?.let { textOf(it) == PhoneMessages.`phoneSessionUpdatePhone`() }?.takeIf { it }
+            revealOrNull(listOf(By.res("changes-off")))?.let { textOf(it) == PhoneMessages.`phoneSessionUpdatePhone`() }?.takeIf { it }
         }
+        assertEquals("Reading only, the card says why once\n${dump()}", 1, device.findObjects(By.text(PhoneMessages.`phoneSessionUpdatePhone`())).size)
         assertFalse("Reading only, the strip is off\n${dump()}", reveal("the stopped browser's strip", By.res("card-browser")).isEnabled)
         requireAbsent(By.res("card-elsewhere-tag"), "Reading only, no tag")
         home("within-floor")
-        assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("card-changes-off"), REACH_CHANGE_MS))
+        assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("changes-off"), REACH_CHANGE_MS))
         pressOnlyOnAComputer("card-action-settings", "Settings on the face")
         turnTheCard()
         requireVisible(By.res("card-back"), "the card's back")

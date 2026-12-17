@@ -1163,8 +1163,8 @@ internal fun CardPage(
     /** The choices, on either side: Chat leads them on a secret ask's face, and the back leaves Save secret and Bring on the face. */
     @Composable
     fun Choices(back: Boolean) {
-        // Over every live footer that has a button, so a Secrets use and a note's Got it say it too.
-        if (!card.isPast && (card.actions.isNotEmpty() || card.value["noteDone"]["label"].text != null)) ChangesOffLine(session)
+        // The reply field says the reason itself; a secret ask's face has no field, so its foot says it.
+        if (!back && ask != null && !card.isPast && (card.actions.isNotEmpty() || card.value["noteDone"]["label"].text != null)) ChangesOffLine(session)
         if (use != null && secrets != null) {
             ApprovalFoot(card, use, secrets, computer, enabled && revealed, tags = refusal == null, onChoose = ::decide)
         } else {
