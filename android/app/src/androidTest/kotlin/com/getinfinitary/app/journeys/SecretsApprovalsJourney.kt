@@ -86,7 +86,8 @@ class SecretsApprovalsJourney : SecretsJourney() {
         showDrawnCard(rowsTitle)
         assertEquals("Only on Test Mac mini", wordsOf("card-elsewhere-tag"))
         home("read-only")
-        assertEquals(PhoneMessages.`phoneSessionUpdatePhone`(), wordsOf("changes-off"))
+        // The field says out of reach until the phone joins the read-only home again.
+        assertTrue("The card never said why its buttons are off\n${dump()}", CardNodes.waitUntil(40_000) { wordsOf("changes-off") == PhoneMessages.`phoneSessionUpdatePhone`() })
         assertEquals("The card says why once\n${dump()}", 1, device.findObjects(By.text(PhoneMessages.`phoneSessionUpdatePhone`())).size)
         assertFalse("Reading only, Not now is off\n${dump()}", reveal("approval-deny", "Not now").isEnabled)
         picture("secrets-use-read-only")
