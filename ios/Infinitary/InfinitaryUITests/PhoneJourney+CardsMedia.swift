@@ -416,16 +416,36 @@ extension PhoneJourney {
         XCTAssertTrue(back.staticTexts["Do this on Test Mac mini."].waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(app.buttons["thread-return"])
         XCTAssertTrue(back.waitForAbsence(timeout: 10), "The face hides the back")
-        // A long body under pinned choices: the answer stands beside the button, with nothing scrolled.
+        // A long body follows with its choices: the answer stands beside the button, with nothing scrolled.
         try await computerCard(2)
         let faceSettings = app.buttons["card-action-settings"]
         XCTAssertTrue(faceSettings.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(told.exists)
-        tapOnPhone(faceSettings)
+        reveal(faceSettings); tapOnPhone(faceSettings)
         XCTAssertTrue(told.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(told.isHittable, app.debugDescription)
         let afterComputerChoices = actWrites(try await home("card-state", method: "GET"))
         XCTAssertEqual(afterComputerChoices, untouchedWrites, "A choice only the computer makes is never sent")
+        // A pinned foot with no room for one more line: a press's answer lies over the body, so it moves neither the
+        // choice nor the reader's place, until a tap puts it away.
+        try await computerCard(3)
+        let pinned = app.buttons["card-action-keep"]
+        let entry = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Open the tide note")).firstMatch
+        XCTAssertTrue(entry.waitForPresence(timeout: 20), app.debugDescription)
+        waitUntilEnabled(pinned)
+        XCTAssertTrue(app.otherElements["card-frame"].exists, "The choices are pinned: \(app.debugDescription)")
+        let atRest = [pinned.frame, entry.frame]
+        let macOnly = app.staticTexts["card-notice"]
+        XCTAssertFalse(macOnly.exists)
+        tapOnPhone(entry)
+        XCTAssertTrue(macOnly.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(macOnly.isHittable, app.debugDescription)
+        XCTAssertEqual([pinned.frame, entry.frame], atRest, "The answer moves neither the choice nor the body")
+        XCTAssertTrue(app.otherElements["card-frame"].exists, "The choices stay pinned: \(app.debugDescription)")
+        XCTAssertLessThanOrEqual(macOnly.frame.maxY, pinned.frame.minY, app.debugDescription)
+        picture("card-pinned-answer")
+        tapOnPhone(macOnly)
+        XCTAssertTrue(macOnly.waitForAbsence(timeout: 10), app.debugDescription)
         // INF-4241: the phone at the largest standard type is the join-read part's to read (testJoinAndRead).
     }
 }

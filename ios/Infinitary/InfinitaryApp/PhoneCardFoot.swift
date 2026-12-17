@@ -67,15 +67,34 @@ extension PhoneCardPane {
                 secretFields(ask).modifier(PhoneFaceOnly(angle: turnAngle))
             }
             if pick == nil { PhoneCarryLine(carry: carry).modifier(PhoneFaceOnly(angle: turnAngle)) }
-            // A press at this foot answers here, beside its button: the body scrolls under a pinned foot.
-            if let notice = host.notice {
-                Text(notice).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("card-notice").modifier(PhoneFaceOnly(angle: turnAngle))
-            }
+            if !pinsFrame { pressAnswer }
             if pick == nil { choiceRow.modifier(PhoneFaceOnly(angle: turnAngle)) }
         }
         .padding(.horizontal, PhoneTheme.space4).padding(.top, PhoneTheme.space2).padding(.bottom, PhoneTheme.space3)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .top) { if runsOn && pinsFrame { Rectangle().fill(PhoneTheme.line).frame(height: 1) } }
+        // Over the body, above a pinned foot: a line inside the foot would add to what the pinning rule measures, and a
+        // tap could then move its own button below the body. It rises from a line of no height at the foot's top, and a
+        // tap on it gives the body its place back.
+        .overlay(alignment: .top) {
+            Color.clear.frame(height: 0).overlay(alignment: .bottom) {
+                if pinsFrame && host.notice != nil {
+                    pressAnswer.padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(PhoneTheme.surface)
+                        .overlay(alignment: .top) { Rectangle().fill(PhoneTheme.line).frame(height: 1) }
+                        .fixedSize(horizontal: false, vertical: true)
+                        .onTapGesture { host.notice = nil }
+                }
+            }
+        }
+    }
+
+    /// What a press at this foot answers, beside its button.
+    @ViewBuilder var pressAnswer: some View {
+        if let notice = host.notice {
+            Text(notice).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("card-notice").modifier(PhoneFaceOnly(angle: turnAngle))
+        }
     }
 
     @ViewBuilder var choiceRow: some View {

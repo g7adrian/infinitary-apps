@@ -41,8 +41,9 @@ export function raiseComputerChoicesCard(core: Core, userData: string, body: str
   if (typeof number !== "number") throw new Error("A computer-only card needs its number");
   const title = `Watch the tide page ${number}`;
   keepStoppedTideBrowser(core, userData);
-  // The second card's body is long, so its pinned choices answer while the body's end is below the fold.
+  // The second card's body is long, so its choices follow the body and its press answers beside them there.
   const tides = "<p>The evening tide turns at the outer marker.</p>".repeat(number === 2 ? 30 : 0);
+  if (number === 3) return raisePinnedCard(core, title);
   const id = core.services.supervisor.addFirstmateCard({
     id: `phone-computer-choices-${number}`,
     title,
@@ -62,6 +63,27 @@ export function raiseComputerChoicesCard(core: Core, userData: string, body: str
   });
   // A card turns to its thread only once the thread holds a line.
   core.services.supervisor.cards.addMessage(id, "firstmate", "The tide page is ready.");
+  return { title };
+}
+
+/**
+ * A first mate card that takes no reply, as the welcome turns it off, with one choice: its foot is that choice alone,
+ * which stays pinned under a long body on an upright iPhone with too little of the pinned share left for a press's answer.
+ */
+function raisePinnedCard(core: Core, title: string) {
+  const tides = "<p>The evening tide turns at the outer marker.</p>".repeat(30);
+  core.services.supervisor.cards.put({
+    id: "phone-pinned-choice",
+    author: "firstmate",
+    priority: 90,
+    meta: "Harbour",
+    status: "ready",
+    createdAt: Date.now(),
+    replies: false,
+    title,
+    body: `<p><a data-inf-entry="f-7tide2">Open the tide note</a></p>${tides}`,
+    actions: [{ id: "keep", label: "Keep waiting", variant: "primary", default: true, declines: true }],
+  });
   return { title };
 }
 

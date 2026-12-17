@@ -612,7 +612,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
         [SECRETS_WORDS.short, ["MacBook Pro"]],
       ],
     });
-    // Not now is the quiet one, so the allows stand as one run under one tag.
+    // Not now is the quiet one, so the allows stand together after it.
     expect(shown.actions.map((action) => action.variant)).toEqual([
       "primary",
       "ghost",
