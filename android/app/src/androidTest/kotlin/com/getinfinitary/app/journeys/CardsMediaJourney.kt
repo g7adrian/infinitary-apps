@@ -272,7 +272,7 @@ class CardsMediaJourney : Journey() {
         // Reading only, the strip is off as every choice is: no tag says it works elsewhere.
         home("read-only")
         eventually("The foot never said why its buttons are off", REACH_CHANGE_MS) {
-            device.findObject(By.res("card-changes-off"))?.let { textOf(it) == PhoneMessages.`phoneSessionUpdatePhone`() }?.takeIf { it }
+            revealOrNull(listOf(By.res("card-changes-off")))?.let { textOf(it) == PhoneMessages.`phoneSessionUpdatePhone`() }?.takeIf { it }
         }
         assertFalse("Reading only, the strip is off\n${dump()}", reveal("the stopped browser's strip", By.res("card-browser")).isEnabled)
         requireAbsent(By.res("card-elsewhere-tag"), "Reading only, no tag")
