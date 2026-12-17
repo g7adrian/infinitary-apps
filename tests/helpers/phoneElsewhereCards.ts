@@ -43,7 +43,7 @@ export function raiseComputerChoicesCard(core: Core, userData: string, body: str
   keepStoppedTideBrowser(core, userData);
   // The second card's body is long, so its choices follow the body and its press answers beside them there.
   const tides = "<p>The evening tide turns at the outer marker.</p>".repeat(number === 2 ? 30 : 0);
-  if (number === 3) return raisePinnedCard(core, title);
+  if (number === 3 || number === 4) return raiseNoReplyCard(core, title, number === 3);
   const id = core.services.supervisor.addFirstmateCard({
     id: `phone-computer-choices-${number}`,
     title,
@@ -67,13 +67,14 @@ export function raiseComputerChoicesCard(core: Core, userData: string, body: str
 }
 
 /**
- * A first mate card that takes no reply, as the welcome turns it off, with one choice: its foot is that choice alone,
- * which stays pinned under a long body on an upright iPhone with too little of the pinned share left for a press's answer.
+ * A first mate card that takes no reply, as the welcome turns it off, under a long body that names a saved note.
+ * With its one choice the foot is that choice alone, which stays pinned on an upright iPhone with too little of the
+ * pinned share left for a press's answer; with none the card has no foot at all.
  */
-function raisePinnedCard(core: Core, title: string) {
-  const tides = "<p>The evening tide turns at the outer marker.</p>".repeat(30);
+function raiseNoReplyCard(core: Core, title: string, choice: boolean) {
+  const tides = "<p>The evening tide turns at the outer marker.</p>".repeat(choice ? 30 : 0);
   core.services.supervisor.cards.put({
-    id: "phone-pinned-choice",
+    id: choice ? "phone-pinned-choice" : "phone-footless-note",
     author: "firstmate",
     priority: 90,
     meta: "Harbour",
@@ -82,9 +83,9 @@ function raisePinnedCard(core: Core, title: string) {
     replies: false,
     title,
     body: `<p><a data-inf-entry="f-7tide2">Open the tide note</a></p>${tides}`,
-    actions: [
-      { id: "keep", label: "Keep waiting", variant: "primary", default: true, declines: true },
-    ],
+    actions: choice
+      ? [{ id: "keep", label: "Keep waiting", variant: "primary", default: true, declines: true }]
+      : [],
   });
   return { title };
 }

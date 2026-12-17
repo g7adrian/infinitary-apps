@@ -74,17 +74,22 @@ extension PhoneCardPane {
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .top) { if runsOn && pinsFrame { Rectangle().fill(PhoneTheme.line).frame(height: 1) } }
         // Over the body, above a pinned foot: a line inside the foot would add to what the pinning rule measures, and a
-        // tap could then move its own button below the body. It rises from a line of no height at the foot's top, and a
-        // tap on it gives the body its place back.
+        // tap could then move its own button below the body. It rises from a line of no height at the foot's top, and is a
+        // button, so a tap or Escape gives the body its place back.
         .overlay(alignment: .top) {
             Color.clear.frame(height: 0).overlay(alignment: .bottom) {
                 if pinsFrame && host.notice != nil {
-                    pressAnswer.padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space2)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(PhoneTheme.surface)
-                        .overlay(alignment: .top) { Rectangle().fill(PhoneTheme.line).frame(height: 1) }
-                        .fixedSize(horizontal: false, vertical: true)
-                        .onTapGesture { host.notice = nil }
+                    Button { host.notice = nil } label: {
+                        pressAnswer.padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space2)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .keyboardShortcut(shown && !showsBack ? .cancelAction : nil)
+                    .accessibilityIdentifier("card-notice-dismiss")
+                    .background(PhoneTheme.surface)
+                    .overlay(alignment: .top) { Rectangle().fill(PhoneTheme.line).frame(height: 1) }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }

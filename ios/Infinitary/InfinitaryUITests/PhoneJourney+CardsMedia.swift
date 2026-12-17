@@ -435,7 +435,7 @@ extension PhoneJourney {
         waitUntilEnabled(pinned)
         XCTAssertTrue(app.otherElements["card-frame"].exists, "The choices are pinned: \(app.debugDescription)")
         let atRest = [pinned.frame, entry.frame]
-        let macOnly = app.staticTexts["card-notice"]
+        let macOnly = app.buttons["card-notice-dismiss"]
         XCTAssertFalse(macOnly.exists)
         tapOnPhone(entry)
         XCTAssertTrue(macOnly.waitForPresence(timeout: 10), app.debugDescription)
@@ -446,6 +446,19 @@ extension PhoneJourney {
         picture("card-pinned-answer")
         tapOnPhone(macOnly)
         XCTAssertTrue(macOnly.waitForAbsence(timeout: 10), app.debugDescription)
+        // From a keyboard Escape puts it away too, and nothing moves.
+        tapOnPhone(entry)
+        XCTAssertTrue(macOnly.waitForPresence(timeout: 10), app.debugDescription)
+        try await pressKeyThroughHome("escape")
+        XCTAssertTrue(macOnly.waitForAbsence(timeout: 10), "Escape puts the answer away")
+        XCTAssertEqual([pinned.frame, entry.frame], atRest, app.debugDescription)
+        // A card with no foot answers in its body.
+        try await computerCard(4)
+        let footless = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Open the tide note")).firstMatch
+        XCTAssertTrue(footless.waitForPresence(timeout: 20), app.debugDescription)
+        XCTAssertFalse(told.exists)
+        tapOnPhone(footless)
+        XCTAssertTrue(told.waitForPresence(timeout: 10), app.debugDescription)
         // INF-4241: the phone at the largest standard type is the join-read part's to read (testJoinAndRead).
     }
 }
