@@ -344,7 +344,8 @@ class CardsSwipeJourney : CardBodyJourney() {
     }
 
     private fun openTheSwitch(): UiObject2 {
-        tap(By.res("settings-button"))
+        // Straight after a relaunch the app draws Home's bar again as the computer answers.
+        tapRedrawn(By.res("settings-button"))
         tapSettingsRow("settings-appearance")
         repeat(MOST_SCROLLS) {
             switch()?.let { return it }
