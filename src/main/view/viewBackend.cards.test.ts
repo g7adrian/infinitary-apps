@@ -133,7 +133,9 @@ function windowOf(answers: Answers, approver?: MacApproverHost) {
 /** Each card's choices by their words, an off one with where it is given instead. */
 const labels = (cards: unknown) =>
   (cards as Card[]).map((card) =>
-    card.actions.map((a) => (a.elsewhere ? `${a.label}: off, on ${a.elsewhere.places.join(" or ")}` : a.label)),
+    card.actions.map((a) =>
+      a.elsewhere ? `${a.label}: off, on ${a.elsewhere.places.join(" or ")}` : a.label,
+    ),
   );
 
 /** `useCard` where this window gives no Allow: every answer in its place, only Not now pressable. */
