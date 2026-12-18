@@ -309,8 +309,8 @@ export class MacApprover {
    * them: a use card offers Only this time, Allow for this task where the
    * card and the home offer it, and Not now while this Mac approves. While it
    * does not, every choice the home offers stays, each allow off under a tag
-   * naming the devices that can make it, and only Not now with where to
-   * answer where no approver can exist here; Always allow and Allow for 10
+   * naming the devices that can make it, and only Not now, with the card's own
+   * reason and no place to answer, where no approver can exist here; Always allow and Allow for 10
    * minutes name the home alone. A bring that hands kept keys to its
    * program says, while this Mac does not approve, where to set it up or
    * where to answer. Its enrollment card for this Mac carries the code this
