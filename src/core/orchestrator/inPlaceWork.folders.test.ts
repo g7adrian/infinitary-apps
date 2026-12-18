@@ -66,7 +66,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
   async function behindAfterMerge() {
     const crewmate = fakeCrewmate();
     let merged = "";
-    const mergePullRequest = vi.fn(async () => ({
+    const mergePullRequest = vi.fn(async (_taskId: string) => ({
       ok: true,
       text: "Change #2 is in on GitHub.",
       receipt: { head: merged, sha: merged },
@@ -99,7 +99,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
         repoId: repo.id,
         repoDir: folder,
       });
-    return { ...harness, crewmate, repo, folder, remote, merged, ship };
+    return { ...harness, crewmate, mergePullRequest, repo, folder, remote, merged, ship };
   }
 
   function repairOf(tasks: TaskService, repoId: string) {
@@ -172,6 +172,79 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
         feed: true,
       }),
     );
+    await h.supervisor.disposeAll();
+  });
+
+  /**
+   * INF-14571: when the folder's fetch failed after a merge, the record kept
+   * only "fetch-failed", so the repair could not tell a timeout from a git
+   * error. The notice and the repair keep how the fetch failed, with git's
+   * own line.
+   */
+  it("a merge whose fetch failed keeps how it failed on the notice, the repair and its brief", async () => {
+    const h = await behindAfterMerge();
+    rmSync(join(h.folder, "draft.txt"));
+    const gone = join(scratchDir("infinitary-folder-gone-"), "gone.git");
+    await run(h.folder, "remote", "set-url", "origin", gone);
+    h.ship("shipped1", "Ship the shop");
+
+    await h.supervisor.settling.settle.settleTask("shipped1", "merge-pr");
+
+    const fetch = {
+      kind: "transport",
+      said: `fatal: '${gone}' does not appear to be a git repository`,
+    };
+    const note = h.tasks.timeline("shipped1").find((event) => event.data?.folderRefresh);
+    expect(note?.data?.folderRefresh).toMatchObject({ cause: "fetch-failed", fetch });
+    const [repair] = repairOf(h.tasks, h.repo.id);
+    expect(repair?.shape?.in_place).toMatchObject({ cause: "fetch-failed", fetch });
+    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
+    expect(h.crewmate.promptCalls[0]).toContain(
+      `- How the fetch failed: git fetched nothing: it could not reach where the project lives, the sign-in was refused, the branch is not there, or the download broke; git said: ${fetch.said}`,
+    );
+    h.crewmate.finishPrompt();
+    await vi.waitFor(
+      () => expect(h.tasks.get(repair?.id ?? "")?.activity).toBe("idle"),
+      REAL_GIT_WAIT,
+    );
+    await h.supervisor.disposeAll();
+  });
+
+  /**
+   * INF-14571: a batch settles its changes one by one, and each asked for its
+   * own fetch of the same folder. Once the first brought the folder past the
+   * batch, the next fetches nothing: here where the project lives is gone
+   * before it settles, so a fetch would refuse.
+   */
+  it("a batch's later change finds the folder already holding it and fetches nothing", async () => {
+    const h = await behindAfterMerge();
+    rmSync(join(h.folder, "draft.txt"));
+    const clones = scratchDir("infinitary-folder-batch-");
+    const other = join(clones, "clone");
+    await git(clones, ["clone", h.remote, other]);
+    await run(other, "commit", "--allow-empty", "-m", "feat: the batch's second change (#3)");
+    await run(other, "push", "origin", "main");
+    const second = await git(other, ["rev-parse", "HEAD"]);
+    // Each change's receipt names its own commit on main, as a batch's does.
+    const commitOf: Record<string, string> = { shipped1: h.merged, shipped2: second };
+    h.mergePullRequest.mockImplementation(async (taskId: string) => ({
+      ok: true,
+      text: "Change is in on GitHub.",
+      receipt: { head: commitOf[taskId] ?? "", sha: commitOf[taskId] ?? "" },
+    }));
+    h.ship("shipped1", "Ship the shop");
+    h.ship("shipped2", "Ship the shop's second change");
+
+    expect(await h.supervisor.settling.settle.settleTask("shipped1", "merge-pr")).toContain(
+      "The managed checkout is up to date.",
+    );
+    await run(h.folder, "remote", "set-url", "origin", join(clones, "gone.git"));
+    expect(await h.supervisor.settling.settle.settleTask("shipped2", "merge-pr")).toContain(
+      "The managed checkout is up to date.",
+    );
+
+    expect(await git(h.folder, ["rev-parse", "HEAD"])).toBe(second);
+    expect(repairOf(h.tasks, h.repo.id)).toEqual([]);
     await h.supervisor.disposeAll();
   });
 
@@ -884,9 +957,9 @@ describe("work the first mate declares in a project's folder (INF-567, real git)
     // computers and that it runs there (INF-992: "make sure crewmates are
     // aware of the machines the user has").
     expect(h.specs.at(-1)?.computers).toEqual({ workers: [{ name: "Kun's Mac mini" }] });
-    expect(h.sessionSpecs.at(-1)?.instructions.base).toContain(
-      crewmateComputersNote({ workers: [{ name: "Kun's Mac mini" }] }),
-    );
+    // Its first turn carries them, outside its stamped prompt.
+    expect(brief).toContain(crewmateComputersNote({ workers: [{ name: "Kun's Mac mini" }] }));
+    expect(h.sessionSpecs.at(-1)?.instructions.base).not.toContain("The captain's computers");
     // The first mate reads each task's computer (INF-992), the one the
     // queued task waits for and this one for the folder work.
     expect(h.supervisor.facts.crewStatus(ordinary.taskId)[0]?.computer).toBe("Kun's Mac mini");

@@ -149,6 +149,7 @@ import com.getinfinitary.kit.PhoneShown
 import com.getinfinitary.kit.PhoneStandby
 import com.getinfinitary.kit.PhoneTyping
 import com.getinfinitary.kit.secretsHome
+import com.getinfinitary.kit.capability
 import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.isNull
@@ -258,11 +259,12 @@ internal fun ReachLine(session: PhoneSession, reach: PhoneReach, onPress: () -> 
     val context = LocalContext.current
     val catchingUp by session.catchingUp.collectAsState()
     val heardAt by session.heardAt.collectAsState()
+    val computer = session.mac.collectAsState().value.name
     val words = when (reach) {
         PhoneReach.InReach, PhoneReach.Removed -> return
         PhoneReach.CatchingUp ->
             if (catchingUp == PhoneCatchUp.Reload) PhoneMessages.`phoneReachReadingAgain`() else PhoneMessages.`phoneReachCatchingUp`()
-        PhoneReach.Reaching -> PhoneMessages.`phoneReachReaching`()
+        PhoneReach.Reaching -> PhoneMessages.`phoneReachReaching`(`computer` = computer)
         PhoneReach.Lost -> heardAt?.let {
             PhoneMessages.`phoneReachLineSince`(`reach` = PhoneMessages.`phoneReachOutOfReach`(), `time` = since(context, it))
         } ?: PhoneMessages.`phoneReachOutOfReach`()
@@ -382,7 +384,16 @@ private fun CardRow(
         val index = up?.let(ids::indexOf) ?: -1
         if (index >= 0 && index != pager.currentPage) { pager.requestScrollToPage(index); departing = true }
     }
-    SideEffect { before.ids = ids; before.shown = stage.getOrNull(pager.currentPage)?.id; before.alone = alone }
+    // The card shown is the one on the page the pager last measured as its current page, found by its key. The pager moves
+    // its current page to its card's new place only at its next measure, so the composition that first has a changed row
+    // reads the old place, where another card or none now stands; had it recorded that, a row replaced before the next
+    // composition would lose the card shown, and its first new card would not come up. A departure's own turn names the
+    // card coming up, which the pager has not measured yet.
+    SideEffect {
+        val measured = pager.layoutInfo.visiblePagesInfo.firstOrNull { it.index == pager.currentPage }?.key
+        val held = stage.firstOrNull { !departing && pageKey(it) == measured }
+        before.ids = ids; before.shown = (held ?: stage.getOrNull(pager.currentPage))?.id; before.alone = alone
+    }
     val current = stage.getOrNull(pager.currentPage)
     fun showNew() {
         val press = walk.press(stage, current, isNew) ?: return
@@ -390,8 +401,11 @@ private fun CardRow(
         val index = stage.indexOfFirst { it.id == press.card.id }
         if (index >= 0) scope.launch { pager.animateScrollToPage(index) }
     }
+    // A lambda, never `::showNew`: handed to `rememberUpdatedState`, that reference stayed the one the row's first
+    // composition made, so while the row stayed up through a change of its cards, the keys walked the cards it first drew.
+    val pressNew: () -> Unit = { showNew() }
     // Ctrl+Alt+Shift+] shows the next new card, as the row's New does and as ⌥⇧⌘] does on the desktop.
-    val freshPress by rememberUpdatedState(::showNew)
+    val freshPress by rememberUpdatedState(pressNew)
     DisposableEffect(pagerKeys) {
         val mine: () -> Unit = { freshPress() }
         pagerKeys?.fresh = mine
@@ -460,7 +474,7 @@ private fun CardRow(
                     }
                 }
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    if (walk.unshown(stage, current, isNew).isNotEmpty()) NewCards(walk.fresh(stage, current, isNew).size, ::showNew)
+                    if (walk.unshown(stage, current, isNew).isNotEmpty()) NewCards(walk.fresh(stage, current, isNew).size, pressNew)
                 }
             }
         }
@@ -1093,7 +1107,7 @@ internal fun CardPage(
                 perform {
                     when (val outcome = secrets.decide(choice, use, card.id, action["id"].text, answers)) {
                         PhoneSecrets.Outcome.Accepted -> null
-                        PhoneSecrets.Outcome.StillWaiting -> PhoneMessages.`phoneCardsApprovalStillWaiting`()
+                        PhoneSecrets.Outcome.StillWaiting -> PhoneMessages.`phoneCardsApprovalStillWaiting`(`computer` = computer)
                         is PhoneSecrets.Outcome.Refused -> outcome.words
                     }
                 }
@@ -1303,7 +1317,8 @@ internal fun CardPage(
                 // The key wraps the Box holding the body and the note editor, so a body drawn again replaces the whole Box in the
                 // column. A Box that stayed while its keyed body left it crashed Compose's next placement ("LayoutNode should be
                 // attached to an owner") as a card drew its body again.
-                else if (CardBody.supported) key(bodyKey) { Box(placesBody.fillMaxWidth().heightIn(min = bodyPlace)) { AndroidView(
+                else if (CardBody.supported) key(bodyKey) { Box(placesBody.fillMaxWidth().heightIn(min = bodyPlace)
+                    .then(if (height > 0) Modifier.testTag("card-body-laid-out") else Modifier)) { AndroidView(
                     modifier = Modifier.fillMaxWidth().height(bodyHeight).padding(horizontal = PhoneTheme.space4)
                         .onSizeChanged { bodyWidth = it.width / density }.testTag("card-body")
                         .onGloballyPositioned { placed -> placedIn(placed)?.let { bodyAt = it.top } }
@@ -1421,6 +1436,7 @@ internal fun CardPage(
                 .then(if (faceUp) Modifier.clearAndSetSemantics {} else Modifier)
                 .then(surface)
                 .onFocusChanged { focused.back.any = it.hasFocus },
+            card = card,
         ) {
             problem?.let {
                 Text(it, style = PhoneFonts.callout, color = palette.warning,
@@ -1570,7 +1586,7 @@ private fun ComputerChoices(
 @Composable
 internal fun ComputerSheet(home: PhoneHome, session: PhoneSession, frosted: Boolean, onClose: () -> Unit) {
     PhoneSheet(frosted, onClose, onEnter = if (session.isSample) home::leaveSample else null) {
-        // Tailscale in this app and Take over can together run past a short phone's screen, so the sheet scrolls.
+        // The computer's page runs past a short phone's screen, so the sheet scrolls.
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = PhoneTheme.space4)
                 .padding(bottom = PhoneTheme.space5),
@@ -1587,7 +1603,7 @@ internal fun ComputerSheet(home: PhoneHome, session: PhoneSession, frosted: Bool
  * focus as the page opens, so from a keyboard Enter or Space leaves at once.
  */
 @Composable
-private fun SamplePanel(home: PhoneHome) {
+private fun SamplePanel(home: PhoneHome, session: PhoneSession) {
     val palette = LocalPalette.current
     val leave = remember { FocusRequester() }
     // Asked once the sheet's window is focused, since a focus asked before then is lost.
@@ -1609,17 +1625,30 @@ private fun SamplePanel(home: PhoneHome) {
             PhoneButton(PhoneMessages.`phoneSampleLeave`(), tag = "computer-leave-sample", onClick = home::leaveSample)
         }
     }
+    // The sample's page says what this phone may do too; it offers no update and no Tailscale (INF-14041).
+    ThisPhoneLines(session)
+}
+
+/** What this phone may do on the computer and that the conversation stays there, under the computers on their page. */
+@Composable
+private fun ThisPhoneLines(session: PhoneSession) {
+    val palette = LocalPalette.current
+    val changesOff by session.changesOff.collectAsState()
+    Spacer(Modifier.height(PhoneTheme.space2))
+    Text(session.capability(changesOff), style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("this-phone-capability"))
+    Text(PhoneMessages.`phoneSettingsConversationStays`(`computer` = session.mac.collectAsState().value.name), style = PhoneFonts.callout, color = palette.secondary)
 }
 
 /**
  * Your computer's one list, which Settings shows too: the computer shown with its reach and address and Leave, or Forget
  * while it is out of reach, behind one question; the other kept computers, each with whether it answered the phone's
- * last look; and Add another computer last. A press on another computer shows it: the phone never switches by itself.
+ * last look; and Add another computer last. Under it, what this phone may do there, the computer's own update and
+ * Tailscale in this app. A press on another computer shows it: the phone never switches by itself.
  * A choice there closes the sheet before it acts (`onClose`), so the computer shown next opens with no sheet over it.
  */
 @Composable
 internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -> Unit) {
-    if (session.isSample) { SamplePanel(home); return }
+    if (session.isSample) { SamplePanel(home, session); return }
     val palette = LocalPalette.current
     val mac by session.mac.collectAsState()
     val reach by session.reach.collectAsState()
@@ -1690,14 +1719,22 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
             KeptRow(PhoneIcons.plus, PhoneMessages.`phoneComputerAddTitle`(), PhoneMessages.`phoneComputerAddLine`(), "add-computer") {
                 onClose(); home.addAnother()
             }
-            TailscaleSection(home)
-            // While the home is out of reach, a computer that keeps a copy can take over. It stays through a reopen's
-            // Reaching, as the screen lock's question makes, so a takeover under way keeps its row.
+            // While the home is out of reach, a computer that keeps a copy can take over, right under the list as on the
+            // iPhone, ahead of the lines below that only inform. It stays through a reopen's Reaching, as the screen
+            // lock's question makes, so a takeover under way keeps its row.
             val standbys = PhoneStandby.of(mac)
             if (lost && standbys.isNotEmpty()) {
                 Spacer(Modifier.height(PhoneTheme.space3))
                 TakeOverSection(home, mac.name, standbys)
             }
+            // INF-14041: what this phone may do on the computer, then Infinitary on the computer and its update where it
+            // answers them, then Tailscale in this app, which exists only to reach the computer.
+            ThisPhoneLines(session)
+            if (session.homeUpdates) {
+                Spacer(Modifier.height(PhoneTheme.space2))
+                HomeUpdateControls(session, row = true)
+            }
+            TailscaleSection(home)
     }
     if (asking) {
         AlertDialog(
@@ -1706,20 +1743,20 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
             containerColor = palette.panel,
             title = {
                 Text(
-                    if (inReach) PhoneMessages.`phoneComputerLeaveAsk`(`computer` = mac.name) else PhoneMessages.`phoneComputerForgetAsk`(),
+                    if (inReach) PhoneMessages.`phoneComputerLeaveAsk`(`computer` = mac.name) else PhoneMessages.`phoneComputerForgetAsk`(`computer` = mac.name),
                     style = PhoneFonts.headline, color = palette.text,
                 )
             },
             text = {
                 Text(
-                    if (inReach) PhoneMessages.`phoneComputerLeaveWarning`() else PhoneMessages.`phoneComputerForgetWarning`(),
+                    if (inReach) PhoneMessages.`phoneComputerLeaveWarning`(`computer` = mac.name) else PhoneMessages.`phoneComputerForgetWarning`(`computer` = mac.name),
                     style = PhoneFonts.callout, color = palette.secondary,
                 )
             },
             dismissButton = { PhoneButton(PhoneMessages.`phoneComputerKeep`()) { asking = false } },
             confirmButton = {
                 PhoneButton(
-                    if (inReach) PhoneMessages.`phoneComputerLeaveConfirm`() else PhoneMessages.`phoneComputerForgetConfirm`(),
+                    if (inReach) PhoneMessages.`phoneComputerLeaveConfirm`(`computer` = mac.name) else PhoneMessages.`phoneComputerForgetConfirm`(`computer` = mac.name),
                     danger = true, tag = "computer-leave-confirm",
                 ) {
                     asking = false

@@ -5,6 +5,7 @@ import type { ShellAuditBody } from "@shared/auditEvents";
 import type { CutOff } from "@shared/authFailure";
 import type { FmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
+import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import { keepsOneAccount } from "@shared/providers";
 import type { Reasoning } from "@shared/reasoning";
 import { hostEnv, withTaskShell } from "../hostEnv";
@@ -24,10 +25,11 @@ import type {
 import { ShellCalls } from "../session/shellCalls";
 import { claimStagingFolder, type StagingFolder } from "../session/stagingFolders";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
+import { asTaskProgram } from "../taskPrograms";
 import { ACP_AUTH_REQUIRED, AcpConnection, AcpError, AcpTimeout, isRecord } from "./acpConnection";
 import {
   antigravityModelRefusal,
-  chooseGeminiModel,
+  chooseAntigravityModel,
   contentText,
   isOfferedAntigravityModel,
   type ModelChoice,
@@ -70,7 +72,8 @@ export { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
  * Client Protocol over its stdin and stdout), on the person's own Google
  * sign-in, which only the program holds (INF-3776, the captain's approved
  * plan). Infinitary never reads that sign-in, never calls Google itself,
- * names itself as itself and offers Gemini models only.
+ * names itself as itself and runs every model the program offers that
+ * sign-in but its Orchestrator pairings (#982).
  *
  * The program runs its own coding tools; the app's tools reach it as a
  * loopback MCP server with a key of its own (`AcpToolServer`). A
@@ -90,8 +93,13 @@ export { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
  * What it can honestly deliver (`ANTIGRAVITY_CONTROL_PROFILE`): a steer
  * waits for the next turn; a turn is stopped with `session/cancel`;
  * background work runs inside the program, out of the host's sight; and
- * only a spent plan arrives typed, as the `refusal` stop, so every other
- * failure is prose.
+ * a failure is prose. The program types no reached limit: it ends the turn
+ * with a step of its own, its message as `PROGRAM_ERROR_STEP` words and
+ * then `end_turn`, or answers the prompt with a -32603 error. Either form
+ * asks the program's own usage report, and only a limit that report reads
+ * as spent holds (`spentUntil`, INF-11837): the turn's model, with the
+ * rest of its model group, when the report names the model's group, else
+ * the account.
  */
 
 /** A steer waits for the next turn: nothing proved one into a running crewmate's turn. */
@@ -110,6 +118,10 @@ export const ANTIGRAVITY_CONTROL_PROFILE: ControlProfile = {
  */
 const OPEN_WAIT_MS = 120_000;
 
+/** How a crewmate's program is named when the system holds or stops it (`asTaskProgram`). */
+// i18n-exempt: a product name.
+const ANTIGRAVITY_PROGRAM_LABEL = "Antigravity";
+
 /** The provider an Antigravity-served model is named under. */
 export const ANTIGRAVITY_MODEL_PROVIDER = "google-antigravity";
 
@@ -119,6 +131,17 @@ export const ANTIGRAVITY_MODEL_PROVIDER = "google-antigravity";
  * setting for it and reports usage only when a prompt is answered.
  */
 const CHARS_PER_OUTPUT_TOKEN = 4;
+
+/**
+ * How the program words a failed turn's error step, as agy 1.5's ACP server
+ * sends it (`sendStepUpdatesForGen`: a newline, a warning sign, a space and
+ * the step's message, in one message chunk). Only a trigger to read the
+ * usage report: the words never hold an account.
+ */
+const PROGRAM_ERROR_STEP = "\n\u26a0 ";
+
+/** JSON-RPC's internal error, which the program answers a failed prompt with, carrying its message. */
+const ACP_INTERNAL_ERROR = -32603;
 
 /** The Agent Client Protocol version the client speaks. */
 const ACP_PROTOCOL_VERSION = 1;
@@ -174,6 +197,17 @@ export type AntigravitySessionDeps = {
    * the account is withheld as a failed turn's cut-off would withhold it.
    */
   onCutOff?: (accountId: string, cutOff: CutOff) => void;
+  /**
+   * A turn on the account, on `model`, ended as the program ends a failed
+   * one: read the account's usage report now and answer when what it holds
+   * resets, with `limit` naming the model group whose spent limit holds the
+   * model alone; undefined when the report shows room or cannot be read
+   * (`AntigravityAllowance.spentUntil`). Absent, no turn is held on it.
+   */
+  spentUntil?: (
+    accountId: string,
+    model?: { id: string },
+  ) => Promise<{ resetsAt: number; limit?: string } | undefined>;
   /** Platform override for tests; defaults to `hostPlatform()`. */
   platform?: NodeJS.Platform;
 };
@@ -223,6 +257,8 @@ type Running = {
   afterTool: boolean;
   /** Characters of answer and thinking streamed in the current model request. */
   streamed: number;
+  /** The program sent a failed step's message (`PROGRAM_ERROR_STEP`). */
+  programError?: boolean;
 };
 type Turn = { kind: "idle" } | Running;
 
@@ -525,8 +561,19 @@ export class AntigravitySession implements ModelSession {
       programsOnLink.set(ownSignInLink, (programsOnLink.get(ownSignInLink) ?? 0) + 1);
     let acp: AcpConnection;
     try {
-      acp = new AcpConnection({ ...launch, cwd: this.spec.cwd, env: launchEnv }, (method, params) =>
-        this.answerRequest(method, params),
+      // A crewmate's program is a task's program for Linux's out-of-memory killer (../taskPrograms.ts).
+      const program = asTaskProgram(
+        launch.command,
+        launch.args,
+        this.deps.platform ?? hostPlatform(),
+        // The first mate's own client stays in the app's group.
+        this.spec.owner === FIRSTMATE_SESSION_ID
+          ? undefined
+          : { owner: this.spec.owner, label: ANTIGRAVITY_PROGRAM_LABEL },
+      );
+      acp = new AcpConnection(
+        { command: program.file, args: program.args, cwd: this.spec.cwd, env: launchEnv },
+        (method, params) => this.answerRequest(method, params),
       );
     } catch (caught) {
       if (ownSignInLink) releaseLink(ownSignInLink);
@@ -672,7 +719,7 @@ export class AntigravitySession implements ModelSession {
     return live;
   }
 
-  /** The Gemini model and the thinking level the conversation runs at, set once per attachment. */
+  /** The model and the thinking level the conversation runs at, set once per attachment. */
   private async chooseModel(live: Live, opened: unknown): Promise<void> {
     const choice: ModelChoice = modelChoiceOf(opened);
     // The models the program offers this sign-in, the account's own list.
@@ -680,7 +727,7 @@ export class AntigravitySession implements ModelSession {
       this.deps.onOffered?.(this.spec.binding.accountId, choice.offered);
     }
     const wanted = this.spec.model?.id ?? this.model?.id;
-    const chosen = chooseGeminiModel(choice, wanted);
+    const chosen = chooseAntigravityModel(choice, wanted);
     if (typeof chosen === "string") throw new Error(chosen);
     this.modelConfigId = choice.configId;
     const models =
@@ -736,8 +783,8 @@ export class AntigravitySession implements ModelSession {
         },
       );
     }
-    // Gemini only: the model the program said last, by any reply or update
-    // during startup, is the one the prompt runs on; anything else sends none.
+    // The model the program said last, by any reply or update during
+    // startup, is the one the prompt runs on; anything else sends none.
     if (said.current !== chosen.id) {
       const other = said.current
         ? (choice.offered.find((model) => model.id === said.current) ?? {
@@ -899,6 +946,7 @@ export class AntigravitySession implements ModelSession {
       case "agent_message_chunk": {
         const text = contentText(update.content);
         if (!text) return;
+        if (text.startsWith(PROGRAM_ERROR_STEP)) turn.programError = true;
         this.read(turn);
         this.record.text(text);
         this.emit({ type: "assistant_delta", taskId, text });
@@ -991,7 +1039,7 @@ export class AntigravitySession implements ModelSession {
     }
   }
 
-  /** The program said which model answers now; a non-Gemini one is never asked for. */
+  /** The program said which model answers now; an Orchestrator is never asked for. */
   private noteModel(update: Record<string, unknown>): void {
     const choice = updatedModelChoice(update);
     if (!choice?.current) return;
@@ -1003,10 +1051,9 @@ export class AntigravitySession implements ModelSession {
       this.serve(known);
       return;
     }
-    // Gemini only (INF-3776, kept by INF-7957): no work goes on off Gemini.
-    // A running turn ends at once and the program is stopped, so the next
-    // prompt reattaches and chooses a Gemini model again or refuses
-    // (`chooseModel`).
+    // No work goes on an Orchestrator (INF-9508). A running turn ends at
+    // once and the program is stopped, so the next prompt reattaches and
+    // chooses a model it runs again or refuses (`chooseModel`).
     // i18n-exempt: a log line for developers
     this.note(`the program moved the conversation to ${known.id}; stopping it`);
     const live = this.live;
@@ -1065,13 +1112,49 @@ export class AntigravitySession implements ModelSession {
         this.finish(turn, { error: live.acp.stoppedText(), cut: cutOf(turn) });
         return false;
       }
+      if (caught instanceof AcpError && caught.code === ACP_INTERNAL_ERROR) {
+        const cutOff = await this.spentUntil(turn);
+        if (cutOff) {
+          this.finish(turn, { error: ANTIGRAVITY_WORDS.spent, cutOff });
+          return false;
+        }
+      }
       this.fail(turn, caught);
       return false;
     }
     if (this.turn !== turn) return true;
     turn.usage = usageOf(answer);
+    const stop = isRecord(answer) ? answer.stopReason : undefined;
+    if (stop === "end_turn" && turn.programError) {
+      const cutOff = await this.spentUntil(turn);
+      if (cutOff) {
+        this.read(turn);
+        this.finish(turn, { usage: turn.usage, error: ANTIGRAVITY_WORDS.spent, cutOff });
+        return true;
+      }
+    }
     this.settle(turn, answer);
     return true;
+  }
+
+  /**
+   * What a turn that ended as the program ends a failed one holds, by a
+   * usage report read now: the turn's model until its group's spent limit
+   * resets, when the report names that group, else the account; undefined
+   * when the report shows room or cannot be read, or the turn was cancelled
+   * meanwhile.
+   */
+  private async spentUntil(turn: Running): Promise<CutOff | undefined> {
+    const binding = this.spec.binding;
+    if (binding.backend !== "antigravity" || !this.deps.spentUntil) return undefined;
+    const model = this.model;
+    const held = await this.deps
+      .spentUntil(binding.accountId, model ? { id: model.id } : undefined)
+      .catch(() => undefined);
+    if (!held || this.turn !== turn || turn.cancel) return undefined;
+    return held.limit && model
+      ? { class: "no_headroom", resetsAt: held.resetsAt, model: model.id, limit: held.limit }
+      : { class: "no_headroom", resetsAt: held.resetsAt };
   }
 
   /** Ends a turn on the answer that carries its end. */
@@ -1088,7 +1171,9 @@ export class AntigravitySession implements ModelSession {
         this.finish(turn, { usage, cancelled: true, cut: cutOf(turn) });
         return;
       case "refusal":
-        // The one typed failure the program sends: a spent plan (INF-3776).
+        // The protocol's refusal, read as a spent plan since INF-3776, though
+        // agy 1.5 never sends it (INF-11837); a limit it reaches comes as
+        // prose, read in `send`.
         this.finish(turn, {
           usage,
           error: ANTIGRAVITY_WORDS.spent,

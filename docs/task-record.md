@@ -126,11 +126,14 @@ Such a row has no working copy here, so the boot keeps it active once its conver
 ## A folder a merge left behind
 
 After a merge the host brings the project's folder up to date only by fast-forwarding a clean folder on the branch work goes into (`WorkspaceService.refreshManagedCheckout`); any other state is refused with a typed cause (`FolderRefreshCause`, `src/shared/folderRefresh.ts`, which owns its words), such as edits of its own, another branch, no branch, a failed fetch or commits of its own on that branch (INF-549).
+A clean folder on that branch that already holds the merged version is up to date with no fetch, so a batch, which settles each of its changes in turn, fetches once: the first change's fetch brings the folder past the rest (INF-14571).
 A refusal is kept on the merged task's record as a note naming the cause, the branch, the merged version and origin's version as last read (`data.folderRefresh`); on the first mate's own settle that note is the Activity line, and on the captain's click the settle's own line already carries the same sentence.
+A failed fetch also keeps how it failed (`fetch`, `fetchFailure` in `src/core/workspace/fetchFailure.ts`): `timeout` when the app's time limit stopped it, `ref-update` when git exited 1, having fetched but not written a ref (a lock, or another fetch moving it), `transport` when git exited 128, having fetched nothing, or `other`, with git's own first error line once any sign-in in an address and any token are taken out (INF-14571).
+The same exit code is what lets a fetch remove a left-over lock and run again (`git` in `src/core/workspace/git.ts`).
 The host then files one task under the project, "Bring the folder up to date", and starts it the way a when-ready task starts, with no reminder or card of its own (`InPlaceWork.fileFolderRepair`).
 Its shape carries the facts as `in_place`, a host stamp: the crewmate's working directory is the folder itself, with no working copy and no branch, and the task ships nothing, so it has no delivery, rigor or autonomy, no delivery tools and no merge card, and it runs on this Mac whatever the project's Runs on says.
-Its brief is filled from those facts at each start (`renderFolderRepairBrief`): the crewmate judges whether the folder is safe to bring up to date, may set edits aside on a backup branch or a stash, and asks the captain on a card before it discards or overwrites anything, moves the folder off its default branch, pushes or opens a pull request.
-A later refusal on the same project while that task is open or active updates its facts, notes it, and tells its crewmate; it files nothing new.
+Its brief is filled from those facts at each start (`renderFolderRepairBrief`), how the fetch failed among them: the crewmate judges whether the folder is safe to bring up to date, may set edits aside on a backup branch or a stash, and asks the captain on a card before it discards or overwrites anything, moves the folder off its default branch, pushes or opens a pull request.
+A later refusal on the same project while that task is open or active updates its facts, notes it, and tells its crewmate, with how its fetch failed; it files nothing new.
 Once a minute the host reads each such folder without changing it (`WorkspaceService.folderCurrent`), and a task whose folder is clean, on its default branch and at or past the merged version closes as finished with a line saying so, unless its crewmate is mid-turn or one of its cards is up (`InPlaceWork.closeCurrentFolders`).
 That pass goes over every live task, and it reads the project only of work in place.
 A refusal for `no-origin` or `no-default-branch` read no default branch, so the minute's read takes it from the folder's own `origin/HEAD`, as the next merge's update does (INF-583).
@@ -288,6 +291,8 @@ A fact that names another branch's pull request is that pull request's change's,
 A review saved before INF-2490 also names whose it was (`owned` or `referenced`); its branch says the same, and the record reads the branch.
 Two pull requests can share a commit, and their readings never share a stamp, so a reading of the own pull request at a commit another branch's review also names is the own change's version, and a reading of the other one there is that change's.
 A reading or a version override an older release saved before its writer stamped it is the own change's only in a slot that records no other branch's pull request; in one that does, the host cannot tell whose it was, so it is nobody's and the record leaves it out (`docs/saved-data-compatibility.md`, "The change record").
+A checks exception for a pushed branch with no pull request number records the project, origin, branch, head and failed names together (`HoldOverride.branchChecks`), with no separate head an older host could pass on its own.
+Its change history attributes the click to the branch version, not to the task.
 Consent at a version is the captain's click on a card, an approval carried to a repaired version by a declared repair, or an override given for that version alone; an override given for the whole task sits on the change.
 Every value is a fact the host held or was told; none is a judgment, and a fact the record does not name is left out, never made up.
 In this piece the record is a projection: `TaskStore` writes it from the task's record on every write that can move it (its delivery facts, status, close, branch, project or shape), the delivery facts keep their writers, and every reader reads them where they were.
@@ -825,6 +830,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Every task search - the filter's board rows, this search, the task board's Find (`docs/task-board.md`) and the `tasks` query's `text` - compares through `foldForSearch` (`src/shared/searchText.ts`): lowercase, with a curly apostrophe or quote read as the plain one a keyboard types, so `what's new` finds `What’s new in …`.
   The agents' `tasks` list and text search use the read-only record process (`src/core/recordReads/`) too: SQLite seeks the requested status partitions and filters project, parent, side effect, title and goal before returning compact matching metadata.
   That process orders the matches and returns only the requested page of ids, its total and an explicitly requested snapshot order; the main process composes full records only for that page.
+  The record process starts on the first read and goes once it has had nothing to read for a minute (`RECORD_READER_TIMEOUTS.idleMs`), so an app at rest holds no memory for it; the next read starts it again and waits for it to start and open the record.
   By-key reads, saved-id pages and project lists retain their existing owners and do not scan the task record.
   Flags (`blocked`, `held`, `needsYou`, `ready`) and `waitingCardId` are derived on read from links, gates and the open card stack.
   The feed is a VIEW since P3: `inf:feed:recent` merges `task_events` (feed=1, line authored by `src/core/tasks/taskFeed.ts` from event + record, keyed by `taskKey`) with the task-less `activity_events`; `feedLineFrom` no longer authors the task-bound runtime events (`task_started`, `task_report`, `task_landed`, `task_finished`, a crewmate's `turn_failed` - those FmEvents still flow for the character, Observe and the strip), and `broadcastEvent` never persists a `task_event` line (it already lives in the timeline).
@@ -1011,7 +1017,8 @@ Proof for a different committed version remains readable, with its scenario resu
 
 ## First tag of merged work
 
-The delivery evidence keeps `mergedSha` from the forge's merge receipt, distinct from the proposed branch's `headSha`.
+The delivery evidence keeps `mergedSha` from the forge's merge receipt, or for a local merge the commit it left the default branch at, distinct from the proposed branch's `headSha`.
+A local merge also keeps `landedFrom`, the commit the default branch stood at before it, and `landedBy` when the captain's own merge card press sent it, which project files read as the captain's merge (`docs/project-files.md`, "Which text runs"); a branch already merged by hand names none of the three.
 A merged or locally landed task's by-key `tasks` read exposes `merge_commit` when known; a list row carries neither it nor `first_tag`, and a list read runs no git.
 It also gives `first_tag`, the earliest of the project's tags whose history holds the merge commit, worked out by the same reader as a tag wait (`TagReader`, `src/core/workspace/tagReader.ts`; "A tag wait"), so both give one answer.
 It lists origin's tags rather than the folder's own, because the folder's fetches skip tags and its local tags fall behind.

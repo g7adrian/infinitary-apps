@@ -9,6 +9,7 @@ import { inMemoryWorkers, integrationWorkers, jobCores, jobMemory } from "./scri
 import { FRAME_FOCUS_BLINK_FEATURE } from "./src/shared/plugins/containment.ts";
 import { chromiumLaunchOptions } from "./tests/helpers/browserChromiumTemp.ts";
 import { browserCommands } from "./tests/helpers/browserCommands.ts";
+import { browserLibraries } from "./tests/helpers/browserLibraries.ts";
 import TimeBalancedSequencer from "./tests/helpers/timeBalancedSequencer.ts";
 
 /**
@@ -45,6 +46,9 @@ for (const file of PROBE_FILES) {
 
 // Module mocks, process-state writers and cold-cache fixture guards retain isolation.
 const isolatedUnit = [
+  // Shows a virtual machine's bridge address by mocking node:os, which a
+  // shared worker may already hold through addresses.ts's other importers.
+  "src/core/connection/connection.keepLinks.test.ts",
   // Sets Node's process-wide TLS key exchange default.
   "src/main/hybridKeyExchange.test.ts",
   "src/core/selfSource/resolveAsync.test.ts",
@@ -279,6 +283,8 @@ const isolatedUnit = [
   "src/core/orchestrator/crewSteer.frameEnvelope.test.ts",
   // Its utilityQos mock must reach the seat, and the first mate's harness loads the Claude SDK.
   "src/core/orchestrator/firstmateRunout.test.ts",
+  // It loads the Claude SDK through the first mate's harness.
+  "src/core/orchestrator/firstmateAgent.appToolWords.test.ts",
 ];
 
 // The in-memory cohorts share one group, so one count: a worker per core but
@@ -405,7 +411,9 @@ export default defineConfig({
         // session runs its files in one page, so its setup clears what an
         // earlier file kept (tests/browser/freshPage.ts).
         extends: true,
-        plugins: [react()],
+        // Every library the page imports is in Vite's saved bundle before the
+        // first test, so Vite never reloads a page in the middle of one.
+        plugins: [react(), browserLibraries()],
         test: {
           name: "browser",
           include: ["tests/browser/**/*.test.{ts,tsx}"],

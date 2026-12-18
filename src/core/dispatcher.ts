@@ -35,6 +35,7 @@ import {
   askingViewActor,
   askingViewLists,
 } from "./askedFromAView";
+import { seatTool } from "./axi/appToolWords";
 import { batchesViewOf } from "./batches/viewSources";
 import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browserPolicy";
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
@@ -587,6 +588,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:computers:resources": () => services.computerResourceFeed.read(),
     "inf:computers:presence": () => computerPresenceOf(services.computers.list()),
+    "inf:computers:directions": () => services.computerDirections(),
 
     // Devices and pairing (docs/devices.md): the link goes back to this
     // Mac's own window only; the catalog keeps making one the captain's.
@@ -863,7 +865,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       if (!note)
         throw new Error(
           version
-            ? `No release note for ${version} was shown here. Read the versions from app_state.`
+            ? `No release note for ${version} was shown here. Read the versions from ${seatTool("app_state")}.`
             : "No release notes yet.",
         );
       const open = services.supervisor.cards.has(note.cardId);
@@ -935,6 +937,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
     "inf:own-window:focused": () => {
       services.quota.onWindowFocus();
+      services.personal.windowFocused();
       return { ok: true as const };
     },
     "inf:voice:primed": () => {
@@ -1015,13 +1018,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:retention:scope": () => ({
       knowledge: services.knowledge !== undefined,
-      kept: services.integrations.kept(),
+      kept: services.integrations.keptShown(),
     }),
 
     // INF-952: only the words from outside go, from every saved conversation
     // on this computer, and every other word stays (docs/task-retention.md,
     // "Words from outside").
-    "inf:retention:delete-outside": () => services.savedOutsideData.deleteNow(),
+    "inf:retention:delete-outside": (label) => services.savedOutsideData.deleteNow(label),
 
     // Keep a closed task's working files (docs/task-retention.md, "Keeping
     // working files longer"): the row's view, its length and Remove.
@@ -1089,9 +1092,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return (await services.allowanceOpened?.()) ?? services.quota.latest() ?? null;
     },
 
-    "inf:models:check": async (accountId) => ({
-      outcome: (await services.checkModels?.(accountId)) ?? "none",
-    }),
+    "inf:models:check": async (accountId) =>
+      (await services.checkModels?.(accountId)) ?? { outcome: "none" },
 
     "inf:quota:models": () => services.quota.latestModels() ?? null,
 
@@ -1140,6 +1142,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:settings:sharing:ask": (answer) => services.sharing.answerAsk(answer),
 
     "inf:settings:sharing:phone": phoneOnly("inf:settings:sharing:phone"),
+    "inf:settings:sharing:report-preview": phoneOnly("inf:settings:sharing:report-preview"),
+    "inf:settings:sharing:report": phoneOnly("inf:settings:sharing:report"),
 
     "inf:settings:dictation:get": () => services.settings.getDictation(),
     "inf:settings:dictation:set": (setting) => {
@@ -1272,12 +1276,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     // Live voice models (docs/live-voice.md): as with Decisions, the key has
     // its own write-only call and nothing here returns it.
     "inf:settings:live-voice": async () => {
-      await services.liveVoice.refreshGemini();
+      await services.liveVoice.refresh();
       return services.liveVoice.view();
     },
     "inf:settings:live-voice:set": (sent) => services.liveVoice.set(sent),
     "inf:live-voice:key:set": (key) => services.liveVoice.setKey(key),
     "inf:live-voice:key:remove": () => services.liveVoice.removeKey(),
+    "inf:call:shown": () => ({ shown: services.calls.offered }),
 
     "inf:decisions:use:set": (request) => {
       const view = services.decisions.setUse(request);

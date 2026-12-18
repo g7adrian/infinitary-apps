@@ -3,9 +3,9 @@ import * as m from "@shared/i18n/messages.generated";
 import {
   INTEGRATION_KIND_NAMES,
   INTEGRATION_NOTICES,
+  type IntegrationAppChoice,
   type IntegrationApprovalChoice,
   type IntegrationKind,
-  type IntegrationOwnApp,
   type IntegrationPlacesView,
   type IntegrationRule,
   type IntegrationSettingsPatch,
@@ -27,6 +27,17 @@ import type { KeptOutsideData } from "@shared/savedOutsideData";
 import type { WriteAskOutcome } from "@shared/writeAsk";
 import { zodRefusal } from "@shared/zodRefusal";
 import type { LegacyCalls } from "../storage/outsideDataScrub";
+import {
+  actionSignature,
+  IntegrationYeses,
+  lastingYes,
+  NO_LASTING_YES,
+  PLACE_TOO_LONG,
+  scopeOf,
+  signatureHolds,
+  type YesRow,
+} from "../yeses/integrationYeses";
+import { type ActionCover, cover, type OutsideCaller } from "../yeses/outsideYeses";
 import { APP_EVENTS, appEventSource } from "./appEvents";
 import { AHEAD_WORDS, type AheadAnswer, askAhead } from "./askAhead";
 import type { IntegrationAskSent, IntegrationAskTaken } from "./askStore";
@@ -37,6 +48,7 @@ import {
   type IntegrationConfirmed,
   type IntegrationLook,
   IntegrationOutcomeUnknown,
+  type IntegrationSignInPage,
   type PanelCaller,
   requiredInputs,
 } from "./binding";
@@ -66,6 +78,7 @@ import {
   READER_WORDS,
   type ReaderRule,
 } from "./readerReach";
+import { writeRules } from "./ruleWrites";
 import { type PlacedCall, placedLine, screenCall, stillHeld } from "./screenCall";
 import {
   type IntegrationListen,
@@ -76,16 +89,6 @@ import {
   type TaskIntegrations,
 } from "./serviceTypes";
 import type { IntegrationSettings } from "./store";
-import {
-  actionSignature,
-  IntegrationYeses,
-  lastingYes,
-  NO_LASTING_YES,
-  PLACE_TOO_LONG,
-  scopeOf,
-  signatureHolds,
-  type YesRow,
-} from "./yeses";
 
 /**
  * The integrations' one writer and one door for every caller
@@ -119,6 +122,17 @@ const CONNECTION_REF = /^c-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a
 /** A fence's random value: 64 bits, which nobody who wrote the fenced words could guess. */
 const FENCE_VALUE_BYTES = 8;
 
+/**
+ * The label a row's words are kept under for a while, noted against the
+ * conversation that reads them so they go when due: a connection's own
+ * label that declares its days (X's), or the binding's label for a row
+ * with none of its own (Google's). Undefined for words kept no days.
+ */
+function keptLabelOf(row: Row): string | undefined {
+  if (row.connection.fence) return row.connection.kept ? row.connection.fence : undefined;
+  return row.binding.fence;
+}
+
 /** What a crewmate hears of an integration ask the captain answered Not now. */
 // i18n-exempt: words served to the crew, which stay English
 export const NOT_NOW_WHY = "The captain chose Not now. Nothing ran.";
@@ -140,7 +154,13 @@ export class IntegrationsService {
   private signingInAttempt: string | undefined;
   /** The page that sign-in opened, when its kind says (an MCP server's), and how to open it again. */
   private signInPage:
-    | { name: string; attempt: string; page: string; again: () => Promise<void> }
+    | {
+        name: string;
+        attempt: string;
+        page: string;
+        tokenHost?: string;
+        again: () => Promise<void>;
+      }
     | undefined;
   private readonly yeses: IntegrationYeses;
   private readonly names: IntegrationConnectionNames;
@@ -187,6 +207,7 @@ export class IntegrationsService {
               name: this.signInPage.name,
               attempt: this.signInPage.attempt,
               page: this.signInPage.page,
+              ...(this.signInPage.tokenHost ? { tokenHost: this.signInPage.tokenHost } : {}),
             },
           }
         : {}),
@@ -233,7 +254,8 @@ export class IntegrationsService {
   }
 
   private rosterEntry(row: Row): Record<string, unknown> {
-    const view = this.viewOf(row);
+    const [reads, policy] = [this.options.store.ruleReads(), this.mcpPolicy()];
+    const view = this.viewOf(row, reads);
     return {
       name: view.name,
       id: view.id,
@@ -248,11 +270,9 @@ export class IntegrationsService {
       actions: row.connection.actions.map((spec) => ({
         ...listedAction(
           spec,
-          integrationRule(this.allowed(row, spec), !row.settings.off?.includes(spec.name)),
+          integrationRule(this.allowed(row, spec, reads), !row.settings.off?.includes(spec.name)),
         ),
-        ...(mcpToolDenied(this.mcpPolicy(), row.connection, spec)
-          ? { denied: DENIED_TOOL_WORDS }
-          : {}),
+        ...(mcpToolDenied(policy, row.connection, spec) ? { denied: DENIED_TOOL_WORDS } : {}),
       })),
       ...(view.events ? { events: view.events.map((event) => event.name) } : {}),
     };
@@ -272,7 +292,8 @@ export class IntegrationsService {
       };
     const row = this.find(name);
     if (!("connection" in row)) return row;
-    const view = this.viewOf(row);
+    const [reads, policy] = [this.options.store.ruleReads(), this.mcpPolicy()];
+    const view = this.viewOf(row, reads);
     return {
       integration: view.name,
       id: view.id,
@@ -290,10 +311,8 @@ export class IntegrationsService {
         return {
           name: spec.name,
           effect: spec.effect,
-          rule: integrationRule(this.allowed(row, spec), enabled),
-          ...(mcpToolDenied(this.mcpPolicy(), row.connection, spec)
-            ? { denied: DENIED_TOOL_WORDS }
-            : {}),
+          rule: integrationRule(this.allowed(row, spec, reads), enabled),
+          ...(mcpToolDenied(policy, row.connection, spec) ? { denied: DENIED_TOOL_WORDS } : {}),
           description: spec.offers ? `${spec.description} ${spec.offers}` : spec.description,
           input: spec.schema ?? spec.input.toJSONSchema(),
         };
@@ -377,18 +396,14 @@ export class IntegrationsService {
         },
         this.options.asks,
       );
-    const reader = this.isReader(caller);
     // The yes is read once, before the run, so a rule changed while a slow call runs does not rewrite what let it run.
-    const yes = reader
-      ? this.runsForReader(row, spec)
-        ? "reader"
-        : undefined
-      : this.covered(caller, row, spec, parsed);
+    const covered = this.cover(this.outside(caller), row, spec, parsed);
+    const yes = "goes" in covered ? covered.goes : undefined;
     const runs = yes !== undefined;
     const placed =
-      runs || reader || caller.kind !== "task"
-        ? undefined
-        : await this.insideJob(caller.taskId, row, view.name, spec, parsed, reason);
+      "screen" in covered && covered.screen && caller.kind === "task"
+        ? await this.insideJob(caller.taskId, row, view.name, spec, parsed, reason)
+        : undefined;
     if (!runs && !placed) return audit(asks(), checked, "none", "asked");
     const at = placed ?? { row, view, spec };
     const { answer, unknown } = await this.run(at.row, at.view.name, at.spec.name, parsed, caller);
@@ -412,23 +427,31 @@ export class IntegrationsService {
   }
 
   /**
-   * The yes that already lets this call run without a card, first match
-   * first: the action Always allowed, a place that asks the captain itself,
-   * a place Always allow here kept, or, for a task's crewmate, its task's
-   * own yes; undefined where none does.
+   * What the one check (`cover`, src/core/yeses/outsideYeses.ts) answers
+   * for this call: the facts of this connection and action, and the yeses
+   * kept for it, each read only when the check's order reaches it.
    */
-  private covered(
-    caller: IntegrationCaller,
+  private cover(
+    caller: OutsideCaller,
     row: Row,
     spec: IntegrationActionSpec,
     input: unknown,
-  ): CallApproval | undefined {
-    if (this.granted(row, spec)) return "always";
-    if (placeAsks(this.options.store, row, spec)) return "place-asks";
-    if (this.yeses.placeAllows(row.ref, spec, input)) return "place";
-    if (caller.kind === "task" && this.yeses.taskAllows(caller.taskId, row.ref, spec, input))
-      return "task";
-    return undefined;
+  ): ActionCover {
+    return cover(
+      {
+        kind: "action",
+        effect: spec.effect,
+        // An MCP server receives what the call asks and may pass it on.
+        passesOn: row.binding.kind === "mcp",
+        yeses: {
+          rule: () => this.yeses.ruleAllows(row.ref, spec),
+          placeAsks: () => placeAsks(this.options.store, row, spec),
+          place: () => this.yeses.placeAllows(row.ref, spec, input),
+          task: (taskId) => this.yeses.taskAllows(taskId, row.ref, spec, input),
+        },
+      },
+      caller,
+    );
   }
 
   /**
@@ -566,7 +589,7 @@ export class IntegrationsService {
         const checked = await this.checked(caller, one.name, one.action, one.input);
         if (!("spec" in checked)) return { refused: checked };
         const { row, view, spec, parsed } = checked;
-        if (this.covered(caller, row, spec, parsed) !== undefined)
+        if ("goes" in this.cover(this.outside(caller), row, spec, parsed))
           return { covered: scopeOf(spec, parsed).words };
         return { call: this.asked(caller, row, view.name, spec, parsed) };
       },
@@ -577,22 +600,16 @@ export class IntegrationsService {
     return this.isReader(caller) ? "reader" : caller.kind;
   }
 
+  /** The caller as the one check reads it. */
+  private outside(caller: IntegrationCaller): OutsideCaller {
+    return caller.kind === "task"
+      ? { kind: "task", taskId: caller.taskId, reader: this.isReader(caller) }
+      : { kind: caller.kind };
+  }
+
   /** The caller is an unsafe data reader's task (docs/agents-reach.md, "An unsafe data reader"). */
   private isReader(caller: IntegrationCaller): boolean {
     return caller.kind === "task" && this.options.readers?.is(caller.taskId) === true;
-  }
-
-  /**
-   * Whether an unsafe data reader's call runs without the captain's click:
-   * only a read the captain saved at Always allow themselves, on a kind
-   * other than an MCP server, which receives what the call asks and may pass
-   * it on. A place that asks itself starts its reads at allow with no choice
-   * of the captain's (`placeAsks`), and that start never runs a reader's
-   * read. Every change or send waits, whatever its rule, and no allowance
-   * for the rest of a task covers a reader.
-   */
-  private runsForReader(row: Row, spec: IntegrationActionSpec): boolean {
-    return spec.effect === "reads" && row.binding.kind !== "mcp" && this.granted(row, spec);
   }
 
   /**
@@ -831,10 +848,10 @@ export class IntegrationsService {
     };
     const ownLabel = row.connection.fence ?? row.binding.fence;
     const readerLabel = ownLabel ?? READER_INTEGRATION_FENCE;
-    // Only the binding's own label is kept for a while and noted as read
-    // (`IntegrationBinding.kept`); a connection's label and the reader's
-    // stand-in label are not.
-    const noted = !row.connection.fence && row.binding.fence !== undefined;
+    // Only a label kept for a while is noted as read: the binding's own
+    // (`IntegrationBinding.kept`) or a connection's that declares its days
+    // (`IntegrationConnection.kept`); the reader's stand-in label is not.
+    const noted = keptLabelOf(row) !== undefined;
     try {
       if (
         row.connection.canEditRuns &&
@@ -1060,29 +1077,14 @@ Do not repeat this call; read ${name} to check what happened first.`
     };
   }
 
-  private allowed(row: Row, spec: IntegrationActionSpec): boolean {
-    return this.granted(row, spec) || placeAsks(this.options.store, row, spec);
+  private allowed(row: Row, spec: IntegrationActionSpec, reads = this.options.store.ruleReads()) {
+    return this.yeses.ruleAllows(row.ref, spec, reads) || placeAsks(reads, row, spec);
   }
 
-  /** The captain saved Always allow for this action as it now reads. */
-  private granted(row: Row, spec: IntegrationActionSpec): boolean {
-    return this.options.store.approvals()[row.ref]?.[spec.name] === actionSignature(spec);
-  }
-
-  private grant(row: Row, spec: IntegrationActionSpec, allowed: boolean): void {
-    const all = this.options.store.approvals();
-    const actions = all[row.ref] ?? {};
-    if (allowed) actions[spec.name] = actionSignature(spec);
-    else delete actions[spec.name];
-    if (Object.keys(actions).length) all[row.ref] = actions;
-    else delete all[row.ref];
-    this.options.store.writeApprovals(all);
+  private grant(row: Row, spec: IntegrationActionSpec, allowed: boolean): IntegrationsView {
+    writeRules(this.options.store, row.ref, [spec], allowed);
     if (allowed) chooseAsks(this.options.store, row, spec, false);
-    // Any change of the rule or the switch ends Allow for the rest of this task (INF-2993).
-    const marks = this.options.store.ruleMarks();
-    marks[row.ref] = { ...(marks[row.ref] ?? {}), [spec.name]: randomUUID() };
-    this.options.store.writeRuleMarks(marks);
-    this.changed();
+    return this.changed();
   }
 
   /**
@@ -1104,9 +1106,9 @@ Do not repeat this call; read ${name} to check what happened first.`
     if (!spec) throw new IntegrationRefusal(`${this.viewOf(row).name} has no action ${action}.`);
     // Kept before the grant goes, so no reading between them finds the place asking.
     if (!allowed) chooseAsks(this.options.store, row, spec, true);
-    this.grant(row, spec, allowed);
+    const view = this.grant(row, spec, allowed);
     this.options.ruleChanged?.();
-    return this.view();
+    return view;
   }
 
   /** Settings' list of saved places and open tasks' yeses (INF-7339 piece 2). */
@@ -1155,7 +1157,7 @@ Do not repeat this call; read ${name} to check what happened first.`
             return {
               ...entry,
               actions: row.connection.actions.map((spec) =>
-                listedAction(spec, this.readerRule(row, spec)),
+                listedAction(spec, this.readerRule(taskId, row, spec)),
               ),
             };
           }),
@@ -1166,7 +1168,7 @@ Do not repeat this call; read ${name} to check what happened first.`
         if (isIntegrationAnswer(whole)) return whole;
         const { account: _account, ...shown } = whole;
         const rules = new Map(
-          row.connection.actions.map((spec) => [spec.name, this.readerRule(row, spec)]),
+          row.connection.actions.map((spec) => [spec.name, this.readerRule(taskId, row, spec)]),
         );
         return {
           ...shown,
@@ -1183,12 +1185,13 @@ Do not repeat this call; read ${name} to check what happened first.`
     };
   }
 
-  /** An action's rule as it holds for an unsafe data reader (`runsForReader`). */
-  private readerRule(row: Row, spec: IntegrationActionSpec): ReaderRule {
+  /** An action's rule as it holds for an unsafe data reader, as the one check answers a reader's call. */
+  private readerRule(taskId: string, row: Row, spec: IntegrationActionSpec): ReaderRule {
     // A file-saving action is refused for a reader (`fileRefusal`) whatever the captain set.
     if (spec.delivers === "file") return "closed";
     if (row.settings.off?.includes(spec.name)) return integrationRule(false, false);
-    return integrationRule(this.runsForReader(row, spec), true);
+    const reader: OutsideCaller = { kind: "task", taskId, reader: true };
+    return integrationRule("goes" in this.cover(reader, row, spec, undefined), true);
   }
 
   /**
@@ -1201,8 +1204,8 @@ Do not repeat this call; read ${name} to check what happened first.`
     signIn = false,
     /** The window's id for the sign-in this addition may wait on. */
     attempt?: string,
-    /** The app the person registered there, for a sign-in that registers none itself. */
-    app?: IntegrationOwnApp,
+    /** The app the person registered there, or another row's kept one, for a sign-in that registers none itself. */
+    app?: IntegrationAppChoice,
   ) {
     const binding = this.options.bindings.find((entry) => entry.kind === kind);
     if (!binding?.add)
@@ -1260,8 +1263,9 @@ Do not repeat this call; read ${name} to check what happened first.`
       waiting.done();
     }
     const after = this.byId(id);
-    for (const spec of after.connection.actions)
-      if (this.allowed(after, spec)) this.grant(after, spec, false);
+    const reads = this.options.store.ruleReads();
+    const allowed = after.connection.actions.filter((spec) => this.allowed(after, spec, reads));
+    writeRules(this.options.store, after.ref, allowed, false);
     this.yeses.forgetConnection(after.ref);
     const view = this.changed();
     this.options.ruleChanged?.();
@@ -1323,7 +1327,7 @@ Do not repeat this call; read ${name} to check what happened first.`
           : undefined,
       handle: {
         signal: controller.signal,
-        opened: (page: { page: string; again: () => Promise<void> }) => {
+        opened: (page: IntegrationSignInPage) => {
           if (this.signingIn !== controller) return;
           this.signInPage = { name, attempt, ...page };
           this.changed();
@@ -1465,16 +1469,17 @@ Do not repeat this call; read ${name} to check what happened first.`
     const look = await row.binding.look(row.connection.id, event, cursor, filter);
     const label = row.connection.fence ?? row.binding.fence;
     if (!label) return look;
+    const noted = keptLabelOf(row) !== undefined;
     // A rule's events reach the first mate; a panel's, that panel; a hold's
     // rule's, its task. A rule's run also keeps a copy in Automation's
     // history, which the first mate's pass cleans, so that is noted too.
-    if (reader.kind === "task" && look.items.length > 0 && !row.connection.fence)
+    if (reader.kind === "task" && look.items.length > 0 && noted)
       this.options.reads?.note(FIRSTMATE_READER, (this.options.now ?? Date.now)());
     return {
       ...look,
       items: look.items.map((item) => ({
         ...item,
-        summary: fenced(item.summary, this.fence(label, reader, !row.connection.fence)),
+        summary: fenced(item.summary, this.fence(label, reader, noted)),
       })),
     };
   }
@@ -1484,8 +1489,8 @@ Do not repeat this call; read ${name} to check what happened first.`
    * can write (`IntegrationBinding.fence`): a random value nobody who wrote
    * them could know, and the moment they were read, noted against the
    * conversation that receives them so they go when due (`OutsideReads`).
-   * A connection's own fence keeps no days, so its reads are not `noted`:
-   * they never tie a reader to another kind's deletion.
+   * A connection's own fence that keeps no days is not `noted`: its reads
+   * never tie a reader to another kind's deletion.
    */
   private fence(label: string, reader: IntegrationCaller, noted = true): Fence {
     const at = (this.options.now ?? Date.now)();
@@ -1496,8 +1501,19 @@ Do not repeat this call; read ${name} to check what happened first.`
     return { label, value: randomBytes(FENCE_VALUE_BYTES).toString("hex"), at };
   }
 
+  /** Every label kept for a while, which the sweep and the delete reach. */
   kept(): KeptOutsideData[] {
     return keptOutsideKinds(this.options.bindings);
+  }
+
+  /**
+   * The kept labels Settings names in its Data row: every kind's own, and a
+   * connection's only while some connection fences under it (X's while an
+   * X row is there), so nobody without X reads of X content.
+   */
+  keptShown(): KeptOutsideData[] {
+    const fenced = new Set(this.rows().flatMap((row) => row.connection.fence ?? []));
+    return keptOutsideKinds(this.options.bindings, fenced);
   }
 
   legacyCalls(): LegacyCalls[] {
@@ -1607,9 +1623,11 @@ Do not repeat this call; read ${name} to check what happened first.`
     }
     // A conversation in a turn is replaced once it pauses, so the row goes
     // without waiting for it.
-    if (row.binding.kept && this.options.deleteOutside)
+    // Only the removed row's kind goes: another service's words keep their days.
+    const label = row.binding.kept || row.connection.kept ? keptLabelOf(row) : undefined;
+    if (label && this.options.deleteOutside)
       this.options
-        .deleteOutside()
+        .deleteOutside(label)
         .catch((error: unknown) =>
           console.warn(
             `[integrations] what agents read through ${id} could not be deleted: ${error instanceof Error ? error.message : String(error)}`,
@@ -1652,7 +1670,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     return rows;
   }
 
-  private viewOf(row: Row): IntegrationView {
+  private viewOf(row: Row, reads = this.options.store.ruleReads()): IntegrationView {
     return {
       id: row.connection.id,
       kind: row.binding.kind,
@@ -1669,17 +1687,18 @@ Do not repeat this call; read ${name} to check what happened first.`
       ...(row.connection.signIn ? { signIn: true as const } : {}),
       ...(row.connection.held ? { held: row.connection.held } : {}),
       ...(row.connection.blocked ? { blocked: true as const } : {}),
+      ...(row.connection.outOfCredits ? { outOfCredits: true as const } : {}),
       ...(row.binding.client ? { client: row.binding.client() } : {}),
       ...(row.binding.asksItself ? { asker: row.binding.asksItself.name } : {}),
       actions: row.connection.actions.map((spec) => {
         const enabled = !row.settings.off?.includes(spec.name);
-        const kept = this.keeps.keptFor(row.ref, spec.name);
+        const kept = this.keeps.keptFor(row.ref, spec.name, reads);
         return {
           name: spec.name,
           label: spec.label,
           effect: spec.effect,
           enabled,
-          rule: integrationRule(this.allowed(row, spec), enabled),
+          rule: integrationRule(this.allowed(row, spec, reads), enabled),
           ...(kept ? { placeKept: { asker: kept.asker, label: kept.label, at: kept.at } } : {}),
           ...(mcpToolDenied(this.mcpPolicy(), row.connection, spec)
             ? { blocked: true as const }

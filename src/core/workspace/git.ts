@@ -8,6 +8,7 @@ import { cutText } from "@shared/textCut";
 import { RENAMED_FROM_LIMIT, UNPUSHED_LIMIT, type Unpushed } from "@shared/workCopies";
 import { bundledGit, gitHelperResetParameters, hostEnv } from "../hostEnv";
 import { atUtilityQos } from "../utilityQos";
+import { fetchFailureKind } from "./fetchFailure";
 import { GitCleanups } from "./gitCleanup";
 import { removeLeftOverLocks } from "./gitLeftOverLocks";
 import { runGitProcess } from "./gitProcess";
@@ -82,7 +83,21 @@ export async function git(
   if (args[0] === "worktree")
     return withWorktreeFiles(repoDir, () => runGit(repoDir, args, options), options);
   if (commandOf(args) !== "fetch") return runGit(repoDir, args, options);
-  const said = await runGit(repoDir, args, { ...options, noCleanup: true });
+  const fetch = () => runGit(repoDir, args, { ...options, noCleanup: true });
+  const said = await fetch().catch(async (caught: unknown) => {
+    // An empty lock a stopped git left beside a ref fails every fetch that
+    // writes or prunes it (`gitLeftOverLocks.ts`), and no lock makes git
+    // fetch nothing at all, so only a ref left unwritten is worth a look.
+    if (fetchFailureKind(caught) !== "ref-update") throw caught;
+    const removed = await gitFolderOf(repoDir)
+      .then((gitFolder) => removeLeftOverLocks(gitFolder))
+      .catch((): string[] => []);
+    if (removed.length === 0) throw caught;
+    console.warn(
+      `[workspace] fetching in ${repoDir}: removed ${removed.join(", ")}, left by a stopped git; fetching again`,
+    );
+    return fetch();
+  });
   if (!args.includes("--no-auto-maintenance")) void cleanAfterFetch(repoDir);
   return said;
 }
@@ -152,8 +167,13 @@ async function gitFolderOf(
   );
 }
 
-/** Canonical-common-directory queue for worktree operations and task remote writes. */
-async function withWorktreeFiles<T>(
+/**
+ * Canonical-common-directory queue for worktree operations, task remote
+ * writes and task branch marks: git locks `.git/config` for each write and
+ * fails a second writer at once instead of waiting. Never call it from inside
+ * a queued `run`, which would wait on itself.
+ */
+export async function withWorktreeFiles<T>(
   repoDir: string,
   run: () => Promise<T>,
   options: NonNullable<Parameters<typeof git>[2]> = {},

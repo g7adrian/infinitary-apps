@@ -15,6 +15,7 @@ import {
   taskWorkBranch,
   type WorkingBranchProject,
 } from "@shared/workingBranch";
+import { seatTool } from "../axi/appToolWords";
 import type { Batches } from "../batches/batches";
 import { fixBase } from "../batches/combine";
 import { declarationOf, heldVersions } from "../batches/line";
@@ -267,7 +268,8 @@ export class ChangeContext {
     on: "current" | "own" | "new-request" | { repoId?: string } = "current",
   ): { said: string; stop?: "identity" } | Located {
     const record = this.options.tasks.get(taskId.trim());
-    if (!record) return { said: `Unknown task "${taskId}". Use a task id from crew_status.` };
+    if (!record)
+      return { said: `Unknown task "${taskId}". Use a task id from ${seatTool("crew_status")}.` };
     if (!record.branch) {
       return {
         said: `Task ${record.id} has no branch yet (still queued); there is no PR to check.`,
@@ -649,7 +651,19 @@ export class ChangeContext {
     const cached = await trackedTip(tracked);
     await assertOrigin();
     if (cached !== tip) {
-      await readOrigin(["fetch", "--quiet", "--no-tags", remote, `+refs/heads/${name}:${tracked}`]);
+      // Linked worktrees share `refs/remotes/origin/*`, and git refuses to move a
+      // ref that another fetch (a crewmate's own, or the app's) moved during this
+      // download. That other fetch having already brought the ref to the tip
+      // origin advertised is all this refresh needed.
+      await readOrigin([
+        "fetch",
+        "--quiet",
+        "--no-tags",
+        remote,
+        `+refs/heads/${name}:${tracked}`,
+      ]).catch(async (caught: unknown) => {
+        if ((await trackedTip(tracked)) !== tip) throw caught;
+      });
       await assertOrigin();
       if ((await trackedTip(tracked)) !== tip)
         throw new Error(

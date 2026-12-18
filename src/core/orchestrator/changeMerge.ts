@@ -18,7 +18,7 @@ import {
 import { type PullReview, reviewHolds, reviewWho } from "@shared/pullReview";
 import { deliveryForRecord, opensPullRequest, type RepoView } from "@shared/repos";
 import { branchWorkGoesInto, resolvedWorkBranch } from "@shared/workingBranch";
-import { appTool } from "../axi/appToolWords";
+import { appTool, seatWords } from "../axi/appToolWords";
 import {
   BATCH_WAITING_WORDS,
   type Forge,
@@ -40,6 +40,7 @@ import { wayToSend } from "../forge/mergeWays";
 import { currentChange, storyNumberOf } from "../storage/changeProjection";
 import type { QueueApprovalRemoval, TaskRecord } from "../storage/taskRecords";
 import { batchPlaceAttempt, heldInLine } from "./batchPlaceAttempt";
+import { branchCheckTarget } from "./branchCheckException";
 import type { ChangeChecks } from "./changeChecks";
 import {
   type ChangeContext,
@@ -189,7 +190,7 @@ export const BATCH_MERGE_WORDS = {
 /** A merge's refusal on the saved story names the soft hold the captain's words pass (INF-1365). */
 function storyHeld(caught: unknown): never {
   const message = caught instanceof Error ? caught.message : String(caught);
-  throw new Error(`${message} ${softHoldWords("story", "firstmate")}`);
+  throw new Error(`${message} ${seatWords(softHoldWords("story", "firstmate"))}`);
 }
 
 /**
@@ -393,7 +394,7 @@ export class ChangeMerge {
             : MERGE_CHECKS_HOLD_REASON;
       return {
         ok: false,
-        text: `Cannot merge yet - ${reason}. ${status.text}${unfinished ? ` ${softHoldWords("checks", "firstmate")}` : ""}`,
+        text: `Cannot merge yet - ${reason}. ${status.text}${unfinished ? ` ${seatWords(softHoldWords("checks", "firstmate"))}` : ""}`,
         notGreen: true,
         ...(guard ? { stop: "checks" as const } : {}),
         plain: reason,
@@ -683,16 +684,17 @@ export class ChangeMerge {
     const unpushed = await this.unpushedPast(taskId, guard.head, guard);
     if (unpushed) return unpushed;
     const unfinished = reading?.overall === "red" || reading?.overall === "pending";
+    const task = this.options.tasks.get(taskId);
     const passed =
       unfinished &&
       status.recorded &&
       checked !== undefined &&
       overridePasses(
-        this.options.tasks.get(taskId)?.delivery,
+        task?.delivery,
         "checks",
         checked.change.headSha,
         checked.change.number === undefined
-          ? undefined
+          ? branchCheckTarget(task, repo, checked.change.headSha, checked.change.branch)
           : (checked.forge.url(checked.change) ?? null),
       );
     if (!checked || (!passed && (!status.recorded || reading?.overall !== "green"))) {
@@ -704,7 +706,7 @@ export class ChangeMerge {
             : MERGE_CHECKS_HOLD_REASON;
       return {
         ok: false,
-        text: `Cannot merge yet - ${reason}. ${status.text}${unfinished ? ` ${softHoldWords("checks", "firstmate")}` : ""}`,
+        text: `Cannot merge yet - ${reason}. ${status.text}${unfinished ? ` ${seatWords(softHoldWords("checks", "firstmate"))}` : ""}`,
         notGreen: true,
         stop: "checks",
         plain: reason,

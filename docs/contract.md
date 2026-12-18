@@ -93,6 +93,7 @@ A computer viewing from before the floor says none and reads closed lists strict
 A client outside its window is answered its reads (`effect: "read"`) and sent every push, and each change (`effect: "change"`) is refused, as the result's error, until the older side is updated.
 A view outside its window is still answered the few changes `READ_ONLY_ASKS` lists (`src/shared/contractFeatures.ts`), each in a shape no major changes: a plain-text message to the first mate, `inf:converse` with one string, so the captain keeps talking to the first mate across a version split (`messages-while-reading`).
 The home's own update is the other: `inf:home-update:install` and `inf:home-update:later`, beside the read `inf:home-update:status`, keep their names and shapes on every major, so a view can end the split it is on (`home-update`, `src/shared/homeUpdate.ts`).
+`inf:home-update:check` passes too, since it changes nothing there but what the home last read, and so does `inf:devices:app-follow`, an older app's own word on whether it can catch up by itself (`home-update-check`).
 A view keeps its message box on while reading only from a home that lists that change or speaks a newer major (`homeHearsWhileReading`), and sends it words alone.
 A client on an answered major keeps everything it knows whatever its minor, because a minor only adds.
 
@@ -154,7 +155,7 @@ These wait within a major, and every one but the last is older than major 10, so
 | Number | What waits for it |
 | --- | --- |
 | `PLACED_WORK_SINCE` (1.64) | A computer takes work at all (`takesWork`), and the published `orders` start here. |
-| `CUSTOM_API_SIGN_INS_SINCE` (2.6) | The home asks a computer the custom API sign-in orders (`speaksCustomApi`), and refuses with "Update Infinitary on" that computer "first." otherwise. |
+| `CUSTOM_API_SIGN_INS_SINCE` (2.6) | The home asks a computer the custom API sign-in orders (`speaksCustomApi`), and refuses with "Update Infinitary on" that computer "first." otherwise; a computer out of reach reports no version, so it is refused as out of reach before this is read. |
 | `PLACED_SEED_SINCE` (3.1) | A computer takes a task with no project (`speaksSeed`). |
 | `KNOWLEDGE_THERE_SINCE` (5.5) | The home names the knowledge pair among a task's tools and writes its saved-knowledge line into the brief (`speaksKnowledge`; `docs/knowledge.md`, "The tools"). |
 | `RESOURCE_OBSERVATIONS_SINCE` (6.3) | The home asks a computer its CPU and memory (`speaksResources`); an older one's reading is unknown, `unsupported`. |

@@ -11,9 +11,13 @@ import { WORK_FAILED_RESULT } from "../prompts/liveVoiceCall";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { type CallFirstMate, Calls, LIVE_VOICE_CALL_PURPOSE } from "./calls";
-import { GrokVoiceStandIn } from "./grokVoiceStandIn";
 import type { LiveVoiceKeys } from "./liveVoiceKeys";
-import { LIVE_VOICE_CHECK_PURPOSE, LiveVoiceModels } from "./liveVoiceModels";
+import {
+  LIVE_VOICE_CHECK_PURPOSE,
+  LiveVoiceModels,
+  type LiveVoiceModelsOptions,
+} from "./liveVoiceModels";
+import { VoiceStandIn } from "./voiceStandIn";
 
 /**
  * INF-13678, from the captain's words: a call should "feel like a phone call
@@ -63,14 +67,26 @@ const NO_GEMINI_KEY: LiveVoiceKeys = {
   token: async () => ({ ok: false, why: "no-key" }),
 };
 
+/** Nor are the voices of the other accounts (`voiceSources.test.ts`): there are none. */
+const NO_OTHER_ACCOUNTS: Pick<LiveVoiceModelsOptions, "bedrock" | "openAi" | "openRouter"> = {
+  bedrock: {
+    accounts: () => [],
+    place: async () => undefined,
+    connect: () => () => Promise.reject(new Error("no Bedrock account")),
+  },
+  openAi: { accounts: () => [], socket: () => Promise.reject(new Error("no OpenAI key")) },
+  openRouter: { accounts: () => [], key: async () => undefined },
+};
+
 type Converse = Parameters<CallFirstMate["converse"]>[0];
 
-let standIn: GrokVoiceStandIn;
+let standIn: VoiceStandIn;
 let settings: SettingsStore;
 let models: LiveVoiceModels;
 let usage: { taskId: string; accountId?: string; model: { provider: string; id: string } }[];
 let listeners: ((event: FmEvent) => void)[];
 let asked: Converse[];
+let spokenAnswers: string[][];
 let calls: Calls;
 let heard: CallLive[];
 let gone: (() => void) | undefined;
@@ -98,12 +114,13 @@ const listener = {
 };
 
 beforeEach(async () => {
-  standIn = new GrokVoiceStandIn();
+  standIn = new VoiceStandIn();
   const url = await standIn.start();
   settings = new SettingsStore(openInMemoryDatabase());
   usage = [];
   listeners = [];
   asked = [];
+  spokenAnswers = [];
   heard = [];
   gone = undefined;
   models = new LiveVoiceModels({
@@ -115,18 +132,21 @@ beforeEach(async () => {
       getAuth: async () => ({ auth: { apiKey: "grok-sign-in-token" } }),
     }),
     grokUrl: url,
+    ...NO_OTHER_ACCOUNTS,
     geminiUrl: "http://127.0.0.1:9",
     recordUsage: (input) => usage.push(input),
     testCallMs: 2_000,
   });
   let asks = 0;
   calls = new Calls({
+    offered: true,
     voices: models,
     firstMate: {
       converse: async (turn) => {
         asked.push(turn);
         turn.onAsk(`ask-${++asks}`);
       },
+      spokenOnCall: (askIds) => spokenAnswers.push([...askIds]),
     },
     card: (id) => CARDS.get(id),
     onEvent: (hear) => {
@@ -237,10 +257,77 @@ describe("a call", () => {
     calls.end(callId);
   });
 
+  // INF-14711: a reply counted as no answer once spoken, so a retry turn held the next request.
+  it("counts a reply handed to the live voice as the answer to every message it answers", async () => {
+    const callId = await startCall();
+    standIn.askForWork("What waits for me?");
+    await until(() => asked[0], "the first request reaching the first mate");
+    standIn.askForWork("And on the PC?");
+    await until(() => asked[1], "the second request reaching the first mate");
+    broadcast({ type: "user_turn", text: "What waits for me?", spoken: true, askId: "ask-1" });
+    broadcast({ type: "user_turn", text: "And on the PC?", spoken: true, askId: "ask-2" });
+
+    broadcast({ type: "firstmate_reply", text: "Two cards wait; the PC is idle.", askId: "ask-2" });
+    expect(spokenAnswers).toEqual([["ask-1", "ask-2"]]);
+    calls.end(callId);
+  });
+
+  it("counts no answer for a reply that comes after the window's link to the call dropped", async () => {
+    await startCall();
+    standIn.askForWork("What waits for me?");
+    await until(() => asked[0], "the request reaching the first mate");
+    broadcast({ type: "user_turn", text: "What waits for me?", spoken: true, askId: "ask-1" });
+
+    gone?.();
+    broadcast({ type: "firstmate_reply", text: "Two cards wait for you.", askId: "ask-1" });
+    expect(spokenAnswers).toEqual([]);
+  });
+
+  // INF-14711: the captain chose "Let the first mate speak mid-turn, told to answer first".
+  it("speaks an answer said before the first mate's turn ends once, and not the turn's closing line again", async () => {
+    const callId = await startCall();
+    const first = standIn.askForWork("What waits for me?");
+    await until(() => asked[0], "the request reaching the first mate");
+    broadcast({ type: "user_turn", text: "What waits for me?", spoken: true, askId: "ask-1" });
+
+    expect(calls.say("ask-1", "Two cards wait for you.")).toBe(true);
+    broadcast({
+      type: "firstmate_reply",
+      text: "Answered and steered the footer fix.",
+      askId: "ask-1",
+    });
+    expect(calls.say("ask-1", "Two cards wait for you.")).toBe(false);
+    expect(spokenAnswers).toEqual([["ask-1"]]);
+
+    // A later request's reply marks where every earlier send has arrived.
+    const second = standIn.askForWork("And on the PC?");
+    await until(() => asked[1], "the second request reaching the first mate");
+    broadcast({ type: "user_turn", text: "And on the PC?", spoken: true, askId: "ask-2" });
+    broadcast({ type: "firstmate_reply", text: "The PC is idle.", askId: "ask-2" });
+    const outputs = () =>
+      standIn.received.flatMap((message) =>
+        message.type === "conversation.item.create" &&
+        (message.item as { type: string }).type === "function_call_output"
+          ? [message.item]
+          : [],
+      );
+    await until(() => outputs().length === 2, "both requests' results");
+    expect(outputs()).toEqual([
+      { type: "function_call_output", call_id: first, output: "Two cards wait for you." },
+      { type: "function_call_output", call_id: second, output: "The PC is idle." },
+    ]);
+    calls.end(callId);
+  });
+
+  it("says nothing for words the first mate said with no call on", () => {
+    expect(calls.say("ask-1", "Two cards wait for you.")).toBe(false);
+  });
+
   it("answers a request at once when nothing reached the first mate", async () => {
     calls = new Calls({
+      offered: true,
       voices: models,
-      firstMate: { converse: async () => {} },
+      firstMate: { converse: async () => {}, spokenOnCall: () => {} },
       card: (id) => CARDS.get(id),
       onEvent: () => () => {},
       recordUsage: () => {},
@@ -264,6 +351,7 @@ describe("a call", () => {
   it("answers only its own request when its message fails to send, leaving earlier ones open", async () => {
     let sends = 0;
     calls = new Calls({
+      offered: true,
       voices: models,
       firstMate: {
         converse: (turn) => {
@@ -271,6 +359,7 @@ describe("a call", () => {
           // The first message stays with the first mate; the second fails to send.
           return sends === 1 ? new Promise(() => {}) : Promise.reject(new Error("send failed"));
         },
+        spokenOnCall: () => {},
       },
       card: (id) => CARDS.get(id),
       onEvent: () => () => {},
@@ -367,6 +456,19 @@ describe("a call", () => {
     });
     expect(await calls.start({}, listener)).toEqual({ started: false, reason: "unavailable" });
     expect(standIn.urls).toEqual([]);
+  });
+
+  // docs/live-voice.md, "A call that ends by itself": only a sign-in or key that is gone sends the
+  // person to Settings; a call that could not start for another cause offers Try again.
+  it.each([
+    { status: 401, means: "a refused sign-in", reason: "unavailable" },
+    { status: 429, means: "a reached limit", reason: "failed" },
+    { status: 500, means: "a fault at xAI", reason: "failed" },
+  ])("says $reason when xAI answers the call with $status, $means", async ({ status, reason }) => {
+    pickGrok();
+    standIn.refuseWith = status;
+    expect(await calls.start({}, listener)).toEqual({ started: false, reason });
+    expect(heard.at(-1)).toMatchObject({ kind: "state", state: "ended", ended: reason });
   });
 });
 

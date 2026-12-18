@@ -387,6 +387,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         ),
       onDevices: (listener) => subscribe("inf:devices", listener),
       onResources: (listener) => subscribe("inf:computers:resources", listener),
+      directions: () => invoke("inf:computers:directions"),
       nearby: (watching) => invoke("inf:devices:nearby", watching),
       onNearby: (listener) => subscribe("inf:devices:nearby", listener),
       addresses: () => invoke("inf:devices:addresses"),
@@ -744,6 +745,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         install: (options) =>
           options ? invoke("inf:home-update:install", options) : invoke("inf:home-update:install"),
         later: () => invoke("inf:home-update:later"),
+        check: () => invoke("inf:home-update:check"),
+        setChannel: (channel) =>
+          readableRequest("inf:home-update:channel", () =>
+            invoke("inf:home-update:channel", channel),
+          ),
       },
     },
     releaseNotes: {
@@ -779,9 +785,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
     retention: {
       purge: () => readableRequest("inf:retention:purge", () => invoke("inf:retention:purge")),
       scope: () => invoke("inf:retention:scope"),
-      deleteOutside: () =>
+      deleteOutside: (label) =>
         readableRequest("inf:retention:delete-outside", () =>
-          invoke("inf:retention:delete-outside"),
+          label === undefined
+            ? invoke("inf:retention:delete-outside")
+            : invoke("inf:retention:delete-outside", label),
         ),
       keptFiles: () => invoke("inf:retention:kept-files:get"),
       keptFilesComputers: () => invoke("inf:retention:kept-files:computers"),
@@ -809,6 +817,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       // The window's clips are never backed by shared memory, which IPC cannot carry.
       transcribe: (audio) => invoke("inf:voice:transcribe", audio as Float32Array<ArrayBuffer>),
       onProgress: (listener) => subscribe("inf:voice:progress", listener),
+      callShown: () => invoke("inf:call:shown"),
       callStart: (input) => invoke("inf:call:start", input),
       callAudio: (callId, pcm) => invoke("inf:call:audio", callId, pcm),
       callCard: (callId, cardId) => invoke("inf:call:card", callId, cardId),
@@ -841,9 +850,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
                 : invoke("inf:accounts:custom:review", baseUrl, mode),
           ),
         address: (baseUrl, deviceId) =>
-          deviceId
-            ? invoke("inf:accounts:custom:address", baseUrl, deviceId)
-            : invoke("inf:accounts:custom:address", baseUrl),
+          readableRequest("inf:accounts:custom:address", () =>
+            deviceId
+              ? invoke("inf:accounts:custom:address", baseUrl, deviceId)
+              : invoke("inf:accounts:custom:address", baseUrl),
+          ),
         connect: (input, deviceId) =>
           readableRequest("inf:accounts:custom:connect", () =>
             deviceId

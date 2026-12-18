@@ -73,6 +73,7 @@ The start, the brief and the crew prompt's rebase and no-push sentences, the pul
 The review's changed files, counted lines and change reading, the pre-change effect check and whether a named commit is on the main line measure from it through `WorkspaceService.taskReviewBase` and the task's id.
 The brief names the task's own pull request only where its delivery opens one where the project lives.
 Every change's commit range runs from its merge base with the branch it goes onto, an explicit or stacked `open_change` base included.
+That base is the tip `ls-remote` reads from the approved address; the tracking ref is fetched only when it differs, and a fetch git refuses because another fetch of the same repository moved that ref meanwhile (a crewmate's own in its linked worktree, which shares `refs/remotes/origin/*`) still counts when the ref now holds that tip (`ChangeContext.defaultRangeBase`).
 An `open_change` or `show_merge_card` that names no base, for a branch whose pull request is already open, measures from that pull request's own base, as its merge does (`ChangePublication.openRequestBase`).
 The host is asked for the pull request the task names for the branch (its current change or its published story's), so when it answers another while that one is still open, the call stops and writes nothing.
 A change going into a branch other than the project's working branch opens its own pull request onto it and merges alone at the captain's click, on a batched project too; a batch never carries it.
@@ -820,6 +821,7 @@ Outside-project and account writes retain the same consent boundary.
 
 ### A write that asks
 
+Whether a write is kept, and whether a named yes passes it, is the one check's answer (`primitives/cards-and-consent.md`, "What a yes covers").
 FI3-1571 piece 4, the captain's answers: the crewmate asks, and the app adds the exact call and the button; a task that only answers asks for every write it makes but a run start or rerun on its own project (INF-729 way D), and so does a side-effect task, whose reply or close on an outside item is the captain's to send (`docs/task-graph.md`, "A side-effect task"); GitLab follows the same rule.
 `github_write` keeps, instead of sending, a write outside the task's own project, any other write of a task that only answers - cancelling a run included - and any write through the github.com sign-in.
 The merge guard runs first: a merge or default-branch move on the task's own project is refused with its pointer to the merge card, asked or not, and so is deleting a GitLab project or a GraphQL call.
@@ -1402,6 +1404,7 @@ While it rests, news that asks nothing of it, such as a batch trial that did not
 Once the builder has a newer version, from its checked-out commit or an open review's assignment, the ladder climbs as for any idle crewmate (`docs/report-sort.md`, "The idle ladder").
 A change that still has a pull request of its own joins the same way, and that pull request is closed with a note linking the batch once the batch merges (`Forge.closeWithNote`); one stacked on another branch joins only once that branch's work is already in.
 A story published on a pull request of the change's own that then closed without merging goes on as the pushed branch's: `open_change`, and `show_merge_card` through it, read that pull request by its number and, only where the host reads it closed and unmerged, clear the story's binding to it as they confirm the story on the branch (`releaseClosedStoryPull`); one still open stays the change's, and one merged, or one the host cannot read, refuses with nothing changed.
+The other way round, a story confirmed on the pushed branch and later published on a pull request of the change's own, stacked or not, is that pull request's: its merge card goes up once the newest revision is published and confirmed there at the version checked, and the confirmation on the branch the record still keeps decides nothing (`readyPresentation`, INF-14726).
 Its checks leave with it: on GitHub the branch's reading counts no check a `pull_request` or `pull_request_target` run made at that version when every pull request from the run's source branch at that version reads closed and unmerged, whatever the check read, so the closed request's failure holds nothing once the branch's own push run passed (`GitHubChecks.withoutClosedRequests`, INF-11140).
 GitHub links a run only to its open pull requests, so the reading asks for the pull requests from that source branch in every state; an open or merged one at that version, or a list GitHub refuses or that fills a whole page, keeps the run's checks as they read.
 The kept approval then waits on `queue`, and each later run reads the change's place from the app's own record: in line, in a batch, left out, the only change of a failed batch, or merged.
@@ -1410,6 +1413,11 @@ The reading carries the place as one more check, named `infinitary/queue` (`BATC
 A merge card shows it apart from the change's own checks (INF-3208): its Checks state counts only the change's own checks, and its Batch check state says the place in one word, linked to the batch's pull request (`batchCheck`, `src/core/orchestrator/settleCardFacts.ts`).
 Every other summary of the reading - the task's row and record, the feed's checks line, the reading the first mate is told and the phone's task facts - counts that check apart while the change waits for its batch: it reads `waiting for its batch` ahead of the change's own counts, never as a check running, its dot is idle once nothing of the change's own still runs, and the checks' time stops at the change's own checks (`checkSnapshotSummary`, `src/shared/checkSnapshot.ts`; `checksSpanOf`, `src/shared/checksSpan.ts`).
 A batch that failed or is held says its own words in the open under the status line.
+A task’s own pushed branch can enter the batch with failed branch checks when the captain chooses **Merge anyway** on its completion card.
+The check names appear under Checks.
+The exception covers only those failures on that branch at that project address and commit; another commit needs a new click.
+Ordinary merge approval waits for the branch checks to pass.
+The batch pull request runs its own checks as usual.
 Merge anyway never stands beside a failed batch check, since no checks override passes a batch.
 
 `Batches` (`src/core/batches/batches.ts`) is the one writer of a project's line and its one open batch, kept on the project's row (`RepoRegistry.recordBatch`) and shown as `batch` on the project's view.
@@ -1429,13 +1437,16 @@ While that task has no change in the line or the open batch and has not closed, 
 A change built on a change that waits that way names the walk, such as "Waiting for INF-11628, which waits for INF-11625, which is not in line".
 Each batch that forms without such a change notes it once on that change's task, and the one steer its crewmate hears while it waits in line names the same task; the crewmate still owes nothing for the wait.
 The name goes once that task's change is back in line, the open batch carries it, or that task closes.
+A batch that merged that task's change leaves a receipt in the record until that task's kept merge reads it and closes the task; meanwhile the change still waits, since that close is what lets it go, but its place names no task, as that task is merged, not stopped.
 A change rebuilt on a batch version waits only while the line still holds a carried change at the version that batch carried (`onBatch` members, matched by version as well as task).
 A carried change now in line at another version has left that batch, so it no longer holds this change, and the combine judges this change as any other.
 This change still goes right behind it, and ahead of it only when nothing else in line can go.
 When changes each wait only on another change that is also waiting, so none of them can go, each gets a left-out note naming that loop, such as "Waits on INF-11400, which waits on this change" (`lineLoops`).
 They stay in line.
 The batch check and the Batches panel show that note instead of waiting with no word, and once the loop breaks they go in the next batch.
-Once that task has merged, which spends its approval, it goes as a change of its own, checked against the approved version that merged, and carries only its own difference from that version, so later commits on the default branch that touch the same lines clash only where its own commits do (`combine`); a branch brought up to date with the default branch instead, holding neither that version nor any other pushed version of that task, goes whole once it holds the default branch's commit that landed that task, read from the merge's receipt, and is otherwise left out as built on an earlier version (`CombineInput.mergedBase`); when the receipt names no such commit, or this clone cannot read it, nothing proves the branch holds only its own work, so it is left out in words saying so and asking for the branch on that task's merged version (`LEFT_OUT_WORDS.baseUnread`).
+Once that task has merged, which spends its approval, it goes as a change of its own, checked against the approved version that merged, and carries only its own difference from that version, so later commits on the default branch that touch the same lines clash only where its own commits do (`combine`); a branch brought up to date with the default branch instead, holding neither that version nor any other pushed version of that task, goes whole once it holds the default branch's commit that landed that task, read from the merge's receipt, and is otherwise left out as built on an earlier version (`CombineInput.mergedBase`).
+When the receipt names no such commit, or this clone cannot read it, the default branch's own history stands in for it: the branch goes whole once it holds a commit on the default branch's first-parent line, after that version's own base, that already holds that version's work, which this clone reads once any combine fetched that version; each commit is read in turn, so a later commit that changed the same lines does not hide it (`landedUnder`).
+A branch that holds no such commit is left out in words saying nothing proves it holds only its own work, asking for only its own commits on the default branch as it is now, or for the branch on that task's merged version (`LEFT_OUT_WORDS.baseUnread`).
 A clash it meets is read on that same own difference, so it names the change ahead it clashes with rather than the default branch (`clashAhead`), and the line's and the practice's clash probes read it the same way (`clashesWithBatch`, `versionsClash`).
 Its approval names that task as `after` even when that task merged before the approval (`ChangeMerge.mergeInBatch`).
 The answer to any approval that puts a change in line names its true place: in line, in the batch being opened or open, or what holds it out, such as a rebuild a merged batch still asks of that version (`batchPlaceAttempt`).
@@ -1464,6 +1475,8 @@ A declared repair is reset with the former batch: its declaration, the versions 
 A move noticed after a combine's reads or during its push leaves its result unsaved, and nothing is pushed to the former address once the move is seen.
 An in-project child already approved on another task's exact head can follow a newer head of that same standing approval without rewriting its branch.
 The original boundary comes from the child's approval and the parent's admission, not an earlier push, a similar path list or a shared ancestor alone.
+Neither approval carries a stack while a reading of its working copy names commits past the version in line that were never pushed.
+A reading taken against that version holds the approval (`ownApproval` in `stackApproval.ts`); one taken against an earlier pushed version, such as a read between the parent's rebase and the read of its push, does not, and the kept merge's fresh read of the working copy keeps such a change out of the line (`unpushedPast` in `changeMerge.ts`).
 Git must reproduce each newer parent tree by replaying its own change between verified bases; missing provenance, a moved branch or an unreadable object cannot establish a carry.
 The combine then applies only the child's difference from its original parent to the accumulated tip and uses that boundary for credit and conflict attribution.
 Practice uses the same operation, including members already in the open batch; a real conflict with an intervening change names a version that carries it.
@@ -1770,6 +1783,13 @@ When the change ahead in a kept left-out record merges with its batch and no app
 A version already told to bring it up to date with the default branch (`mainTold`, as `wakeStanding` tells it) gets no `batch-clash-merged` wake, since that tell is its one instruction; its merge still runs again.
 
 Evidence: `src/core/orchestrator/ownBatches.test.ts` ("an approval that ends while its change waits": a stop in a batch, a pass finding a revoked approval in line, no notice for a change with no place or a guidance hold, two approvals ending at one version, an outside pull request, and a stop of a left-out change whose rebuilt version was approved but not yet in line, followed by the merge of the change ahead after its batch lost a member), `mergeReviews.outside.test.ts` (the removal of a left-out outside pull request, an approval for another pull request, source or project at the same version, and a left-out record an older build saved without its pull request), `batches.test.ts` ("an approval withdrawn": a removal whose place no longer answers, and a left-out outside pull request keeping its number and source), `firstmateAgent.actions.test.ts` (the first mate's stop answer) and `wakes.words.batches.test.ts` (both wakes' words).
+
+### A direction approval asked again
+
+When the answer an approval the app took under a direction rests on no longer matches the merge question's current reading at its version, as after a direction is added, revised or retired, the batch neither carries the change nor leaves it out: it reads the change as still checking, and starts that approval's kept merge once for that answer, which asks the question again ([delivery rigor](delivery-rigor.md), "Changing policy on open work").
+An approval that stands on the new answer carries the change again at the same version, and one that ends takes it out of the line as above, its ended words naming what changed (`covers` in `src/core/orchestrator/ownBatches.ts`).
+
+Evidence: `src/core/orchestrator/mergeDirections.rebuild.test.ts` ("keeps a direction-approved change in its batch while its question is asked again, starting that run once").
 
 ### A held batch
 
@@ -2461,7 +2481,8 @@ Every live attestation prefix outside the region, in project text or a person's 
 A recording keeps its inspected local poster and must be a playable silent H.264 MP4 below 10,000,000 bytes; it is never silently replaced by a still or GIF.
 The existing image, total-size, duration and resolution limits still apply, and no conversion happens silently.
 `TaskService` owns the revisions, attachment states, branch/local completion binding and last complete hosted publication in `TaskDelivery.presentation`.
-Only the newest revision, the last complete revision (or the unresolved opening revision while its outcome is unknown) and, while a merge approval stands or its merge spent it, the revision its merge card showed remain (`clickedShownRevision`), since that merge files that revision's after-merge steps; replacing them removes their otherwise unreferenced copied media, while receipts remain reusable.
+Only the newest revision, the last complete revision (or the unresolved opening revision while its outcome is unknown) and, while a merge approval stands or its merge spent it, the revision its merge card showed remain (`keptRevisions`, `clickedShownRevision`), since that merge files that revision's after-merge steps; replacing them removes their otherwise unreferenced copied media, while receipts remain reusable.
+A story with a publication counts the revision published on its pull request as the last complete one, even where its ledger still keeps an older confirmation on its pushed branch from before that pull request opened, so a republication that stopped partway resumes from it (INF-14959); a story with none counts the one confirmed on its pushed branch or kept locally.
 Each receipt is scoped to the host, numeric project identity, full project name, visibility, content digest and media type.
 The paired computer transfers retained pictures and recordings through the existing picture and chunked-media routes before asking the home to prepare the story.
 `CHANGE_PRESENTATIONS_SINCE` gates that tool on work computers; an older computer must be updated before opening a new github.com pull request or gitlab.com merge request, rather than bypassing the publication barrier.
@@ -2533,7 +2554,9 @@ Hosted files can outlive a failed or abandoned opening, and local cleanup never 
 New stories print no publication-time checks status; the host's live checks strip remains authoritative.
 If checked facts change after publication, the author updates them and verification in a new story revision and deliberately republishes it before offering completion.
 A push alone is not such a change: when a pull request moves past its published story, the host republishes that story at the pushed version itself (INF-2509, the captain's answer 5 on INF-1868: "The host republishes the declared story at the new head itself and refuses nothing; the merge still carries the story you saw").
-The republication is a new revision with the same words, the same confirmed attachments and the content hash the merge card binds; it records the revision its author published as `refreshOf`, and After media without an applicability declaration gets one saying it was captured on an earlier version.
+The republication is a new revision with the same words, the same confirmed attachments and the content hash the merge card binds; it records the revision its author published as `refreshOf`, and the story gets one applicability declaration, `afterApplicability`, saying once for every After picture without its own that it was captured on an earlier version.
+An earlier move's declaration stays, and an author's revision cannot carry one.
+The story's size limit leaves that declaration out, so an approved story that fitted is never refused for the app's own words, however many pictures it has.
 A merge card names the author's revision or the republished one; the card offers, and the merge click checks, the republished one (`ChangePresentations.atPushedVersion`).
 The author vouches for the story at the code they committed, so the merge card first needs the committed code to be the pushed version; the refusal says to push and show the card again.
 A merge reads the pushed branch alone and republishes a story a push left behind before it sends (`republishMoved`), except where a kept approval covers another version.

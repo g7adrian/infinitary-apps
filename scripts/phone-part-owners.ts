@@ -29,6 +29,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/fr.lproj/",
     "ios/Infinitary/InfinitaryApp/ja.lproj/",
     "ios/Infinitary/InfinitaryApp/ko.lproj/",
+    "ios/Infinitary/InfinitaryApp/pl.lproj/",
     "ios/Infinitary/InfinitaryApp/pt-BR.lproj/",
     "ios/Infinitary/InfinitaryApp/ru.lproj/",
     "ios/Infinitary/InfinitaryApp/vi.lproj/",
@@ -36,8 +37,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/zh-Hant.lproj/",
     "ios/Infinitary/InfinitaryApp/InfinitaryApp.swift",
     "ios/Infinitary/InfinitaryApp/MessageComposer.swift",
-    // What every part's message box, card field and steer box takes from the photo picker, and its chips.
+    // What every part's message box, card field and steer box takes from the photo picker, and the photos waiting in it.
     "ios/Infinitary/InfinitaryApp/PhonePhotoPicking.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneWaitingPhotos.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhonePictureBudget.swift",
     "ios/Infinitary/InfinitaryApp/PhoneConversationSheet.swift",
     // The rows under the captain's words in the conversation every part's strip opens, and on its cards.
@@ -77,6 +79,10 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneCardDeck.swift",
     // The Maximize card control in every card head beside a side panel (PhoneCards.swift).
     "ios/Infinitary/InfinitaryApp/PhoneCardSize.swift",
+    // Report in every card head and on every part's strip reply, its sheet, and what it asks the computer through the
+    // session (PhoneCards.swift, MessageComposer.swift).
+    "ios/Infinitary/InfinitaryApp/PhoneReportSheet.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneReport.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCards.swift",
     "ios/Infinitary/InfinitaryApp/PhoneStageGreeting.swift",
@@ -128,6 +134,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneIntents.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneLook.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSwipeToDecide.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCrewGrouping.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardDeckOrder.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneMessages.generated.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneRecordRules.swift",

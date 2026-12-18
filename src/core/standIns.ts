@@ -18,6 +18,12 @@ export type StandIns = {
   isolatedResources?: boolean;
   fseventsdFixture?: string;
   fseventsdFixturePrompt?: boolean;
+  /**
+   * The free space every disk volume reads, in bytes, in place of its own, so a
+   * journey on a nearly full computer never sees a disk warning it did not ask
+   * for (docs/heavy-runs.md, "A disk filling").
+   */
+  diskFreeBytes?: number;
   /** The window a launch has to survive before safe mode counts it (`LaunchWatch`). */
   earlyLaunchMs?: number;
   /** The grace between the durable inbox's delivery attempts. */
@@ -66,8 +72,12 @@ export type StandIns = {
   startersUrl?: string;
   /** The pi.dev catalog every Pi runtime asks instead of pi.dev (docs/model-lists.md). */
   piCatalogUrl?: string;
-  /** xAI's API, which Grok's turns and pictures ask instead of the real one (`xaiAddress.ts`). */
-  xaiUrl?: string;
+  /**
+   * The origin that every Pi model provider but Amazon Bedrock, and Grok's
+   * pictures, ask instead of the provider's own, each request with its own
+   * path (`providerAddress.ts`).
+   */
+  providerOrigin?: string;
   /** The connection kept to loopback at a port of its own (`tests/e2e/launch.ts`). */
   loopbackPort?: number;
   /** The addresses a development picture shows as this Mac's own. */
@@ -110,6 +120,12 @@ export type StandIns = {
   liveVoiceGrokUrl?: string;
   /** Google's API host for live voice, as `http://…`, for a stand-in voice. */
   liveVoiceGeminiUrl?: string;
+  /** OpenAI's live voice address, as `ws://…/v1`, for a stand-in voice. */
+  liveVoiceOpenAiUrl?: string;
+  /** How long a call stays quiet before its session closes, for a journey's own pace. */
+  liveVoiceQuietMs?: number;
+  /** OpenRouter's realtime address, for a stand-in voice. */
+  liveVoiceOpenRouterUrl?: string;
   openRouterDecisionsBaseUrl?: string;
   /** OpenCode Go's decision address (docs/decision-models.md). */
   openCodeGoDecisionsBaseUrl?: string;
@@ -143,8 +159,10 @@ export function readStandIns(
   const earlyLaunchMs = count(env, "EARLY_LAUNCH_MS");
   const inboxGraceMs = count(env, "INBOX_GRACE_MS");
   const homeMoveOfferMs = count(env, "HOME_MOVE_OFFER_MS");
+  const diskFreeGib = count(env, "DISK_FREE_GIB");
   const loopbackPort = count(env, "CONNECTION_LOOPBACK_PORT");
   const ownSshPort = count(env, "STAND_IN_OWN_SSH_PORT");
+  const liveVoiceQuietMs = count(env, "LIVE_VOICE_QUIET_MS");
   const addresses = (settingFrom(env, "STAND_IN_ADDRESSES")?.trim() ?? "")
     .split(",")
     .map((entry) => entry.trim())
@@ -170,13 +188,16 @@ export function readStandIns(
     managedClaudeSettings: text(env, "MANAGED_CLAUDE_SETTINGS_FIXTURE"),
     policyDir: text(env, "MANAGED_POLICY_DIR"),
     ...(isolatedResources ? { isolatedResources } : {}),
+    ...(Number.isFinite(diskFreeGib) && diskFreeGib > 0
+      ? { diskFreeBytes: diskFreeGib * 1024 ** 3 }
+      : {}),
     ...(fseventsdFixture ? { fseventsdFixture } : {}),
     ...(settingFrom(env, "FSEVENTSD_FIXTURE_PROMPT") === "1"
       ? { fseventsdFixturePrompt: true }
       : {}),
     startersUrl: text(env, "STARTERS_URL"),
     piCatalogUrl: text(env, "PI_CATALOG_URL"),
-    xaiUrl: text(env, "XAI_URL"),
+    providerOrigin: text(env, "PROVIDER_ORIGIN"),
     ...(loopbackPort > 0 && loopbackPort < 65_536 ? { loopbackPort } : {}),
     ...(addresses.length > 0 ? { addresses } : {}),
     joinsFromAnotherMac: settingFrom(env, "JOINS_FROM_ANOTHER_MAC") === "1",
@@ -198,6 +219,9 @@ export function readStandIns(
     geminiUrl: text(env, "GEMINI_DECISIONS_URL"),
     liveVoiceGrokUrl: text(env, "LIVE_VOICE_GROK_URL"),
     liveVoiceGeminiUrl: text(env, "LIVE_VOICE_GEMINI_URL"),
+    liveVoiceOpenAiUrl: text(env, "LIVE_VOICE_OPENAI_URL"),
+    liveVoiceOpenRouterUrl: text(env, "LIVE_VOICE_OPENROUTER_URL"),
+    ...(liveVoiceQuietMs > 0 ? { liveVoiceQuietMs } : {}),
     openRouterDecisionsBaseUrl: text(env, "OPENROUTER_DECISIONS_BASE_URL"),
     openCodeGoDecisionsBaseUrl: text(env, "OPENCODE_GO_DECISIONS_BASE_URL"),
     releaseNotesDir: text(env, "RELEASE_NOTES_DIR"),

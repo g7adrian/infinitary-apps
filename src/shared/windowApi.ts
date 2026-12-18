@@ -135,6 +135,7 @@ import type {
 } from "./personal/manifest";
 import type { PanelMounts } from "./personal/mounts";
 import type { OffPanel, PanelRemoveAnswer } from "./personal/panelRemoval";
+import type { ComputerDirected } from "./placement";
 import type { MediatedFetchCall, MediatedFetchResult } from "./plugins/fetch";
 import type { FrameMountAnswer, FrameMountRequest } from "./plugins/frameDocument";
 import type {
@@ -697,6 +698,8 @@ export type FirstmateApi = {
     /** Your devices, whole, after any change. */
     onDevices: (listener: (devices: DeviceView[]) => void) => () => void;
     onResources: (listener: (resources: ComputerResourcesView) => void) => () => void;
+    /** What the standing directions said of each computer, for its row. */
+    directions: () => Promise<ComputerDirected[]>;
     /** Macs nearby with Remote Login on: `true` looks for another minute, `false` stops. */
     nearby: (watching: boolean) => Promise<NearbyMacsView>;
     /** Macs nearby, whole, whenever the list reads differently. */
@@ -1185,6 +1188,10 @@ export type FirstmateApi = {
       status: () => Promise<HomeUpdate>;
       install: (options?: UpdateInstallOptions) => Promise<HomeUpdate>;
       later: () => Promise<HomeUpdate>;
+      /** Reads the first mate's computer's release source now (`home-update-check.md`). */
+      check: () => Promise<HomeUpdate>;
+      /** Sets the first mate's computer's update channel, which every computer follows. */
+      setChannel: (channel: UpdateChannel) => Promise<HomeUpdate>;
     };
   };
   /** The release notes the app showed (docs/release-notes.md "Reading a note again"). */
@@ -1234,8 +1241,8 @@ export type FirstmateApi = {
      * for a while, which `deleteOutside` deletes on their own.
      */
     scope: () => Promise<{ knowledge: boolean; kept?: KeptOutsideData[] }>;
-    /** Replace the Google content every saved conversation holds with a note (INF-952). */
-    deleteOutside: () => Promise<OutsideDataDeleted>;
+    /** Replace the words from outside every saved conversation holds with a note (INF-952): one kind's by its label, or every kind's. */
+    deleteOutside: (label?: string) => Promise<OutsideDataDeleted>;
     /** Keep a closed task's working files: its length and what is kept (docs/task-retention.md). */
     keptFiles: () => Promise<KeptFilesView>;
     setKeptFiles: (length: KeptFilesLength) => Promise<KeptFilesView>;
@@ -1261,6 +1268,8 @@ export type FirstmateApi = {
     warmUp: () => Promise<{ ok: true }>;
     transcribe: (audio: Float32Array) => Promise<{ text: string }>;
     onProgress: (listener: (progress: VoiceDownloadProgress) => void) => () => void;
+    /** Whether calls are offered here (docs/live-voice.md, "Where calls are offered"). */
+    callShown: () => Promise<{ shown: boolean }>;
     /**
      * A call with the first mate (docs/live-voice.md): it starts on the
      * picked live voice model with the card in front, hears this window's

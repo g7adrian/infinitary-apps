@@ -1,23 +1,25 @@
 ---
 source:
   start:
-    "81e781a2166fb061"
+    "3d136546609fb933"
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "236e8b2d97cc0ee8"
   "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+    "8b77b7cf6949d4c9"
   "#mcp-servers":
-    "c0484ebbf4f55513"
+    "85b4183bd4e027f3"
   "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
+    "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
     "ac4e0d07820e5b76"
+  "#x":
+    "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
-    "6c3a81ca5eb21447"
+    "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
     "505f8c1832278ac2"
   "#a-crewmate-that-reads-words-anyone-can-write":
@@ -25,7 +27,7 @@ source:
   "#what-an-integration-can-tell":
     "6291c4b87bb99d59"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "0b08355cc6ce93f7"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -38,8 +40,8 @@ description: GitHub, GitLab, Bitbucket, Google, MCP 서버를 연결해 일등�
 각 연동은 선장님으로 로그인돼 있어요.
 일등항해사, 선원들, 자동화, 패널은 모두 같은 로그인과 같은 규칙으로 같은 방식으로 연동에 닿아요.
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="설정의 연동 항목: 프로젝트가 있는 곳에 이 컴퓨터의 그룹이 있고, 그 안에 GitHub 로그인, 그 로그인의 커밋 작성자 줄, GitHub Enterprise, GitLab, Bitbucket을 추가하는 버튼이 있어요. 이어서 자체 GitHub 로그인이 있는 다른 컴퓨터의 그룹이 있어요. 그 아래 연결에는 이 컴퓨터에서 실행되는 Notes 서버와 Google, MCP 서버, Notion, Linear, Atlassian, Slack을 추가하는 버튼이 있어요." width="1100" height="665" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="설정의 연동 항목: 프로젝트가 있는 곳에 이 컴퓨터의 그룹이 있고, 그 안에 GitHub 로그인, 그 로그인의 커밋 작성자 줄, GitHub Enterprise, GitLab, Bitbucket을 추가하는 버튼이 있어요. 이어서 자체 GitHub 로그인이 있는 다른 컴퓨터의 그룹이 있어요. 그 아래 연결에는 이 컴퓨터에서 실행되는 Notes 서버와 Google, MCP 서버, Notion, Linear, Atlassian, Slack을 추가하는 버튼이 있어요." width="1100" height="665" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="설정의 연동 항목: 프로젝트가 있는 곳에 일등항해사가 있는 컴퓨터의 그룹이 있고, 그 안에 GitHub 로그인, 그 로그인의 커밋 작성자 줄, GitHub Enterprise, GitLab, Bitbucket을 추가하는 버튼이 있어요. 이어서 자체 GitHub 로그인이 있는 다른 컴퓨터의 그룹이 있어요. 그 아래 연결에는 그 컴퓨터에서 실행되는 Notes 서버와 Google, MCP 서버, Notion, Linear, Atlassian, Slack을 추가하는 버튼이 있어요." width="1100" height="665" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="설정의 연동 항목: 프로젝트가 있는 곳에 일등항해사가 있는 컴퓨터의 그룹이 있고, 그 안에 GitHub 로그인, 그 로그인의 커밋 작성자 줄, GitHub Enterprise, GitLab, Bitbucket을 추가하는 버튼이 있어요. 이어서 자체 GitHub 로그인이 있는 다른 컴퓨터의 그룹이 있어요. 그 아래 연결에는 그 컴퓨터에서 실행되는 Notes 서버와 Google, MCP 서버, Notion, Linear, Atlassian, Slack을 추가하는 버튼이 있어요." width="1100" height="665" />
 
 ## 연동이 있는 곳 {#where-integrations-live}
 
@@ -72,7 +74,7 @@ description: GitHub, GitLab, Bitbucket, Google, MCP 서버를 연결해 일등�
 Infinitary가 이 로그인으로 프로젝트를 복제하고 변경을 제안하는 방법은 [프로젝트](/ko/projects/#your-github-gitlab-or-bitbucket-sign-in)를 보세요.
 
 - **GitHub**: 브라우저의 GitHub 페이지에 코드를 입력해요.
-  이 컴퓨터에 GitHub CLI가 있고 조직이 Infinitary 같은 앱을 막는다면, **GitHub CLI 사용**이 GitHub CLI에 이미 있는 로그인을 써요.
+  일등항해사가 있는 컴퓨터에 GitHub CLI가 있고 조직이 Infinitary 같은 앱을 막는다면, **GitHub CLI 사용**이 GitHub CLI에 이미 있는 로그인을 써요.
 - **GitLab**: gitlab.com이나 선장님의 GitLab 서버에서, 브라우저로 로그인하거나 키를 붙여 넣어요.
 - **GitHub Enterprise**: 선장님의 서버에서 키를 만들어 여기에 붙여 넣어요.
 - **Bitbucket**: Atlassian 계정에서 API 토큰을 만들어 bitbucket.org용으로 여기에 붙여 넣어요.
@@ -111,7 +113,7 @@ Google은 이 클라이언트를 검토하지 않고, 경고를 보여 주지 �
 7. 브라우저의 Google 페이지에서 클라이언트를 만든 Google 계정으로 로그인을 마치고, 나열된 모든 권한을 허용하세요.
    드라이브 권한은 폴더를 포함해 드라이브 전체에 적용돼요.
 
-Infinitary는 클라이언트의 보안 비밀을 이 컴퓨터의 [비밀 정보](/ko/secrets/)에 보관하고, 일등항해사와 선원들은 그것을 절대 보지 않아요.
+Infinitary는 클라이언트의 보안 비밀을 일등항해사가 있는 컴퓨터의 [비밀 정보](/ko/secrets/)에 보관하고, 일등항해사와 선원들은 그것을 절대 보지 않아요.
 클라이언트는 그것을 만든 Google 계정에서만 쓸 수 있어요.
 설정은 한 번만 하면 돼요: 그 뒤로는 Google 로그인이 안내부터 시작해요.
 Gmail이나 Calendar 권한을 하나라도 체크하지 않으면 Infinitary는 아무것도 보관하지 않고, 다시 로그인할 수 있어요.
@@ -179,7 +181,7 @@ MCP 서버는 AI 앱에 동작을 제공하는 프로그램이나 웹 주소예�
 3. **실행**에 프로그램과 그 인수, 또는 서버의 https 주소를 입력하세요.
 4. **연결**을 누르세요.
 
-프로그램은 누군가 쓸 때 이 컴퓨터에서 시작돼요.
+프로그램은 누군가 쓸 때 일등항해사가 있는 컴퓨터에서 시작돼요.
 Infinitary는 곧바로 연결하고, 새 줄을 서버 자체의 동작 목록이 보이게 열어요.
 연결할 수 없으면 양식이 그 이유를 알려 줘요.
 
@@ -199,14 +201,14 @@ Infinitary는 저장된 키를 유지하고 새 프로그램의 작업을 확인
 
 ### 조직이 관리하는 컴퓨터에서 {#on-a-computer-your-organization-manages}
 
-조직은 이 컴퓨터의 MCP 서버를 주소에 1024에서 65535 사이의 포트를 적은 `localhost` 또는 `127.0.0.1`(예: `http://localhost:3000/mcp`)로 제한할 수 있습니다.
+조직은 그 컴퓨터의 MCP 서버를 주소에 1024에서 65535 사이의 포트를 적은 `localhost` 또는 `127.0.0.1`(예: `http://localhost:3000/mcp`)로 제한할 수 있습니다.
 그러면 **설정**, **일반**의 **조직에서 설정함** 아래에 **이 컴퓨터의 MCP 서버**가 표시됩니다.
-이 컴퓨터의 다른 주소(예: `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp`, `http://localhost/mcp`)는 거부되며, 양식에 이유가 표시됩니다.
+그 컴퓨터의 다른 주소(예: `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp`, `http://localhost/mcp`)는 거부되며, 양식에 이유가 표시됩니다.
 이전에 그런 주소로 추가한 서버는 직접 제거하거나 조직이 제한을 해제할 때까지 보류된 채 목록에 남습니다.
-같은 제한이 이 컴퓨터의 로그인 페이지에도 적용됩니다.
+같은 제한이 그 컴퓨터의 로그인 페이지에도 적용됩니다.
 
 조직은 일부 MCP 서버만 허용하고 그 도구 중 일부를 차단할 수도 있습니다.
-이는 MCP 서버로 연결하는 Notion, Linear, Atlassian, Slack, Google에도 적용됩니다.
+이는 MCP 서버로 연결하는 Notion, Linear, Atlassian, Slack, X, Google에도 적용됩니다.
 허용되지 않은 서버는 추가할 수 없고, 이전에 추가한 서버는 **조직이 차단함**으로 표시되며 시작되지 않습니다. 키와 로그인은 직접 제거하거나 조직이 허용할 때까지 유지됩니다.
 차단된 도구는 서버의 작업 목록에 **조직이 차단함** 표시와 함께 남고, 선원들은 호출할 수 없습니다.
 그러면 **설정**, **일반**의 **조직에서 설정함** 아래에 **허용된 MCP 서버**와 **차단된 MCP 도구**가 표시됩니다.
@@ -247,6 +249,33 @@ Slack이 Infinitary에 속도를 늦추라고 하면, 그 작업은 Slack이 말
 두 번째 워크스페이스를 연결하려면 **Slack**을 다시 누르고 그 행에 다른 이름을 붙입니다.
 일등항해사도 카드로 Slack을 제안할 수 있습니다. 카드의 **연동 열기**가 이 설정을 열며, **연결**을 누를 때까지 아무것도 시작되지 않습니다.
 
+#### X {#x}
+
+**Slack** 옆의 **X**는 X 개발자 콘솔에서 직접 만든 X 앱을 통해 X를 연결합니다. X는 다른 방법으로는 Infinitary 같은 앱을 받아들이지 않기 때문입니다.
+X는 각 호출 요금을 그 개발자 계정의 종량제 크레딧에서 X 자체 가격으로 차감합니다.
+
+1. **X**를 누르면 **내 앱으로 X 연결**이 열립니다.
+2. **X 개발자 콘솔 열기**를 누르고 로그인한 뒤, **Pay-per-use** 패키지와 **Production** 환경에서 Infinitary 전용 앱을 만듭니다.
+3. 앱의 로그인 설정에서 **Native App**을 고르고, **Read and write** 접근 권한을 준 뒤, 돌아올 주소를 `http://localhost:47613/callback`으로 설정합니다. **복사**를 누르면 복사됩니다.
+4. 콘솔에서 크레딧을 구매합니다. X는 자체 요금을 매기며, 예를 들어 게시물 읽기는 0.005달러, 게시는 0.015달러, 링크가 있는 게시는 0.20달러입니다.
+5. 앱의 **OAuth 2.0 Client ID**를 설정에 복사합니다. Native App에는 Client Secret이 없으니, 기밀 앱인 경우에만 입력합니다.
+6. **연결**을 누르고 브라우저에서 연결할 계정으로 X에 로그인한 뒤 **Authorize app**을 누릅니다.
+
+X 행에는 계정의 @핸들이 표시됩니다.
+일등항해사와 선원들은 다음 X 작업만 쓸 수 있습니다. 게시물 검색, 게시물 읽기, 내 멘션, 사람과 그 사람의 게시물은 읽기이고, 게시와 답글은 보내기입니다.
+X의 나머지 도구는 꺼진 상태로 남으며, 다이렉트 메시지도 그중 하나입니다. X가 다이렉트 메시지를 종단 간 암호화하므로 일등항해사가 읽거나 보낼 수 없습니다.
+답글에 대한 **이 작업에 허용**과 **여기서 항상 허용**은 그 게시물 하나에 다는 답글에, 새 게시물이나 수정에 대한 것은 바로 그 게시물에만 적용됩니다.
+X에서는 나를 멘션하거나 인용한 게시물에만 답글을 달 수 있습니다.
+내 클릭 없이 게시하는 계정에는 X의 **Automated** 라벨이 필요합니다.
+X는 자사 게시물로 기반 모델을 학습시키는 것을 금지하며, AI 제공업체가 무엇으로 학습하는지는 그 제공업체의 약관이 정합니다.
+설정은 **연결**을 누르기 전에 이 규칙과 X의 요금을 알려 줍니다.
+크레딧이 떨어지면 X 행이 **X 개발자 콘솔 열기**와 함께 알려 주며, 더 구매할 때까지 X 작업은 아무것도 하지 않습니다.
+X가 Infinitary에 속도를 늦추라고 하면, 그 작업은 X가 말한 만큼 기다린 뒤 다시 실행됩니다.
+일등항해사와 선원들이 X에서 읽은 내용은 저장된 대화에 30일 동안 남습니다. **데이터** 아래의 **X 콘텐츠 삭제** 줄은 X 행이 있는 동안 표시되며 더 빨리 지울 수 있고 Google 콘텐츠는 그대로 두며, X 행을 제거해도 지워집니다.
+다른 X 계정을 연결하려면 **X**를 다시 누르고, **X에서 쓰는 앱**을 고른 채로 두고, 그 행에 다른 이름을 붙입니다.
+X 행을 제거하면 그 로그인은 잊히지만, X의 연결된 앱에서 제거할 때까지 X는 앱의 접근 권한을 유지합니다. 탭에서 그곳을 열 수 있습니다.
+일등항해사도 카드로 X를 제안할 수 있습니다. 카드의 **연동 열기**가 이 설정을 열며, **연결**을 누를 때까지 아무것도 시작되지 않습니다.
+
 #### 직접 만든 앱이 필요한 서버 {#a-server-that-needs-an-app-of-your-own}
 
 Slack, Asana, HubSpot, GitHub 같은 일부 서비스는 Infinitary가 로그인을 위해 스스로를 등록하지 못하게 해요.
@@ -260,8 +289,8 @@ Slack, Asana, HubSpot, GitHub 같은 일부 서비스는 Infinitary가 로그인
 
 Infinitary는 앱의 비밀 값을 [비밀 정보](/ko/secrets/)에 보관하고, **다시 로그인**도 같은 앱을 써요.
 서버를 제거하면 비밀 값도 잊어요.
-이 컴퓨터에서 다른 프로그램이 47613번 포트를 쓰고 있으면 양식이 그렇다고 알려 줘요. 그 프로그램을 닫고 다시 연결하세요.
-Infinitary는 서비스의 로그인 페이지와 앱의 코드와 시크릿을 받는 주소가 같은 사이트에 있을 때만 내 앱을 사용해요. 그렇지 않으면 양식이 두 주소를 모두 알려 주고 연결하지 않아요.
+일등항해사가 있는 컴퓨터에서 다른 프로그램이 47613번 포트를 쓰고 있으면 양식이 그렇다고 알려 줘요. 그 프로그램을 닫고 다시 연결하세요.
+X, Box, Google처럼 앱의 코드와 시크릿을 받는 주소가 서비스의 로그인 페이지와 다른 사이트에 있으면, 브라우저가 열려 있는 동안 앱을 승인하기 전에 양식이 그 사이트를 알려 줘요.
 
 일등항해사는 선장님의 브라우저를 열 수 없어요.
 로그인을 요청하는 서버라면, 일등항해사는 **연동 열기**가 있는 카드를 가져오고, 그 버튼은 이미 채워진 양식을 열어요.
@@ -354,7 +383,7 @@ Gmail 자동화는 새 메일이 온 대화가 어느 것인지 메일이 도착
 
 ## Infinitary 명령 {#the-infinitary-command}
 
-**Infinitary 명령** 상자는 이 컴퓨터에서 실행하는 프로그램과 선장님의 AI 에이전트를 위한 것이에요.
+**Infinitary 명령** 상자는 일등항해사가 있는 컴퓨터에서 실행하는 프로그램과 선장님의 AI 에이전트를 위한 것이에요.
 명령 하나로 그것들은 선장님으로서 카드와 작업을 읽고 다루고, 일등항해사와 이야기할 수 있어요.
 선원은 이 명령을 받지 않아요.
 

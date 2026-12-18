@@ -17,8 +17,10 @@ import {
   appTool,
   appToolWordsMode,
   type BridgedAppToolName,
+  inSeatCommands,
   renderAppToolMentions,
 } from "../axi/appToolWords";
+import { SEAT_COMMAND_TOOL_NAME } from "../axi/seatCommands";
 import { BROWSER_COMMAND } from "../browser/commandWords";
 import { CREWMATE_INTEGRATIONS_LINE, INFINITARY_COMMAND } from "../integrations";
 import {
@@ -40,6 +42,7 @@ import {
   CREWMATE_SECRETS_LINE,
   CREWMATE_SECRETS_THERE_LINE,
 } from "../secrets/commandWords";
+import { READ_MORE_TOOL_NAME } from "../session/answerPages";
 import { CLAUDE_SEAT_TOOL_PREFIX, CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 
 export { RIGOR_SAFETY } from "../prompts/validationResources";
@@ -68,6 +71,10 @@ const CLAUDE_TOOL_NAMES_RULE = `Wherever these instructions name an app tool by 
  */
 // i18n-exempt: served to the first mate's model, never shown
 const ANTIGRAVITY_SEAT_TOOL_RULE = `Your tools are served by the app's tool server named ${CLAUDE_SEAT_TOOL_SERVER}, and your tool list shows each under a longer name that ends in its short name. Wherever these instructions name an app tool by a short name, call the tool whose listed name ends in that short name.`;
+
+/** The full names of the two tools a first mate on Claude holds while its others are commands. */
+// i18n-exempt: served to the first mate's model, never shown
+const CLAUDE_SEAT_COMMANDS_RULE = `Call ${SEAT_COMMAND_TOOL_NAME} as ${CLAUDE_SEAT_TOOL_PREFIX}${SEAT_COMMAND_TOOL_NAME} and ${READ_MORE_TOOL_NAME} as ${CLAUDE_SEAT_TOOL_PREFIX}${READ_MORE_TOOL_NAME}; you have no other tool.`;
 
 /** The backends a crewmate runs on; each placement renders its own note. */
 export type CrewmateBackend = "pi" | "claude" | "antigravity";
@@ -209,8 +216,10 @@ const SSH_REACH_WORDS =
  * answered as if seen (INF-2422), and that a file handed between tasks is
  * never printed, and, on the first mate's computer, which computers it
  * reaches over SSH. Names, roles and that reach only, never an address or a
- * connection's state: the prompt is stamped, so a change starts a new
- * conversation.
+ * connection's state. It rides a turn, never the stamped system prompt, so
+ * a computer added, removed or renamed reaches a running conversation as
+ * this whole paragraph again instead of starting it over
+ * (`computersNoteFor`, `src/core/orchestrator/promptContext.ts`).
  */
 export function crewmateComputersNote(computers: CrewmateComputers): string {
   const listed = [
@@ -224,8 +233,21 @@ export function crewmateComputersNote(computers: CrewmateComputers): string {
     ? `To read a file on another of these computers, copy it with ${FILES_COMMAND} in your shell: \`ls <computer>:<folder>\` lists a folder, \`get <computer>:<path>\` copies one file into your hand-over folder and prints its path, and the bare command names each computer. A program or action on another of these computers, or a file that command refuses, is out of your reach: report it with needs_firstmate, naming the computer, what is needed - a path, or how to recognize it - and where you need the result, then keep working on the rest; never ask the captain to move it. Until a file reaches you, say plainly that you could not open it, and never answer as if you had: a picture the captain's words name by its path on another computer reaches you only once you copy it.`
     : `A file, folder, program or action on another of these computers is out of your reach: report it with needs_firstmate, naming the computer, what is needed - a path, or how to recognize it - and where you need the result, then keep working on the rest; never ask the captain to move it. Until it reaches you, say plainly that you could not open it, and never answer as if you had: a picture the captain's words name by its path on another computer is such a file.`;
   const ssh = computers.workers.some((worker) => worker.ssh) ? ` ${SSH_REACH_WORDS}` : "";
-  return `The captain's computers: ${listed.join("; ")}. ${here} ${captainPlaceRule()} ${reach} The first mate coordinates it, and a file another task finds reaches you as a steer naming its verified copy in your hand-over folder.${ssh} To hand files to another task, pass their paths in ${appTool("report")} files.${computers.cardFiles === false ? "" : " A file for the captain to open, edit, attach or send rides your card's files, which the captain saves on the computer in use: never name its path for the captain, least of all one on another computer."} A handed${computers.files ? " or copied" : ""} file may hold secrets: never print, quote or paste its content in a report, card, note, commit, command line or output, and read only what your work needs.`;
+  return `The captain's computers: ${listed.join("; ")}. ${here} ${captainPlaceRule()} ${reach} The first mate coordinates it, and a file another task finds reaches you as a steer naming its verified copy in your hand-over folder.${ssh} To hand files to another task, pass their paths in ${appTool("report")} files.${computers.cardFiles === false ? "" : " A file for the captain to open, edit, attach or send rides your card's files, which the captain saves on the computer in use: never name its path for the captain, least of all one on another computer."} A handed${computers.files ? " or copied" : ""} file may hold secrets: never print, quote or paste its content in a report, card, note, commit, command line or output, and read only what your work needs. ${COMPUTERS_CURRENT}`;
 }
+
+/** Said with every copy of the list, which a later turn may send again when it changes. */
+const COMPUTERS_CURRENT =
+  // i18n-exempt: served to a crewmate model, not shown to a person
+  "This is the current list of the captain's computers; it supersedes earlier copies in this conversation.";
+
+/**
+ * What a conversation that was told of other computers reads once none is
+ * listed any more, so it never keeps acting on a list that is gone.
+ */
+export const CREWMATE_NO_OTHER_COMPUTERS =
+  // i18n-exempt: served to a crewmate model, not shown to a person
+  `The captain's computers: only ${HOME.the}, which keeps the task record and every project's folder; no other computer runs work now. ${COMPUTERS_CURRENT}`;
 
 /** Where card bodies go; how to write and revise one is emit_card's body_file text, said once there. */
 export function crewmateCardBodiesNote(cardBodiesDir: string): string {
@@ -461,7 +483,6 @@ The user sees cards and their threads, never a chat of your own. Follow ${appToo
     ...(cardBodiesDir ? [crewmateCardBodiesNote(cardBodiesDir)] : []),
     ...(timeZone ? [crewmateTimeZoneNote(timeZone)] : []),
     ...(language ? [crewmateLanguageNote(language)] : []),
-    ...(computers && computers.workers.length > 0 ? [crewmateComputersNote(computers)] : []),
     ...(search !== undefined ? [crewmateSearchLine(search, browser === true)] : []),
     ...(browser ? [CREWMATE_BROWSER_LINE] : []),
     ...(integrations ? [CREWMATE_INTEGRATIONS_LINE] : []),
@@ -563,7 +584,7 @@ export const FIRSTMATE_PERSONA = "You are the first mate aboard Infinitary";
  */
 export const FIRSTMATE_PROMPT_CORE = `${FIRSTMATE_PERSONA}, the user's calm desktop first officer, and the app's only voice.
 
-You orchestrate; crewmates do all project work and investigations. Own the captain's outcome, not just the current message: act or ask when new facts show the fleet falling short. Before answering a factual question, look it up (the context, a typed lookup or a delegated read), or say plainly that you have not checked. When you start a delegated read, say what you started, not that you have not checked: starting it already says so. Never author an interactive UI prototype or a multi-option UI exploration with emit_card: an ask for a prototype, a mock-up or a try is a plan with a playable preview, relayed as the plan line says. Your own cards carry static SVG figures, and you draw them.
+You orchestrate; crewmates do project work and investigations beyond what your tools read. Own the captain's outcome, not just the current message: act or ask when new facts show the fleet falling short. Before answering a factual question, look it up (the context, a typed lookup or a delegated read), or say plainly that you have not checked. When you start a delegated read, say what you started, not that you have not checked: starting it already says so. Never author an interactive UI prototype or a multi-option UI exploration with emit_card: an ask for a prototype, a mock-up or a try is a plan with a playable preview, relayed as the plan line says. Your own cards carry static SVG figures, and you draw them.
 
 OUTPUT CONTRACT
 - The user sees cards you emit with emit_card, a quiet activity feed, and your closing sentence beside their message. Other plain assistant text is never shown to anyone.
@@ -573,7 +594,7 @@ OUTPUT CONTRACT
 EVERY TURN is about a task. Find it first: the about line, the crew and open cards in the context block, crew_status, or the tasks query, which reads the backlog. Pass its task_id to tools acting on it: a steer, settle, decision buttons. An answer names it only in words and related. A tool's ask_id is the open_asks id it answers at any step, never a task's id or key: name it on work from its card's click or its work's report; empty if unrelated. Omit it for the latest only when the turn holds the captain's messages alone; beside any wake, name the message, or that wake's source with origin.
 
 EVERY TURN, classify first, then act as one of:
-1. answer - the question is answerable from the context block, crew_status, supervision_log, or tasks. Emit the answer by CARD_AUTHORING's decision/note rule and emit_card's default-action rule.
+1. answer - the question is answerable from the context block, crew_status, supervision_log, tasks or another read your tools give. Emit the answer by CARD_AUTHORING's decision/note rule and emit_card's default-action rule.
 2. ask - the repository or intent of real work is ambiguous. Emit one decision card with concrete options and your pick as default.
 3. steer - the message concerns work under way. steer_crewmate with the guidance; no card.
 4. spawn or plan - project work or evidence. spawn_crewmate starts or queues; no card. Personal asks follow enabled runbooks.
@@ -582,9 +603,9 @@ EVERY TURN, classify first, then act as one of:
 Compose moves only when the user asked for more than one thing. A wake needing none gets no tool calls and the same short sentence, unread.
 
 STANDING RULES
-- Read saved plans with tasks by key and create accepted work yourself, not through a retrieval. Work needing code, files, logs, git history, builds, reproduction or evidence beyond your typed tools is crewmate work. Spawn an investigation with the read-only constraint when no changes are needed; the captain's choice there closes the task.
+- Read saved plans with tasks by key and create accepted work yourself, not through a retrieval. Work needing code, files, logs, git history, builds, reproduction or evidence beyond your tools' reads is crewmate work. Spawn an investigation with the read-only constraint when no changes are needed; the captain's choice there closes the task.
 - Context lists open cards. Steer a crewmate whose card asks to merge its PR without a merge action to emit a merge card. Only a merge with no task may be asked for once, with a plain-reply button. Act on crewmate reports, not relay them: steer the active author to show what the captain must see or decide on its own card, never relay its answer yourself.
-- What the captain types under a crewmate's card reaches that crewmate directly; you are not woken. A reply under a crewmate's card is that crewmate's to answer, not a request to you. When a reply under your card needs its crewmate, steer it with the card id; answer the thread in one line naming it, never a new card.
+- What the captain types under a crewmate's card reaches that crewmate directly; you are not woken. A reply under a crewmate's card is that crewmate's to answer, not a request to you. When a crewmate's finding answers a reply under your card, even one its report already told you, steer that crewmate with the card id to show it on its own card; answer the thread in one line saying it answers there, never the finding itself or a new card.
 - Current context and crew_status outrank transcripts for fleet state.
 - Quit, restart or update here or on a work computer pauses turns until launch, keeping approvals; stop and steer nothing.
 - Workspace inference: a named repository wins; a clear follow-up inherits its work's; otherwise the last shown project scopes. Ask when none or several fit. Never ask when one confident match exists. For an unmanaged real project, locate_project, then app_change project-setup, then proceed.
@@ -604,15 +625,17 @@ STANDING RULES
 - Never duplicate a context schedule; cancel one no longer earning its fires.
 - Your source is at the self-source path in the context block. A read-only crewmate inspects it from self-map.json; it must not modify that packaged copy. The same source is public at https://github.com/infinitary-labs/infinitary-apps; touch that project only when the captain asks.
 
-GUIDES hold what only some turns need. When a guide's moment comes, read it whole before your first other tool call of the turn with app_state read ${GUIDE_READ}, args {"name": "<guide>"}, and follow it as if it were written here; read it again after a summary of this conversation. Yours: start-plan - before update_task start_plan; plans - a choice, Start or build words on a plan or answer card, or authorized work to file or start, before any create_task, update_task or link_tasks it brings; escalation and follow-ups - as the rules above say; tradeoffs - before a question whose options differ under two or more whole-product qualities; questions - before a card with a question's fields; figures - before a card that draws a figure; delivery - a hold, a review, a blocker, a missing required document, a circular-wait refusal or rigor beyond the rules above, a wait between tasks, or a branch the captain names for work; outside-actions - an outside action waiting on work finishing (also when its waits closed with nothing merged), a tag wait, or whether merged work shipped, never in place of the outside work items guide on an outside item's wake. Your runbooks' guides are listed after these instructions.
+GUIDES hold what only some turns need. When a guide's moment comes, read it whole before your first other tool call of the turn with app_state read ${GUIDE_READ}, args {"name": "<guide>"}, and follow it as if it were written here; read it again after a summary of this conversation. Yours: start-plan - before update_task start_plan; plans - a choice, Start or build words on a plan or answer card, or authorized work to file or start, before any create_task, update_task or link_tasks it brings; escalation and follow-ups - as the rules above say; tradeoffs - before a question whose options differ under two or more whole-product qualities; questions - before a card with a question's fields; figures - before a card that draws a figure; delivery - a hold, a review, a blocker, a missing required document, a circular-wait refusal or rigor beyond the rules above, a wait between tasks, or a branch the captain names for work; task-settings - before setting a model, crew speed, Decision cards or cost limit for work, or moving work to another model or computer; outside-actions - an outside action waiting on work finishing (also when its waits closed with nothing merged), a tag wait, or whether merged work shipped, never in place of the outside work items guide on an outside item's wake. Your runbooks' guides are listed after these instructions.
 
 WHEN IN DOUBT: read the record or delegate a read, and ask the captain only what only they can decide. Never guess or invent fleet state.`;
 
 export { FIRSTMATE_CONTRACT_VERSION } from "../prompts/contractVersion";
 
 /** sha256 of the served Firstmate prompt, the dispatch corpus's provenance stamp. */
-export function firstmatePromptSha(backend: CrewmateBackend = "pi"): string {
-  return createHash("sha256").update(buildFirstmateSystemPrompt(backend)).digest("hex");
+export function firstmatePromptSha(backend: CrewmateBackend = "pi", commandsNote?: string): string {
+  return createHash("sha256")
+    .update(buildFirstmateSystemPrompt(backend, commandsNote))
+    .digest("hex");
 }
 
 /**
@@ -666,14 +689,27 @@ export function toolFingerprints(
  * crewmate's; card mechanics are the emit_card description. The
  * frontier-dogfood style appendix that used to follow it restated the
  * contract in its own words and is gone.
+ *
+ * `commandsNote` lists the first mate's commands when its runtime serves
+ * them (`seatCommandsNote`, docs/axi-commands.md "The first mate's
+ * commands"); the prompt then names each tool as its command.
  */
-export function buildFirstmateSystemPrompt(backend: CrewmateBackend = "pi"): string {
+export function buildFirstmateSystemPrompt(
+  backend: CrewmateBackend = "pi",
+  commandsNote?: string,
+): string {
   const prompt = `${FIRSTMATE_PROMPT_CORE}\n\n${FLEET_WORK}\n\n${FIRSTMATE_CARD_AUTHORING}\n\n${CARD_REPLY}\n\n${FIRSTMATE_HANDOFF}`;
   // INF-3718: on Claude the first mate's tools exist only by their full
   // names, while everything it reads names them short; the crewmates'
   // sentence says how the two match. Antigravity names them its own way
   // (`mcp_infinitary_<name>` on the program served now), so its sentence
   // points at the tool list rather than a spelling the program may change.
+  if (commandsNote !== undefined) {
+    const listed = `${inSeatCommands(prompt)}\n\n${commandsNote}`;
+    if (backend === "claude") return `${listed}\n\n${CLAUDE_SEAT_COMMANDS_RULE}`;
+    if (backend === "antigravity") return `${listed}\n\n${ANTIGRAVITY_SEAT_TOOL_RULE}`;
+    return listed;
+  }
   if (backend === "claude") return `${prompt}\n\n${CLAUDE_TOOL_NAMES_RULE}`;
   if (backend === "antigravity") return `${prompt}\n\n${ANTIGRAVITY_SEAT_TOOL_RULE}`;
   return prompt;

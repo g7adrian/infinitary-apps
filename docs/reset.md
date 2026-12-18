@@ -9,7 +9,7 @@ The row resets the computer whose window shows it, and on a computer that contro
 Pressing Reset turns the row into its question, as Secrets' Forget does: what it deletes, including kept working files and their size when there are any (`docs/task-retention.md`, "Keeping working files longer"), how many open tasks stop (`inf:app:reset-scope`), and that projects in the person's own folders keep every file and commit, with Purge task data named for clearing tasks only.
 Keep everything has focus, so Enter never resets; it changes nothing and gives focus back to Reset.
 The danger button, Reset Infinitary, asks the system's own confirmation of the person at this computer, the one Secrets uses: Touch ID or the account password on a Mac, Windows Hello, or the Linux system prompt.
-Cancelling it, or a confirmation that fails, changes nothing and gives focus back to Reset; where the system has none to ask, such as an isolated folder, the row's question alone confirms.
+Cancelling it, or a confirmation that fails, changes nothing and gives focus back to Reset; where the system has none to ask, such as an isolated folder, or a Windows PC without Windows Hello once an empty entry showed that its account has no password (`docs/secrets.md`, "Trusted approvals"), the row's question alone confirms.
 Once confirmed, the app quits and starts again.
 
 No agent can start a reset.
@@ -94,7 +94,7 @@ It never touches another task's remote or branch mark, so another run of the app
 
 ## At the next start
 
-`finishResetAtStart` (`src/main/reset/atStart.ts`) runs from the main entry before anything of the start opens the folder, the compile cache included, and before Electron is ready (`finishReset`, `src/core/reset/finish.ts`).
+`finishResetAtStart` (`src/main/reset/atStart.ts`) runs from the main entry before anything of the start opens the folder, and before Electron is ready (`finishReset`, `src/core/reset/finish.ts`).
 It takes the reset's own lock, `<folder>.reset-lock`, by the move lock's rules, so a second start meanwhile quits quietly.
 Then, by the mark's stage:
 

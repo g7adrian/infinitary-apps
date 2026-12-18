@@ -102,7 +102,7 @@ A profile value of a type JSON cannot hold, such as a date or data, makes that p
 The registry is read with Windows' own `reg.exe` in `C:\Windows\System32` in its 64-bit view; only on a PC with Windows installed elsewhere is it found through `SystemRoot`.
 `reg` answers a missing key and a refused one with the same exit code, in the system's language, so it first lists the key's parent `SOFTWARE\Policies`: a hive whose Policies does not list the key has no source, at the cost of one `reg` a hive on a PC with no policy.
 Where `reg` cannot list Policies or read a listed key - an organization can block registry tools, `reg` among them, for every account - Windows PowerShell from `C:\Windows\System32` reads every hive `reg` could not answer, in one start, through its registry provider's cmdlets, which that block leaves open; a key neither can read is unreadable.
-The script calls only cmdlets and type checks, so it runs in Constrained Language Mode, where AppLocker or WDAC script rules put PowerShell, and it starts without the .NET profiler variables and with its module path pinned to Windows' own modules folder, since a standard user can set either.
+The script calls only cmdlets and type checks, so it runs in Constrained Language Mode, where AppLocker or WDAC script rules put PowerShell, and it starts without the .NET profiler variables and with its module path pinned to Windows' own modules folder, as every Windows PowerShell the app runs its own scripts in is (`docs/windows.md`, "Windows PowerShell"), since a standard user can set either.
 Once `reg` has refused, later reads go to PowerShell alone.
 A hive with no `SOFTWARE\Policies` key has no source; `reg` cannot list it, so PowerShell answers that, and any other error it meets stays unreadable.
 Every program runs with the environment `hostEnv()` gives, and every source is read side by side.
@@ -363,6 +363,7 @@ A computer that says its policy from an earlier version names none of these keys
 `updateChannel` locks the channel of the computer whose copy updates, read from that computer's own policy (`lockedChannel`, `src/core/update/channelLock.ts`); the person's saved choice stays saved for when no policy locks it.
 
 - A direct Mac copy, a Windows PC and a Linux copy read only the locked channel's releases, and the Update channel row in Settings > General shows its value and sources in place of Stable and Alpha.
+  On a window that controls a first mate's computer whose update it leads (`home-update-check`), that row is about the first mate's computer instead: it shows that computer's channel, and where a policy locks it there, says it is set at that computer (`HomeChannelRow`, `docs/view.md`, "Updating the first mate's computer").
   Changing the channel, from Settings or the first mate's settings actions, is refused with `PolicyLocked`.
   A copy on an alpha locked to Stable is offered nothing older: it waits for the next stable newer than itself.
   A lock that changes lets go of what the last channel found, as a person's change would, unless an update is already being installed.

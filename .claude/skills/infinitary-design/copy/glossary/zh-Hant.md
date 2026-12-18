@@ -14,6 +14,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | a panel by <name> | {name} 製作的面板 | Avoids 外掛 and 擴充功能 (plugin, extension). |
 | A phone (the item under Devices) | 「手機」 |  |
 | a stronger model | 更強的模型 | As in 已改用更強的模型. |
+| About (the phone's Settings row) | 關於 | Under This phone; holds the app's version and the privacy policy. |
 | account | 帳號 | Taiwan's word; 賬戶 or 账号 forms are avoided. |
 | address (a server's) | 位址 | Taiwan's word for a network address, as in 伺服器位址. |
 | address (of a computer) | 位址 | A computer's SSH address; a browser page's address is 網址. |
@@ -65,18 +66,21 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | connection file | 連線檔案 | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
 | conversation | 對話 | Also used for a crewmate's session; 工作階段 is avoided. |
 | credits (a provider's, paid past the allowance) | 點數 | ChatGPT's Codex credits; Claude's are called extra usage. |
+| credits (X's pay-per-use credits, bought on its developer console) | 點數 | The same word as a provider's credits; 按量計費點數 where the pay-per-use sense matters. |
 | crew | 船員 | Chinese needs no plural; the orbit label reads 船員 and counts take 位. |
 | Crew actions | 船員操作 | Settings → General's setting |
 | crewmate | 船員 | Same word as crew; context and the 位 counter carry the singular. |
 | custom API (a connection the person adds) | 自訂 API | Taiwan writes 自訂, not 自定義; a saved one is a 連線, and Disconnect is 中斷連線. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 決定卡片 / 問我 / 推薦預設 / 自動決定 | |
 | default (a card question's option a skip sends) | 預設 | The option a skipped card question sends. |
+| developer console (X's, where a person makes an X app) | 開發者控制台 | 「X 開發者控制台」; X's own labels on it stay English, since its console is English-only. |
 | Devices | 裝置 | Taiwan writes 裝置, not 設備. |
 | Diagnostics (Settings → Sharing) | 診斷 | |
 | direction (a standing direction) | 指引 | Kept apart from 指示, which is the Instruction kind. |
 | discard | 捨棄 | Standard in Taiwan software. |
 | Done / Got it | 完成 / 知道了 | The note's two buttons. |
 | drop (a task) | 放棄 | Kept apart from 捨棄 so both words stay distinct. |
+| dropdown (a card question's closed list of options) | 下拉選單 | A long list of like names, such as projects, on a card. |
 | Dynamic routing | 動態分配 | Plain words for sending work to a level and then to the model with the most allowance left. |
 | early run (a held batch's checks run with its fix before the fix is approved) | 提前執行 | |
 | End access (on a secret's row) | 結束存取 | Ends what Allow for this task allowed. |
@@ -100,6 +104,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Full access | 完整存取 | a Crew actions mode |
 | gate (the checks work passes before it merges) | 把關 | As in 不經過把關; 閘門 and 關卡 are avoided. |
 | Group Policy (Windows) | 群組原則 | Microsoft's own Taiwan name. |
+| guest (an anonymous viewer of a shared card) | 訪客 | 「訪客 3」. |
 | harness (what the first mate and crew run in) | 執行環境 | Infinitary itself, as against the programs it runs models through. |
 | header (an extra request header) | 標頭 | Microsoft Taiwan's word. |
 | heartbeat (the metric a computer sends its collector) | 心跳 | The same word as the Heartbeat runbook. |
@@ -146,6 +151,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | mount (a FUSE file system's, on Linux) | 掛載 | |
 | Not now | 暫時不要 | The decline button. |
 | note (a comment pointed at part of a card) | 筆記 | The queued comment, counter 則: 「送出 2 則筆記」. |
+| Notifications (the phone's Settings row) | 通知 | Under This phone. |
 | offline, disconnected (never said) | 連絡不上 | Never 離線. |
 | Only this time (secrets approval button) | 僅此一次 | Gives the secret to one run. |
 | out of reach | 連絡不上 | Avoids 離線 (offline) and 斷線 (disconnected). |
@@ -158,6 +164,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | pin (a task) | 釘選 | Taiwan's word, as for a pinned model. |
 | place (a secret's, such as staging or production) | 用途場所 | Tells two secrets with the same name apart; the field is 用途場所（選填）. |
 | plan | 方案 | Taiwan's word for a subscription plan. |
+| planner / executor (the two models an Antigravity Orchestrator model pairs) | 規劃模型 / 執行模型 | Said as models; kept apart from a task's 計畫. |
 | plugin, extension (never said) | 面板 | Never 外掛. |
 | Point at | 指向 | The button and the verb alike. |
 | policy (an organization's, on a managed computer) | 原則 | As Settings → General's「由你的組織設定」names it; Microsoft's Taiwan word, kept apart from 政策 (a privacy policy). |
@@ -171,6 +178,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | private network | 私人網路 | A network that joins computers wherever they are. |
 | program (a set of task parts) | 程序 | Kept apart from 程式, which means the app. |
 | project | 專案 | Taiwan's word; 項目 is the mainland form and is avoided. |
+| project files (the .infinitary folder) | 專案檔案 | A docs page title and glossary entry; the folder name stays `.infinitary`. |
 | provider | 供應商 | Allowed name on the bill. |
 | pull request | pull request | Kept in English as GitHub shows it in Taiwan; Microsoft's 提取要求 is avoided as unfamiliar. |
 | purge (task data) | 清除 | Settings → General's button and its confirm; distinct from 移除 for a device. |
@@ -195,6 +203,8 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | repair (the task repairing a held batch) | 修復 | 「{key} 正在修復」 for the task at work; the change it makes stays 修正. |
 | repo (never said) | 專案 | The app's noun for what work belongs to stays 專案. |
 | report | 回報 | Taiwan's everyday word for reporting back. |
+| report (flag a model's words, the phone's Report) | 檢舉 | 「檢舉這張卡片」「傳送檢舉」. Not a crewmate's report (回報). |
+| report (of a shared page, to Infinitary) | 檢舉 | A report about a shared page, kept apart from 回報. |
 | repository (one of a project's) | 存放庫 | GitHub's own Traditional Chinese word; 「加入存放庫」「2 個存放庫」. Names one of a project's repositories, or the thing on GitHub. |
 | reset (Infinitary on this computer) | 重設 | Settings → General's row that deletes everything the app keeps on this computer; distinct from 清除, which clears tasks only. |
 | restore (Secrets from a backup) | 還原 | Kept apart from 復原, which the recovery key and recovery states use. |
@@ -209,6 +219,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | saved reset (a provider's, refills the allowance) | 已儲存的重設 | ChatGPT's saved resets for Codex, counted with 次; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | schedule (an automation's) | 排程 | As in 依排程. |
 | Secrets | 機密 | The Settings tab; 密鑰 and 秘密 are avoided. |
+| Secrets approvals (the phone's Settings row) | 機密核准 | Under This phone. |
 | send back (a change out of a batch) | 退回 | |
 | server (a custom API's) | 伺服器 | Taiwan's word; 服務器 is mainland. |
 | session, transcript (never said) | 對話 | Never 工作階段 or 逐字稿. |
@@ -242,7 +253,8 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | the project's host | 專案的主機 | Literal and short. |
 | the record (a task's record) | 紀錄 / 任務紀錄 | Taiwan writes 紀錄 for a kept record, not 記錄. |
 | Theme: Device / Dark / Light | 主題：跟隨裝置 / 深色 / 淺色 |  |
-| this computer | 這台電腦 | Counter 台. |
+| this computer | 這台電腦 | Counter 台. Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
+| This phone, This iPad (the phone's Settings side) | 這支手機; 這台 iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | 討論串 | Taiwan's forum word for a thread. |
 | token (a collector's) | 權杖 | What a headers command prints for the collector. |
 | token (a custom API's token command) | 權杖 | Microsoft Taiwan's word, only on that form; model sizes stay "token" as on the usage line. |
@@ -254,6 +266,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Use on (an account's setting) | 用於 | Which projects an account may serve; 所有專案 or 選定的專案. |
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | 「Use this client for an AI-powered agent」 | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
 | user (another user account on this computer) | 使用者 | "as {user}" is 以 {user} 身分, as in 以另一位使用者身分執行. |
+| vote (on a shared card's options) | 投票、票 | A count takes 票: 「{count} 票」. |
 | waiting on others (sub-line under Working) | 等待他人 | |
 | web search (Settings > Intelligence list) | 網頁搜尋 | Exa Free keeps its own name. |
 | where the project lives | 專案所在處 | Used for the host in general; a named host follows 在, as in 在 GitHub 合併. |

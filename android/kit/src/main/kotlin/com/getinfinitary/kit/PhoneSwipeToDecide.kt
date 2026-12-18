@@ -128,10 +128,10 @@ enum class PhoneSwipeBlockReason {
     /** The card cannot take any press now. */
     Unavailable;
 
-    /** The reason pill's words; Unavailable's come from [PhoneSwipeWait], or none. */
+    /** The reason pill's words, naming `computer`, the one the phone shows; Unavailable's come from [PhoneSwipeWait], or none. */
     fun words(computer: String): String? = when (this) {
         TakesATap -> PhoneMessages.`phoneCardsSwipeTakesATap`()
-        OnComputer -> PhoneMessages.`phoneCardsSwipeOnNamed`(`computer` = computer)
+        OnComputer -> PhoneMessages.`phoneCardsSwipeOnComputer`(`computer` = computer)
         AnswerFirst -> PhoneMessages.`phoneCardsSwipeAnswerFirst`()
         Unavailable -> null
     }

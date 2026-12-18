@@ -1,23 +1,25 @@
 ---
 source:
   start:
-    "81e781a2166fb061"
+    "3d136546609fb933"
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "236e8b2d97cc0ee8"
   "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+    "8b77b7cf6949d4c9"
   "#mcp-servers":
-    "c0484ebbf4f55513"
+    "85b4183bd4e027f3"
   "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
+    "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
     "ac4e0d07820e5b76"
+  "#x":
+    "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
-    "6c3a81ca5eb21447"
+    "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
     "505f8c1832278ac2"
   "#a-crewmate-that-reads-words-anyone-can-write":
@@ -25,7 +27,7 @@ source:
   "#what-an-integration-can-tell":
     "6291c4b87bb99d59"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "0b08355cc6ce93f7"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -38,8 +40,8 @@ Une intégration est une connexion à quelque chose en dehors de vos projets, co
 Chacune est établie à votre nom.
 Votre second, votre équipage, vos automatisations et vos panneaux la joignent de la même façon, avec la même connexion et les mêmes règles.
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Réglages, section Intégrations : Là où vos projets sont hébergés, avec le groupe de cet ordinateur qui contient une connexion GitHub, sa ligne Commits au nom de et des boutons pour ajouter GitHub Enterprise, GitLab ou Bitbucket, puis le groupe d’un autre ordinateur avec sa propre connexion GitHub, puis Connexions avec un serveur Notes qui s’exécute sur cet ordinateur et des boutons pour ajouter Google, un serveur MCP, Notion, Linear, Atlassian ou Slack." width="1100" height="665" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="Réglages, section Intégrations : Là où vos projets sont hébergés, avec le groupe de cet ordinateur qui contient une connexion GitHub, sa ligne Commits au nom de et des boutons pour ajouter GitHub Enterprise, GitLab ou Bitbucket, puis le groupe d’un autre ordinateur avec sa propre connexion GitHub, puis Connexions avec un serveur Notes qui s’exécute sur cet ordinateur et des boutons pour ajouter Google, un serveur MCP, Notion, Linear, Atlassian ou Slack." width="1100" height="665" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Réglages, section Intégrations : Là où vos projets sont hébergés, avec le groupe de l’ordinateur où vit votre second, qui contient une connexion GitHub, sa ligne Commits au nom de et des boutons pour ajouter GitHub Enterprise, GitLab ou Bitbucket, puis le groupe d’un autre ordinateur avec sa propre connexion GitHub, puis Connexions avec un serveur Notes qui s’exécute sur cet ordinateur-là et des boutons pour ajouter Google, un serveur MCP, Notion, Linear, Atlassian ou Slack." width="1100" height="665" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="Réglages, section Intégrations : Là où vos projets sont hébergés, avec le groupe de l’ordinateur où vit votre second, qui contient une connexion GitHub, sa ligne Commits au nom de et des boutons pour ajouter GitHub Enterprise, GitLab ou Bitbucket, puis le groupe d’un autre ordinateur avec sa propre connexion GitHub, puis Connexions avec un serveur Notes qui s’exécute sur cet ordinateur-là et des boutons pour ajouter Google, un serveur MCP, Notion, Linear, Atlassian ou Slack." width="1100" height="665" />
 
 ## Où se trouvent les intégrations {#where-integrations-live}
 
@@ -72,7 +74,7 @@ Votre connexion à l’endroit où vos projets sont hébergés est gardée ici.
 Voir [Projets](/fr/projects/#your-github-gitlab-or-bitbucket-sign-in) pour savoir comment Infinitary l’utilise pour cloner un projet et proposer ses changements.
 
 - **GitHub** : vous saisissez un code sur la page de GitHub dans votre navigateur.
-  Si GitHub CLI est installé sur cet ordinateur et que votre organisation bloque les apps comme Infinitary, **Utiliser GitHub CLI** utilise la connexion que GitHub CLI détient déjà.
+  Si GitHub CLI est installé sur l’ordinateur où vit votre second et que votre organisation bloque les apps comme Infinitary, **Utiliser GitHub CLI** utilise la connexion que GitHub CLI détient déjà.
 - **GitLab** : vous vous connectez dans votre navigateur ou collez une clé, sur gitlab.com ou sur votre propre serveur GitLab.
 - **GitHub Enterprise** : vous créez une clé sur votre propre serveur et la collez ici.
 - **Bitbucket** : vous créez un jeton d’API sur votre compte Atlassian et le collez ici, pour bitbucket.org.
@@ -111,7 +113,7 @@ Google ne l’examine pas, n’affiche aucun avertissement et ne met pas fin à 
 7. Terminez la connexion sur la page de Google dans votre navigateur, avec le compte Google qui a créé votre client, et accordez chaque autorisation qu’elle liste.
    L’autorisation de Drive couvre tout votre Drive, dossiers compris.
 
-Infinitary garde le secret du client dans [Secrets](/fr/secrets/) sur cet ordinateur, et votre second et votre équipage ne le voient jamais.
+Infinitary garde le secret du client dans [Secrets](/fr/secrets/) sur l’ordinateur où vit votre second, et votre second et votre équipage ne le voient jamais.
 Votre client ne sert que le compte Google qui l’a créé.
 Vous ne le configurez qu’une fois : ensuite, la connexion à Google commence à l’avis.
 Si vous laissez décochée une autorisation de Gmail ou d’Agenda, Infinitary ne garde rien et vous pouvez vous reconnecter.
@@ -179,7 +181,7 @@ Un serveur MCP est un programme ou une adresse web qui propose des actions aux a
 3. Sous **Exécute**, saisissez un programme et ses arguments, ou l’adresse https du serveur.
 4. Appuyez sur **Connecter**.
 
-Un programme démarre sur cet ordinateur quand quelqu’un l’utilise.
+Un programme démarre sur l’ordinateur où vit votre second quand quelqu’un l’utilise.
 Infinitary se connecte aussitôt et ouvre la nouvelle ligne sur la liste des actions propre au serveur.
 S’il ne peut pas se connecter, le formulaire dit pourquoi.
 
@@ -199,14 +201,14 @@ Si vous consultez les réglages depuis une ancienne application jumelée, mettez
 
 ### Sur un ordinateur géré par votre organisation {#on-a-computer-your-organization-manages}
 
-Votre organisation peut limiter les serveurs MCP de cet ordinateur à `localhost` ou `127.0.0.1`, avec un port de 1024 à 65535 écrit dans l’adresse, comme `http://localhost:3000/mcp`.
+Votre organisation peut limiter les serveurs MCP d’un tel ordinateur à `localhost` ou `127.0.0.1`, avec un port de 1024 à 65535 écrit dans l’adresse, comme `http://localhost:3000/mcp`.
 **Réglages**, **Général** affiche alors **Serveurs MCP sur cet ordinateur** sous **Défini par votre organisation**.
-Une autre adresse sur cet ordinateur, comme `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` ou `http://localhost/mcp`, est refusée, et le formulaire dit pourquoi.
+Une autre adresse sur cet ordinateur-là, comme `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` ou `http://localhost/mcp`, est refusée, et le formulaire dit pourquoi.
 Un serveur ajouté plus tôt à une telle adresse reste dans la liste, suspendu, jusqu’à ce que vous le retiriez ou que votre organisation lève la limite.
-La même limite s’applique à une page de connexion sur cet ordinateur.
+La même limite s’applique à une page de connexion sur cet ordinateur-là.
 
 Votre organisation peut aussi n’autoriser que certains serveurs MCP et bloquer certains de leurs outils.
-Cela vaut aussi pour Notion, Linear, Atlassian, Slack et Google, qui se connectent par des serveurs MCP.
+Cela vaut aussi pour Notion, Linear, Atlassian, Slack, X et Google, qui se connectent par des serveurs MCP.
 Un serveur qu’elle n’autorise pas ne peut pas être ajouté, et un serveur ajouté plus tôt affiche **Bloqué par votre organisation** et ne démarre pas, en gardant ses clés et sa connexion, jusqu’à ce que vous le retiriez ou que votre organisation l’autorise.
 Un outil bloqué reste dans la liste des actions de son serveur, marqué **Bloqué par votre organisation**, et l’équipage ne peut pas l’appeler.
 **Réglages**, **Général** affiche alors **Serveurs MCP autorisés** et **Outils MCP bloqués** sous **Défini par votre organisation**.
@@ -247,6 +249,33 @@ Quand Slack demande à Infinitary de ralentir, cette action attend le temps que 
 Pour connecter un deuxième espace de travail, appuyez de nouveau sur **Slack** et donnez un autre nom à sa ligne.
 Votre second peut aussi vous proposer Slack sur une carte : son **Ouvrir Intégrations** ouvre cette configuration, et rien ne démarre avant que vous appuyiez sur **Connecter**.
 
+#### X {#x}
+
+**X**, à côté de **Slack**, connecte X par une app X que vous créez sur la console développeur de X, car X ne laisse entrer une app comme Infinitary d’aucune autre façon.
+X facture chaque appel sur les crédits à l’usage de ce compte développeur, à ses propres prix.
+
+1. Appuyez sur **X**, qui ouvre **Connecter X par votre propre app**.
+2. Appuyez sur **Ouvrir la console développeur de X**, connectez-vous et créez une app réservée à Infinitary, dans l’offre **Pay-per-use** et l’environnement **Production**.
+3. Dans les réglages de connexion de l’app, choisissez **Native App**, donnez-lui l’accès **Read and write**, et réglez son adresse de retour sur `http://localhost:47613/callback` ; **Copier** la copie.
+4. Achetez des crédits sur la console. X facture par exemple 0,005 $ pour lire une publication, 0,015 $ pour publier et 0,20 $ pour publier avec un lien.
+5. Copiez l’**OAuth 2.0 Client ID** de l’app dans la configuration. Une Native App n’a pas de Client Secret ; n’en saisissez un que pour une app confidentielle.
+6. Appuyez sur **Connecter**, connectez-vous à X dans votre navigateur avec le compte à connecter et appuyez sur **Authorize app**.
+
+La ligne X affiche le @nom d’utilisateur du compte.
+Votre second et votre équipage n’atteignent que ces actions de X : chercher des publications, lire une publication, vos mentions, et une personne et ses publications, qui lisent ; publier et répondre, qui envoient.
+Les autres outils de X restent désactivés, dont les messages privés : X les chiffre de bout en bout, donc votre second ne pourrait ni les lire ni les envoyer.
+**Autoriser pour cette tâche** et **Toujours autoriser ici** couvrent, sur une réponse, les réponses à cette seule publication, et sur une nouvelle publication ou une modification, uniquement cette publication exacte.
+X ne vous laisse répondre qu’à une publication qui vous mentionne ou vous cite.
+Un compte qui publie sans votre clic doit porter le libellé **Automated** de X.
+X interdit d’entraîner un modèle de fondation sur ses publications ; ce sur quoi votre fournisseur d’IA s’entraîne dépend de ses propres conditions.
+La configuration indique ces règles et les prix de X avant que vous appuyiez sur **Connecter**.
+Quand vos crédits sont épuisés, la ligne X l’indique avec **Ouvrir la console développeur de X**, et les actions de X ne font rien tant que vous n’en achetez pas d’autres.
+Quand X demande à Infinitary de ralentir, cette action attend le temps que X indique avant de repartir.
+Ce que votre second et votre équipage lisent sur X reste 30 jours dans leurs conversations enregistrées ; la ligne **Supprimer le contenu X** sous **Données**, affichée tant qu’une ligne X existe, l’efface plus tôt et laisse le contenu Google intact, et retirer une ligne X l’efface aussi.
+Pour connecter un autre compte X, appuyez de nouveau sur **X**, gardez **L’app utilisée par X** choisie et donnez un autre nom à sa ligne.
+Retirer une ligne X oublie sa connexion ; X garde l’accès de votre app jusqu’à ce que vous le retiriez dans les apps connectées de X, que l’onglet propose d’ouvrir.
+Votre second peut aussi vous proposer X sur une carte : son **Ouvrir Intégrations** ouvre cette configuration, et rien ne démarre avant que vous appuyiez sur **Connecter**.
+
 #### Un serveur qui a besoin de votre propre app {#a-server-that-needs-an-app-of-your-own}
 
 Certains services, comme Slack, Asana, HubSpot et GitHub, ne laissent pas Infinitary s’enregistrer lui-même pour se connecter.
@@ -260,8 +289,8 @@ Pour ceux-là, enregistrez votre propre app sur le site pour développeurs du se
 
 Infinitary garde le secret de l’app dans [Secrets](/fr/secrets/), et **Se reconnecter** utilise la même app.
 Retirer le serveur oublie aussi le secret.
-Si un autre programme utilise le port 47613 sur cet ordinateur, le formulaire le dit ; fermez-le et connectez-vous à nouveau.
-Infinitary n’utilise votre propre app que si la page de connexion du service et l’adresse qui reçoit le code et le secret de l’app sont sur le même site ; sinon, le formulaire nomme les deux et ne se connecte pas.
+Si un autre programme utilise le port 47613 sur l’ordinateur où vit votre second, le formulaire le dit ; fermez-le et connectez-vous à nouveau.
+Quand l’adresse qui reçoit le code et le secret de votre app est sur un autre site que la page de connexion du service, comme chez X, Box et Google, le formulaire nomme ce site pendant que votre navigateur est ouvert, avant que vous approuviez l’app.
 
 Votre second ne peut pas ouvrir votre navigateur.
 Pour un serveur qui demande une connexion, il vous apporte une carte avec **Ouvrir Intégrations**, qui ouvre le formulaire déjà rempli.
@@ -354,7 +383,7 @@ Voir [Automatisation](/fr/automation/#when-it-runs).
 
 ## La commande Infinitary {#the-infinitary-command}
 
-Le cadre **Commande Infinitary** est destiné aux programmes que vous exécutez sur cet ordinateur, et à vos propres agents d’IA.
+Le cadre **Commande Infinitary** est destiné aux programmes que vous exécutez sur l’ordinateur où vit votre second, et à vos propres agents d’IA.
 Avec une seule commande, ils peuvent lire vos cartes et vos tâches et agir dessus, et parler à votre second en votre nom.
 Un équipier ne la reçoit jamais.
 

@@ -14,6 +14,8 @@ import {
   COMPUTER_TAILNET,
   COMPUTER_UPDATING,
   CREW_GROUPING,
+  CREW_GROUPING_NONE,
+  CREW_GROUPING_NONE_UNREAD,
   CREW_LABELS,
   DEVICE_ADDS_BY_ADDRESS,
   DEVICE_SAVED_NAMES,
@@ -21,6 +23,7 @@ import {
   HOME_ADDED_ADDRESSES,
   INTEGRATION_RUNS_AT,
   MCP_COMMAND_EDIT,
+  MCP_OWN_APP_TOKEN_HOST,
   OWN_COLOR_THEMES,
   PACKAGE_INSTALL_ORDER,
   PACKAGE_KEPT_COPY,
@@ -37,6 +40,7 @@ import {
   USAGE_WRAPPED_OPENED,
   WORK_JOINS_HOME,
   WORK_UPDATE_SAVING,
+  X_INTEGRATION,
 } from "./cardCompatibility";
 import { listsChange } from "./contractChanges";
 import { DEVICE_ABILITIES_CHANGE } from "./controlOff";
@@ -113,6 +117,7 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, AMBIENT_STYLE) ? [] : ["ambientStyle"]),
     ...(listsChange(hello.changes, AMBIENT_AWAY) ? [] : ["ambientPlaysWhenAway"]),
     ...(listsChange(hello.changes, CREW_GROUPING) ? [] : ["crewGrouping"]),
+    ...(listsChange(hello.changes, CREW_GROUPING_NONE) ? [] : [CREW_GROUPING_NONE_UNREAD]),
     ...(listsChange(hello.changes, CREW_LABELS) ? [] : ["crewLabels"]),
     ...(listsChange(hello.changes, CARD_VIEW) ? [] : ["cardView"]),
     ...(listsChange(hello.changes, SIDE_BY_SIDE_VIEWS) ? [] : ["sideBySideViews"]),
@@ -157,6 +162,10 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, INTEGRATION_RUNS_AT) ? [] : ["runsAt"]),
     // A browser sign-in's attempt, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, SIGN_IN_ATTEMPTS) ? [] : ["signInAttempt"]),
+    // The host an own app's secret goes to, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, MCP_OWN_APP_TOKEN_HOST) ? [] : ["signInTokenHost"]),
+    // X's credits line, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, X_INTEGRATION) ? [] : ["outOfCredits"]),
     // An Android phone's system word, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, ANDROID_SYSTEM) ? [] : ["androidSystem"]),
     // A switch's policy reason, which an older view's strict device list cannot read.

@@ -281,7 +281,7 @@ A round is one thing the captain did and what came back: a message and the reply
   Trim it, or paste the long part so it goes as a file.”
   File previews are transport context, not typed input; even four previews can accompany a full typed draft.
   Recall restores file chips; a failed send preserves them.
-- The first mate has no file reads: it carries the preview and pointer verbatim into `user_words` and tells the crewmate to read the whole file.
+- The first mate's reads reach only a project's folder, never the retained paste file: it carries the preview and pointer verbatim into `user_words` and tells the crewmate to read the whole file.
   When characters were cut, the first mate's copy carries one more line under the pointer (`CUT_FILE_FIRSTMATE_HINT` in `src/core/overflow.ts`): only the part above reached it, so when the ask needs the rest it starts a crewmate from the message and never asks for the text again.
   That line is the rule's one home in what the first mate is served.
   The first mate's copy is a message from the main box, a reply on a card the first mate answers, and the files any choice carries to the first mate, including a choice on a crewmate's card that the app carries out or that closes an answer task; a crewmate's copy has no line, since a crewmate opens the file.
@@ -392,7 +392,7 @@ The window losing focus ends a press too, so a right ⌘+Tab to another app reco
 Off disables the picker but keeps its key, leaves key events alone, and changes the hint to "message your first mate".
 The core persists both choices across launches.
 Off discards capture and pending transcription, hides voice notices, and denies microphone access in the main process, except to a window while it holds a call with the first mate (`docs/live-voice.md`, "Audio").
-While a call is on, the dictation key does nothing.
+While a call is on, the dictation key dictates nothing: it mutes and unmutes the call (`docs/live-voice.md`, "Mute").
 The downloaded model stays; an already-running download finishes quietly. macOS retains any permission previously given.
 A computer with no graphics card its speech library can run on has no dictation: the hint reads "message your first mate" and the key does nothing, as on a Mac without WebGPU (`docs/architecture.md` section 8, "Where speech runs").
 

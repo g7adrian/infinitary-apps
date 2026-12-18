@@ -65,7 +65,22 @@ export type AxiParseOptions = {
    * flag spelling, such as each flag with its type, so a retry needs no help.
    */
   refusalHelp?: readonly string[];
+  /**
+   * The command runs a program whose words are exactly those after `--`: a
+   * word before `--`, a missing `--` and nothing after it refuse, naming the
+   * first stray word. A flag's value that lost its quotes splits into such
+   * words, and its second word became the program (#791).
+   */
+  programAfterDash?: boolean;
 };
+
+/**
+ * No double quotes inside: Windows PowerShell 5.1 builds a `.cmd` launcher's
+ * command line without escaping them, so the launcher splits the value there.
+ */
+// i18n-exempt: served to the crew in English
+const PROGRAM_AFTER_DASH_HELP =
+  "Quote a flag's value that has spaces as one word, with no double quotes inside it, such as 'Deploy the website', and put only the program and its arguments after --";
 
 /** The longest stretch of a person's or model's argument a refusal quotes back. */
 export const REFUSAL_QUOTE_MAX_CHARACTERS = 80;
@@ -114,6 +129,14 @@ export function parseAxiArguments(
       break;
     }
     if (!arg.startsWith("-")) {
+      if (options.programAfterDash)
+        invalid(
+          // i18n-exempt: served to the crew in English
+          args.includes("--", i + 1)
+            ? `Stray word before --: ${quoteArgument(arg)}. Only flags and their values go before --.`
+            : `Missing -- before ${quoteArgument(arg)}: the program and its arguments go after --.`,
+          [PROGRAM_AFTER_DASH_HELP, ...listed],
+        );
       result.positional.push(arg);
       continue;
     }
@@ -158,6 +181,12 @@ export function parseAxiArguments(
         kind === "values" ? [...(Array.isArray(gathered) ? gathered : []), value] : value;
     }
   }
+  if (options.programAfterDash && result.positional.length === 0)
+    invalid(
+      // i18n-exempt: served to the crew in English
+      "No program: name the program and its arguments after --.",
+      listed,
+    );
   return result;
 }
 
@@ -205,6 +234,51 @@ export function unknownCommandAnswer<Context>(tool: TaskAxiCli<Context>, command
   return `${encode({ error: `Unknown command: ${command}`, code: "VALIDATION_ERROR", help })}\n`;
 }
 
+/** The answer to `<cmd> --help`. */
+export function toolHelpAnswer<Context>(tool: TaskAxiCli<Context>): string {
+  // i18n-exempt: served to the crew in English
+  return `${encode({
+    tool: tool.name,
+    description: tool.description,
+    ...(tool.index
+      ? {
+          commands: Object.values(tool.commands).map((spec) => `${tool.name} ${spec.usage}`),
+          help: [
+            `Run \`${tool.name} <command> --help\` for a command's flags and examples, adding --full for every word`,
+          ],
+        }
+      : {
+          commands: Object.entries(tool.commands).map(([command, spec]) => ({
+            command,
+            usage: `${tool.name} ${spec.usage}`,
+            description: spec.description,
+          })),
+          help: [`${tool.name} <command> --help`],
+        }),
+  })}\n`;
+}
+
+/** The answer to `<cmd> <command> --help`, or `undefined` for a command the tool lacks. */
+export function commandHelpAnswer<Context>(
+  tool: TaskAxiCli<Context>,
+  command: string,
+  full: boolean,
+): string | undefined {
+  const spec = Object.hasOwn(tool.commands, command) ? tool.commands[command] : undefined;
+  if (!spec) return undefined;
+  return `${encode({
+    command,
+    usage: `${tool.name} ${spec.usage}`,
+    ...(spec.helpAnswer
+      ? spec.helpAnswer(full)
+      : {
+          description: spec.description,
+          flags: spec.flags ?? {},
+          help: [`${tool.name} --help`],
+        }),
+  })}\n`;
+}
+
 /**
  * Runs ONLY in a dedicated launcher process: axi-sdk-js sets process.exitCode.
  * The app process must never call this function. Help/version require no channel.
@@ -216,45 +290,9 @@ export async function runTaskAxiCli<Context>(
   stdout: { write: (chunk: string) => unknown } = process.stdout,
 ): Promise<void> {
   const commands: Parameters<typeof runAxiCli<Context>>[0]["commands"] = Object.create(null);
-  const descriptions = Object.entries(tool.commands).map(([command, spec]) => ({
-    command,
-    usage: `${tool.name} ${spec.usage}`,
-    description: spec.description,
-  }));
-  // i18n-exempt: served to the crew in English
-  const topLevelHelp = tool.index
-    ? encode({
-        tool: tool.name,
-        description: tool.description,
-        commands: Object.values(tool.commands).map((spec) => `${tool.name} ${spec.usage}`),
-        help: [
-          `Run \`${tool.name} <command> --help\` for a command's flags and examples, adding --full for every word`,
-        ],
-      })
-    : encode({
-        tool: tool.name,
-        description: tool.description,
-        commands: descriptions,
-        help: [`${tool.name} <command> --help`],
-      });
   // The SDK recognizes --help anywhere; content after -- is not a flag.
   const flagArgs = argv.includes("--") ? argv.slice(0, argv.indexOf("--")) : argv;
   const full = flagArgs.includes("--full");
-  const help = (command: string): string | undefined => {
-    const spec = Object.hasOwn(tool.commands, command) ? tool.commands[command] : undefined;
-    if (!spec) return undefined;
-    return `${encode({
-      command,
-      usage: `${tool.name} ${spec.usage}`,
-      ...(spec.helpAnswer
-        ? spec.helpAnswer(full)
-        : {
-            description: spec.description,
-            flags: spec.flags ?? {},
-            help: [`${tool.name} --help`],
-          }),
-    })}\n`;
-  };
   // Reserved handlers exist even when absent from our public command table.
   // This also keeps the SDK from advertising its npm updater in global help.
   for (const name of RESERVED_COMMANDS) {
@@ -277,8 +315,8 @@ export async function runTaskAxiCli<Context>(
     argv: flagArgs,
     stdout,
     commands,
-    topLevelHelp: `${topLevelHelp}\n`,
-    getCommandHelp: help,
+    topLevelHelp: toolHelpAnswer(tool),
+    getCommandHelp: (command) => commandHelpAnswer(tool, command, full),
     renderUnknownCommand: (command) => unknownCommandAnswer(tool, command),
     home: async () => tool.home(await tool.connect()),
   });

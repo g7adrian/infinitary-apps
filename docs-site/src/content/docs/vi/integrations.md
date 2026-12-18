@@ -1,23 +1,25 @@
 ---
 source:
   start:
-    "81e781a2166fb061"
+    "3d136546609fb933"
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "236e8b2d97cc0ee8"
   "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+    "8b77b7cf6949d4c9"
   "#mcp-servers":
-    "c0484ebbf4f55513"
+    "85b4183bd4e027f3"
   "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
+    "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
     "ac4e0d07820e5b76"
+  "#x":
+    "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
-    "6c3a81ca5eb21447"
+    "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
     "505f8c1832278ac2"
   "#a-crewmate-that-reads-words-anyone-can-write":
@@ -25,7 +27,7 @@ source:
   "#what-an-integration-can-tell":
     "6291c4b87bb99d59"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "0b08355cc6ce93f7"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -38,8 +40,8 @@ Tích hợp là một kết nối đến thứ gì đó bên ngoài các dự á
 Mỗi tích hợp được đăng nhập dưới tên bạn.
 Thuyền phó, thủy thủ đoàn, các tự động hóa và các bảng của bạn truy cập nó theo cùng một cách, qua cùng một đăng nhập và cùng các quy tắc.
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Cài đặt, mục Tích hợp: Nơi lưu trữ dự án, với nhóm của máy tính này gồm một đăng nhập GitHub, hàng Commit với tên của nó và các nút để thêm GitHub Enterprise, GitLab hoặc Bitbucket, tiếp theo là nhóm của một máy tính khác với đăng nhập GitHub riêng, rồi Kết nối với một máy chủ Notes chạy trên máy tính này và các nút để thêm Google, máy chủ MCP, Notion, Linear, Atlassian hoặc Slack." width="1100" height="665" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="Cài đặt, mục Tích hợp: Nơi lưu trữ dự án, với nhóm của máy tính này gồm một đăng nhập GitHub, hàng Commit với tên của nó và các nút để thêm GitHub Enterprise, GitLab hoặc Bitbucket, tiếp theo là nhóm của một máy tính khác với đăng nhập GitHub riêng, rồi Kết nối với một máy chủ Notes chạy trên máy tính này và các nút để thêm Google, máy chủ MCP, Notion, Linear, Atlassian hoặc Slack." width="1100" height="665" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Cài đặt, mục Tích hợp: Nơi lưu trữ dự án, với nhóm của máy tính nơi thuyền phó của bạn sống gồm một đăng nhập GitHub, hàng Commit với tên của nó và các nút để thêm GitHub Enterprise, GitLab hoặc Bitbucket, tiếp theo là nhóm của một máy tính khác với đăng nhập GitHub riêng, rồi Kết nối với một máy chủ Notes chạy trên máy tính đó và các nút để thêm Google, máy chủ MCP, Notion, Linear, Atlassian hoặc Slack." width="1100" height="665" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="Cài đặt, mục Tích hợp: Nơi lưu trữ dự án, với nhóm của máy tính nơi thuyền phó của bạn sống gồm một đăng nhập GitHub, hàng Commit với tên của nó và các nút để thêm GitHub Enterprise, GitLab hoặc Bitbucket, tiếp theo là nhóm của một máy tính khác với đăng nhập GitHub riêng, rồi Kết nối với một máy chủ Notes chạy trên máy tính đó và các nút để thêm Google, máy chủ MCP, Notion, Linear, Atlassian hoặc Slack." width="1100" height="665" />
 
 ## Các tích hợp nằm ở đâu {#where-integrations-live}
 
@@ -72,7 +74,7 @@ Việc đăng nhập luôn do bạn thực hiện, nên thuyền phó sẽ mang 
 Xem [Dự án](/vi/projects/#your-github-gitlab-or-bitbucket-sign-in) để biết Infinitary dùng nó thế nào để clone một dự án và đề xuất các thay đổi của dự án.
 
 - **GitHub**: bạn nhập một mã trên trang của GitHub trong trình duyệt.
-  Nếu GitHub CLI có trên máy tính này và tổ chức của bạn chặn các ứng dụng như Infinitary, **Dùng GitHub CLI** sẽ dùng đăng nhập mà GitHub CLI đang giữ.
+  Nếu GitHub CLI có trên máy tính nơi thuyền phó của bạn sống và tổ chức của bạn chặn các ứng dụng như Infinitary, **Dùng GitHub CLI** sẽ dùng đăng nhập mà GitHub CLI đang giữ.
 - **GitLab**: bạn đăng nhập trong trình duyệt hoặc dán một khóa, trên gitlab.com hoặc trên máy chủ GitLab của riêng bạn.
 - **GitHub Enterprise**: bạn tạo một khóa trên máy chủ của riêng bạn và dán vào đây.
 - **Bitbucket**: bạn tạo một API token trên tài khoản Atlassian của mình và dán vào đây, cho bitbucket.org.
@@ -111,7 +113,7 @@ Google không xét duyệt nó, không hiển thị cảnh báo, và không kế
 7. Hoàn tất đăng nhập trên trang của Google trong trình duyệt, bằng tài khoản Google đã tạo ứng dụng khách của bạn, và cho phép mọi quyền được liệt kê.
    Quyền của Drive bao gồm toàn bộ Drive của bạn, kể cả các thư mục.
 
-Infinitary giữ khóa bí mật của ứng dụng khách trong [Bí mật](/vi/secrets/) trên máy tính này, và thuyền phó cùng thủy thủ đoàn của bạn không bao giờ thấy nó.
+Infinitary giữ khóa bí mật của ứng dụng khách trong [Bí mật](/vi/secrets/) trên máy tính nơi thuyền phó của bạn sống, và thuyền phó cùng thủy thủ đoàn của bạn không bao giờ thấy nó.
 Ứng dụng khách của bạn chỉ phục vụ tài khoản Google đã tạo ra nó.
 Bạn chỉ thiết lập một lần: sau đó, việc đăng nhập Google bắt đầu từ phần thông báo.
 Nếu bạn bỏ chọn một quyền của Gmail hoặc Lịch, Infinitary không giữ lại gì và bạn có thể đăng nhập lại.
@@ -179,7 +181,7 @@ Máy chủ MCP là một chương trình hoặc một địa chỉ web cung cấ
 3. Trong **Chạy**, nhập một chương trình và các đối số của nó, hoặc địa chỉ https của máy chủ.
 4. Nhấn **Kết nối**.
 
-Một chương trình sẽ khởi chạy trên máy tính này khi có người dùng nó.
+Một chương trình sẽ khởi chạy trên máy tính nơi thuyền phó của bạn sống khi có người dùng nó.
 Infinitary kết nối ngay và mở hàng mới tại danh sách thao tác riêng của máy chủ.
 Nếu không kết nối được, biểu mẫu sẽ cho biết lý do.
 
@@ -199,14 +201,14 @@ Nếu bạn dùng một ứng dụng đã ghép nối phiên bản cũ hơn đ�
 
 ### Trên máy tính do tổ chức của bạn quản lý {#on-a-computer-your-organization-manages}
 
-Tổ chức của bạn có thể giới hạn máy chủ MCP trên máy tính này ở `localhost` hoặc `127.0.0.1`, với cổng từ 1024 đến 65535 được ghi trong địa chỉ, chẳng hạn `http://localhost:3000/mcp`.
+Tổ chức của bạn có thể giới hạn máy chủ MCP trên máy tính đó ở `localhost` hoặc `127.0.0.1`, với cổng từ 1024 đến 65535 được ghi trong địa chỉ, chẳng hạn `http://localhost:3000/mcp`.
 Khi đó **Cài đặt**, **Chung** liệt kê **Máy chủ MCP trên máy tính này** dưới **Do tổ chức của bạn đặt**.
-Một địa chỉ khác trên máy tính này, chẳng hạn `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` hoặc `http://localhost/mcp`, bị từ chối, và biểu mẫu cho biết lý do.
+Một địa chỉ khác trên máy tính đó, chẳng hạn `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` hoặc `http://localhost/mcp`, bị từ chối, và biểu mẫu cho biết lý do.
 Máy chủ bạn đã thêm trước đó ở địa chỉ như vậy vẫn nằm trong danh sách, bị tạm giữ, cho đến khi bạn gỡ nó hoặc tổ chức của bạn bỏ giới hạn.
-Giới hạn này cũng áp dụng cho trang đăng nhập trên máy tính này.
+Giới hạn này cũng áp dụng cho trang đăng nhập trên máy tính đó.
 
 Tổ chức của bạn cũng có thể chỉ cho phép một số máy chủ MCP và chặn một số công cụ của chúng.
-Điều này cũng áp dụng cho Notion, Linear, Atlassian, Slack và Google, vốn kết nối qua máy chủ MCP.
+Điều này cũng áp dụng cho Notion, Linear, Atlassian, Slack, X và Google, vốn kết nối qua máy chủ MCP.
 Máy chủ không được phép thì không thêm được, và máy chủ bạn đã thêm trước đó hiện **Bị tổ chức của bạn chặn** và không khởi động, vẫn giữ khóa và phiên đăng nhập, cho đến khi bạn gỡ nó hoặc tổ chức của bạn cho phép nó.
 Công cụ bị chặn vẫn nằm trong danh sách hành động của máy chủ, được đánh dấu **Bị tổ chức của bạn chặn**, và thủy thủ đoàn không gọi được nó.
 Khi đó **Cài đặt**, **Chung** liệt kê **Máy chủ MCP được phép** và **Công cụ MCP bị chặn** dưới **Do tổ chức của bạn đặt**.
@@ -247,6 +249,33 @@ Khi Slack yêu cầu Infinitary chậm lại, thao tác đó chờ đúng khoả
 Để kết nối workspace thứ hai, nhấn **Slack** lần nữa và đặt cho hàng của nó một tên khác.
 Thuyền phó cũng có thể đề xuất Slack trên một thẻ: nút **Mở Tích hợp** trên thẻ mở phần thiết lập này, và không gì bắt đầu cho đến khi bạn nhấn **Kết nối**.
 
+#### X {#x}
+
+**X**, cạnh **Slack**, kết nối X qua một ứng dụng X bạn tạo trên bảng điều khiển nhà phát triển của X, vì X không cho một ứng dụng như Infinitary vào bằng cách nào khác.
+X trừ phí mỗi lệnh gọi vào tín dụng trả theo mức dùng của tài khoản nhà phát triển đó, theo giá riêng của X.
+
+1. Nhấn **X**, mục **Kết nối X qua ứng dụng của riêng bạn** sẽ mở ra.
+2. Nhấn **Mở bảng điều khiển nhà phát triển của X**, đăng nhập, rồi tạo một ứng dụng chỉ dùng cho Infinitary, trong gói **Pay-per-use** và môi trường **Production**.
+3. Trong phần cài đặt đăng nhập của ứng dụng, chọn **Native App**, cấp quyền **Read and write**, rồi đặt địa chỉ quay lại của nó là `http://localhost:47613/callback`; **Sao chép** sẽ sao chép địa chỉ này.
+4. Mua tín dụng trên bảng điều khiển. Chẳng hạn, X tính 0,005 USD để đọc một bài đăng, 0,015 USD để đăng bài và 0,20 USD để đăng bài có liên kết.
+5. Sao chép **OAuth 2.0 Client ID** của ứng dụng vào phần thiết lập. Native App không có Client Secret; chỉ nhập Client Secret cho ứng dụng bảo mật.
+6. Nhấn **Kết nối**, đăng nhập X trong trình duyệt bằng tài khoản cần kết nối rồi nhấn **Authorize app**.
+
+Hàng X hiển thị @tên người dùng của tài khoản.
+Thuyền phó và thủy thủ đoàn của bạn chỉ dùng được các thao tác X sau: tìm bài đăng, đọc một bài đăng, lượt nhắc bạn, và một người và bài đăng của họ là đọc; còn đăng bài và trả lời là gửi.
+Các công cụ khác của X vẫn tắt, trong đó có tin nhắn trực tiếp: X mã hóa đầu cuối các tin nhắn này, nên thuyền phó của bạn không thể đọc hay gửi chúng.
+**Cho phép trong tác vụ này** và **Luôn cho phép tại đây** cho một câu trả lời áp dụng cho các câu trả lời vào đúng bài đăng đó, và cho một bài đăng mới hoặc một lần chỉnh sửa chỉ đúng bài đăng đó.
+X chỉ cho bạn trả lời một bài đăng có nhắc tới hoặc trích dẫn bạn.
+Tài khoản đăng bài mà không có cú nhấp của bạn cần nhãn **Automated** của X.
+X cấm huấn luyện mô hình nền tảng trên các bài đăng của X; nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.
+Phần thiết lập nêu các quy tắc này và giá của X trước khi bạn nhấn **Kết nối**.
+Khi hết tín dụng, hàng X báo điều đó kèm **Mở bảng điều khiển nhà phát triển của X**, và các thao tác của X không làm gì cho đến khi bạn mua thêm.
+Khi X yêu cầu Infinitary chậm lại, thao tác đó chờ đúng khoảng X nói rồi mới chạy lại.
+Những gì thuyền phó và thủy thủ đoàn đọc từ X được giữ trong các cuộc trò chuyện đã lưu của họ trong 30 ngày; hàng **Xóa nội dung X** trong mục **Dữ liệu**, hiện ra khi đang có một hàng X, xóa sớm hơn và không đụng đến nội dung Google, và gỡ một hàng X cũng xóa luôn.
+Để kết nối một tài khoản X khác, nhấn **X** lần nữa, giữ lựa chọn **Ứng dụng mà X dùng**, và đặt cho hàng của nó một tên khác.
+Gỡ một hàng X sẽ quên đăng nhập của nó; X vẫn giữ quyền truy cập của ứng dụng bạn cho đến khi bạn gỡ nó trong các ứng dụng đã kết nối của X, mà thẻ mục đề nghị mở cho bạn.
+Thuyền phó cũng có thể đề xuất X trên một thẻ: nút **Mở Tích hợp** trên thẻ mở phần thiết lập này, và không gì bắt đầu cho đến khi bạn nhấn **Kết nối**.
+
 #### Máy chủ cần một ứng dụng của riêng bạn {#a-server-that-needs-an-app-of-your-own}
 
 Một số dịch vụ, như Slack, Asana, HubSpot và GitHub, không cho Infinitary tự đăng ký để đăng nhập.
@@ -260,8 +289,8 @@ Với những dịch vụ này, hãy đăng ký một ứng dụng của riêng 
 
 Infinitary giữ mã bí mật của ứng dụng trong [Bí mật](/vi/secrets/), và **Đăng nhập lại** dùng cùng ứng dụng đó.
 Gỡ bỏ máy chủ cũng sẽ quên mã bí mật.
-Nếu một chương trình khác đang dùng cổng 47613 trên máy tính này, biểu mẫu sẽ cho biết; hãy đóng chương trình đó rồi kết nối lại.
-Infinitary chỉ dùng ứng dụng của riêng bạn khi trang đăng nhập của dịch vụ và địa chỉ nhận mã cùng bí mật của ứng dụng nằm trên cùng một trang; nếu không, biểu mẫu sẽ nêu cả hai và không kết nối.
+Nếu một chương trình khác đang dùng cổng 47613 trên máy tính nơi thuyền phó của bạn sống, biểu mẫu sẽ cho biết; hãy đóng chương trình đó rồi kết nối lại.
+Khi địa chỉ nhận mã và bí mật của ứng dụng bạn nằm trên một trang khác với trang đăng nhập của dịch vụ, như ở X, Box và Google, biểu mẫu sẽ nêu trang đó trong lúc trình duyệt còn mở, trước khi bạn chấp thuận ứng dụng.
 
 Thuyền phó không thể mở trình duyệt của bạn.
 Với máy chủ yêu cầu đăng nhập, thuyền phó mang đến cho bạn một thẻ có **Mở Tích hợp**, nút này mở biểu mẫu đã điền sẵn.
@@ -354,7 +383,7 @@ Xem [Tự động hóa](/vi/automation/#when-it-runs).
 
 ## Lệnh Infinitary {#the-infinitary-command}
 
-Ô **Lệnh Infinitary** dành cho các chương trình bạn chạy trên máy tính này, và cho các tác nhân AI của riêng bạn.
+Ô **Lệnh Infinitary** dành cho các chương trình bạn chạy trên máy tính nơi thuyền phó của bạn sống, và cho các tác nhân AI của riêng bạn.
 Chỉ với một lệnh, chúng có thể đọc và xử lý thẻ và tác vụ của bạn, và trò chuyện với thuyền phó thay mặt bạn.
 Thủy thủ không bao giờ được cấp lệnh này.
 

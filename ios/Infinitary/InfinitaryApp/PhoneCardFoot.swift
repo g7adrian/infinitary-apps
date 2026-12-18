@@ -102,6 +102,10 @@ extension PhoneCardPane {
         }
     }
 
+    /// INF-14163: the foot moves down as the body draws, so no press lands there before the body stands at its drawn
+    /// height. A note asks nothing in its body, so one whose body stopped is not left waiting for a Retry to work.
+    var footReady: Bool { host.revealed || (card.actions.isEmpty && host.failure != nil) }
+
     @ViewBuilder var choiceRow: some View {
             // Over every live footer that has a button, so a Secrets use and a note's Got it say it too.
             if !card.isPast, !card.actions.isEmpty || card.value["noteDone"]["label"].text != nil, let off = session.changesOffLine {
@@ -117,7 +121,7 @@ extension PhoneCardPane {
                         }
                     }
                     .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : .primary))
-                    .disabled(host.changing || !session.canChange || carry.holds)
+                    .disabled(host.changing || !session.canChange || !footReady || carry.holds)
                     .accessibilityHint(rest(card.value["noteDone"]["restWords"].text ?? ""))
                     .accessibilityIdentifier("note-done")
                 }
@@ -252,7 +256,10 @@ extension PhoneCardPane {
                 PhoneQueuedNotes(notes: notes, disabled: host.changing, onEdit: editNote,
                                  onRemove: { note in notes.removeAll { PhoneCardNotes.same($0, note) } }, failures: noteFailures)
             }
-            if !photos.isEmpty { PhonePhotoChips(photos: $photos, identifier: "reply-photo-chip") }
+            if !photos.isEmpty {
+                PhonePhotoChips(photos: $photos, look: $look, identifier: "reply-photo-chip", typing: replyFocus != nil,
+                                here: shown && visible && showsBack == (side == .back)) { replyFocus = side }
+            }
             HStack(alignment: .bottom, spacing: 0) {
                 // INF-3296's phone piece: Point at, at the field's leading edge as on the Mac; while it is on, a tap on a
                 // part of the body opens its note. Words selected in the body offer Annotate in their menu either way.
@@ -293,6 +300,7 @@ extension PhoneCardPane {
                     .onAppear { if pendingFocus == side { replyFocus = side; pendingFocus = nil } }
                     // A copied picture goes in as Add photos' do, and not while the card is changing.
                     .pastesPhotos(when: !host.changing) { pictures in Task { await pastePhotos(pictures) } }
+                    .tabReachesPhotos(photos, $look) { replyFocus = nil }
                 // INF-3746: the message box's own 32-point send circle, in a 44-point touch area.
                 Button(action: sendReply) {
                     Image(systemName: "arrow.up").font(.system(size: 15, weight: .semibold))
@@ -362,7 +370,7 @@ extension PhoneCardPane {
             switch try await decision() {
             case .accepted: break
             case .stillWaiting:
-                throw PhoneRequestError(PhoneMessages.phoneCardsApprovalStillWaiting())
+                throw PhoneRequestError(PhoneMessages.phoneCardsApprovalStillWaiting(computer: session.mac.name))
             case .refused(let reason): throw PhoneRequestError(reason)
             }
             activeHost.chosen = true

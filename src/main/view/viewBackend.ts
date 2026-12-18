@@ -6,6 +6,7 @@ import {
   HOME_ADDED_ADDRESSES,
   MCP_OWN_APPS,
   SIGN_IN_ATTEMPTS,
+  X_INTEGRATION,
 } from "@core/connection/cardCompatibility";
 import { contractChange, listsChange } from "@core/connection/contractChanges";
 import {
@@ -36,7 +37,6 @@ import {
 } from "@core/tailscale/privateNetwork";
 import { AppFollowsHome } from "@core/update/appFollowsHome";
 import type { UpdateChecker } from "@core/update/updateChecker";
-import { ACTIONS } from "@shared/actions";
 import {
   APP_FOLLOW_HOME_FIRST,
   APP_FOLLOWS_HOME,
@@ -53,7 +53,7 @@ import {
 import { HERE, HOME } from "@shared/deviceNames";
 import { type DeviceFold, splitDialAddress, type ThisMac } from "@shared/devices";
 import { replayedPointing } from "@shared/events";
-import { HOME_UPDATE_STATUS, homeUpdateSchema } from "@shared/homeUpdate";
+import { HOME_UPDATE_CHECKS, HOME_UPDATE_STATUS, homeUpdateSchema } from "@shared/homeUpdate";
 import * as m from "@shared/i18n/messages.generated";
 import {
   type CoreInvokeChannel,
@@ -66,9 +66,8 @@ import {
   signInEndedSchema,
   signInPageSchema,
 } from "@shared/ipc";
+import { namedCards } from "@shared/namedCards";
 import { type OwnList, ownListJoinedSchema, ownListSchema } from "@shared/ownList";
-import type { PanelSettingName } from "@shared/panelSettingNames";
-import { panelSettingsNow } from "@shared/panelSettings";
 import { personalSnapshotSchema } from "@shared/personal/manifest";
 import { type ShellPreferences, shellPreferencesSchema } from "@shared/preferences";
 import type { SecretBringInput } from "@shared/secretBring";
@@ -92,7 +91,7 @@ import {
 } from "@shared/workSetup";
 import type { MacApproverHost } from "../../core/secrets/approverKey";
 import type { SecretClipboard } from "../../core/secrets/clipboard";
-import { callsHere } from "../callsHere";
+import { CallsOverLink } from "../callsHere";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { noteWordsUnheard, pressInputFor } from "./cardPressInput";
@@ -102,13 +101,15 @@ import { HeardCards } from "./heardCards";
 import { homeCardReads } from "./homeCardReads";
 import { signInRequestForHome } from "./legacySignInChannels";
 import { MacApprover } from "./macApprover";
-import { namedCards, namedHere, namedHereError } from "./namedHere";
+import { namedHere, namedHereError } from "./namedHere";
+import { answerOwnApp, OWN_APP } from "./ownApp";
 import { PairedClipboard } from "./pairedClipboard";
 import { panelReadArgsFor } from "./panelReadNames";
 import { projectsListedFrom } from "./projectsListed";
 import { ViewLook } from "./viewLook";
 import { ViewNotices } from "./viewNotices";
 import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTakeOver";
+import { OWN_LOOK, settingsNowWithLook } from "./windowLook";
 
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
@@ -222,38 +223,6 @@ function withoutDrafts(payload: unknown): unknown {
   return shown;
 }
 
-/** Channels answered from this Mac's own look. */
-export const OWN_LOOK = new Set<CoreInvokeChannel>([
-  "inf:shell:preferences",
-  "inf:settings:appearance:get",
-  "inf:settings:appearance:set",
-  "inf:settings:layout:get",
-  "inf:settings:layout:set",
-]);
-
-/**
- * What a window beside this computer's own first mate asks of that first mate
- * while it shows another: its look, and the list of own styles and themes
- * that look shows, so Remove acts on the list Settings lists
- * (docs/view.md, "Several first mates").
- */
-export const WINDOW_LOOK = new Set<CoreInvokeChannel>([
-  ...OWN_LOOK,
-  "inf:settings:own-list:get",
-  "inf:settings:own-list:remove",
-]);
-
-/** Channels about the app installed on this Mac: its update notice and release page. */
-export const OWN_APP = new Set<CoreInvokeChannel>([
-  "inf:update:status",
-  "inf:update:check",
-  "inf:update:channel",
-  "inf:update:open-release",
-  "inf:update:install",
-  "inf:update:later",
-  "inf:update:password-free-off",
-]);
-
 /** The pictures and project fonts this run has shown, by name, up to this many bytes; a name never changes its bytes. */
 const PICTURE_CACHE_BYTES = 64 * 1024 * 1024;
 
@@ -345,9 +314,9 @@ export type ViewBackendOptions = {
   /**
    * The addresses heard announcing Infinitary on the local network, the
    * default dial's last way to that Mac (docs/devices.md, "Finding the home
-   * again"); none when absent.
+   * again"); none when absent. It ends when the dial's `signal` does.
    */
-  find?: () => Promise<readonly string[]>;
+  find?: (signal?: AbortSignal) => Promise<readonly string[]>;
   /** Dials a Tailscale target through this computer's built-in Tailscale device when saved addresses fail. */
   dialTailscale?: (target: string, timeoutMs: number, signal?: AbortSignal) => Promise<Socket>;
   /**
@@ -457,8 +426,6 @@ function macAuthentication(host: MacApproverHost | undefined) {
   return host && "authentication" in host ? host.authentication : undefined;
 }
 
-/** An app that follows its home's version and tells it each step (`app-follows-home.md`). */
-const APP_FOLLOWS = contractChange(APP_FOLLOWS_HOME);
 const POLICY_LOCKED_VALUES = contractChange("policy-locked-values");
 const HOME_FIRST = contractChange(APP_FOLLOW_HOME_FIRST);
 
@@ -508,6 +475,7 @@ export class ViewBackend {
    * watch per task, asked again whenever this connection is welcomed again.
    */
   private readonly browsers: BrowserWatches;
+  private readonly calls: CallsOverLink;
   /** The sign-in there whose return this computer waits for, and its listener while it has one. */
   private signInReturn: { id: string; caught: boolean; server: Server | null } | null = null;
   /** Take over from the copy this Mac keeps, while the first mate is out of reach. */
@@ -518,6 +486,8 @@ export class ViewBackend {
   private workThere: { inReach: boolean; workSetup?: DeviceWorkSetup } | null = null;
   /** This app catching up with the other Mac's version (docs/view.md, "Following the home's version"). */
   private readonly follows: AppFollowsHome;
+  /** The version the first mate's computer last said it runs, kept while it is out of reach. */
+  private homeSaid: string | null = null;
   /** The window shows another first mate (`ViewBackendOptions.background`). */
   private background: boolean;
 
@@ -582,7 +552,8 @@ export class ViewBackend {
       updates: options.updates,
       homeVersion: () => this.homeAppVersion(),
       tell: (report) => {
-        if (this.disposed || !listsChange(this.link.state().homeChanges, APP_FOLLOWS)) return;
+        const { homeVersion, homeChanges } = this.link.state();
+        if (this.disposed || !homeAnswersUpdate(homeVersion, homeChanges, APP_FOLLOWS_HOME)) return;
         this.link.invoke("inf:devices:app-follow", [report]).catch((error: unknown) => {
           console.warn(
             `[view] could not tell the other Mac how this app catches up: ${String(error)}`,
@@ -594,6 +565,7 @@ export class ViewBackend {
       hearsPolicy: () => listsChange(this.link.state().homeChanges, POLICY_LOCKED_VALUES),
       hearsHomeFirst: () => listsChange(this.link.state().homeChanges, HOME_FIRST),
     });
+    this.calls = new CallsOverLink((live) => options.broadcast("inf:call:live", live));
     const open = options.link ?? ((linkOptions) => new HomeLink(linkOptions));
     this.link = open({
       grant: options.record.grant,
@@ -687,10 +659,7 @@ export class ViewBackend {
       onLive: (channel, payload) => {
         if (channel === "inf:browser:frame") this.browsers.show(payload);
         // A call's state and speech: the window that started it plays it, by its call's id.
-        if (channel === "inf:call:live") {
-          callsHere.heard(payload);
-          options.broadcast("inf:call:live", payload);
-        }
+        if (channel === "inf:call:live") this.calls.heard(payload);
         // The first mate's computer is going to sleep: Take over says so.
         if (channel === HOME_GOODBYE_LIVE) this.taking?.heardGoodbye();
         // Update app on this app's row there: catch up now, and start again once no words are left unsent.
@@ -777,7 +746,10 @@ export class ViewBackend {
         }
       },
       // Catching up with the other Mac's version ends with the connection it read it on.
-      onDropped: () => this.follows.lost(),
+      onDropped: () => {
+        this.calls.dropped();
+        this.follows.lost();
+      },
       onReplayed: () => {
         if (!this.replaying) return;
         this.replaying = false;
@@ -866,6 +838,9 @@ export class ViewBackend {
       ...(homeAnswersUpdate(state.homeVersion, state.homeChanges)
         ? { homeUpdates: true as const }
         : {}),
+      ...(homeAnswersUpdate(state.homeVersion, state.homeChanges, HOME_UPDATE_CHECKS)
+        ? { homeUpdateChecks: true as const }
+        : {}),
       ...(listsChange(state.homeChanges, HOME_RESET) ? { homeResets: true as const } : {}),
       ...(listsChange(state.homeChanges, PICTURE_SETS) ? { pictureSets: true as const } : {}),
       ...(listsChange(state.homeChanges, ANY_FILES) ? { anyFiles: true as const } : {}),
@@ -875,6 +850,7 @@ export class ViewBackend {
         ? { signInAttempts: true as const }
         : {}),
       ...(listsChange(state.homeChanges, MCP_OWN_APPS) ? { mcpOwnApps: true as const } : {}),
+      ...(listsChange(state.homeChanges, X_INTEGRATION) ? { xIntegration: true as const } : {}),
       ...(listsChange(state.homeChanges, USAGE_TASK_SORT)
         ? { homeUsageTaskSort: true as const }
         : {}),
@@ -940,7 +916,11 @@ export class ViewBackend {
     if (channel === "inf:settings:own-list:remove")
       return (await this.removeOwn(rawArgs)) as InvokeResponse<C>;
     if (channel === "inf:settings:current")
-      return (await this.settingsNow(rawArgs)) as InvokeResponse<C>;
+      return (await settingsNowWithLook(
+        rawArgs,
+        (there) => this.link.invoke("inf:settings:current", [there]),
+        (look) => this.ownLook(look, []),
+      )) as InvokeResponse<C>;
     if (OWN_APP.has(channel)) return (await this.ownApp(channel, rawArgs)) as InvokeResponse<C>;
     if (viewer && isBrowserWatchChannel(channel))
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
@@ -1232,6 +1212,7 @@ export class ViewBackend {
     this.follows.dispose(!this.background);
     this.notices.stop();
     this.browsers.clear();
+    this.calls.dropped();
     this.signInReturn?.server?.close();
     this.signInReturn = null;
     this.link.close();
@@ -1312,7 +1293,20 @@ export class ViewBackend {
     const state = this.link.state();
     if (!homeAnswersUpdate(state.homeVersion, state.homeChanges)) return null;
     const parsed = homeUpdateSchema.safeParse(await this.link.invoke(HOME_UPDATE_STATUS, []));
+    if (parsed.success) this.homeSaid = parsed.data.version;
     return parsed.success ? parsed.data.version : null;
+  }
+
+  /**
+   * The version the first mate's computer runs, read now, or the last one it
+   * said while it is out of reach: this copy never goes past it.
+   */
+  private async homeVersionSaid(): Promise<string | null> {
+    try {
+      return (await this.homeAppVersion()) ?? this.homeSaid;
+    } catch {
+      return this.homeSaid;
+    }
   }
 
   /**
@@ -1389,24 +1383,6 @@ export class ViewBackend {
   /** A first mate there that is known, from its welcome, not to have such an addition. */
   private homeLacks(name: FoldedInto16): boolean {
     return this.link.state().homeChanges !== null && !this.homeHas(name);
-  }
-
-  /**
-   * A panel's `settings.current` here: a line this Mac's own look holds
-   * (`OWN_LOOK`) is read from it, as this window shows it, and only the rest
-   * is asked of the other Mac.
-   */
-  private async settingsNow(rawArgs: unknown[]): Promise<unknown> {
-    const [names] = parseInvokeRequest("inf:settings:current", rawArgs);
-    const ownLine = (name: PanelSettingName) =>
-      OWN_LOOK.has(ACTIONS[name].current as CoreInvokeChannel);
-    const there = names.filter((name) => !ownLine(name));
-    const fromHome =
-      there.length > 0 ? ((await this.link.invoke("inf:settings:current", [there])) as object) : {};
-    const here = await panelSettingsNow(names.filter(ownLine), (name) =>
-      this.ownLook(ACTIONS[name].current as CoreInvokeChannel, []),
-    );
-    return { ...fromHome, ...here };
   }
 
   private async ownLook(channel: CoreInvokeChannel, rawArgs: unknown[]): Promise<unknown> {
@@ -1522,7 +1498,10 @@ export class ViewBackend {
    * there asks this Mac to update, and this is where it finds how.
    */
   private ownApp(channel: CoreInvokeChannel, rawArgs: unknown[]): Promise<unknown> {
-    return answerOwnApp(this.options.updates, channel, rawArgs);
+    return answerOwnApp(this.options.updates, channel, rawArgs, {
+      version: () => this.homeVersionSaid(),
+      follow: () => this.follows.askedNow(),
+    });
   }
 
   /**
@@ -1715,40 +1694,6 @@ export function answerOwnLook(
       const [layout] = parseInvokeRequest("inf:settings:layout:set", rawArgs);
       return look.setLayout(layout);
     }
-    default:
-      throw new Error(`${channel} is not ${HERE.this}'s own.`);
-  }
-}
-
-export async function answerOwnApp(
-  updates: UpdateChecker,
-  channel: CoreInvokeChannel,
-  rawArgs: unknown[],
-): Promise<unknown> {
-  switch (channel) {
-    case "inf:update:channel": {
-      const [next] = parseInvokeRequest("inf:update:channel", rawArgs);
-      if (!updates.setChannel)
-        throw new Error("This installation does not support changing its update channel here.");
-      return updates.setChannel(next);
-    }
-    case "inf:update:status":
-      return updates.getStatus();
-    case "inf:update:check":
-      return updates.checkNow();
-    case "inf:update:open-release":
-      await updates.openReleasePage();
-      return { ok: true };
-    case "inf:update:install": {
-      // An Update now from an older view waits as Update does: the checker reads only the yes to
-      // updates with no password, which this computer's own window alone gives.
-      const [options] = parseInvokeRequest("inf:update:install", rawArgs);
-      return updates.install(options);
-    }
-    case "inf:update:later":
-      return updates.later?.() ?? updates.getStatus();
-    case "inf:update:password-free-off":
-      return updates.passwordFreeOff?.() ?? updates.getStatus();
     default:
       throw new Error(`${channel} is not ${HERE.this}'s own.`);
   }

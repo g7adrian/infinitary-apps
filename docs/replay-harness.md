@@ -21,6 +21,7 @@ The reads and outside-world tools answer from the recording: `consult`, `crew_st
 Escalation precision counts an `app_change` as the first mate acting only when its recorded answer is the applied action and its value; a refusal or a Settings handover, which `app_change` answers in words, is no action, and the replay does not show the handover's card again.
 The replay binds no preferences writer, plugin installer or knowledge store either, so `personalize`, `install_plugin`, `knowledge` and `record_knowledge` answer from the recording too, and the replay does not raise the consent card an `install_plugin` asked the captain on.
 It reaches no integration either, so `integrations` and `use_integration` answer from the recording too.
+No call is live in a replay, so `say_on_call` answers from the recording too.
 Only a crewmate's `start_program` starts a program, so a replayed first mate files none; if a program is filed in a replay, its script never runs: the replay's program process takes the script and answers nothing, since its parts would be crewmates the recording holds no turns for (`unplayedProgram`), and `details.programs` lists each program the replay filed.
 The captain's labels run against the replayed host: `flag_missed_escalation` against its supervision record, and `flag_duplicate` against its own cards, so a duplicate the captain flagged counts in `duplicate_card_pairs` as it did that night.
 A recorded call to any tool the first mate holds today is answered one of these ways, never listed under `missing_tools`.
@@ -235,6 +236,7 @@ pnpm replay:gate
 ```
 
 replays every session under `tests/fixtures/replay/`, writes `replay-report.json`, and compares against `tests/fixtures/replay/baseline.json`.
+It then plays every session again with `--commands`, the first mate served commands in place of its tools ("The first mate's commands" in `docs/axi-commands.md`): each recorded call is written as its command's line and run through the command tool, and the same baseline judges it.
 A metric that moved in its bad direction, or became unmeasurable, exits 1 and names itself.
 It runs as a step of the `mac` lane in `.github/workflows/verify.yml` - inside every alpha, and on demand (crewmates use `github_write` for the ref their task needs; `docs/forge.md`, "Verification workflow requests"), never per PR since captain decision B (2026-09-15) - so a PR that touches any of these runs it locally before pushing:
 
@@ -329,6 +331,8 @@ An effect-free closing choice on a first mate card is the captain's own words, n
   The independently authored `handoff-approval` and `handoff-start` preserve the plan reply, closure receipt, and explicit queued start (`tests/fixtures/replay/README.md`).
 - **F8 is only measured at the replay level.**
   The workspace is a stand-in, so the check is "every spawn starts"; `WorkspaceService`'s own tests cover the git worktree path.
+- **A first mate recorded on commands plays only as commands.**
+  Its calls are `app_command` lines, which the extractors and a tools replay do not turn back into the typed tools they ran.
 - **Consult answers are recorded.**
   A consult change is exercised only through what the first mate does with the recorded answer.
 

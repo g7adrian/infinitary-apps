@@ -1,5 +1,6 @@
 import { HERE } from "@shared/deviceNames";
 import { memo, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { callOn, useCallStore } from "../call/callController";
 import { setCharacterBehindCards } from "../character/behindCards";
 import { CrewOrbit } from "../character/crew/CrewOrbit";
 import { builtInProject } from "../character/crew/crewGroups";
@@ -84,10 +85,13 @@ function observeCrewSummaryRoom(changed: () => void): () => void {
 }
 
 /**
- * Whether the first mate listens: hold-to-talk is recording, or the main
- * message has a draft. Only whether, so typing never re-renders the stage.
+ * Whether the first mate listens: a call is on, hold-to-talk is recording,
+ * or the main message has a draft. Only whether, so typing never re-renders the stage.
  */
-export const useListening = () => useShellStore((s) => s.recording || s.inputText.length > 0);
+export const useListening = () => {
+  const onCall = useCallStore(callOn);
+  return useShellStore((s) => s.recording || s.inputText.length > 0) || onCall;
+};
 
 /** The keystroke count, read by the character's own frame: typing never renders the stage. */
 const readKick = () => useShellStore.getState().kick;
@@ -148,13 +152,14 @@ export const HomeMate = memo(function HomeMate() {
     }),
     [litProject, facts],
   );
-  // Grouping the crew animation by project (docs/crew-orbits.md, "Grouping
-  // by project"): the focused project, not a rest, picks the middle.
+  // Grouping the crew animation by project or not at all (docs/crew-orbits.md,
+  // "Grouping the crew"): by project, the focused project, not a rest, picks
+  // the middle.
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const projects = useBoardProjects();
   const grouping = useMemo(
     () =>
-      crewGrouping === "project"
+      crewGrouping !== "computer"
         ? {
             grouping: crewGrouping,
             projects: projects.map((project) => ({

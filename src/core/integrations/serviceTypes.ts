@@ -1,6 +1,7 @@
 import type { AuditBody } from "@shared/auditEvents";
 import type { IntegrationsView } from "@shared/integrations";
 import type { McpPolicy } from "@shared/mcpPolicy";
+import type { OpenTaskAllowances } from "../yeses/integrationYeses";
 import type { AheadAnswer } from "./askAhead";
 import type { IntegrationAskStore } from "./askStore";
 import type {
@@ -13,7 +14,6 @@ import type {
 } from "./binding";
 import type { InsideJobModels } from "./insideJob";
 import type { IntegrationSettingsStore } from "./store";
-import type { OpenTaskAllowances } from "./yeses";
 
 /**
  * The shapes `IntegrationsService` (`service.ts`) is built with and answers
@@ -85,9 +85,10 @@ export type IntegrationsServiceOptions = {
    * The captain's delete of words from outside (`SavedOutsideData.deleteNow`),
    * which a removed connection whose kind keeps them for days starts: what
    * agents read through it may not outlive the connection (docs/integrations.md,
-   * "Google"). It covers every kept kind, as the Settings delete does.
+   * "Google"). It covers only the removed row's kind, by its label; the
+   * Settings delete covers every kept kind.
    */
-  deleteOutside?: () => Promise<unknown>;
+  deleteOutside?: (label: string) => Promise<unknown>;
   now?: () => number;
   /**
    * A request inside a job the captain allowed (INF-7339 piece 6,

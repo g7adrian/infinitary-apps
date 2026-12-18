@@ -25,6 +25,7 @@ import {
   resolveCommit,
   reviewDiffBase,
 } from "./changeReading";
+import { fetchFailure } from "./fetchFailure";
 import { forgeAuthRequired } from "./forgeAuth";
 import {
   APP_GIT_EMAIL,
@@ -43,6 +44,7 @@ import {
 import { countChangeLines, type LineTotals } from "./lineCount";
 import {
   headLandedIn,
+  type LocalLanding,
   landBesideFolder,
   landingBranch,
   requireFolderTakesMerge,
@@ -51,9 +53,11 @@ import { PNPM_NOT_FOUND, type PnpmCommand, pnpmCommand } from "./pnpmCommand";
 import { readBranchHead, readSince } from "./reviewRevision";
 import {
   branchForWorktree,
+  type MovingTaskBranch,
   markTaskBranch,
   nameTaskBranch,
   type TaskBranchStem,
+  takeLeftoverBranch,
   taskBranches,
   taskOfBranch,
 } from "./taskBranches";
@@ -704,9 +708,10 @@ export class WorkspaceService {
 
   /**
    * Creates the task's worktree on the branch the repository already marks
-   * as the task's, else on `named` - the name its record holds, or one made
-   * now from a stem (`taskBranchName`), `fm/task-<id>` when none - marked
-   * as the task's, starting at the
+   * as the task's, else on `named` - the name its record holds, one made
+   * now from a stem (`taskBranchName`), a moving task's own branch
+   * (`MovingTaskBranch`), `fm/task-<id>` when none - marked as the task's,
+   * starting at the
    * dispatch base (`dispatchBase`). A warm tree from the pool is taken when
    * one is idle for the repository - moved to the task's path and switched
    * to the new branch, its dependency tree intact - and a new one is added
@@ -715,20 +720,22 @@ export class WorkspaceService {
    * or overlapping start never fails with "branch already exists". `startAt`
    * can name a seeded dispatch base (`SEEDED_REF`) for projectless work,
    * or an exact review commit. An existing review copy moves only from its
-   * previous assigned base, never over other commits or edits.
+   * previous assigned base, never over other commits or edits, in the folder
+   * its record keeps (`copy`): a hand-over leaves a copy where it was, outside
+   * this app's worktrees folder (docs/devices.md, "The work already there").
    */
   async createTaskWorktree(
     taskId: string,
     repoDir?: string,
-    startAt?: DispatchBase | { headSha: string; previousHead?: string },
+    startAt?: DispatchBase | { headSha: string; previousHead?: string; copy?: string },
     remote?: { origin: string; pushOrigin?: string },
-    named?: string | TaskBranchStem,
+    named?: string | TaskBranchStem | MovingTaskBranch,
     fromBranch?: string,
   ): Promise<TaskWorkspace> {
     const started = Date.now();
     const at = startAt && "headSha" in startAt ? startAt : undefined;
     const repo = repoDir ?? (await this.ensureDefaultRepo());
-    const cwd = join(this.paths.worktreesDir, taskId);
+    const cwd = at?.copy || join(this.paths.worktreesDir, taskId);
     const { branch, mayExist } = await branchForWorktree(repo, taskId, named, [
       fromBranch,
       this.options.workingBranch?.(repo, taskId),
@@ -763,6 +770,8 @@ export class WorkspaceService {
     const existing = await branchExists(repo, branch);
     if (existing && !mayExist)
       throw new Error(`The branch ${branch} is taken. Give this task another branch name.`);
+    if (existing && at && typeof named === "object" && "moving" in named)
+      await takeLeftoverBranch(repo, taskId, branch, at.headSha);
     const existingHead = existing ? await this.branchHead(repo, branch) : null;
     if (at && existing && existingHead !== at.headSha)
       throw new Error("The task's branch holds another commit; nothing was replaced.");
@@ -948,12 +957,16 @@ export class WorkspaceService {
    * Best-effort refresh for a registered managed checkout after host merge.
    * Only a clean folder on the branch work goes into may fast-forward from
    * origin; every other state is refused with its typed cause (INF-549).
+   * Such a folder that already holds `reach`, the merged commit, is up to
+   * date without a fetch: a batch settles each of its changes in turn, and
+   * the first one's fetch brings the folder past every other's (INF-14571).
    */
   async refreshManagedCheckout(
     repoDir: string,
+    reach?: string,
   ): Promise<{ refreshed: true } | FolderRefreshRefusal> {
     const prior = this.refreshQueues.get(repoDir) ?? Promise.resolve();
-    const run = prior.catch(() => {}).then(() => this.refreshManagedCheckoutOnce(repoDir));
+    const run = prior.catch(() => {}).then(() => this.refreshManagedCheckoutOnce(repoDir, reach));
     this.refreshQueues.set(repoDir, run);
     try {
       return await run;
@@ -964,6 +977,7 @@ export class WorkspaceService {
 
   private async refreshManagedCheckoutOnce(
     repoDir: string,
+    reach: string | undefined,
   ): Promise<{ refreshed: true } | FolderRefreshRefusal> {
     // A folder that is gone is missing, and one git cannot read is
     // unreadable: neither says where the project lives (INF-572).
@@ -994,11 +1008,16 @@ export class WorkspaceService {
     const tracked = () => resolveCommit(repoDir, `refs/remotes/origin/${branch}`);
     const before = await check();
     if ("cause" in before) return fail(before.cause, await tracked());
+    if (reach && /^[0-9a-f]{40,64}$/.test(reach) && (await isAncestor(repoDir, reach, before.head)))
+      return { refreshed: true };
     try {
       await this.fetchDefaultBranch(repoDir, branch);
     } catch (caught) {
-      console.warn(`[workspace] refreshing ${repoDir}: ${gitFailure(caught)}`);
-      return fail("fetch-failed", await tracked());
+      const fetch = fetchFailure(caught);
+      console.warn(
+        `[workspace] refreshing ${repoDir}: ${fetch.kind}, ${fetch.said ?? "git said nothing"}`,
+      );
+      return { ...fail("fetch-failed", await tracked()), fetch };
     }
     const remote = await tracked();
     if (!remote) return fail("no-remote-branch");
@@ -1179,7 +1198,7 @@ export class WorkspaceService {
   async landTaskWork(
     workspace: TaskWorkspace & { authored?: { head: string; subject: string; body: string } },
     beforeDispatch?: (head?: string) => string | undefined,
-  ): Promise<{ mode: "fast-forward" | "merge"; into: string }> {
+  ): Promise<{ mode: "fast-forward" | "merge"; into: string; landed?: LocalLanding }> {
     const { repoDir, branch, authored } = workspace;
     const head = await git(repoDir, ["rev-parse", `${branch}^{commit}`]);
     const current = await git(repoDir, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(
@@ -1200,7 +1219,8 @@ export class WorkspaceService {
     if (authored && authored.head !== head)
       throw new Error("The local branch changed after its story was checked.");
     // A branch already in, merged by hand (#1074), lands with nothing to
-    // write: a merge commit beside the folder would add an empty one.
+    // write: a merge commit beside the folder would add an empty one. It
+    // names nothing landed, since this land brought no commit in.
     if (base === head) {
       check();
       return { mode: "fast-forward", into };
@@ -1211,16 +1231,18 @@ export class WorkspaceService {
     if (into === current) {
       await requireFolderTakesMerge(repoDir, base, head);
       check();
+      // Read just before the merge, so the commits it names as landed are
+      // the ones this merge brought, not one the folder took since `target`.
+      const from = await git(repoDir, ["rev-parse", "HEAD"]);
       try {
         await git(repoDir, ["merge", "--ff-only", head]);
-        return { mode: "fast-forward", into };
+        return { mode: "fast-forward", into, landed: { sha: head, from } };
       } catch {
         // Fall through to a real merge commit.
       }
       check();
       try {
         await git(repoDir, ["merge", "--no-ff", "-m", message, head]);
-        return { mode: "merge", into };
       } catch (caught) {
         await git(repoDir, ["merge", "--abort"]).catch(() => {});
         const said = caught instanceof Error ? caught.message : String(caught);
@@ -1228,9 +1250,22 @@ export class WorkspaceService {
           `Merging ${branch} into ${into} hit a conflict; resolve it manually. ${firstGitError(said)}`,
         );
       }
+      return {
+        mode: "merge",
+        into,
+        landed: { sha: await git(repoDir, ["rev-parse", "HEAD"]), from },
+      };
     }
-    const mode = await landBesideFolder({ repoDir, branch, into, target, head, message, check });
-    return { mode, into };
+    const { mode, landed } = await landBesideFolder({
+      repoDir,
+      branch,
+      into,
+      target,
+      head,
+      message,
+      check,
+    });
+    return { mode, into, landed };
   }
 
   /**

@@ -2843,6 +2843,26 @@
       <string>Передать секреты %1$ld программы для их задач</string>
     </dict>
   </dict>
+  <key>phoneSettingsMoreComputers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@ · ещё %1$ld компьютер</string>
+      <key>few</key>
+      <string>%2$@ · ещё %1$ld компьютера</string>
+      <key>many</key>
+      <string>%2$@ · ещё %1$ld компьютеров</string>
+      <key>other</key>
+      <string>%2$@ · ещё %1$ld компьютера</string>
+    </dict>
+  </dict>
   <key>phoneShortcutMoreCards</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4263,6 +4283,106 @@
       <string>%1$ld задачи удалены безвозвратно.</string>
     </dict>
   </dict>
+  <key>settingsHomeUpdateConfirmFollowers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Затем сам обновится компьютер %2$@.</string>
+      <key>few</key>
+      <string>Затем сами обновятся компьютеры %2$@.</string>
+      <key>many</key>
+      <string>Затем сами обновятся компьютеры %2$@.</string>
+      <key>other</key>
+      <string>Затем сами обновятся компьютеры %2$@.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld задание</string>
+      <key>few</key>
+      <string>%1$ld задания</string>
+      <key>many</key>
+      <string>%1$ld заданий</string>
+      <key>other</key>
+      <string>%1$ld задания</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobs</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld фоновое задание остановится при перезапуске.</string>
+      <key>few</key>
+      <string>%1$ld фоновых задания остановятся при перезапуске.</string>
+      <key>many</key>
+      <string>%1$ld фоновых заданий остановятся при перезапуске.</string>
+      <key>other</key>
+      <string>%1$ld фоновых задания остановятся при перезапуске.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsTasks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld текущая задача получит до %2$@ мин, чтобы завершить то, что выполняет, а после перезапуска продолжится.</string>
+      <key>few</key>
+      <string>%1$ld текущие задачи получат до %2$@ мин, чтобы завершить то, что выполняют, а после перезапуска продолжатся.</string>
+      <key>many</key>
+      <string>%1$ld текущих задач получат до %2$@ мин, чтобы завершить то, что выполняют, а после перезапуска продолжатся.</string>
+      <key>other</key>
+      <string>%1$ld текущие задачи получат до %2$@ мин, чтобы завершить то, что выполняют, а после перезапуска продолжатся.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateWaitingCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ожидание, пока %1$ld текущая задача завершит то, что выполняет.</string>
+      <key>few</key>
+      <string>Ожидание, пока %1$ld текущие задачи завершат то, что выполняют.</string>
+      <key>many</key>
+      <string>Ожидание, пока %1$ld текущих задач завершат то, что выполняют.</string>
+      <key>other</key>
+      <string>Ожидание, пока %1$ld текущие задачи завершат то, что выполняют.</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsActionCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4941,6 +5061,66 @@
       <string>Вид %2$@ показывает %1$ld чисел, и пиковый размер экипажа всегда идёт первым. Нажмите на одно из них на изображении, чтобы изменить.</string>
       <key>other</key>
       <string>Вид %2$@ показывает %1$ld числа, и пиковый размер экипажа всегда идёт первым. Нажмите на одно из них на изображении, чтобы изменить.</string>
+    </dict>
+  </dict>
+  <key>shareNotesTab</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Пометки · %1$ld</string>
+      <key>few</key>
+      <string>Пометки · %1$ld</string>
+      <key>many</key>
+      <string>Пометки · %1$ld</string>
+      <key>other</key>
+      <string>Пометки · %1$ld</string>
+    </dict>
+  </dict>
+  <key>shareVotesClosed</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld голос. Голосование закрыто.</string>
+      <key>few</key>
+      <string>%1$ld голоса. Голосование закрыто.</string>
+      <key>many</key>
+      <string>%1$ld голосов. Голосование закрыто.</string>
+      <key>other</key>
+      <string>%1$ld голоса. Голосование закрыто.</string>
+    </dict>
+  </dict>
+  <key>shareVotesSoFar</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Пока %1$ld голос. Проголосуйте, чтобы увидеть итог.</string>
+      <key>few</key>
+      <string>Пока %1$ld голоса. Проголосуйте, чтобы увидеть, как они разделились.</string>
+      <key>many</key>
+      <string>Пока %1$ld голосов. Проголосуйте, чтобы увидеть, как они разделились.</string>
+      <key>other</key>
+      <string>Пока %1$ld голоса. Проголосуйте, чтобы увидеть, как они разделились.</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

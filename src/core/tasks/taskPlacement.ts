@@ -5,10 +5,12 @@ import {
   type CommittedPlacement,
   type ComputerMove,
   type HomeCopy,
+  type LineKeep,
   type MoveCancel,
   type PlacementSnapshot,
   type PlacementWait,
   placementReason,
+  placementReasonSaid,
   placementSnapshotSchema,
   UNCOMPARED_WAIT,
 } from "@shared/placement";
@@ -141,6 +143,32 @@ export class TaskPlacement {
           },
           feed: line.feed === true,
         });
+    })();
+  }
+
+  /**
+   * The captain's keep of the task in its computer's heavy-run line
+   * (`WorkShape.line_kept`, docs/heavy-runs.md "A keep"), with its one feed
+   * line, written as the first mate. A later keep replaces it.
+   */
+  keepInLine(id: string, keep: Omit<LineKeep, "at">, line: { text: string; said: Said }): void {
+    const at = this.writer.now();
+    this.writer.write(() => {
+      const record = this.writer.mustGet(id);
+      const kept: LineKeep = { ...keep, at };
+      this.writer.patch(id, {
+        shape: withShapeKey(record.shape, "line_kept", kept),
+        updatedAt: at,
+      });
+      this.writer.addEvent({
+        taskId: id,
+        at,
+        actor: "firstmate",
+        kind: "note",
+        text: line.text,
+        data: { news: true, lineKept: kept, said: line.said },
+        feed: true,
+      });
     })();
   }
 
@@ -507,13 +535,14 @@ export class TaskPlacement {
           : {}),
         updatedAt: this.writer.now(),
       });
+      const reasonSaid = placementReasonSaid(snapshot);
       this.writer.addEvent({
         taskId: id,
         at: this.writer.now(),
         actor: "host",
         kind: "note",
         text: placementReason(snapshot),
-        data: { news: true },
+        data: { news: true, ...(reasonSaid ? { said: reasonSaid } : {}) },
         feed: true,
       });
       return placement;

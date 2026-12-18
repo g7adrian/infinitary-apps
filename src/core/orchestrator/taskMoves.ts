@@ -12,6 +12,7 @@ import { agoWords, leftBehindLine, moveOutOfReach } from "@shared/recordBar";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { levelDefaultReasoning, type WorkShape } from "@shared/routingPolicy";
 import type { MoveDestination, MoveOptions, TaskView } from "@shared/tasks";
+import { seatTool } from "../axi/appToolWords";
 import { computerBehind } from "../connection/contractChanges";
 import {
   crewmateCardBodiesDir,
@@ -1080,7 +1081,7 @@ export class TaskMoves {
     const held = home
       ? `${HERE.This} holds its commit ${home.sha.slice(0, 7)}, brought here ${agoWords(home.at, this.host.now())}.`
       : `${HERE.This} has no record of which of its commits it holds.`;
-    return `${moveOutOfReach(name)} ${held} On the captain's yes, move_task with leave_behind continues it on another computer from what ${HERE.this} holds, leaving behind what only ${name} holds; without leave_behind, move_task says what that is and moves nothing.${waiting ? " Its move asked earlier waits for that computer meanwhile." : ""}`;
+    return `${moveOutOfReach(name)} ${held} On the captain's yes, ${seatTool("move_task")} with leave_behind continues it on another computer from what ${HERE.this} holds, leaving behind what only ${name} holds; without leave_behind, ${seatTool("move_task")} says what that is and moves nothing.${waiting ? " Its move asked earlier waits for that computer meanwhile." : ""}`;
   }
 
   /** A move waits on the computer it leaves, which is out of reach now, and leaves nothing behind yet. */
@@ -1455,7 +1456,10 @@ export class TaskMoves {
         cwd = copy.cwd;
         branch = copy.branch || out.branch;
       }
-      if (move.from !== RUNS_ON_THIS_MAC) machines?.forgetExecution?.(taskId);
+      // Its conversation starts over wherever it lands: a place kept here of
+      // an earlier one is set aside on a move off this Mac too, such as one
+      // a home move's hand-over left (INF-14979).
+      machines?.forgetExecution?.(taskId);
       const who = whoAsked(move.by);
       const fromName = this.computerName(move.from);
       this.options.tasks.placement.commitComputerMove(taskId, {

@@ -592,10 +592,11 @@ struct PhoneSwipeUndoCapsule: View {
 }
 
 extension PhoneSwipeBlockReason {
+    /// `computer` is the name of the computer the phone shows, where a choice made there is made.
     func stampWords(computer: String) -> String? {
         switch self {
         case .takesATap: PhoneMessages.phoneCardsSwipeTakesATap()
-        case .onComputer: PhoneMessages.phoneCardsSwipeOnNamed(computer: computer)
+        case .onComputer: PhoneMessages.phoneCardsSwipeOnComputer(computer: computer)
         case .answerFirst: PhoneMessages.phoneCardsSwipeAnswerFirst()
         case .unavailable: nil
         }
@@ -1179,7 +1180,7 @@ extension PhoneCards {
     /// Why a held choice did not go when the phone cannot change: out of reach, or nothing for a phone in reach that may
     /// only read, as before.
     private var notSentForReach: String? {
-        session.contact == "in-reach" ? nil : PhoneMessages.phoneCardsSwipeNotSentOutOfReach()
+        session.contact == "in-reach" ? nil : PhoneMessages.phoneCardsSwipeNotSentOutOfReach(computer: session.mac.name)
     }
 
     /// A card asked for by "N new", a notification's or notice's tap or a Tasks row: while a finger, a flight or the
