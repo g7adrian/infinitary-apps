@@ -123,7 +123,7 @@ class CardsSwipeJourney : CardBodyJourney() {
         bodyDrawn()
         throwCard(main = true, title = onMac)
         val hint = requireVisible(By.res("swipe-reason"), "the reason the throw could not decide").text
-        assertEquals("The hint names the computer", PhoneMessages.`phoneCardsSwipeOnNamed`(`computer` = "Test Mac mini"), hint)
+        assertEquals("The hint names the computer", PhoneMessages.`phoneCardsSwipeOnComputer`(`computer` = "Test Mac mini"), hint)
         requireAbsent(UNDO, "A choice made on the computer opens no Undo")
         requireVisible(By.res("card-title").text(onMac), "the card that resisted")
         assertNull("A resisted throw sends nothing", swipeState().past["swipe-onmac"])

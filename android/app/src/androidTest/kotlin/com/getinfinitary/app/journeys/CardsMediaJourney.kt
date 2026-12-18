@@ -279,6 +279,14 @@ class CardsMediaJourney : Journey() {
         requireAbsent(By.res("card-elsewhere-tag"), "Reading only, no tag")
         home("within-floor")
         assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("changes-off"), REACH_CHANGE_MS))
+        // With the reply field holding the keyboard, the first tap on an off button only puts the keyboard away: it
+        // answers nothing, as on every choice.
+        reveal("the reply field", By.res("card-reply")).click()
+        assertTrue("No keyboard came for the card's field\n${dump()}", CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) != null })
+        device.executeShellCommand("input text Later")
+        requireVisible(By.res("card-action-settings"), "Settings above the keyboard").click()
+        assertTrue("The tap did not put the keyboard away\n${dump()}", CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) == null })
+        requireAbsent(By.res("change-notice"), "The tap that puts the keyboard away answers nothing")
         pressOnlyOnAComputer("card-action-settings", "Settings on the face")
         turnTheCard()
         requireVisible(By.res("card-back"), "the card's back")
