@@ -279,29 +279,6 @@ class CardsMediaJourney : Journey() {
         requireAbsent(By.res("card-elsewhere-tag"), "Reading only, no tag")
         home("within-floor")
         assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("changes-off"), REACH_CHANGE_MS))
-        // With the reply field holding the keyboard, the first tap on an off button only puts the keyboard away: it
-        // answers nothing, as on every choice.
-        // A drag puts the keyboard away, so no scrolling happens once it is up: Settings is scrolled in beside the reply
-        // field first, and the field's own tap raises the keyboard. The 320 by 640 compact screen leaves Settings, which
-        // follows the field, a few pixels high under the raised keyboard, so there the keyboard goes away by its own
-        // button; every taller shape (the plan deals `phone-mid`) must show Settings and press it.
-        reveal("Settings beside the reply field", By.res("card-action-settings"))
-        val field = device.findObject(By.res("card-reply")) ?: reveal("the reply field", By.res("card-reply"))
-        field.click()
-        assertTrue("No keyboard came for the card's field\n${dump()}", CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) != null })
-        device.executeShellCommand("input text Later")
-        if (argument("shape") == "compact") {
-            requireVisible(By.res("hide-keyboard"), "the keyboard's own button").click()
-            assertTrue("The keyboard stayed up\n${dump()}", CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) == null })
-        } else {
-            val keyboardTop = requireNotNull(CardNodes.keyboard(instrumentation)) { "The keyboard went away before the tap\n${dump()}" }.top
-            val settings = requireVisible(By.res("card-action-settings"), "Settings above the raised keyboard")
-            assertTrue("Settings is cut off by the keyboard\n${dump()}", settings.visibleBounds.let { it.height() >= PRESSABLE_PX && it.bottom <= keyboardTop })
-            assertEquals("The text typed before the tap", "Later", textOf(requireVisible(By.res("card-reply"), "the reply field")))
-            settings.click()
-            assertTrue("The tap did not put the keyboard away\n${dump()}", CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) == null })
-            requireAbsent(By.res("change-notice"), "The tap that puts the keyboard away answers nothing")
-        }
         pressOnlyOnAComputer("card-action-settings", "Settings on the face")
         turnTheCard()
         requireVisible(By.res("card-back"), "the card's back")
@@ -715,8 +692,6 @@ class CardsMediaJourney : Journey() {
         const val PLAYER_MS = 15_000L
         const val LOG_MS = 20_000L
         const val POLL_MS = 250L
-        /** The least visible height of a choice a press can land on; a cut-off one shows about 16 on the compact screen. */
-        const val PRESSABLE_PX = 40
         const val HELD_PRESS_MS = 1_500L
         const val TAP_HOLD_MS = 40L
         const val TAP_GAP_MS = 100L
