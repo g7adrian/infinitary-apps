@@ -74,7 +74,8 @@
     "scene-tier": 99000
   },
   "phone-mid": {
-    "scene-tier": 103000
+    "scene-tier": 103000,
+    "cards-media": 175798
   },
   "phone-high": {
     "scene-tier": 120000
