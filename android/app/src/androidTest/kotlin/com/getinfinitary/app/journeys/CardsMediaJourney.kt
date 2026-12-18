@@ -274,30 +274,44 @@ class CardsMediaJourney : Journey() {
         eventually("The foot never said why its buttons are off", REACH_CHANGE_MS) {
             revealOrNull(listOf(By.res("changes-off")))?.let { textOf(it) == PhoneMessages.`phoneSessionUpdatePhone`() }?.takeIf { it }
         }
-        assertEquals("Reading only, the card says why once\n${dump()}", 1, device.findObjects(By.text(PhoneMessages.`phoneSessionUpdatePhone`())).size)
+        // The connection returns as access changes, so the foot can read out of reach between two readings: it is read until it says why once.
+        eventually("Reading only, the card never said why exactly once", REACH_CHANGE_MS) {
+            (device.findObjects(By.text(PhoneMessages.`phoneSessionUpdatePhone`())).size == 1).takeIf { it }
+        }
         assertFalse("Reading only, the strip is off\n${dump()}", reveal("the stopped browser's strip", By.res("card-browser")).isEnabled)
         requireAbsent(By.res("card-elsewhere-tag"), "Reading only, no tag")
         // The runner turns animations off, and Compose then finishes a pulse in no time: they run for this reading.
-        val animatorScale = device.executeShellCommand("settings get global animator_duration_scale").trim().takeIf { it.toFloatOrNull() != null } ?: "1"
+        // Its previous value, or its absence, goes back whatever the reading ends with.
+        val animatorScale = device.executeShellCommand("settings get global animator_duration_scale").trim()
         device.executeShellCommand("settings put global animator_duration_scale 1")
-        home("within-floor")
-        assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("changes-off"), REACH_CHANGE_MS))
-        // The strip was pressed before access went, so a count kept across the read-only spell would pulse its tag as it
-        // returns. A pulse scales the tag (`ElsewhereTag`), which moves its bounds: still, with no press, they stay put.
-        // The face holds two tags, the Settings choice's and the strip's, and each comes back as access does.
-        assertTrue("The tags did not come back with access\n${dump()}", CardNodes.waitUntil(WAIT_MS) { tagWidths().size == 2 })
-        val resting = tagWidths()
-        repeat(TAG_SAMPLES) {
-            assertEquals("A tag pulsed or went as access returned, with no press", resting, tagWidths())
-            SystemClock.sleep(TAG_SAMPLE_MS)
+        try {
+            home("within-floor")
+            // The strip was pressed before access went, so a count kept across the read-only spell would pulse its tag from
+            // the moment it returns. A pulse scales the tag (`ElsewhereTag`), which moves its bounds, so they are read from
+            // here until a second after both tags (the Settings choice's and the strip's) are back: with no press they stay put.
+            val seen = mutableListOf<List<Int>>()
+            val readUntil = SystemClock.uptimeMillis() + REACH_CHANGE_MS
+            var backAt = 0L
+            while (SystemClock.uptimeMillis() < readUntil && (backAt == 0L || SystemClock.uptimeMillis() - backAt < TAG_WINDOW_MS)) {
+                tagWidths().takeIf { it.size == 2 }?.let { seen += it; if (backAt == 0L) backAt = SystemClock.uptimeMillis() }
+                SystemClock.sleep(TAG_SAMPLE_MS)
+            }
+            assertTrue("The tags did not come back with access\n${dump()}", seen.isNotEmpty())
+            for (tag in 0..1) {
+                val widths = seen.map { it[tag] }
+                assertTrue("A tag pulsed as access returned, with no press: widths $widths", widths.max() - widths.min() <= 2)
+            }
+            assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("changes-off"), REACH_CHANGE_MS))
+            val resting = seen.last()
+            // The same reading sees a pulse when there is one: a press on the strip scales its tag.
+            reveal("the stopped browser's strip", By.res("card-browser")).click()
+            assertTrue("A press never pulsed a tag, so the reading above sees nothing\n${dump()}", CardNodes.waitUntil(WAIT_MS) {
+                tagWidths().let { now -> now.size == resting.size && now.indices.any { now[it] > resting[it] + 2 } }
+            })
+            saysWhereAndSendsNothing("the stopped browser's strip, pressed after access returned")
+        } finally {
+            device.executeShellCommand(if (animatorScale.toFloatOrNull() == null) "settings delete global animator_duration_scale" else "settings put global animator_duration_scale $animatorScale")
         }
-        // The same reading sees a pulse when there is one: a press on the strip scales its tag.
-        reveal("the stopped browser's strip", By.res("card-browser")).click()
-        assertTrue("A press never pulsed a tag, so the reading above sees nothing\n${dump()}", CardNodes.waitUntil(WAIT_MS) {
-            tagWidths().let { now -> now.size == resting.size && now.indices.any { now[it] > resting[it] + 2 } }
-        })
-        saysWhereAndSendsNothing("the stopped browser's strip, pressed after access returned")
-        device.executeShellCommand("settings put global animator_duration_scale $animatorScale")
         pressOnlyOnAComputer("card-action-settings", "Settings on the face")
         turnTheCard()
         requireVisible(By.res("card-back"), "the card's back")
@@ -714,9 +728,9 @@ class CardsMediaJourney : Journey() {
         const val PLAYER_MS = 15_000L
         const val LOG_MS = 20_000L
         const val POLL_MS = 250L
-        /** Readings of the tags' width over the second after access returns, spaced to cover one 360 ms pulse several times. */
-        const val TAG_SAMPLES = 12
-        const val TAG_SAMPLE_MS = 80L
+        /** Tag widths are read every 20 ms, so a 360 ms pulse is read many times, for 1 s once both tags are back. */
+        const val TAG_SAMPLE_MS = 20L
+        const val TAG_WINDOW_MS = 1_000L
         const val HELD_PRESS_MS = 1_500L
         const val TAP_HOLD_MS = 40L
         const val TAP_GAP_MS = 100L
