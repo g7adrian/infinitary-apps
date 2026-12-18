@@ -1,3 +1,4 @@
+import type { AwakeLine } from "@shared/awake";
 import type { AccountBudget } from "@shared/budget";
 import type { ClaudeCrewMode } from "@shared/claudeCrewMode";
 import type { AppCostLimitView, CostLimit } from "@shared/costLimit";
@@ -29,6 +30,7 @@ import type { AxiChannel } from "./axi/channel";
 import type { Batches } from "./batches/batches";
 import type { Calls } from "./call/calls";
 import type { LiveVoiceModels } from "./call/liveVoiceModels";
+import type { CardLinks } from "./cardLinks/cardLinks";
 import type { ComputerPort } from "./computers/computers";
 import type { HomeSource } from "./connection/connection";
 import type { DecisionModels } from "./decisions/decisionModel";
@@ -178,6 +180,8 @@ export type CoreServices = {
    * sweep, runs none.
    */
   stopWorkPresentation: () => void;
+  /** Closes the git endpoint and deletes its keys, once the crew's git has stopped (docs/forge.md, "Crew git through the app"). */
+  stopGitRoute: () => void;
   corrections?: ReturnType<typeof startCorrections>;
   /** Automatic tagging and Check existing tasks (docs/task-tags.md). */
   tagging?: ReturnType<typeof startTaskTagger>;
@@ -283,6 +287,8 @@ export type CoreServices = {
   devices: DevicePairing;
   /** This computer's own name, as its system gives it, under any name the person chose (`PairingNames.own`). */
   ownComputerName: string;
+  /** This computer's line about staying awake while its crew works, for its own row (`startHomeAwake`). */
+  ownAwakeLine: () => AwakeLine | undefined;
   /**
    * The wait before a merge, a push, a secret use or a computer's kept
    * events, which the copies on other computers follow while they run
@@ -488,6 +494,8 @@ export type CoreServices = {
   sharing: SharingService;
   /** A paired phone's report of a model's words (docs/sharing.md, "A report of a model's words"). */
   reports: OutputReports;
+  /** Cards shared as links (docs/card-links.md): the one place a card's copy is built, sealed and sent. */
+  cardLinks: CardLinks;
   activity: ActivityStore;
   /** Knowledge (docs/knowledge.md); present in every home, absent only in a helper or test. */
   knowledge?: KnowledgeService;

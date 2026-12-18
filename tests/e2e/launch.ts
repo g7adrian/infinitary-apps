@@ -109,9 +109,20 @@ export function packagedEntry(appDir = builtAppDir(), devFlavor = false, version
     const nativePlatform = process.platform;
     // The host's composition reads Linux, so its Keychain stays inert; every
     // other reader - the window, its keys, its menu - reads this computer's.
+    // Electron's own modules read this computer's too, even when the host
+    // composition calls them: they pick native calls by it, and the power
+    // monitor's first listener calls a shutdown hook that exists only in
+    // Linux's Electron, which elsewhere throws and stops the start.
     Object.defineProperty(process, "platform", {
       configurable: true,
-      get: () => (/\\bcreateElectronHost\\b/.test(new Error().stack ?? "") ? "linux" : nativePlatform),
+      get: () => {
+        const stack = new Error().stack ?? "";
+        // Line 0 is the error, line 1 this getter, line 2 what read the platform.
+        const reader = stack.split("\\n")[2] ?? "";
+        return /\\bcreateElectronHost\\b/.test(stack) && !reader.includes("node:electron/")
+          ? "linux"
+          : nativePlatform;
+      },
     });
     app.getAppPath = () => ${JSON.stringify(metadataDir)};
     ${version === undefined ? "" : `app.getVersion = () => ${JSON.stringify(version)};`}
@@ -536,6 +547,14 @@ export function hermeticEnv(input: {
     // port, never to Infinitary's real relay (docs/phone-push.md); a spec that
     // tests pushes names its own stand-in in `env`.
     INFINITARY_PUSH_RELAY_URL: "http://127.0.0.1:9/v1/push",
+    // A card menu's sharing read and every card link go to the same unused port, never to
+    // Infinitary's share service (docs/card-links.md); a spec that shares a card serves its stand-in in `env`.
+    INFINITARY_SHARE_SERVICE_URL: "http://127.0.0.1:9",
+    // Git the app's git endpoint passes on to a code host goes to the same
+    // unused port, never to the host with a made-up sign-in; a spec that
+    // serves a stand-in host names it in `env` (docs/forge.md, "Crew git
+    // through the app").
+    INFINITARY_GIT_UPSTREAM_URL: "http://127.0.0.1:9",
     // A task browser resolves only the names a spec gives it, so no page
     // reaches a real network (docs/task-browser.md, "Where a page may go").
     INFINITARY_TASK_BROWSER_HOSTS: "{}",

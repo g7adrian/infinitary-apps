@@ -17,9 +17,9 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "6d56aec8addb1f46"
+    "e671258aa3097ca0"
   "#settings-from-a-projects-files":
-    "4ec23274f83c72d3"
+    "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
     "6b0171e915a198d4"
   "#remove-a-project":
@@ -233,6 +233,7 @@ Những tệp đó giữ bản của lô, lô viết lại chúng, và phần m�
 **Hỏi trước khi gộp** quyết định ai gộp.
 Tuỳ chọn này bật trong dự án mới.
 Khi có đề nghị gộp, mô hình quyết định đối chiếu thẻ và danh sách tệp đã đổi với các chỉ dẫn thường trực của bạn, không đọc nội dung thay đổi.
+Nó cũng đọc hình vẽ rủi ro của thẻ, nên một chỉ dẫn có thể nêu các điểm trong đó, chẳng hạn “gộp mà không hỏi một thay đổi được chấm thấp ở mọi khía cạnh” hoặc “hỏi tôi trước về bất kỳ thay đổi nào bị chấm cao ở Hoàn tác”; một điểm mà thủy thủ bỏ trống không bao giờ được tính là thấp.
 Nếu một chỉ dẫn cho phép thay đổi này, ứng dụng gộp phiên bản được đề nghị và cho biết đã làm theo chỉ dẫn nào.
 Nếu bạn muốn tự quyết định, thẻ sẽ chờ bạn nhấn.
 Nếu không có chỉ dẫn nào quyết định, cài đặt của dự án được áp dụng.
@@ -262,7 +263,7 @@ Hãy sửa dòng đó và nhấn **Lưu**, hoặc tắt công tắc để bỏ d
 
 Một kho lưu trữ có thể tự đặt **Phạm vi**, **Độ kỹ lưỡng**, **Yêu cầu các kiểm tra pull request** và **Nhánh làm việc** trong `.infinitary/settings.json` trên nhánh mặc định của nó, để mọi người làm việc trên đó cùng dùng chung.
 Một cài đặt mà tệp nêu ra sẽ hiển thị trên trang của dự án cùng với tệp và phiên bản mà nó lấy từ đó, và chỉ thay đổi được trong tệp.
-Một thay đổi không do chính bạn gộp sẽ chờ **Áp dụng** trên trang của dự án.
+Một thay đổi không do Infinitary gộp sẽ chờ **Áp dụng** trên trang của dự án.
 Xem [Tệp của dự án](/vi/project-files/) để biết từng cài đặt, một ví dụ và những gì vẫn ở trong Cài đặt.
 
 ## Các tài khoản mà một dự án dùng {#the-accounts-a-project-uses}

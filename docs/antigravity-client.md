@@ -56,7 +56,7 @@ A missing program, an older one, one that says it has no MCP over HTTP or never 
 
 The Agent Client Protocol is JSON-RPC 2.0, one message per line on the program's stdin and stdout (`acpConnection.ts`).
 A session opens with `session/new`, or reopens its recorded conversation with `session/resume` (or `session/load` on a program that offers only that), and chooses its model and thinking level with `session/set_config_option`.
-Each model offers its own thinking levels, and `session/new` lists only the opening model's, so after switching models the session reads the levels from the program's next full option list (the switch's answer or a `config_option_update`); it sends the asked level or the nearest below it the chosen model offers, sends none when that model offers none or the program never lists its levels, and clips each later turn's level to the same list.
+Each model offers its own thinking levels, and `session/new` lists only the opening model's, so after switching models the session reads the levels from the program's next full option list (the switch's answer or a `config_option_update`); it sends the asked level or the nearest below it the chosen model offers, sends none when that model offers none or the program never lists its levels, and clips each later turn's level to the same list ("Thinking levels").
 Each of those exchanges, and `initialize`, waits two minutes at most for the program's answer; a program that stays silent is stopped and the session refused, so a hung program never holds the task.
 A recorded conversation the program cannot reopen starts a new one; the session then names the new conversation, and the crew carries it as a conversation that could not be reopened: a note on the task's record, and the restart notice with the brief on its first prompt (`CrewSessions.openCrewmate`).
 A turn is one `session/prompt`; the program streams `session/update` notifications for words, thinking and tool calls, and answers the prompt with its stop reason and usage.
@@ -133,7 +133,8 @@ The program cuts a tool answer longer than about 10,000 bytes to its two ends an
 ## One account on agy's own sign-in
 
 Google asked that the integration use the sign-in the program keeps for itself, and that Infinitary manage no sign-in of its own.
-So each computer keeps one Antigravity account, and every run of the program uses the program's own sign-in, in the system keyring or, on a computer with none, the file the program writes at `~/.gemini/antigravity-cli/antigravity-oauth-token` (agy #1336).
+So each computer keeps one Antigravity account, and every run of the program uses the program's own sign-in, in the system keyring or, on a computer with none, the file the program writes at `~/.gemini/antigravity-cli/antigravity-oauth-token` (agy #1336), which agy 1.6.0 names `antigravity-oauth-token-unified` for a unified sign-in.
+That second name comes from the program itself; no keyring-less unified sign-in has been seen writing it.
 Infinitary never reads, copies or moves that sign-in, makes no account folder and never passes `AGY_CLI_FORCE_FILE_TOKEN_STORAGE`.
 
 The several-account path, with each account's sign-in in a folder of its own, a second account, Make active and "Sign in with another Google account", stays in the code behind one switch, `antigravityMultiAccount` in `src/shared/providers.ts`, off in every build (docs/architecture.md §16.1).
@@ -146,7 +147,7 @@ Connecting shows Google's terms first, whose second sentence says Infinitary use
 Otherwise it runs the program's own sign-in, `agy acp --login` with no `--gemini-dir` and no file switch, after the version question every sign-in asks; the app opens Google's link and writes the pasted code to the program, as below, and the sign-in lands where the program keeps its own, as the terminal's would.
 Once that sign-in exits 0, it asks the program once more the same way, and a session that opens keeps the new sign-in's plan tier and models, so the lists name every model it offers at once; any other answer leaves the account signed in with the shipped list until the next offer check ("The model list").
 A row's Sign in does the same.
-The sign-in check, the offer check, a crewmate and the allowance read each run in a folder of the app's own whose token path either is absent or links to the program's own token file (`linkAgyOwnSignIn`), so a link to an account folder from before or a token the program wrote there goes first.
+The sign-in check, the offer check, a crewmate and the allowance read each run in a folder of the app's own whose token path under each name either is absent or links to the program's own token file of that name (`linkAgyOwnSignIn`), so a link to an account folder from before or a token the program wrote there goes first.
 That link goes when its run ends (`dropAgyOwnSignInLink`): on every system, a link on Windows being a hard link that would otherwise keep the token's bytes in the app's folder after the program signs out or replaces its file.
 Every session of a task shares its folder, and a renewal starts the next program before the last has exited, so a crewmate's link goes only when the last program running in that folder ends (`programsOnLink` in `antigravitySession.ts`).
 Removing the account sends the program nothing and leaves its sign-in as it is.
@@ -201,7 +202,7 @@ Each session hands over the models the program offered when its conversation ope
 `AntigravityOffers` holds the list only while the app runs.
 
 The background offer check (`AntigravityAuthBackend.checkOffers`, run by `AntigravityHome.checkOffers`) asks the program without a conversation for the active Antigravity account only, so a model Google adds to the active plan reaches the lists with no session and no press (INF-8664's approved plan, the captain's answer "on its own, plus that menu item", scoped to the active account by INF-9071 part 3); inactive rows check only when the person presses Check for new models.
-It runs `agy acp --gemini-dir <folder>` (`initialize`, `session/new` with no tool servers, `session/close`, 20-second limit, no prompt, `usageEnv`): on `<account>/home/.gemini` with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` (keeping the folder intact, and returning `signed-out` without spawning if the token file is missing) for a folder account, or in a temporary `offer-check` folder inside the account's folder (removed afterwards) for a legacy terminal account.
+It runs `agy acp --gemini-dir <folder>` (`initialize`, `session/new` with no tool servers, a model switch per other offered model to read its thinking levels ("Thinking levels"), `session/close`, 20-second limit, no prompt, `usageEnv`): on `<account>/home/.gemini` with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` (keeping the folder intact, and returning `signed-out` without spawning if the token file is missing) for a folder account, or in a temporary `offer-check` folder inside the account's folder (removed afterwards) for a legacy terminal account.
 It runs after the startup sweep, on each catalog pass (`CATALOG_REFRESH_EVERY_MS`, `docs/model-lists.md`), and when the person opens Settings → Intelligence (`inf:quota:opened`) while the account's offers and its last check since the account last signed in are over ten minutes old (`OFFERS_FRESH_MS`); that last trigger is never awaited.
 A sign-in forgets the account's last check (`onSignedIn`), so a check that failed while the program was signed out, such as the one after a signed-out start, no longer holds the next opening for ten minutes; offers the sign-in itself heard still count as fresh.
 A session it opened that offers a model the app runs hands those models to `AntigravityOffers` and saves a plan tier the program named in `antigravity-tier.json`, whose one writer stays the backend, and the row reads it again.
@@ -215,6 +216,17 @@ The shipped list names the model choice of the program's recorded `session/new` 
 A shipped model Google no longer offers is refused when the account's first session opens ("Antigravity does not offer the model … on this sign-in"); that session has already handed over the program's list, which re-reads the account's served list, so later work routes to a model it offers.
 When the offer changes, record the program's new `session/new` answer into the fixture and name its model choice in `ANTIGRAVITY_MODELS`.
 
+## Thinking levels
+
+Each model's thinking menu on the Models board lists the levels the program offers that model, read from its `thought_level` option (`thinkingChoiceOf`, `thinkingCapabilitiesOf` in `acpReading.ts`).
+The program names them None, Low, Medium, High, Extra and Max: Extra is Extra high (`xhigh`), Max is Max (`max`), a rung of its own, and None is no rung.
+A model whose option names no rung, or that has no `thought_level` option, shows the model's own fixed entry, and its sessions send no level.
+`AntigravityOffers` keeps each account's menus by model while the app runs, and the account's served models carry them (`modelsForAccount`, `accountStore.ts`), so a computer that runs work reports them to the home with its models.
+Until the program has named a model's levels, its menu is Low, Medium and High (`antigravityReasoningCapabilities`).
+A session hands over the levels its opening answer names for the program's current model and, after it switches models, those each full option list the program sends, in its answer or an update, names for the model that list names as current (`onLevels`).
+The sign-in's read and the offer check (`checkSignIn`) switch the session they open through every other offered model with `session/set_config_option`, before `session/close` and with no prompt, and keep each full option list's levels for the model that list names as current; a switch that fails or takes over five seconds ends the reading with what it has and leaves the check's answer as it was.
+The board's effective level for a level's Auto (`effectiveReasoning`, `modelSlots.ts`) and the level a session sends (`openingThinking`) both take the asked level or the nearest below it the model offers, so the board shows what the session sends; `antigravityThinking.bounded.test.ts` checks both rules, and that a session never sends a level the model does not offer, for every set of offered levels.
+
 ## The allowance
 
 The program's print-mode usage report, `agy -p /usage --output-format json --print-timeout 20s`, answers without starting a turn, spending any of the plan or leaving a conversation behind (`antigravityUsage.ts`).
@@ -227,6 +239,8 @@ So each read runs in a home of the app's own, first runs the program's `agy usag
 Both runs have the program's automatic update off (`AGY_CLI_DISABLE_AUTO_UPDATE=true`) and its account line hidden (`AGY_CLI_HIDE_ACCOUNT_INFO=true`), and set `HOME` (and `USERPROFILE` on Windows, since `agy` is a Go program), because neither `agy -p` nor `agy usage` takes `--gemini-dir`.
 A folder account's home is `<account>/home`, with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`.
 A legacy terminal account's home is `usage-home` inside the account's folder, made afresh for each read and removed after it; its sign-in stays the Terminal's, in the login keychain, which macOS finds under the home folder, so on macOS that home's `Library/Keychains` links to the person's own (`prepareAntigravityReadHome`), and the link goes before the home is removed.
+The program (1.5.30 and later) finds a unified sign-in, the one it shares with Google's desktop app, only when its home holds `.gemini/antigravity-unified-session`, an empty file it writes at that sign-in; without it `agy usage --json` answers "Please sign in to view account usage" and exits 1 (#1965, #855).
+So on every system, when the program's own home (`HOME`, `USERPROFILE` on Windows) holds that file, `usage-home` gets an empty file of the same name, made with the home and removed with it; the person's own file is never read, linked or changed.
 With no account folder to read in, nothing runs.
 The program itself is found in the person's own environment (`~/.local/bin` first), never in the read's home.
 Each run starts in a process group of its own; when it ends, by its answer, its time limit or its output limit, the whole group is stopped (`SIGTERM`, then `SIGKILL` two seconds later), so no tool server it started keeps running.

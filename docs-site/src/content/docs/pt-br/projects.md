@@ -17,9 +17,9 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "6d56aec8addb1f46"
+    "e671258aa3097ca0"
   "#settings-from-a-projects-files":
-    "4ec23274f83c72d3"
+    "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
     "6b0171e915a198d4"
   "#remove-a-project":
@@ -233,6 +233,7 @@ Esses arquivos mantêm a cópia do lote, o lote os reescreve, e a descrição da
 **Perguntar antes de mesclar** decide quem mescla.
 Essa opção vem ativada em novos projetos.
 Ao receber uma proposta de mesclagem, o modelo compara o cartão e a lista de arquivos alterados com suas diretrizes permanentes, sem ler o diff.
+Ele também lê o desenho de risco do cartão, então uma diretriz pode citar as avaliações dele, como “mescle sem perguntar uma mudança avaliada como baixa em tudo” ou “me pergunte antes sobre qualquer mudança avaliada como alta em Desfazer”; uma avaliação que o tripulante deixou de fora nunca conta como baixa.
 Se uma diretriz permitir a mudança, o aplicativo mescla a versão proposta e informa qual diretriz seguiu.
 Se você pediu para decidir, o cartão espera seu clique.
 Se nenhuma diretriz decidir, vale a configuração do projeto.
@@ -262,7 +263,7 @@ Mude a linha e pressione **Salvar**, ou desligue a chave para deixá-la de fora.
 
 Um repositório pode definir seu próprio **Escopo**, **Cuidado**, **Exigir verificações nas solicitações de pull** e **Branch de trabalho** em `.infinitary/settings.json` no seu branch padrão, para que todos que trabalham nele os compartilhem.
 Um ajuste que o arquivo nomeia aparece na página do projeto com o arquivo e a versão de onde veio, e só muda no arquivo.
-Uma alteração que você não mesclou espera por **Aplicar** na página do projeto.
+Uma alteração que o Infinitary não mesclou espera por **Aplicar** na página do projeto.
 Veja [Arquivos do projeto](/pt-br/project-files/) para cada ajuste, um exemplo e o que fica em Ajustes.
 
 ## As contas de um projeto {#the-accounts-a-project-uses}

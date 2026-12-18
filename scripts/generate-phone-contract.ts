@@ -50,12 +50,17 @@ const requests = {
   projectConfigure: "inf:repos:configure", runbooks: "inf:settings:runbooks:get", runbookSet: "inf:settings:runbooks:set",
   // INF-4012's direction 1: the computer's own update, read and started from the phone on any major (src/shared/homeUpdate.ts).
   homeUpdate: "inf:home-update:status", homeUpdateInstall: "inf:home-update:install", homeUpdateLater: "inf:home-update:later",
+  // INF-14651's plan, part 2: Check for updates reads the computer's release source now (`home-update-check.md`).
+  homeUpdateCheck: "inf:home-update:check",
   // INF-4794: the phone hands its computer where its cards are pushed, or null to stop (docs/phone-push.md).
   devicesPush: "inf:devices:push",
   // The phone tells its computer whether its own Tailscale is on (docs/ios.md, "Tailscale in this app").
   devicesPhoneTailscale: "inf:devices:phone-tailscale",
   // INF-6763's plan, part 3: the revert icon takes back the newest message (docs/task-capture.md, "Taking back a message").
   takeBack: "inf:conversation:take-back",
+  // A call with the first mate, held through the home (docs/live-voice.md, "From a phone").
+  liveVoice: "inf:settings:live-voice",
+  callShown: "inf:call:shown", callStart: "inf:call:start", callAudio: "inf:call:audio", callCard: "inf:call:card", callEnd: "inf:call:end",
   // A phone that has not chosen its own crew grouping starts from the computer's, once (docs/ios.md, "Grouping the crew").
   crewGrouping: "inf:settings:crew-grouping:get",
   // INF-6888's part 3: the person's own color themes worked out, which the phone draws under Yours (docs/themes.md).
@@ -175,6 +180,15 @@ try {
   const { PHONE_TAILSCALE_CHANGE } = await runner.import<typeof import("../src/shared/tailscale.ts")>(join(REPO_ROOT, "src/shared/tailscale.ts"));
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${PHONE_TAILSCALE_CHANGE}.md`))) throw new Error(`No contract change ${PHONE_TAILSCALE_CHANGE}`);
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${phonePushWithdrawChange}.md`))) throw new Error(`No contract change ${phonePushWithdrawChange}`);
+  // The phone asks whether calls are offered only of a home that lists this change, and offers none without its yes.
+  const callsOfferedChange = "calls-offered";
+  // The phone lists it, so its home says the picked voice is ready whichever provider it comes from.
+  const liveVoiceSourcesChange = "live-voice-sources";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${liveVoiceSourcesChange}.md`))) throw new Error(`No contract change ${liveVoiceSourcesChange}`);
+  const callLive = "inf:call:live";
+  if (!contract.pushes[callLive]) throw new Error(`The home pushes no ${callLive}`);
+  const { CALL_AUDIO_IN_RATE, CALL_AUDIO_OUT_RATE } = await runner.import<typeof import("../src/shared/liveVoice.ts")>(join(REPO_ROOT, "src/shared/liveVoice.ts"));
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${callsOfferedChange}.md`))) throw new Error(`No contract change ${callsOfferedChange}`);
   // INF-6763's plan, part 3: the phone offers the revert icon and Edit only to a home that lists this change, and
   // keeps them for the same minute the home allows.
   const takeBackChange = "take-back-message";
@@ -193,6 +207,9 @@ try {
   // The phone lists it, so its home sends the rules a repository's own files declare, with Apply (docs/project-files.md).
   const projectFileRulesChange = "project-file-rules";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${projectFileRulesChange}.md`))) throw new Error(`No contract change ${projectFileRulesChange}`);
+  // The phone lists it, so its home sends which stop a waiting automation rule has and each integration row's Use on.
+  const integrationUseOnChange = "integration-use-on";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${integrationUseOnChange}.md`))) throw new Error(`No contract change ${integrationUseOnChange}`);
   // The phone lists it because it leaves out its own steps lead for a body holding the host's, so its home sends that body whole.
   const planStepsInBodyChange = "plan-steps-in-body";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${planStepsInBodyChange}.md`))) throw new Error(`No contract change ${planStepsInBodyChange}`);
@@ -263,8 +280,10 @@ try {
   const groupEnum = `\npublic enum PhoneTaskGroup: String, CaseIterable, Sendable {\n    case ${NOW_GROUPS.join(", ")}\n    public var title: String {\n        switch self {\n${NOW_GROUPS.map((group) => `        case .${group}: ${capitalized(NOW_GROUP_TITLES[group])}`).join("\n")}\n        }\n    }\n    public static func reading(status: String, work: Bool, required: Bool, waiting: Bool, starting: Bool, onRequest: Bool, minimized: Bool = false, backlog: Bool = false, handed: Bool = false) -> Self? {\n        guard let state = ${JSON.stringify(statuses)}.firstIndex(of: status) else { return nil }\n        let bits = (handed ? 128 : 0) + (backlog ? 64 : 0) + (minimized ? 32 : 0) + (work ? 16 : 0) + (required ? 8 : 0) + (waiting ? 4 : 0) + (starting ? 2 : 0) + (onRequest ? 1 : 0)\n        return readings[state * 256 + bits]\n    }\n    private static let readings: [Self?] = [\n${groupRows}\n    ]\n}\n`;
   // A phone reads the scene from a home on this major or later without its change name.
   const { CARD_SEEN_UPDATE_SINCE, FOLDED_INTO_16_SINCE, HOME_UPDATE_FOLDED, MESSAGES_WHILE_READING, PHONE_DIAGNOSTICS_SINCE, SCENE_OBSERVATIONS_SINCE } = await runner.import<typeof import("../src/shared/contractFeatures.ts")>(join(REPO_ROOT, "src/shared/contractFeatures.ts"));
-  const { HOME_UPDATE } = await runner.import<typeof import("../src/shared/homeUpdate.ts")>(join(REPO_ROOT, "src/shared/homeUpdate.ts"));
+  const { HOME_UPDATE, HOME_UPDATE_CHECKS } = await runner.import<typeof import("../src/shared/homeUpdate.ts")>(join(REPO_ROOT, "src/shared/homeUpdate.ts"));
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${HOME_UPDATE}.md`))) throw new Error(`No contract change ${HOME_UPDATE}`);
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${HOME_UPDATE_CHECKS}.md`))) throw new Error(`No contract change ${HOME_UPDATE_CHECKS}`);
+  const { UPDATE_SAVE_LIMIT_MS } = await runner.import<typeof import("../src/shared/workUpdate.ts")>(join(REPO_ROOT, "src/shared/workUpdate.ts"));
   // A line in the Mac's own words names that Mac where it says this computer (docs/view.md, "The first mate's own words").
   // The welcome card's title in the phone's language, as the Mac's `wordedTitle` (src/shared/welcome.ts): its body's
   // mark, and the English a saved card keeps, read from the catalog since the marked owner answers marks.
@@ -273,12 +292,22 @@ try {
   const welcomeTitle = (JSON.parse(readFileSync(join(REPO_ROOT, "src/shared/i18n/messages/en/welcome.json"), "utf8")) as Record<string, unknown>).welcomeTitle;
   if (typeof welcomeTitle !== "string") throw new Error("The catalog has no welcomeTitle");
   const { HERE, PLACE_SAID, placesAs } = await runner.import<typeof import("../src/shared/deviceNames.ts")>(join(REPO_ROOT, "src/shared/deviceNames.ts"));
-  const text = `// Generated by scripts/generate-phone-contract.ts from docs/contract.json, src/shared/feed.ts, src/shared/deviceNames.ts, src/shared/nowPanel.ts, src/panels/now/words.ts, the task record's word owners, src/shared/pastCard.ts, src/shared/secrets.ts, src/shared/phoneLink.ts, src/shared/contractFeatures.ts, src/shared/homeUpdate.ts, src/shared/takeBack.ts, src/core/secrets/approvals.ts, src/core/secrets/bringCard.ts, src/shared/integrations.ts, src/renderer/src/devices/viewWords.ts, src/core/signInReturns.ts, src/shared/reads.ts, src/shared/personal/manifest.ts, src/shared/phonePush.ts, src/shared/tailscale.ts, src/shared/sitePages.ts, src/shared/cardDrafts.ts, src/shared/choiceCarried.ts, src/shared/connection.ts, src/renderer/src/app/draftSync.ts and the message catalog.\npublic enum PhoneContract {\n    public static let cardCurrentUpdateSeen = "card-current-update-seen"\n    public static let cardCurrentUpdateSeenSince = ${Number(CARD_SEEN_UPDATE_SINCE.split(".")[0])}\n    public static let sceneObservations = "native-scene-observations"\n    public static let sceneObservationsSince = ${Number(SCENE_OBSERVATIONS_SINCE.split(".")[0])}\n    public static let phoneDiagnosticsSince = ${Number(PHONE_DIAGNOSTICS_SINCE.split(".")[0])}\n    public static let foldedInto16Since = ${Number(FOLDED_INTO_16_SINCE.split(".")[0])}\n    public static let version = ${JSON.stringify(contract.protocolVersion)}\n    public static let viewFloor = ${contract.versionRule.viewFloor}\n    public static let pairPath = ${JSON.stringify(contract.connection.pair.path)}\n    public static let connectionPath = ${JSON.stringify(contract.connection.path)}\n    public static let maxFrameBytes = ${contract.connection.maxFrameBytes}\n    public static let frameParts = ${JSON.stringify(partsChange)}\n    public static let cardAnnotations = ${JSON.stringify(annotationsChange)}\n    public static let boardWithoutClosed = ${JSON.stringify(boardWithoutClosedChange)}\n    public static let secretsAsk = ${JSON.stringify(secretsAskChange)}\n    public static let secretsBring = ${JSON.stringify(secretsBringChange)}\n    public static let secretBringCardPrefix = ${JSON.stringify(bringCardPrefix)}\n    public static let cardAnswerSkipped = ${JSON.stringify(answerSkippedChange)}\n    public static let cardAnsweredByCrewmate = ${JSON.stringify(answeredByCrewmateChange)}\n    public static let settingsCurrent = ${JSON.stringify(settingsCurrentChange)}\n    public static let cardDrafts = ${JSON.stringify(cardDraftsChange)}\n    public static let choiceAttachments = ${JSON.stringify(choiceAttachmentsChange)}\n    public static let catchUpShown = ${JSON.stringify(catchUpShownChange)}\n    public static let removalNotice = ${JSON.stringify(removalNoticeChange)}\n    public static let draftQuietMs = ${DRAFT_QUIET_MS}\n    public static let phonePush = ${JSON.stringify(phonePushChange)}\n    public static let phonePushWithdraw = ${JSON.stringify(phonePushWithdrawChange)}\n    public static let phoneTailscale = ${JSON.stringify(PHONE_TAILSCALE_CHANGE)}\n    public static let pushRelay = ${JSON.stringify(PHONE_PUSH_RELAY)}\n    public static let privacyPolicyPage = ${JSON.stringify(PRIVACY_POLICY_PAGE)}\n    public static let downloadsPage = ${JSON.stringify(DOWNLOADS_PAGE)}\n    public static let appStorePage = ${JSON.stringify(APP_STORE_PAGE)}\n    public static let messagesWhileReading = ${JSON.stringify(MESSAGES_WHILE_READING)}\n    public static let homeUpdate = ${JSON.stringify(HOME_UPDATE)}\n    public static let homeUpdateFolded = ${HOME_UPDATE_FOLDED}\n    public static let takeBackMessage = ${JSON.stringify(takeBackChange)}\n    public static let ownThemesWorked = ${JSON.stringify(ownThemesChange)}\n    public static let crewGrouping = ${JSON.stringify(crewGroupingChange)}\n    public static let crewGroupingNone = ${JSON.stringify(crewGroupingNoneChange)}\n    public static let automationSeveralTimes = ${JSON.stringify(automationSeveralTimesChange)}\n    public static let automationPreviewRule = ${JSON.stringify(automationPreviewRuleChange)}\n    public static let projectFileRules = ${JSON.stringify(projectFileRulesChange)}\n    public static let sentPictures = ${JSON.stringify(sentPicturesChange)}\n    public static let sentFiles = ${JSON.stringify(sentFilesChange)}\n    public static let pictureSets = ${JSON.stringify(pictureSetsChange)}\n    public static let crewmateTabFiles = ${JSON.stringify(crewmateTabFilesChange)}\n    public static let crewmateTranscriptHeld = ${JSON.stringify(crewmateTranscriptHeldChange)}\n    public static let crewmateTranscriptTails = ${JSON.stringify(crewmateTranscriptTailsChange)}\n    public static let pastCardFiles = ${JSON.stringify(pastCardFilesChange)}\n    public static let homeMoveReachPhone = ${JSON.stringify(homeMoveReachPhoneChange)}\n    public static let connectionPort = ${CONNECTION_PORT}\n    public static let homeAddedAddresses = ${JSON.stringify(homeAddedAddressesChange)}\n    public static let planStepsInBody = ${JSON.stringify(planStepsInBodyChange)}\n    public static let outputReport = ${JSON.stringify(outputReportChange)}\n    public static let takeBackWindowMs: Double = ${TAKE_BACK_WINDOW_MS}\n    public static let cards = ${JSON.stringify(reads.cards)}\n    public static let feed = ${JSON.stringify(reads.feed)}\n    public static let hereWords = ${JSON.stringify([HERE.This, HERE.this])}\n    public static let placeThis = ${JSON.stringify(PLACE_SAID.this.m)}\n    public static let placeHere = ${JSON.stringify(PLACE_SAID.here.m)}\n    public static let welcomeBodyMark = ${JSON.stringify(WELCOME_BODY_MARK)}\n    public static let welcomeTitle = ${JSON.stringify(welcomeTitle)}\n    public static let cardWordsMark = ${JSON.stringify(CARD_WORDS_MARK)}\n    public static let saidList = ${JSON.stringify(SAID_LIST)}\n    public static let placeOn = ${JSON.stringify((placesAs({ m: "x", a: { place: PLACE_SAID.here } }, "N").a?.place as { m: string }).m)}\n}\n\nenum FeedChange: String {\n${cases}\n}\n`;
+  const text = `// Generated by scripts/generate-phone-contract.ts from docs/contract.json, src/shared/feed.ts, src/shared/deviceNames.ts, src/shared/nowPanel.ts, src/panels/now/words.ts, the task record's word owners, src/shared/pastCard.ts, src/shared/secrets.ts, src/shared/phoneLink.ts, src/shared/contractFeatures.ts, src/shared/homeUpdate.ts, src/shared/workUpdate.ts, src/shared/takeBack.ts, src/core/secrets/approvals.ts, src/core/secrets/bringCard.ts, src/shared/integrations.ts, src/renderer/src/devices/viewWords.ts, src/core/signInReturns.ts, src/shared/reads.ts, src/shared/personal/manifest.ts, src/shared/phonePush.ts, src/shared/tailscale.ts, src/shared/sitePages.ts, src/shared/cardDrafts.ts, src/shared/choiceCarried.ts, src/shared/connection.ts, src/renderer/src/app/draftSync.ts and the message catalog.\npublic enum PhoneContract {\n    public static let cardCurrentUpdateSeen = "card-current-update-seen"\n    public static let cardCurrentUpdateSeenSince = ${Number(CARD_SEEN_UPDATE_SINCE.split(".")[0])}\n    public static let sceneObservations = "native-scene-observations"\n    public static let sceneObservationsSince = ${Number(SCENE_OBSERVATIONS_SINCE.split(".")[0])}\n    public static let phoneDiagnosticsSince = ${Number(PHONE_DIAGNOSTICS_SINCE.split(".")[0])}\n    public static let foldedInto16Since = ${Number(FOLDED_INTO_16_SINCE.split(".")[0])}\n    public static let version = ${JSON.stringify(contract.protocolVersion)}\n    public static let viewFloor = ${contract.versionRule.viewFloor}\n    public static let pairPath = ${JSON.stringify(contract.connection.pair.path)}\n    public static let connectionPath = ${JSON.stringify(contract.connection.path)}\n    public static let maxFrameBytes = ${contract.connection.maxFrameBytes}\n    public static let frameParts = ${JSON.stringify(partsChange)}\n    public static let cardAnnotations = ${JSON.stringify(annotationsChange)}\n    public static let boardWithoutClosed = ${JSON.stringify(boardWithoutClosedChange)}\n    public static let secretsAsk = ${JSON.stringify(secretsAskChange)}\n    public static let secretsBring = ${JSON.stringify(secretsBringChange)}\n    public static let secretBringCardPrefix = ${JSON.stringify(bringCardPrefix)}\n    public static let cardAnswerSkipped = ${JSON.stringify(answerSkippedChange)}\n    public static let cardAnsweredByCrewmate = ${JSON.stringify(answeredByCrewmateChange)}\n    public static let settingsCurrent = ${JSON.stringify(settingsCurrentChange)}\n    public static let cardDrafts = ${JSON.stringify(cardDraftsChange)}\n    public static let choiceAttachments = ${JSON.stringify(choiceAttachmentsChange)}\n    public static let catchUpShown = ${JSON.stringify(catchUpShownChange)}\n    public static let removalNotice = ${JSON.stringify(removalNoticeChange)}\n    public static let draftQuietMs = ${DRAFT_QUIET_MS}\n    public static let phonePush = ${JSON.stringify(phonePushChange)}\n    public static let phonePushWithdraw = ${JSON.stringify(phonePushWithdrawChange)}\n    public static let phoneTailscale = ${JSON.stringify(PHONE_TAILSCALE_CHANGE)}\n    public static let pushRelay = ${JSON.stringify(PHONE_PUSH_RELAY)}\n    public static let privacyPolicyPage = ${JSON.stringify(PRIVACY_POLICY_PAGE)}\n    public static let downloadsPage = ${JSON.stringify(DOWNLOADS_PAGE)}\n    public static let appStorePage = ${JSON.stringify(APP_STORE_PAGE)}\n    public static let messagesWhileReading = ${JSON.stringify(MESSAGES_WHILE_READING)}\n    public static let homeUpdate = ${JSON.stringify(HOME_UPDATE)}\n    public static let homeUpdateFolded = ${HOME_UPDATE_FOLDED}\n    public static let homeUpdateChecks = ${JSON.stringify(HOME_UPDATE_CHECKS)}\n    public static let homeUpdateSaveMinutes = ${UPDATE_SAVE_LIMIT_MS / 60_000}\n    public static let callsOffered = ${JSON.stringify(callsOfferedChange)}\n    public static let liveVoiceSources = ${JSON.stringify(liveVoiceSourcesChange)}\n    public static let callLive = ${JSON.stringify(callLive)}\n    public static let callAudioInRate = ${CALL_AUDIO_IN_RATE}\n    public static let callAudioOutRate = ${CALL_AUDIO_OUT_RATE}\n    public static let takeBackMessage = ${JSON.stringify(takeBackChange)}\n    public static let ownThemesWorked = ${JSON.stringify(ownThemesChange)}\n    public static let crewGrouping = ${JSON.stringify(crewGroupingChange)}\n    public static let crewGroupingNone = ${JSON.stringify(crewGroupingNoneChange)}\n    public static let automationSeveralTimes = ${JSON.stringify(automationSeveralTimesChange)}\n    public static let automationPreviewRule = ${JSON.stringify(automationPreviewRuleChange)}\n    public static let projectFileRules = ${JSON.stringify(projectFileRulesChange)}\n    public static let integrationUseOn = ${JSON.stringify(integrationUseOnChange)}\n    public static let sentPictures = ${JSON.stringify(sentPicturesChange)}\n    public static let sentFiles = ${JSON.stringify(sentFilesChange)}\n    public static let pictureSets = ${JSON.stringify(pictureSetsChange)}\n    public static let crewmateTabFiles = ${JSON.stringify(crewmateTabFilesChange)}\n    public static let crewmateTranscriptHeld = ${JSON.stringify(crewmateTranscriptHeldChange)}\n    public static let crewmateTranscriptTails = ${JSON.stringify(crewmateTranscriptTailsChange)}\n    public static let pastCardFiles = ${JSON.stringify(pastCardFilesChange)}\n    public static let homeMoveReachPhone = ${JSON.stringify(homeMoveReachPhoneChange)}\n    public static let connectionPort = ${CONNECTION_PORT}\n    public static let homeAddedAddresses = ${JSON.stringify(homeAddedAddressesChange)}\n    public static let planStepsInBody = ${JSON.stringify(planStepsInBodyChange)}\n    public static let outputReport = ${JSON.stringify(outputReportChange)}\n    public static let takeBackWindowMs: Double = ${TAKE_BACK_WINDOW_MS}\n    public static let cards = ${JSON.stringify(reads.cards)}\n    public static let feed = ${JSON.stringify(reads.feed)}\n    public static let hereWords = ${JSON.stringify([HERE.This, HERE.this])}\n    public static let placeThis = ${JSON.stringify(PLACE_SAID.this.m)}\n    public static let placeHere = ${JSON.stringify(PLACE_SAID.here.m)}\n    public static let welcomeBodyMark = ${JSON.stringify(WELCOME_BODY_MARK)}\n    public static let welcomeTitle = ${JSON.stringify(welcomeTitle)}\n    public static let cardWordsMark = ${JSON.stringify(CARD_WORDS_MARK)}\n    public static let saidList = ${JSON.stringify(SAID_LIST)}\n    public static let placeOn = ${JSON.stringify((placesAs({ m: "x", a: { place: PLACE_SAID.here } }, "N").a?.place as { m: string }).m)}\n}\n\nenum FeedChange: String {\n${cases}\n}\n`;
   // INF-499 #2: past-card attribution uses the shared wording owner for every published ending.
   const { pastEndingWords } = await runner.import<typeof import("../src/shared/pastCard.ts")>(join(REPO_ROOT, "src/shared/pastCard.ts"));
   const catalog = await runner.import<typeof import("../src/shared/i18n/messages.generated.ts")>(join(REPO_ROOT, "src/shared/i18n/messages.generated.ts"));
   type Ending = Parameters<typeof pastEndingWords>[0];
   const ending = contract.requests["inf:cards:past"].response.anyOf.find((part: { type: string }) => part.type === "object").properties.ending.properties;
+  // INF-15161: a decision its author marked settled by the captain's reply (#454) is saved as a choice under that action,
+  // credited to its author. pastEndingWords reads the action before who chose, so the phones' first case for each way of
+  // ending whose words it changes reads the action alone.
+  const { SETTLED_BY_REPLY_ACTION_ID } = await runner.import<typeof import("../src/shared/endedCard.ts")>(join(REPO_ROOT, "src/shared/endedCard.ts"));
+  const settledWords = (how: Ending["how"]) => {
+    const words = new Set((ending.by.enum as NonNullable<Ending["by"]>[]).map((by) => pastEndingWords({ how, by, at: 0, actionId: SETTLED_BY_REPLY_ACTION_ID, label: "{label}" })));
+    if (words.size !== 1) throw new Error(`pastEndingWords words a settled ${how} ending by who chose, and the phones' case reads only its action`);
+    const [settled] = words;
+    return settled === pastEndingWords({ how, at: 0, label: "{label}" }) ? undefined : settled;
+  };
   const endingCases = ending.how.enum.map((how: Ending["how"]) => {
     const variants = new Map<string, string[]>();
     for (const by of ending.by.enum as NonNullable<Ending["by"]>[]) {
@@ -286,10 +315,14 @@ try {
       variants.set(words, [...(variants.get(words) ?? []), by]);
     }
     const fallback = pastEndingWords({ how, at: 0, label: "{label}" });
-    return [...variants].sort(([left], [right]) => Number(left === fallback) - Number(right === fallback)).map(([words, authors]) => {
-      const match = words === fallback ? `(${JSON.stringify(how)}, _)` : authors.map((by) => `(${JSON.stringify(how)}, ${JSON.stringify(by)})`).join(", ");
-      return `        case ${match}: ${swiftWords(words, words.includes("{label}") ? { "{label}": "label" } : {})}`;
-    }).join("\n");
+    const settled = settledWords(how);
+    return [
+      ...(settled === undefined ? [] : [`        case (${JSON.stringify(how)}, _) where ending["actionId"].text == ${JSON.stringify(SETTLED_BY_REPLY_ACTION_ID)}: ${swiftWords(settled, settled.includes("{label}") ? { "{label}": "label" } : {})}`]),
+      ...[...variants].sort(([left], [right]) => Number(left === fallback) - Number(right === fallback)).map(([words, authors]) => {
+        const match = words === fallback ? `(${JSON.stringify(how)}, _)` : authors.map((by) => `(${JSON.stringify(how)}, ${JSON.stringify(by)})`).join(", ");
+        return `        case ${match}: ${swiftWords(words, words.includes("{label}") ? { "{label}": "label" } : {})}`;
+      }),
+    ].join("\n");
   }).join("\n");
   const pastWords = `\npublic enum PhonePastEnding {\n    public static func words(_ ending: PhoneJSON) -> String {\n        let label = ending["label"].text ?? ${swiftWords(catalog.pastEndingAnOption())}\n        return switch (ending["how"].text ?? "unknown", ending["by"].text ?? "captain") {\n${endingCases}\n        default: ${swiftWords(pastEndingWords({ how: "unknown", at: 0 }))}\n        }\n    }\n}\n`;
   // INF-1183: the fixed commands a phone runs over SSH come from the home's door owner, never a native copy.
@@ -455,14 +488,17 @@ try {
       phoneTailscale: PHONE_TAILSCALE_CHANGE, homeMoveReachPhone: homeMoveReachPhoneChange, homeAddedAddresses: homeAddedAddressesChange,
       pushRelay: PHONE_PUSH_RELAY,
       privacyPolicyPage: PRIVACY_POLICY_PAGE, downloadsPage: DOWNLOADS_PAGE, appStorePage: APP_STORE_PAGE,
-      messagesWhileReading: MESSAGES_WHILE_READING, homeUpdate: HOME_UPDATE,
+      messagesWhileReading: MESSAGES_WHILE_READING, homeUpdate: HOME_UPDATE, homeUpdateChecks: HOME_UPDATE_CHECKS,
     }).map(([name, value]) => ktConst(name, value)),
     ktConst("homeUpdateFolded", HOME_UPDATE_FOLDED),
+    ktConst("homeUpdateSaveMinutes", UPDATE_SAVE_LIMIT_MS / 60_000),
     ktConst("connectionPort", CONNECTION_PORT),
     ...Object.entries({
+      callsOffered: callsOfferedChange, liveVoiceSources: liveVoiceSourcesChange, callLive, callAudioInRate: CALL_AUDIO_IN_RATE, callAudioOutRate: CALL_AUDIO_OUT_RATE,
       takeBackMessage: takeBackChange, ownThemesWorked: ownThemesChange, crewGrouping: crewGroupingChange, crewGroupingNone: crewGroupingNoneChange,
       automationSeveralTimes: automationSeveralTimesChange, automationPreviewRule: automationPreviewRuleChange,
-      projectFileRules: projectFileRulesChange, sentPictures: sentPicturesChange, sentFiles: sentFilesChange,
+      projectFileRules: projectFileRulesChange, integrationUseOn: integrationUseOnChange,
+      sentPictures: sentPicturesChange, sentFiles: sentFilesChange,
       pictureSets: pictureSetsChange, crewmateTabFiles: crewmateTabFilesChange,
       crewmateTranscriptHeld: crewmateTranscriptHeldChange, crewmateTranscriptTails: crewmateTranscriptTailsChange,
       pastCardFiles: pastCardFilesChange,
@@ -540,12 +576,16 @@ try {
       variants.set(words, [...(variants.get(words) ?? []), by]);
     }
     const fallback = pastEndingWords({ how, at: 0, label: "{label}" });
-    return [...variants].sort(([left], [right]) => Number(left === fallback) - Number(right === fallback)).map(([words, authors]) => {
-      const match = words === fallback ? `how == ${kt(how)}` : `how == ${kt(how)} && (${authors.map((by) => `by == ${kt(by)}`).join(" || ")})`;
-      return `            ${match} -> ${ktWords(words, words.includes("{label}") ? { "{label}": "shown" } : {})}`;
-    });
+    const settled = settledWords(how);
+    return [
+      ...(settled === undefined ? [] : [`            how == ${kt(how)} && actionId == ${kt(SETTLED_BY_REPLY_ACTION_ID)} -> ${ktWords(settled, settled.includes("{label}") ? { "{label}": "shown" } : {})}`]),
+      ...[...variants].sort(([left], [right]) => Number(left === fallback) - Number(right === fallback)).map(([words, authors]) => {
+        const match = words === fallback ? `how == ${kt(how)}` : `how == ${kt(how)} && (${authors.map((by) => `by == ${kt(by)}`).join(" || ")})`;
+        return `            ${match} -> ${ktWords(words, words.includes("{label}") ? { "{label}": "shown" } : {})}`;
+      }),
+    ];
   }).join("\n");
-  const ktPastWords = `\nobject PhonePastEnding {\n    /** A past card's ending in words: how it ended, who ended it and the label of the choice, as the Mac's pastEndingWords says it. */\n    fun words(ended: String?, endedBy: String?, label: String?): String {\n        val shown = label ?: ${ktWords(catalog.pastEndingAnOption())}\n        val how = ended ?: "unknown"\n        val by = endedBy ?: "captain"\n        return when {\n${ktEndingCases}\n            else -> ${ktWords(pastEndingWords({ how: "unknown", at: 0 }))}\n        }\n    }\n}\n`;
+  const ktPastWords = `\nobject PhonePastEnding {\n    /** A past card's ending in words: how it ended, who ended it and the action and label of the choice, as the Mac's pastEndingWords says it. */\n    fun words(ended: String?, endedBy: String?, label: String?, actionId: String?): String {\n        val shown = label ?: ${ktWords(catalog.pastEndingAnOption())}\n        val how = ended ?: "unknown"\n        val by = endedBy ?: "captain"\n        return when {\n${ktEndingCases}\n            else -> ${ktWords(pastEndingWords({ how: "unknown", at: 0 }))}\n        }\n    }\n}\n`;
   const ktSsh = `\nobject PhoneSSHCommand {\n${[
     ["header", link.PHONE_LINK_HEADER], ["version", link.PHONE_LINK_VERSION], ["link", link.PHONE_LINK_COMMAND],
     ["placeKey", link.PHONE_PLACE_KEY_COMMAND], ["placed", link.PHONE_KEY_PLACED], ["notOpen", link.PHONE_LINK_NONE.notOpen],

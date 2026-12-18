@@ -302,7 +302,7 @@ fun SettingsSheet(
                         .padding(vertical = PhoneTheme.space2).testTag("settings-back"),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(PhoneIcons.chevronLeft, contentDescription = null, tint = palette.accent, modifier = Modifier.size(18.dp))
+                    BackChevron(18.dp, palette.accent)
                     Spacer(Modifier.width(PhoneTheme.space2))
                     Text(PhoneMessages.`phoneSettingsBack`(), style = PhoneFonts.callout, color = palette.accent)
                 }
@@ -778,7 +778,7 @@ private fun SettingsRow(
             Text(title, style = PhoneFonts.body, color = palette.text)
             Text(detail, style = PhoneFonts.caption, color = palette.secondary, maxLines = 2)
         }
-        Icon(PhoneIcons.chevronRight, contentDescription = null, tint = palette.muted, modifier = Modifier.size(16.dp))
+        RowChevron()
     }
 }
 

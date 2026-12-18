@@ -313,6 +313,13 @@ export type CrewSupervisorOptions = {
    */
   captainPlaces?: import("../devices/captainPlaces").CaptainPlaceReads;
   /**
+   * The captain's time zone with the offset in force at `at`
+   * (`timeZoneFact`), which a crewmate's turns name for the time rule
+   * (FI3-1006, `timeZoneNoteFor`). The home passes this computer's own zone;
+   * absent, no turn names one.
+   */
+  captainTimeZone?: (at: number) => string;
+  /**
    * The reader check (docs/card-authoring.md, "The reader check"): asked
    * about a crewmate's own card once it is up, its answer added to the
    * emit_card answer as facts. `on` is read before anything waits, so a
@@ -328,6 +335,19 @@ export type CrewSupervisorOptions = {
   automaticPlacement?: AutomaticPlacement;
   /** Whether Automatic follows a direction's hours now (`readsHours`); omitted reads as not. */
   automaticReadsHours?: () => boolean;
+  /**
+   * What the end of a direction's hours reads (`HoursEnd`, docs/helper.md,
+   * "When the hours in a direction end"): the decision model, the
+   * directions that apply to a project and every computer that takes work.
+   * Omitted, work already on a computer is never moved or paused for them.
+   */
+  hoursEnd?: {
+    models: import("../placed/computerChoice").ComputerChoiceModels;
+    directions(repoId: string): readonly string[];
+    computers(): readonly import("../placed/hoursEnd").HoursEndComputer[];
+    /** The wall clock and the person's zone; absent, `Date.now` and the local zone. */
+    clock?: { now(): number; zone(): string };
+  };
   /**
    * Starts the process a program's script runs in (docs/programs.md).
    * Absent, a program is refused when it is filed.

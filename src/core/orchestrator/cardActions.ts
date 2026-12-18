@@ -1146,6 +1146,8 @@ export class CardActions {
         if (effect.integration) {
           // Integration asks can only be answered on the app's own card.
           if (card.author !== "host") return {};
+          // A kept github_write's standing yes (docs/forge.md, "A write that asks").
+          const standing = effect.standing;
           if (takenCard)
             void this.writeAsks.answerIntegrationCard(
               card.id,
@@ -1155,6 +1157,9 @@ export class CardActions {
               takenCard,
               answers,
               effect.pick,
+              standing
+                ? (sent) => this.standingYes(card, choice, taskId, standing, sent)
+                : undefined,
             );
           return {};
         }

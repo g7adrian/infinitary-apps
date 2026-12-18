@@ -17,9 +17,9 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "6d56aec8addb1f46"
+    "e671258aa3097ca0"
   "#settings-from-a-projects-files":
-    "4ec23274f83c72d3"
+    "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
     "6b0171e915a198d4"
   "#remove-a-project":
@@ -233,6 +233,7 @@ Diese Dateien behalten die Fassung des Bündels, das Bündel schreibt sie neu, u
 **Vor dem Zusammenführen fragen** entscheidet, wer zusammenführt.
 In neuen Projekten ist die Einstellung aktiviert.
 Bei einem Merge-Angebot vergleicht das Entscheidungsmodell die Karte und die Liste geänderter Dateien mit deinen dauerhaften Anweisungen, ohne den Diff zu lesen.
+Es liest auch die Risikozeichnung der Karte, sodass eine Anweisung deren Bewertungen nennen kann, etwa „führe eine Änderung, die überall niedrig bewertet ist, ohne Rückfrage zusammen“ oder „frag mich zuerst bei jeder Änderung, die bei Rückgängig hoch bewertet ist“; eine Bewertung, die das Crewmitglied ausgelassen hat, zählt nie als niedrig.
 Erlaubt eine deiner Anweisungen die Änderung, führt die App die angebotene Version zusammen und nennt die Anweisung.
 Hast du die Entscheidung dir selbst vorbehalten, wartet die Karte auf deinen Klick.
 Entscheidet keine Anweisung, gilt die Projekteinstellung.
@@ -262,7 +263,7 @@ Wenn ein Crewmitglied den Pull Request einer anderen Person prüft, beginnt sein
 
 Ein Repository kann seinen eigenen **Umfang**, seine **Sorgfalt**, **Überprüfungen für Pull Requests verlangen** und seinen **Arbeitsbranch** in `.infinitary/settings.json` auf seinem Standard-Branch festlegen, damit alle, die daran arbeiten, sie teilen.
 Eine Einstellung, die die Datei nennt, steht auf der Seite des Projekts mit der Datei und der Version, aus der sie stammt, und ändert sich nur in der Datei.
-Eine Änderung, die du nicht selbst zusammengeführt hast, wartet auf der Seite des Projekts auf **Übernehmen**.
+Eine Änderung, die Infinitary nicht zusammengeführt hat, wartet auf der Seite des Projekts auf **Übernehmen**.
 Unter [Projektdateien](/de/project-files/) findest du jede Einstellung, ein Beispiel und was in den Einstellungen bleibt.
 
 ## Die Konten eines Projekts {#the-accounts-a-project-uses}

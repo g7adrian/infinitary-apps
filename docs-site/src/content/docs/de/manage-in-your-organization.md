@@ -3,13 +3,13 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "aee144d2a9279662"
+    "4bb3c12c24754c83"
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
-    "66c1a478bc69b9e8"
+    "74c2ed780ebd2606"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
@@ -89,11 +89,12 @@ Jede Einstellung ist ein Schalter: `true` schaltet ihren Teil aus, und `false` o
 | `disableBrowser` | Den Browser der Crew. Keine Aufgabe öffnet eine Webseite in einem eigenen Browser, und eine Aufgabe hat keinen Tab **Browser**. Ein bereits offener Browser schließt sich. |
 | `disableRemoteAccess` | Jede Verbindung von oder zu einem anderen Gerät. Telefone, Tablets und andere Computer können sich weder koppeln noch verbinden, und das eingebaute Tailscale, Verbindungen über SSH, Kopien des ersten Offiziers, die auf einem anderen Computer liegen, und Benachrichtigungen aufs Telefon enden. Nur das eigene Fenster und die Befehlszeile des verwalteten Computers erreichen seinen ersten Offizier. |
 | `disableDiagnostics` | Die Diagnose. Infinitary behält und sendet keine Diagnose vom verwalteten Computer oder den damit gekoppelten Telefonen und vergisst seine Installations-ID und die Ereignisse, die auf das Senden warten. |
+| `disableCardSharing` | Das Teilen von Karten als Link. Keine Karte bietet **Teilen** an, und offene Links bleiben in den Einstellungen aufgelistet, zum Kopieren oder Beenden. |
 | `disableUsageConnection` | Die eigenen Nutzungsberichte der Person. In den Einstellungen lässt sich keine Berichtsverbindung hinzufügen oder bearbeiten, und eine bereits gespeicherte sendet nichts, während **Entfernen** weiter angeboten wird. Eine Berichtseinrichtung der Firma in den verwalteten Einstellungen von Claude Code ist nicht diese Verbindung und berichtet weiter. |
 
 Jeder Computer liest seine eigene Richtlinie.
 Läuft eine Aufgabe auf einem anderen Computer der Person, folgt sie der strengeren der Richtlinien beider Computer, sodass eine Richtlinie auf dem Computer, auf dem der erste Offizier lebt, auch für Arbeit gilt, die er anderswohin schickt.
-Diagnose und die Verbindung für Nutzungsberichte senden nur von dem Computer, auf dem der erste Offizier lebt, daher wirken `disableDiagnostics` und `disableUsageConnection` dort.
+Diagnose, die Verbindung für Nutzungsberichte und geteilte Karten senden nur von dem Computer, auf dem der erste Offizier lebt, daher wirken `disableDiagnostics`, `disableUsageConnection` und `disableCardSharing` dort.
 
 Eine Version von Infinitary, die einen Schlüssel nicht kennt, listet ihn in den Einstellungen auf und schaltet dafür nichts aus.
 
@@ -149,6 +150,8 @@ Jede Person wählt **Crew-Aktionen** in Einstellungen → **Allgemein**: wie vie
 
 Dateien lesen und innerhalb der eigenen Projektkopie des Crewmitglieds bearbeiten läuft in jedem Modus.
 Der Modus gilt für jedes Modell, das die Crew nutzt, egal welcher Anbieter es ausführt.
+Aufrufe einer Integration und Schreibvorgänge auf GitHub unterliegen dem Modus in der eigenen Zustimmungsprüfung der App: Ihre Lesezugriffe laufen in jedem Modus, unter **Automatisches Review** prüft der Reviewer jede Änderung oder Sendung, bevor ein früheres Ja sie durchlässt, und unter **Vorher fragen** läuft jede Änderung oder Sendung erst nach dem Ja der Person auf ihrer eigenen Karte, einmal.
+In jedem Modus schreibt eine Aufgabe, die ihre Arbeit ausliefert, weiterhin ohne Karte und ohne Review in ihr eigenes Projekt auf GitHub.
 
 Solange kein Ort `allowedApprovalModes` setzt, ist jeder Modus erlaubt, und **Voller Zugriff** ist die Voreinstellung.
 Sobald ein Ort den Schlüssel setzt, bleibt ein Modus nur erlaubt, wenn jeder Ort, der ihn setzt, diesen Modus aufführt.

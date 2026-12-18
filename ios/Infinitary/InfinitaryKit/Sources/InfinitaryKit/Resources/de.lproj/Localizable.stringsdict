@@ -1011,6 +1011,38 @@
       <string>%1$@ hat %2$ld gespeicherte Resets, mit denen du sein Kontingent jetzt wieder auffüllen kannst.</string>
     </dict>
   </dict>
+  <key>cardShareDayCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld Tag</string>
+      <key>other</key>
+      <string>%1$ld Tage</string>
+    </dict>
+  </dict>
+  <key>cardShareDetailCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld-mal</string>
+      <key>other</key>
+      <string>%1$ld-mal</string>
+    </dict>
+  </dict>
   <key>cardSkipStripExempt</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3395,6 +3427,22 @@
       <string>%2$@ löscht jetzt die behaltenen Dateien von %1$ld Aufgaben, endgültig.</string>
     </dict>
   </dict>
+  <key>settingsGeneralResetOpenLinks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld Link zu einer geteilten Karte wird zuerst beendet.</string>
+      <key>other</key>
+      <string>%1$ld Links zu geteilten Karten werden zuerst beendet.</string>
+    </dict>
+  </dict>
   <key>settingsGeneralResetOpenTasks</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3521,6 +3569,38 @@
       <string>%1$ld Aktion</string>
       <key>other</key>
       <string>%1$ld Aktionen</string>
+    </dict>
+  </dict>
+  <key>settingsIntegrationsDirectionYesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld Vorgabe</string>
+      <key>other</key>
+      <string>%1$ld Vorgaben</string>
+    </dict>
+  </dict>
+  <key>settingsIntegrationsGroupDestructive</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld zerstörende behält ihre eigene Regel</string>
+      <key>other</key>
+      <string>%1$ld zerstörende behalten ihre eigene Regel</string>
     </dict>
   </dict>
   <key>settingsIntegrationsHomeLine</key>

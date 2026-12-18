@@ -11556,6 +11556,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your automations cannot be read right now.`;
   }
+  function settingsAutomationUseOnWhen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار أن يضم «الاستخدام في» الخاص بتكاملها مشروعها`;
+      case "de":
+        return `Wartet darauf, dass „Verwenden für“ ihrer Integration ihr Projekt aufnimmt`;
+      case "es":
+        return `Esperando a que el «Usar en» de su integración incluya su proyecto`;
+      case "fr":
+        return `En attente que le réglage « Utiliser pour » de son intégration inclue son projet`;
+      case "ja":
+        return `連携の使用先にこのプロジェクトが加わるのを待っています`;
+      case "ko":
+        return `연동의 사용 범위에 프로젝트가 들어가기를 기다리는 중`;
+      case "pl":
+        return `Czeka, aż „Używaj w” jej integracji obejmie jej projekt`;
+      case "pt-BR":
+        return `Aguardando o “Usar em” da integração incluir o projeto dela`;
+      case "ru":
+        return `Ждёт, пока «Использовать в» её интеграции включит её проект`;
+      case "vi":
+        return `Đang chờ mục Dùng cho của tích hợp có dự án của nó`;
+      case "zh-Hans":
+        return `正在等待它的集成的“用于”包含它的项目`;
+      case "zh-Hant":
+        return `正在等待它的整合的「用於」包含它的專案`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ îţš îñţéĝŕáţîöñ'š Ûšé öñ ţö ļîšţ îţš þŕöĵéçţ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for its integration's Use on to list its project‬`;
+    }
+    return `Waiting for its integration's Use on to list its project`;
+  }
   function settingsAutomationVersion(input) {
     const version2 = input.version;
     switch (currentLanguage()) {
@@ -13136,6 +13169,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Recent tasks and each model's detail are in Settings → Usage on ‬${home}‮.‬`;
     }
     return `Recent tasks and each model's detail are in Settings → Usage on ${home}.`;
+  }
+  function settingsPhoneUseOnThere(input) {
+    const home = input.home;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«الاستخدام في» الخاص بتكاملها لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث. غيّر «الاستخدام في» في الإعدادات ← التكاملات على ${home}.`;
+      case "de":
+        return `„Verwenden für“ ihrer Integration schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse. Ändere „Verwenden für“ unter Einstellungen → Integrationen auf ${home}.`;
+      case "es":
+        return `El «Usar en» de su integración deja fuera el proyecto de esta regla, así que no lee eventos. Cambia «Usar en» en Configuración → Integraciones en ${home}.`;
+      case "fr":
+        return `Le réglage « Utiliser pour » de son intégration exclut le projet de cette règle : elle ne lit aucun événement. Modifiez « Utiliser pour » dans Réglages → Intégrations sur ${home}.`;
+      case "ja":
+        return `この連携の使用先にこのルールのプロジェクトが含まれていないため、イベントを読みません。${home} の「設定 → 連携」で使用先を変更してください。`;
+      case "ko":
+        return `이 연동의 사용 범위가 이 규칙의 프로젝트를 빼고 있어서 이벤트를 읽지 않아요. ${home}의 설정 → 연동에서 사용 범위를 바꾸세요.`;
+      case "pl":
+        return `Ustawienie „Używaj w” jej integracji pomija projekt tej reguły, więc nie odczytuje ona zdarzeń. Zmień „Używaj w” w sekcji Ustawienia → Integracje na komputerze ${home}.`;
+      case "pt-BR":
+        return `O “Usar em” da integração dela deixa de fora o projeto desta regra, então ela não lê eventos. Mude o “Usar em” em Ajustes → Integrações em ${home}.`;
+      case "ru":
+        return `«Использовать в» её интеграции не включает проект этой автоматизации, поэтому она не читает события. Измените «Использовать в» в разделе «Настройки → Интеграции» на компьютере ${home}.`;
+      case "vi":
+        return `Mục Dùng cho của tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào. Hãy đổi Dùng cho trong Cài đặt → Tích hợp trên ${home}.`;
+      case "zh-Hans":
+        return `它的集成的“用于”没有包含这条规则的项目，所以它不会读取任何事件。请在 ${home} 上的“设置” → “集成”中更改“用于”。`;
+      case "zh-Hant":
+        return `它的整合的「用於」沒有包含這條規則的專案，所以它不會讀取任何事件。請在 ${home} 上的「設定 → 整合」更改「用於」。`;
+      case "en-XA":
+        return `[Îţš îñţéĝŕáţîöñ'š Ûšé öñ ķééþš ţĥîš ŕûļé'š þŕöĵéçţ öûţ, šö îţ ŕéáðš ñö éṽéñţš. Çĥáñĝé Ûšé öñ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Integrations on ‬${home}‮.‬`;
+    }
+    return `Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Integrations on ${home}.`;
   }
   function settingsPolicyRefused(input) {
     const setting = input.setting;
@@ -21530,6 +21597,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     stopped: string().optional(),
     /**
+     * Why `stopped` is set: `connection` for a removed or replaced connection
+     * or a rule saved before rules kept one, which a save with `reconnect`
+     * picks again; `use-on` for a connection whose Use on keeps the rule's
+     * project out, which no save of the rule changes. Absent from a home older
+     * than the `integration-use-on` change, whose only stop is `connection`.
+     */
+    stoppedBy: _enum(["connection", "use-on"]).optional(),
+    /**
      * A turned-on event rule whose every look failed for an hour
      * (docs/automation.md, "When every look fails"): when the first failed look
      * was, and what the newest answered, in the integration's own words. It
@@ -23790,6 +23865,32 @@ ${events}` : prompt;
     pressed: literal(true).optional()
   });
   strictObject({ deviceId: string().min(1).max(64) });
+  const AWAKE_SAYS = ["keep", "sleep", "usual"];
+  const awakeSaySchema = _enum(AWAKE_SAYS);
+  const awakePowerSchema = _enum(["plugged", "battery"]);
+  const AWAKE_DIRECTION_MAX = 500;
+  const awakeRuleSchema = strictObject({
+    plugged: awakeSaySchema,
+    battery: awakeSaySchema,
+    /** The standing direction that decided, whole or cut to its first words. */
+    direction: string().min(1).max(AWAKE_DIRECTION_MAX).optional()
+  });
+  const awakeLineSchema = strictObject({
+    keeps: boolean(),
+    power: awakePowerSchema,
+    can: boolean(),
+    direction: string().min(1).max(AWAKE_DIRECTION_MAX).optional()
+  });
+  strictObject({
+    power: awakePowerSchema,
+    can: boolean()
+  });
+  const AWAKE_ORDER = "inf:computer:awake";
+  ({
+    [AWAKE_ORDER]: {
+      request: tuple([awakeRuleSchema])
+    }
+  });
   object({
     /** The commit the build was made from: a release's source index's, or a source run's. */
     commit: string().regex(/^[a-f0-9]{40,64}$/).optional(),
@@ -24753,7 +24854,13 @@ ${events}` : prompt;
      * finished setting up"). Absent otherwise, and for a Mac whose window has
      * not said.
      */
-    workSetup: deviceWorkSetupSchema.optional()
+    workSetup: deviceWorkSetupSchema.optional(),
+    /**
+     * Whether it stays awake while it works, from the last time the home told
+     * it (`computer-awake.md`); absent before then, and on a computer without
+     * the change.
+     */
+    awake: awakeLineSchema.optional()
   });
   strictObject({
     moving: number().int().nonnegative(),
@@ -24841,9 +24948,153 @@ ${events}` : prompt;
   }
   strictObject({
     name: string().min(1).max(256),
-    chosen: deviceNameSchema.optional()
+    chosen: deviceNameSchema.optional(),
+    /** Whether this computer stays awake while its crew works (`computer-awake.md`). */
+    awake: awakeLineSchema.optional()
   });
   const directionChangeTextSchema = string().min(1).max(4e3);
+  const loadDemandSchema = object({
+    cpu: number().finite().positive(),
+    memoryBytes: number().int().positive().max(Number.MAX_SAFE_INTEGER)
+  });
+  const loadPrioritySchema = number().int().min(0).max(3);
+  const loadRunSchema = object({
+    id: string().uuid(),
+    taskId: string().min(1),
+    demand: loadDemandSchema,
+    state: _enum(["waiting", "running"]),
+    ahead: number().int().nonnegative(),
+    /** Its task's priority when it is not normal (2); absent from an older computer. */
+    priority: loadPrioritySchema.optional(),
+    reason: _enum(["line", "capacity", "pressure", "unavailable"]).optional(),
+    /** First in line and waiting for room: what the line had to give when it last compared. */
+    free: object({
+      cpu: number().finite().nonnegative(),
+      memoryBytes: number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)
+    }).optional(),
+    /**
+     * Milliseconds since the run joined the line, read on the computer that owns
+     * the line from its own saved join time, so no two computers' clocks are compared.
+     */
+    ageMs: number().int().nonnegative().optional(),
+    /** Time since admission, absent when a running hold has no recorded admission time. */
+    runningMs: number().int().nonnegative().optional(),
+    /**
+     * A running run's quiet stretch: milliseconds over which its processes used
+     * almost no processor (`QUIET_CPU`), read on the computer that owns the line;
+     * absent until its processes have been seen working, when their processor time
+     * could not be read, and from an older computer.
+     */
+    quietMs: number().int().nonnegative().optional(),
+    /**
+     * A running run whose program has ended while processes it left live on in its
+     * group, keeping it in the line: how many the newest process table listed. Its
+     * reservation is then only what they use, and its task's cancel stops them.
+     * Absent while its program runs, and from an older computer (`load-processes-left.md`).
+     */
+    processesLeft: number().int().positive().optional()
+  });
+  const crewBytesSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+  const crewMemoryEventSchema = object({
+    /** Unique to this event on the computer that saw it, across its restarts. */
+    id: string().min(1).max(64),
+    taskId: string().min(1),
+    kind: _enum(["held", "stopped"]),
+    /**
+     * A held event where Windows refused a program's allocation past the
+     * ceiling instead of slowing it. Absent elsewhere and from an older computer.
+     */
+    refused: literal(true).optional(),
+    /** The command or program the app started for the task, capped; absent when none could be named. */
+    program: string().max(200).optional(),
+    /** The stopped program's last measured memory, or the held task's programs' memory together. */
+    memoryBytes: crewBytesSchema,
+    ceilingBytes: crewBytesSchema,
+    /** Milliseconds since that computer saw it, on its own clock. */
+    agoMs: crewBytesSchema
+  });
+  const loadSnapshotSchema = object({
+    runs: array(loadRunSchema),
+    /**
+     * Where the computer holds task programs under the crew's memory ceiling:
+     * the ceiling and what its kernel did there in the last ten minutes. Absent
+     * elsewhere and from an older computer.
+     */
+    crew: object({ ceilingBytes: crewBytesSchema, events: array(crewMemoryEventSchema).max(200) }).optional()
+  });
+  const computerLoadReadingSchema = loadSnapshotSchema.extend({
+    status: _enum(["fresh", "unknown"])
+  });
+  const LOAD_ENDINGS = ["released", "cancelled", "left", "lapsed", "refused"];
+  const wholeSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+  const loadEndedRunSchema = object({
+    id: string().uuid(),
+    taskId: string().min(1),
+    how: _enum(LOAD_ENDINGS),
+    demand: loadDemandSchema,
+    /** The highest summed resident memory its readings measured while it ran; absent when none did. */
+    peakBytes: wholeSchema.optional(),
+    /** How many readings measured it running; 0 when none did. */
+    readings: number().int().nonnegative(),
+    /** Milliseconds since it left the line. */
+    endedAgoMs: wholeSchema,
+    /** From joining the line to its admission or, when its wrapper was never told to start it, to its end; absent when its join time was never saved. */
+    waitedMs: wholeSchema.optional(),
+    /** From its admission to its end; absent when its wrapper was never told to start it or its admission time was never saved. */
+    ranMs: wholeSchema.optional(),
+    /**
+     * It left waiting because its task moves, and keeps its place until the move
+     * ends (`load-moved-places.md`): how much of its passing window it had used
+     * when it left, absent when it was never first in line. Absent for every
+     * other run, and from an older computer.
+     */
+    place: object({ windowUsedMs: wholeSchema.optional() }).optional()
+  });
+  const loadPlaceSchema = object({
+    /** The run that left, by the id its first line gave it. */
+    id: string().uuid(),
+    taskId: string().min(1),
+    demand: loadDemandSchema,
+    /** From its first join to now: a claim taking the place keeps this wait. */
+    waitedMs: wholeSchema,
+    /** How much of its passing window it had used, absent when it was never first in line. */
+    windowUsedMs: wholeSchema.optional()
+  });
+  const LOAD_ORDER = "inf:computer:load";
+  ({
+    [LOAD_ORDER]: {
+      request: tuple([
+        object({
+          overrides: array(string().min(1)),
+          moving: array(string().min(1)).optional(),
+          priorities: record(string().min(1), loadPrioritySchema).optional(),
+          /**
+           * The ended runs the home kept from that computer's earlier answers
+           * (`load-ended-runs.md`), which it then stops answering.
+           */
+          endedKept: array(string().uuid()).optional(),
+          /**
+           * The places of runs that left a line for their task's move, whose move
+           * ended with the task on this computer (`load-moved-places.md`); sent,
+           * empty or not, only to a computer that lists the change.
+           */
+          places: array(loadPlaceSchema).optional()
+        })
+      ]),
+      response: loadSnapshotSchema.extend({
+        /**
+         * Runs that left this computer's line and that no order has named kept
+         * yet; an older home reads past them, and an older computer sends none.
+         */
+        ended: array(loadEndedRunSchema).optional(),
+        /**
+         * The ids of the order's `places` this line holds or already gave to a
+         * claim, so the home stops sending them; absent to an order without `places`.
+         */
+        placed: array(string().uuid()).optional()
+      })
+    }
+  });
   const bytes$1 = number().int().nonnegative();
   const growth = number().int().positive();
   const taskId = string().min(1).max(128);
@@ -24961,115 +25212,6 @@ ${events}` : prompt;
       tasks: number().int().nonnegative()
     })
   );
-  const loadDemandSchema = object({
-    cpu: number().finite().positive(),
-    memoryBytes: number().int().positive().max(Number.MAX_SAFE_INTEGER)
-  });
-  const loadPrioritySchema = number().int().min(0).max(3);
-  const loadRunSchema = object({
-    id: string().uuid(),
-    taskId: string().min(1),
-    demand: loadDemandSchema,
-    state: _enum(["waiting", "running"]),
-    ahead: number().int().nonnegative(),
-    /** Its task's priority when it is not normal (2); absent from an older computer. */
-    priority: loadPrioritySchema.optional(),
-    reason: _enum(["line", "capacity", "pressure", "unavailable"]).optional(),
-    /** First in line and waiting for room: what the line had to give when it last compared. */
-    free: object({
-      cpu: number().finite().nonnegative(),
-      memoryBytes: number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)
-    }).optional(),
-    /**
-     * Milliseconds since the run joined the line, read on the computer that owns
-     * the line from its own saved join time, so no two computers' clocks are compared.
-     */
-    ageMs: number().int().nonnegative().optional(),
-    /** Time since admission, absent when a running hold has no recorded admission time. */
-    runningMs: number().int().nonnegative().optional(),
-    /**
-     * A running run's quiet stretch: milliseconds over which its processes used
-     * almost no processor (`QUIET_CPU`), read on the computer that owns the line;
-     * absent until its processes have been seen working, when their processor time
-     * could not be read, and from an older computer.
-     */
-    quietMs: number().int().nonnegative().optional(),
-    /**
-     * A running run whose program has ended while processes it left live on in its
-     * group, keeping it in the line: how many the newest process table listed. Its
-     * reservation is then only what they use, and its task's cancel stops them.
-     * Absent while its program runs, and from an older computer (`load-processes-left.md`).
-     */
-    processesLeft: number().int().positive().optional()
-  });
-  const crewBytesSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
-  const crewMemoryEventSchema = object({
-    /** Unique to this event on the computer that saw it, across its restarts. */
-    id: string().min(1).max(64),
-    taskId: string().min(1),
-    kind: _enum(["held", "stopped"]),
-    /** The command or program the app started for the task, capped; absent when none could be named. */
-    program: string().max(200).optional(),
-    /** The stopped program's last measured memory, or the held task's programs' memory together. */
-    memoryBytes: crewBytesSchema,
-    ceilingBytes: crewBytesSchema,
-    /** Milliseconds since that computer saw it, on its own clock. */
-    agoMs: crewBytesSchema
-  });
-  const loadSnapshotSchema = object({
-    runs: array(loadRunSchema),
-    /**
-     * Where the computer holds task programs under the crew's memory ceiling:
-     * the ceiling and what its kernel did there in the last ten minutes. Absent
-     * elsewhere and from an older computer.
-     */
-    crew: object({ ceilingBytes: crewBytesSchema, events: array(crewMemoryEventSchema).max(200) }).optional()
-  });
-  const computerLoadReadingSchema = loadSnapshotSchema.extend({
-    status: _enum(["fresh", "unknown"])
-  });
-  const LOAD_ENDINGS = ["released", "cancelled", "left", "lapsed", "refused"];
-  const wholeSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
-  const loadEndedRunSchema = object({
-    id: string().uuid(),
-    taskId: string().min(1),
-    how: _enum(LOAD_ENDINGS),
-    demand: loadDemandSchema,
-    /** The highest summed resident memory its readings measured while it ran; absent when none did. */
-    peakBytes: wholeSchema.optional(),
-    /** How many readings measured it running; 0 when none did. */
-    readings: number().int().nonnegative(),
-    /** Milliseconds since it left the line. */
-    endedAgoMs: wholeSchema,
-    /** From joining the line to its admission or, when its wrapper was never told to start it, to its end; absent when its join time was never saved. */
-    waitedMs: wholeSchema.optional(),
-    /** From its admission to its end; absent when its wrapper was never told to start it or its admission time was never saved. */
-    ranMs: wholeSchema.optional()
-  });
-  const LOAD_ORDER = "inf:computer:load";
-  ({
-    [LOAD_ORDER]: {
-      request: tuple([
-        object({
-          overrides: array(string().min(1)),
-          moving: array(string().min(1)).optional(),
-          priorities: record(string().min(1), loadPrioritySchema).optional(),
-          /**
-           * The ended runs the home kept from that computer's earlier answers
-           * (`load-ended-runs.md`), which it then stops answering.
-           */
-          endedKept: array(string().uuid()).optional()
-        })
-      ]),
-      response: loadSnapshotSchema.extend({
-        /**
-         * Runs that left this computer's line and that no order has named kept
-         * yet; an older home reads past them, and an older computer sends none.
-         */
-        ended: array(loadEndedRunSchema).optional()
-      })
-    }
-  });
   const stopLabelSchema = string().trim().min(1).max(120);
   const stopCommandSchema = string().trim().min(1).max(4e3);
   const taskStopSchema = object({
@@ -26609,7 +26751,17 @@ ${events}` : prompt;
     unconfirmed: literal(true).optional(),
     listed: literal(true).optional(),
     card: string().min(1).optional(),
-    joined: literal(true).optional()
+    joined: literal(true).optional(),
+    hours: object({ direction: directionChangeTextSchema.optional() }).optional()
+  });
+  object({
+    watched: literal(true).optional(),
+    moved: number().optional(),
+    paused: object({
+      on: string().min(1).nullable(),
+      direction: directionChangeTextSchema.optional(),
+      at: number()
+    }).optional()
   });
   object({
     on: string().min(1).nullable(),
@@ -26620,6 +26772,15 @@ ${events}` : prompt;
     from: string().min(1),
     to: string().min(1),
     at: number()
+  });
+  object({
+    id: string().uuid(),
+    demand: loadDemandSchema,
+    joined: number().optional(),
+    windowUsedMs: number().int().nonnegative().optional(),
+    /** When the home heard it left, on the home's clock: a move's end names the runs that left since it was asked. */
+    left: number(),
+    due: string().min(1).optional()
   });
   object({ sha: string().min(1), at: number() });
   object({
@@ -29020,8 +29181,15 @@ ${events}` : prompt;
     /** A stopped event rule's When, at the top of its sheet. */
     get stoppedWhen() {
       return settingsAutomationStoppedWhen();
+    },
+    /** A rule its connection's Use on keeps out: its When, and the note saying why, which no save of the rule changes. */
+    get useOnWhen() {
+      return settingsAutomationUseOnWhen();
     }
   };
+  function automationStoppedWhen(rule) {
+    return rule.stoppedBy === "use-on" ? AUTOMATION_SHEET_WORDS.useOnWhen : AUTOMATION_SHEET_WORDS.stoppedWhen;
+  }
   function previewPrompt(spec, prompt, dates, now) {
     const first = spec.kind === "event" ? now : dates[0];
     if (first === void 0) return prompt.trim();
@@ -29519,6 +29687,8 @@ ${events}` : prompt;
     pauseAllAsk: (count) => settingsPhonePauseAllAsk({ count }),
     /** Why a rule stopped, then where its integration is picked again. */
     stoppedThere: (reason, home) => settingsPhoneStoppedThere({ reason, home }),
+    /** Why a rule its connection's Use on keeps out reads nothing, then where Use on changes. */
+    limitedThere: (home) => settingsPhoneUseOnThere({ home }),
     get byFirstMate() {
       return settingsPhoneByFirstMate();
     },
@@ -29674,7 +29844,7 @@ ${events}` : prompt;
     };
   }
   function ruleWhen(rule) {
-    return rule.stopped ? AUTOMATION_SHEET_WORDS.stoppedWhen : automationWhenWords(rule.spec, rule.when);
+    return rule.stopped ? automationStoppedWhen(rule) : automationWhenWords(rule.spec, rule.when);
   }
   function runsNext(rule) {
     return rule.state === "enabled" && rule.nextFire !== null;
@@ -29778,7 +29948,9 @@ ${events}` : prompt;
       state: automationStateWords(rule),
       notes: [
         ...rule.failing ? automationLooksFailingWords(rule.failing) : [],
-        ...rule.stopped ? [PHONE_SETTINGS_WORDS.stoppedThere(rule.stopped, home)] : [],
+        ...rule.stopped ? [
+          rule.stoppedBy === "use-on" ? PHONE_SETTINGS_WORDS.limitedThere(home) : PHONE_SETTINGS_WORDS.stoppedThere(rule.stopped, home)
+        ] : [],
         ...rule.state === "draft" && !rule.stopped ? [AUTOMATION_SHEET_WORDS.draftNote] : [],
         // A rule from a repository's files names its file below instead.
         ...rule.captainRequested || rule.source ? [] : [PHONE_SETTINGS_WORDS.byFirstMate],

@@ -660,6 +660,18 @@ jobs:
       # only Node programs and ends each one.
       - name: Find a heavy run's job after the app that made it exits
         run: pnpm exec vitest run src/core/placed/windowsJobRestart.integration.test.ts
+      # Task programs under one memory ceiling (docs/windows.md): real Node
+      # programs in real nested jobs, refused past a 256 MiB crew limit while
+      # the test's own process is not. It holds at most about 600 MiB.
+      - name: Hold task programs under the crew job's memory limit
+        run: pnpm exec vitest run src/core/placed/windowsCrew.integration.test.ts
+      # The stay-awake hold in a real Electron, read from Windows' own list
+      # of what keeps it awake (docs/helper.md, "Staying awake while it
+      # works"), which only an administrator may read, as the hosted
+      # machine's account is. It changes no power setting, and the hold ends
+      # with the Electron it starts.
+      - name: Keep Windows awake while work runs
+        run: pnpm exec vitest run src/main/awakeHold.windows.integration.test.ts
 
   check:
     name: ${{ format('{0} · {1} (fresh Windows 11{2})', (inputs.trigger || 'Manual request'), (matrix.journey == 'card-overlay-windows' && 'Show the card overlay over a game' || 'Install and run the Windows app'), (needs.build.outputs.round_count != '1' && format('; round {0} of {1}', matrix.round, needs.build.outputs.round_count) || '')) }}
@@ -799,6 +811,14 @@ jobs:
           # and a release's check always does.
           run-id: ${{ needs.build.outputs.installer_run }}
           github-token: ${{ needs.build.outputs.installer_run != github.run_id && github.token || '' }}
+      # The install opens the app on this person's own data folder, and its
+      # update check reads the real release source, so today's active mark
+      # goes there first: the check never counts as a Windows copy in use
+      # (docs/sharing.md, "The update check's active mark").
+      - name: Mark today in the app's data folder
+        run: |
+          node tests/helpers/activeMark.ts (Join-Path $env:APPDATA 'infinitary')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       # Against the build job's own output, never only the artifact's list,
       # so the installer this machine runs is the one whose checksum the
       # release's upload job publishes (docs/windows.md). The artifact holds

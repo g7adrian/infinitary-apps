@@ -757,6 +757,16 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       show: (version) => invoke("inf:release-notes:show", version),
       onChange: (listener) => subscribe("inf:release-notes", listener),
     },
+    cardLinks: {
+      get: () => invoke("inf:card-links:get"),
+      card: (cardId) => invoke("inf:card-links:card", cardId),
+      preview: (cardId, choices, look) => invoke("inf:card-links:preview", cardId, choices, look),
+      create: (cardId, choices, look) => invoke("inf:card-links:create", cardId, choices, look),
+      update: (linkId, choices, look) => invoke("inf:card-links:update", linkId, choices, look),
+      end: (linkId) => invoke("inf:card-links:end", linkId),
+      showDecision: (linkId, on) => invoke("inf:card-links:show-decision", linkId, on),
+      onChange: (listener) => subscribe("inf:card-links", listener),
+    },
     policy: {
       get: () => invoke("inf:policy:get"),
       onChange: (listener) => subscribe("inf:policy", listener),
@@ -1065,6 +1075,10 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         expected === undefined
           ? invoke("inf:integrations:rule", id, action, allowed)
           : invoke("inf:integrations:rule", id, action, allowed, expected),
+      groupRule: (id, effect, allowed, expected) =>
+        expected === undefined
+          ? invoke("inf:integrations:group-rule", id, effect, allowed)
+          : invoke("inf:integrations:group-rule", id, effect, allowed, expected),
       places: () => invoke("inf:integrations:places"),
       forgetPlace: (id, action, scope) =>
         invoke("inf:integrations:forget-place", id, action, scope),

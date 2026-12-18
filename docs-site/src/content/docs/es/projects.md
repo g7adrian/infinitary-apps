@@ -17,9 +17,9 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "6d56aec8addb1f46"
+    "e671258aa3097ca0"
   "#settings-from-a-projects-files":
-    "4ec23274f83c72d3"
+    "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
     "6b0171e915a198d4"
   "#remove-a-project":
@@ -233,6 +233,7 @@ Esos archivos conservan la copia del lote, el lote los vuelve a escribir y la de
 **Preguntar antes de fusionar** decide quién fusiona.
 Esta opción está activada en los proyectos nuevos.
 Cuando se propone una fusión, el modelo compara la tarjeta y la lista de archivos modificados con tus directrices permanentes, sin leer el contenido del diff.
+También lee el dibujo del riesgo de la tarjeta, así que una directriz puede nombrar sus calificaciones, como «fusiona sin preguntar un cambio calificado bajo en todo» o «pregúntame primero por cualquier cambio calificado alto en Deshacer»; una calificación que el tripulante omitió nunca cuenta como baja.
 Si una directriz permite el cambio, la aplicación fusiona la versión propuesta e indica qué directriz siguió.
 Si pediste decidir tú, la tarjeta espera tu clic.
 Si ninguna directriz decide, se aplica el ajuste del proyecto.
@@ -262,7 +263,7 @@ Cambia la línea y pulsa **Guardar**, o desactiva el interruptor para no incluir
 
 Un repositorio puede fijar su propio **Alcance**, **Cuidado**, **Exigir comprobaciones en las solicitudes de incorporación de cambios** y **Rama de trabajo** en `.infinitary/settings.json` de su rama predeterminada, para que todos los que trabajan en él los compartan.
 Un ajuste que el archivo nombra aparece en la página del proyecto con el archivo y la versión de la que viene, y solo cambia en el archivo.
-Un cambio que no fusionaste tú espera a **Aplicar** en la página del proyecto.
+Un cambio que no fusionó Infinitary espera a **Aplicar** en la página del proyecto.
 Consulta [Archivos del proyecto](/es/project-files/) para ver cada ajuste, un ejemplo y lo que se queda en Configuración.
 
 ## Las cuentas de un proyecto {#the-accounts-a-project-uses}

@@ -10,7 +10,7 @@ The captain's principle of 2026-11-02 extends it to every surface: the first mat
 `IntegrationsService` (`src/core/integrations/service.ts`) is the one writer and the one door for every caller.
 A row is one connection a kind's binding has now (`IntegrationBinding`, `src/core/integrations/binding.ts`): its id, who it is signed in as, its health, its actions, and the events it can tell.
 Each action declares what it does to the world, `reads`, `changes` or `sends`, in its binding, never read off its name, and an input schema.
-A kind connects once, as GitHub does, or many times, as MCP servers do; a kind added from a form (`add`) answers the new row's id.
+A kind connects once for each account the person adds, unless its binding declares why it holds one ("Several accounts"); a kind added from a form (`add`) answers the new row's id.
 The row's own settings - a name of the person's choosing, paused, and which actions are off - live in `userData/integrations/settings.json`, 0600 in a 0700 folder, written whole (`IntegrationSettingsStore`).
 An automatic name repair keeps its previous name and the connection whose name it conflicted with (`renamed`) in the same store's `name-repairs.json`, until the person chooses a name themselves.
 The explanation matches the resulting name; an older build still reads `settings.json` unchanged, and a name it changes cannot inherit stale words.
@@ -36,7 +36,7 @@ Discovery gives each row's reference as `connection` (the roster, `show`), and a
 A name is how the person, the first mate and the crew reach a connection, so the service is the one owner of every name and id (INF-946, piece 2; the captain's approval extends INF-882's rule to every kind).
 Within the service, `connectionNames.ts` holds pending names, repairs clashes and compares names for lookups; connection references are reconciled by `connectionRows.ts`.
 Names compare ignoring case and surrounding spaces, and one compared form belongs to one holder: a row's name, a row's id, a name or id an addition or sign-in is waiting on, or a reserved identity's names while it is signed out.
-A kind with one connection declares its identity (`IntegrationBinding.identity`): GitHub and Google do, so their id, default name and saved custom name stay theirs even while signed out.
+A kind with one connection (`IntegrationBinding.one`) may declare its identity (`IntegrationBinding.identity`): GitHub and Google do, so their id, default name and saved custom name stay theirs even while signed out.
 Adding, signing in, renaming and restoring a default name all run the same check, and a new name that another holds is refused in words; so is a name shaped like a reference.
 An addition holds its name, and every id its binding tries (`add`'s `claim`), before it waits on the place, and a sign-in holds the name its row will take while the browser is open; each lets go when it is published, fails or is cancelled (INF-948), so two overlapping additions never publish the same name or id.
 A name that clashes anyway - saved by an older version, or a sign-in that arrived outside the service, such as GitHub's - is repaired before any view, roster or lookup escapes, the captain's automatic distinct name with an explanation.
@@ -46,6 +46,47 @@ Only the name changes: ids, references, paused state, disabled actions, keys, ev
 A lookup by reference reaches only that connection, and a reference whose connection was removed or replaced is refused, never looked up again as a name.
 Anything else is a name or an id, and reaches a row only when exactly one row answers to it; otherwise it is refused with the candidates and their references.
 
+## Several accounts
+
+Every kind takes another connection for each account the person adds, so a second Notion workspace or Slack team is one more row with its own name, reference, rules, approvals and Automation rules (INF-14501's approved plan, part 1).
+A kind holds one connection only for a reason its binding declares (`IntegrationBinding.one`), with `until` naming the planned work that lets it take several: the inbox and the stand-in hold one for good, and GitHub and Google until each account gets its own sign-in.
+Settings stops offering a kind that declares one once it is connected, and offers every other kind always.
+A new kind takes several accounts: `src/core/integrations/bindingAccounts.contract.test.ts` builds every registered binding and fails one that holds one connection without a reason, or keeps an identity without declaring one.
+
+Two rows reach the same service when they share a kind and the service their binding names (`IntegrationConnection.service`), or a kind that names none: an MCP connection names its address (or its program line), and a server row of GitLab, GitHub Enterprise or Bitbucket its host, so two servers of one kind stay two services (`serviceOf`, `src/core/integrations/accounts.ts`).
+While a service has two rows, each automatic name carries the row's account, such as `Google (sam@acme.example)`; a name the person chose stays, and so does an MCP server's, which the person gives when adding it, even when the server says who is signed in, as X does.
+Only the name changes: references, approvals, rules, Automation rules and panel grants stay on their row.
+A panel's manifest entry is tied to the connection it first reaches, by that connection's reference, and reaches it alone from then on, even by the service's own name, after a rename, after a restart and once a second account arrives (`PanelGrants`, `src/core/integrations/panelGrants.ts`, in `userData/integrations/panel-pins.json`).
+An entry reaches its first connection through the lookup every caller gets, so a new panel granted Slack while two Slack workspaces exist is refused with the list of both until its grant names one.
+The panels already saved when this build first starts are tied once, to the connection whose own name or id each entry names, the one it reached before; a tie a panel made by reaching first stays, the file marks the saved panels tied only then, so a quit before it keeps every tie and treats the loaded panels as saved again at the next start, and an entry tied to a connection since removed is looked up again like a new one.
+
+A call never picks one account of a service by the service's own name or by an old fixed id: once two rows answer to it, a call naming `Notion` (a pick's name for its address), `Google` or `google` is refused, naming each row, its account and its reference, and nothing runs.
+That holds for the first mate, a crewmate, a reader and a work computer, for reads, writes, `show` and events, since each looks the name up in one place (`find`), and an Automation rule on such a name gets the same refusal (`SchedulerEvents.refused`).
+A row's reference always reaches it, even when its own name or id is the service's name or old fixed id, as the first `Notion` row's is; any other name or id still reaches its row, and with one row nothing changes.
+The roster entry of each such row carries `several`, and the first mate's `integrations` line its reference and the same words: name the connection meant, say which account was used, and ask the captain before anything is sent or changed when their words leave the account open.
+An ask kept on such a row carries the account (`IntegrationAsk.account`), and its approval card, single or grouped, and a write github_write keeps on the connection that would send it ("One tool rule and one approval card" in `docs/forge.md`), say which account would act.
+
+## Use on
+
+Each connection of a kind that takes it has Use on, the projects whose work may reach it, as each AI account has (`docs/subscriptions-tab.md`, "Use on"; INF-14501's approved plan, part 4): All projects, the default and what every connection saved before it keeps, or Selected projects.
+The one rule is `usedOn` (`src/shared/accountUseOn.ts`): a task reaches a limited connection only when its project is on the list, and work tied to no project, the first mate's own chat included, reaches only connections on All projects (`servedUnderUseOn`, `src/core/integrations/useOn.ts`).
+The service keeps it by connection id in `userData/integrations/use-on.json`, as it keeps a connection's pause and action switches, apart from `settings.json`, which older builds read strictly: Edit command, a new sign-in on the same row and a connections record read afresh keep the limit, and a removed connection's entry goes with it.
+While that file exists but cannot be read, no caller but a panel reaches a connection that takes Use on, since the limit it held could be any, and its row says so until the captain saves its Use on again; that save writes the file afresh and marks every other such connection `unread`, so each stays refused until it is saved too.
+
+The service checks Use on before any rule, yes or start of the place, on every door: a call, a show, a kept ask the captain clicks (even one kept before the limit was saved), a task's ask-ahead row and an event's look, so no Always allow, Allow for this task, place or kept ask lets work outside the list reach it.
+Its refusal names the connection, says Use on leaves the caller out and says the captain changes it in Settings -> Integrations; nothing runs and no ask is kept.
+A crewmate's list and a reader's leave out every connection its project may not use, its show is refused, and a refusal of a name that is unknown, unclear or a shared service's own lists only the connections it may reach; the first mate's roster still names a limited connection, marked limited by Use on, and its line ends once with words saying work in a listed project reaches it and other work, the first mate's own chat and a rule with no project included, is refused.
+An Automation rule on a limited connection needs a project on its list: saving one with no project or another project, pointing one at its event again, or moving one to such a project, is refused, while any other edit, such as a rename, a prompt edit or a From now on tick, still lands, though Settings sends the rule's event on every save; a rule whose connection is limited later reads no events, and its `stopped` says why, until it moves into a listed project or the connection is set back.
+A hold set through `update_task` is checked against its task's project when saved, and a put-off card's event, whose rule has no project, when the card is emitted.
+A wait filed with a new task - `create_task`'s `waitsFor`, a plan's parts or a step's declared event - is not checked against Use on when filed; each look goes through the task's project, so only a wait whose task's project the connection leaves out has every look refused, and the first mate hears of it as a rule whose looks fail ("When every look fails" in `docs/automation.md`).
+A code host's connection - GitHub, GitLab, GitHub Enterprise, Bitbucket - takes no Use on (`integrationTakesUseOn`, `src/shared/integrations.ts`), so no project is cut off from where its code lives, nor does the inbox, whose rule belongs to no project; the service refuses the setting on either.
+A panel keeps its own Allow ("How a panel reaches them") and is never refused by Use on.
+
+Settings offers Use on in each connection row's menu, after Paused, with the projects picker AI accounts use, and the row's line shows how many projects it serves while it is limited.
+When a second connection of one service is added ("Several accounts"), the tab opens the new row's picker once, so the person chooses where each account serves.
+Each project's page lists the limited connections its work may reach (`ProjectIntegrations.tsx`), and says none while no limited one lists it.
+The first mate sets it with `integration-settings`'s `useOn`, the project ids or null for All projects.
+
 ## What an integration can tell
 
 A connection may declare events (`IntegrationEventSpec`): a name, a few plain words for what happens ("A message arrives"), a description, and `every`, how often the app looks, in the one tick's minutes.
@@ -54,7 +95,7 @@ Events are per connection, since an MCP server's differ from server to server.
 Its binding's `look` answers what arrived since a cursor and the cursor to look from next; with no cursor it answers where now is and nothing else, and a cursor it lost answers `resynced`.
 Each item is its id there and the kind's one-line typed summary, never its body.
 Automation reads these to fire a rule (`docs/automation.md`, "Events"); `show` lists them, and the integrations view carries them for the When choice.
-GitHub declares three, about its workflow runs and its releases ("GitHub's events"), and a Slack row three, about its messages ("Slack's events").
+GitHub declares three, about its workflow runs and its releases ("GitHub's events"), a Slack row three, about its messages ("Slack's events"), and an X row one, about mentions ("X's events").
 An event may declare closed string filter fields (`filters`), with a name, label and optional default value; discovery lists them, the shared Automation editor draws them, and the saved rule passes only declared fields back to the binding.
 A field marked `required` is one the binding cannot look without, such as GitHub's repository: the Scheduler refuses a rule that leaves it empty, and discovery says so.
 An event may also declare `checkFilter`, which reads a rule's whole filter and answers why it cannot be saved, or nothing: the Scheduler refuses the save with those words, as Gmail's `message_received` does for search words that would leave the look's parentheses.
@@ -68,7 +109,7 @@ It has no sign-in, and a packaged build never connects it.
 ## The rules
 
 Which yes lets a call go without a card is decided by the one check every outside write passes (`primitives/cards-and-consent.md`, "What a yes covers").
-Every action of every new or existing connection starts at Asks you (`ask`), including reads (the captain's accepted INF-950 plan), except where the connection's place asks the person itself.
+Every action of every new or existing connection starts at Asks you (`ask`), including reads (the captain's accepted INF-950 plan), except where the connection's place asks the person itself or the action follows its group's standing rule ("Group rules").
 Always allowed (`allow`) runs it without a card; Off (`never`) refuses it.
 A binding whose place puts its own question to the person before reading or changing what others own or see declares it (`IntegrationBinding.asksItself`: the place's name and the effects it asks about); Google does, with reads and changes, and GitHub and MCP servers do not, since no MCP server's question is relayed (INF-10361, the captain's answer "Reads and changes: Infinitary asks only before sends").
 Those actions start at Always allowed on new and existing connections, drawn in Settings as Google asks, so Infinitary shows no card and Google's question ("Google") is the only one; there is no new rule value.
@@ -101,7 +142,9 @@ The choice runs the call and keeps an `IntegrationAllowance` on the task (`deliv
 The crewmate's later call that one covers runs at once, after the Off, input and key checks, and every ask of that task already waiting inside it on a card that is up, the card that comes up after the click included, runs on the same click, leaving its card; an ask on a card still waiting its turn waits for that card.
 A crewmate's call that no yes covers may still run once when the person turned on Screen approval requests ("Inside a job you allowed").
 The task's timeline keeps one line naming the allowance, and `write-answered` tells the crewmate what it covers.
-A close drops the task's allowances; turning the action off, changing its rule, replacing the connection or changing the action ends them too.
+The allowances carry to the same work (`sameWorkAllowances`, `src/core/tasks/alreadyAllowed.ts`): a task that takes over this one's work or retries it, along `sameWorkLineage`, runs inside them too, while a follow-up does not, and a task's own calls lose them once it closes; the record keeps them after the close so the work that carries it on still reads them.
+Turning the action off, changing its rule, replacing the connection or changing the action ends them.
+A `github_write` the app keeps asks through the same rules and joins the same card as the connection's `write` (`docs/forge.md`, "A write that asks"), so a write `github_write` holds gets the same answer from either tool; a shipping task's own-project write, which `github_write` sends at once, still asks through the integrations command.
 The first mate's and a panel's asks belong to no task and offer no task yes; their Always allow keeps what a crewmate's would: Always allow here with one line naming its place, such as Any add or change in octo/meterlab, the whole action on a read or an action with no place, or, where no lasting yes is offered, nothing, leaving Only this time and Not now.
 A view older than major 15 that does not list the historical `integration-task-allow` change reads the choices strictly, so the home leaves this button out of the cards it sends that view.
 A crewmate's ask that arrives while an unanswered approval card of its task waits for the same connection joins that card instead of raising its own (INF-2993 piece 2): the ask names the card (`IntegrationAsk.card`), and the card is revised in place to list every waiting ask on it, in the order they arrived, marking the rows that joined in that revision.
@@ -128,19 +171,20 @@ The minus only puts the card aside: the ask and its row remain pending, with no 
 The click takes the ask before running it, and the existing `write-answered` steer delivers the outcome once, including refusals.
 The first mate's explicit button choice closes the card's row and takes its ask in the same transaction; its outcome is a `write-answered` wake on the durable inbox, named once by the ask, and an approved call runs as the first mate's own.
 Putting that card aside leaves its row and ask open and sends no outcome wake.
-Grants live in `action-approvals.json` beside the older strict `settings.json`, keyed by connection reference and action, and bound to the action's description and effect.
+Grants live in `action-approvals.json` beside the older strict `settings.json`, keyed by connection reference and action, and bound to the action's description, effect and destructive mark.
 A missing or unreadable grant file asks again; an existing connection has no grant until the captain chooses one.
-Settings changes, removing or replacing a connection, signing in as another account, or changing an MCP tool's description or read-only mark end Always allow; what an action `offers` now, such as a server's resource addresses, is not part of it ("MCP servers").
+Settings changes, removing or replacing a connection, signing in as another account, or changing an MCP tool's description, read-only mark or destructive mark end Always allow; what an action `offers` now, such as a server's resource addresses, is not part of it ("MCP servers").
 MCP refreshes its declarations before the grant check, including on a restarted server; invalidated grants are forgotten, so changing a tool back cannot revive them.
 A connection only signed out, or missing from one read, as GitHub is on a moved first mate until the captain signs in there again, keeps its Always allow and its places (`reconcileRows`): its reference stays in `connections.json`, and its actions are checked against them once it is back.
 Always allow here's places live apart, in `place-approvals.json`, keyed by connection reference and action, at most `PLACES_PER_ACTION` per action, each bound to the action's signature and rule mark as a task's allowance is (`IntegrationPlaceGrant`, `IntegrationYeses`); `IntegrationsService` is their one writer.
 Remove in Settings, turning the action off, changing its rule, removing or replacing the connection, signing in again or changing the action ends a place, and an ended place is forgotten.
-Settings shows an action's state as a keyboard-reachable choice between Asks you and Always allowed, beside its independent Off switch; on a connection whose place asks itself, Always allowed reads as that place asking, such as Google asks, under a line over the actions saying Infinitary does not ask there (`IntegrationRule.tsx`).
+Settings shows an action's state as a keyboard-reachable choice between Asks you and Always allowed, beside its independent Off switch, under its group's line ("Group rules"); on a connection whose place asks itself, Always allowed reads as that place asking, such as Google asks, under a line over the actions saying Infinitary does not ask there (`IntegrationRule.tsx`).
 A press shows its new choice at once while the core keeps it, the newest of several quick presses stays shown whichever answer comes last, and a refusal puts the choice back with the tab saying why (`IntegrationsTab.tsx`).
 A server can list hundreds of actions, so drawing a connection's actions reads each rule file once however many there are (`RuleReads`), a press answers with the one view it pushed, and only an action line whose content changed draws again.
 A crewmate's list and show of a connection read its rule files the same way, and signing a connection in again ends Always allow on all its actions with one write of each rule file and one pushed view (`writeRules`).
 Under each action it lists the places Always allow here keeps, each with a Remove button, and under the actions each open task's Allow for this task, by task (`inf:integrations:places`, `inf:integrations:forget-place`, `IntegrationPlaces.tsx`).
-The rule choice is a captain-only catalog action; the first mate cannot grant itself access by changing Settings.
+On a forge connection with a `write` action it then lists where directions heard from the captain let a crewmate's write go when it names one: one line per project with how many, then one for Everywhere, each with a Show button opening those directions in Knowledge (`IntegrationPlacesView.directions`, `directionYeses.ts`, `DirectionYeses`); an older view leaves the lines out.
+The rule choice and the group press are captain-only catalog actions; the first mate cannot grant itself access by changing Settings.
 An unknown outcome after a request left is never retried (`IntegrationOutcomeUnknown`); a kept ask is consumed even on refusal or failure.
 A paused integration answers nobody.
 Each call that reaches a rule's decision, with the yes that let it run and how it ended, goes on the audit stream where an administrator's managed setup takes logs (`docs/audit-stream.md`).
@@ -281,7 +325,7 @@ The binding never reads a key back: each start of such a program is a use throug
 Putting a key on the line is the captain's consent to the server's use of it (the captain: "when a user puts a value into the mcp server config, that's their consent for it to be used whenever the mcp server is needed"), so no start asks, whether a call, Check or a rule's look starts it.
 A line names only keys kept for its own server: adding a server whose line names a reference typed as `{secret:REF}` is refused, so no server gets another's key.
 A start Secrets cannot serve, because it is locked or a key is gone, leaves the server unstarted with why, and adding a server whose start fails keeps neither the row nor its keys.
-At launch, a line an earlier version saved with values moves into Secrets once, onto references written in the line's own order, and a server key no saved line names is forgotten; removing a server forgets the keys only its line named.
+At launch, `mcpProgramKeys.ts` moves a line an earlier version saved with values into Secrets once, onto references written in the line's own order, and forgets a server key no saved line names; removing a server forgets the keys only its line named.
 A key is forgotten for seeming unnamed only when `mcp.json` reads whole and every line in it is understood: a damaged file, or one a newer build wrote, forgets nothing.
 Settings -> Secrets lists each such key as kept for a server added here and given to it at each start, with Manage in Integrations in place of Replace and Forget.
 Where Secrets is not offered, a line keeps its values as written, as before, and a line naming a reference cannot start and says so.
@@ -298,11 +342,16 @@ Its description is fixed, "Read one of the server's resources by its address.", 
 A server that lists none keeps the action, its offer reading "Its resources now: none.", and `mcp-no-resources.json`, 0600 beside `mcp.json`, names it only while that lasts, since the empty list alone cannot tell it from a server that declares no resources; a server that stops declaring resources loses the action, which ends its yeses as any action gone does.
 A yes saved by an earlier build, whose description named the addresses, carries over once: the action's `earlier` holds that wording for the resources offered now, and `reconcileRows` saves a grant that matches it again under the fixed description; a task's allowance and a waiting ask that match it hold too (`signatureHolds`).
 Its reads and changes follow the same per-action rule ("The rules").
+A tool's answer reads as its text blocks; its image and audio blocks, and the blob of an embedded resource or a `read_resource` answer, are kept as bytes beside those words (`IntegrationAnswer.parts`, #1957).
+For a crewmate the service saves each into the task's hand-over folder, as Gmail's `save_attachment` does (`answerWithMedia` in `deliveredFile.ts`), and the answer names its name, type, size and path where it stood, so a crewmate opens a picture with its file reader; a tool's file is named after the tool, its kind and its place in the answer, and a resource's after its address.
+One past 25 MB (`ANSWER_MEDIA_BYTES`) is not saved and its size is said instead.
+The first mate reads that it was not shown and that a crewmate's call saves it; a panel and an unsafe data reader read only that it was not shown, and a crewmate whose computer cannot take the file reads why (`IntegrationsServiceOptions.files.refusal`).
+A failed call's media is never saved.
 Every page of the tool and resource lists is kept, without a total-action row cutoff, on addition and refresh.
 Existing tools keep their action names and approval rules when the list grows; new actions start by asking.
 The list is read again each time the program starts, and Check now starts it again.
 The menu at the end of a local server’s row offers Edit command, which checks the new program and lists its actions before replacing the old command.
-The connection keeps its row ID, name, pause state, action switches and saved keys; a new value for a variable goes to Secrets and replaces its earlier key.
+The connection keeps its row ID, name, pause state, action switches, Use on and saved keys; a new value for a variable goes to Secrets and replaces its earlier key.
 A successful edit rotates the connection authority reference, which ends the old program's Always allow grants, place and task allowances, and waiting approvals, even on an older build.
 A Settings draft and a queued first mate edit are tied to the saved command and its key assignments when the request was prepared.
 Event rules and holds cannot follow a replacement without permission.
@@ -441,6 +490,27 @@ Removing a row deletes only its own kind's words, by the row's kept label (`dele
 The first mate's `integration-add` with kind `mcp` and X's address puts up a card whose click opens X's setup (`settingsItem` `x?name=…`), never the MCP form and never a sign-in.
 A development or end-to-end run may set `INFINITARY_X_URL`, which the binding reaches in X's address's place while the row keeps X's address; a packaged app ignores it.
 The phone gets nothing new: an X row shows there as the MCP server row it is.
+
+## X's events
+
+An X row tells one event (`src/core/integrations/providers/mcp/xEvents.ts`), which Automation rules, task holds and plan parts wait on as they wait on any event:
+
+- "Someone mentions you" (`mentioned`), every five minutes: a post, reply or quote by someone else that names the person's @handle; its optional `from` is an X handle, with or without its `@` or as a profile link, which tells only that person's posts, matched in any case.
+
+A rule whose `from` names no handle is refused when it is saved (`checkFilter`).
+A look reads X's API v2 with the row's own sign-in, the key X's MCP server takes, through the guarded fetch held to the row's network class that sends nothing outside `https://api.x.com/2/`: `users/me` once for the person's X id, kept in memory for the @handle the row signed in as, and `users/:id/mentions` with that id.
+X's push events, its Account Activity API and filtered stream, are not used, since they send to an address on the internet and so the events would pass through a server between X and this computer.
+A development run that names a stand-in X (`INFINITARY_X_URL`) reaches its `/2/` in X's place.
+Each item is one post by its id, told once.
+Its summary names the author's @handle and X id, the post's id, the time X gives and the post's link, never its words, which whoever reads it reads with the row's `get_posts_by_id` under its rule; it reaches every agent fenced as `x-data`, as the row's answers do.
+The person's own posts are never told, since every post of the crew is the person's too.
+The cursor is kept per rule, and so per connection, so each of several X accounts keeps its own place.
+A first look places it at the newest mention X lists, or, with none, at a minute before this computer's clock, and tells nothing; each later look reads the mentions after it (`since_id`, or `start_time` before any), up to eight pages of 100, the 800 newest X lists, tells each one newer, and moves the cursor to the newest.
+Each post a look reads spends the person's X credits at X's price for reading their own mentions.
+A row already signed out asks X for nothing, not even a renewal, until the person signs in again.
+A 429 holds the row's look for X's `Retry-After`, or until its `x-rate-limit-reset`, or a minute when it gives neither, and a look before then fails without reaching X, so its rule keeps its place.
+A 402 fails the look with the words an X call says when the credits ran out and marks the row (`outOfCredits`), so the rule keeps its place; the next look that goes through clears the mark.
+X refusing the key renews it once, and a refusal after that turns the row signed out; any other refusal fails the look with X's own title for it.
 
 ## An MCP server's events
 
@@ -649,6 +719,26 @@ Deleting it, in the tab's Data section, deletes the key, the log, the old name's
 A development or test run may name the link's folder with `INFINITARY_INBOX_LINK_DIR`, so nothing touches the real `/usr/local/bin`.
 The inbox has no replies to a sender, attachments, voice, phone or network door, and no bundled bridge.
 
+## Group rules
+
+An open connection lists its actions under one line per effect they have, Reads, Changes and Sends, each with its count and one rule button (`IntegrationGroups.tsx`); a group of one action draws as that action alone.
+The button reads Asks you, Always allowed, or Mixed with how many of how many are allowed, counting only the group's actions that are on and that the place does not mark destructive, and one press sets every such action, those set on their own before included (`inf:integrations:group-rule`, `pressGroup` in `rulePresses.ts`); Mixed presses to Always allowed.
+A send reaches other people, so the Sends line only sets its actions to Asks you, and the home refuses a press that would allow them; a send is allowed only on its own line.
+An MCP tool the server marks destructive (`destructiveHint` and not read-only) shows a Destructive badge on its own line, the group's line counts it as keeping its own rule, and no press sets it; the mark lives in `mcp-destructive.json` beside `mcp.json`, which an older build reads unchanged.
+A press checks a local MCP command's revision as a single rule does, writes `action-approvals.json`, `chosen-asks.json` and `rule-marks.json` once each however many actions it sets, pushes the view once, and adds one Activity line naming the count, such as Changed approval for Tracker's 112 reads to Always allowed.
+As a single rule's change does, it ends every task's Allow for this task on the actions it set.
+A press also keeps a standing group rule in `group-rules.json`, by connection reference: the effects set to Always allowed, and the actions whose own rule decides (`known`): every action of the pressed group, and every other action that does not follow its group's standing rule at that moment, so a tool that took its group's rule keeps it through a press on another line.
+A tool the place adds later, so in no `known`, takes its group's standing rule at once unless it is destructive or a send (the captain's answer "Yes: it takes its group's rule at once"); a call it lets go is audited with the approval `group`.
+The group's line says Added later: Always allowed while its effect is in the standing rule, whatever its actions' own rules read, and a group of one says it on a line under its action, so wherever the group holds an action the list shows what such a tool will take.
+Such a tool's yes is the standing rule, not bound to its words: reworded, it keeps following its group (the captain's answer on the review of group rules, "Leave it as built, and correct the docs to match"), while a known tool reworded asks again.
+A known tool keeps its own rule: a later press on its own rule or switch adds it to `known` if it is not there, so it leaves the group for good, and a tool the place rewords loses its grant as any does and asks again, since it was known.
+Pressing a group to Asks you removes it from the standing rule, so a tool added after asks; signing in again forgets the connection's group rules, and removing or replacing the connection drops them.
+An unreadable `group-rules.json` reads as no group rule, so such a tool asks; an older build never reads it.
+The one check reads the group rule after the action's own rule and before a place's own question (`cover`, `src/core/yeses/outsideYeses.ts`), and an unsafe data reader's calls never read it ("A reader's integrations").
+A connection with more than `ACTIONS_SHOWN_OPEN` actions starts with its groups folded.
+A Find an action field shows whenever a group line holds several actions; its words narrow every group to the actions whose name or label holds them and open the groups that still have one; the field only filters what is shown, and a group press still sets the whole group.
+A home without this change sends no `groupRules`, and Settings then draws each action on its own line as before.
+
 ## Settings -> Integrations
 
 The tab sits between Automation and Devices (`IntegrationsTab.tsx`; design skill `components/integrations/IntegrationRow`), and opens from command search as Open Integrations (`settings.integrations`).
@@ -663,8 +753,9 @@ Where GitHub CLI is on a computer, one line under that code, and under the GitHu
 
 Connections holds every other connection, from every computer: each row shows its health dot, its name, who it is signed in as or where it runs, and how many actions are on.
 An MCP program's row says it runs on the first mate's computer and an address server's names its host, both from the typed `runsAt` the core sends with the row, never from reading its command; the whole command is one press deeper, in a mono line under its actions in the open row and in Edit command.
-A row's chevron opens its actions, each with what it does, its rule and a switch, then what it can tell, and its menu checks it now, pauses or resumes it, offers Edit command for local MCP servers, or signs out and removes it.
+A row's chevron opens its actions under their group lines ("Group rules"), each with what it does, its rule and a switch, then what it can tell, and its menu checks it now, pauses or resumes it, sets its Use on ("Use on"), offers Edit command for local MCP servers, or signs out and removes it.
 Its foot's chips connect a kind not yet connected: the "MCP server" chip is always there, and its form takes a name and what the server runs, and Connect opens the new row on the server's tools, or says in the form why it could not; for a server that asks for a sign-in, Connect opens its page first ("MCP servers that sign in"), and the Notion, Linear, Atlassian and Slack picks beside the chip connect with one press.
+A pick stays after its first account ("Several accounts"): pressed again while a row already reaches its address, it opens the form with its address filled in and the name empty, so the next account takes a name of its own before Connect.
 For Google it shows the setup in the same place while no client of the person's is kept or Google refused the kept one ("Google"), and otherwise Google's notice ("Google's notice"), whose accept opens Google's page in the browser (`inf:integrations:sign-in`); an aside then says to finish there, with Open the page again and Cancel (`inf:integrations:sign-in-cancel`); the new row opens once the browser is back, and a sign-in that did not finish says why in the tab.
 While nothing at all is connected, its one quiet line says so.
 
@@ -678,7 +769,7 @@ Like Projects, the tab shows on a paired view too, read and changed on the first
 
 ## How the first mate reaches them
 
-The first mate's context block carries one `integrations` line naming each connected integration and who it is signed in as, so an integration nobody uses costs one name.
+The first mate's context block carries one `integrations` line naming each connected integration and who it is signed in as, so an integration nobody uses costs one name; while two rows reach one service, each also names its reference ("Several accounts").
 `integrations` lists them with each action's rule and the input names its schema requires at the top level, or one's actions with their effect, rule and whole input schema; `use_integration` runs one action (`src/core/pi/integrationTools.ts`).
 An action at Asks you needs its `reason`; the app keeps the call and raises its own card, and the first mate emits no card of its own and hears the outcome once as `write-answered` ("The rules").
 That card, or a change or send that ran, counts as what its turn did for answer delivery (`docs/task-capture.md`, "Answer delivery").
@@ -693,6 +784,24 @@ An unsafe data reader has no shell, so it reaches them through its two typed too
 Its instructions carry one line for it (`CREWMATE_INTEGRATIONS_LINE`, `src/core/integrations/commandWords.ts`).
 A task on this Mac is granted the command whenever the host has a command process.
 
+## The crew's mode
+
+The crew's mode on the computer a task runs on ([managed policy](managed-policy.md), "Approval modes") applies to a crewmate's calls inside the one check, after a shipping task's write to its own project and before any yes (`cover`, `src/core/yeses/outsideYeses.ts`).
+So the action gate passes a bare integrations command ([action gate](action-gate.md), "The order", step 3), and one write meets the mode once and asks on one card (the captain's pick on INF-8232: "the mode works inside the one check; one card per write").
+
+- A read runs in every mode, on the same yeses as under Full access.
+- Under Ask first a change or send asks on its approval card, which offers Not now and Only this time alone and says why (`IntegrationAsk.once`).
+  No Settings rule, Always allow here, Allow for this task or yes in words lets it go, a click of a lasting choice is refused, a change or send asked ahead is refused on its row, and an allowance given on another card never runs it.
+- Under Automatic review the action gate's reviewer reads the call before any yes, named `infinitary-integrations-axi call` with its integration, action, input and reason (`ActionGate.reviewWrite`).
+  Its allow leaves the yeses to decide as under Full access, its block asks on the ordinary card, and its `hard-deny` refuses with nothing kept.
+  Each verdict is a line on the task's timeline ([action gate](action-gate.md), "The record").
+  A row asked ahead runs nothing, so it is checked as if the reviewer allowed: a row a yes covers is answered allowed, and its later call still meets the reviewer.
+- Full access is unchanged.
+
+A `github_write` gets the same answer: under Ask first a yes in words passes nothing, and under Automatic review the reviewer reads the write once before a yes in words lets it go, an answer the connection's call it then asks through reuses.
+The first mate and a panel work under no mode.
+`mode.bounded.test.ts` checks these rules over every caller, mode, reviewer answer and held yes, and `oneCard.bounded.test.ts` checks that both tools give one write the same answer in every mode.
+
 ## Asking ahead
 
 A crewmate that knows the calls its job needs asks the captain once, before the first (INF-7339 piece 3): `infinitary-integrations-axi ask-ahead` with a JSON list of one to `WRITE_ASK_CAP` rows, as many as a task keeps asks, each an integration, an action, an example input in the action's own shape and a reason (`askAhead`, `src/core/integrations/askAhead.ts`).
@@ -706,7 +815,7 @@ An unsafe data reader cannot ask ahead: its calls wait one at a time ("A reader'
 
 The card is titled Allow this task to use GitHub?
 (`integrationAheadCard`, `src/core/orchestrator/integrationAheadCard.ts`): the crewmate's reason once when every row shares it, then The job needs, one ticked line per row saying in the task yes's words what its yes covers, such as Any add or change in octo/meterlab, a removal marked in the warning color, with each row's example request folded.
-Its muted line says Your yes covers the ticked lines until this task closes.
+Its muted line says Your yes covers the ticked lines for this task and any task that takes over its work.
 Anything else still asks.
 Its buttons are Not now and Allow for this task, the default; a view older than major 15 drops Allow for this task, as it does on every card ("The rules"), so it offers only Not now.
 The click keeps one task allowance per ticked row (`IntegrationsService.sendTaken`), after checking again that the connection, the action's signature and Off state, and the scope the example input names are unchanged; an unticked row is refused with `NOT_ALLOWED_WHY`, and no row ever runs.

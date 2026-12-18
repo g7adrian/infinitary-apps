@@ -5,7 +5,13 @@ import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 import { PROBE_FILES } from "./scripts/affected-probes.ts";
 import { writeCompiledMessages } from "./scripts/generate-messages.ts";
-import { inMemoryWorkers, integrationWorkers, jobCores, jobMemory } from "./scripts/job-cores.ts";
+import {
+  inMemoryWorkers,
+  integrationWorkers,
+  jobCores,
+  jobMemory,
+  TEST_PROCESS_MEMORY_BYTES,
+} from "./scripts/job-cores.ts";
 import { FRAME_FOCUS_BLINK_FEATURE } from "./src/shared/plugins/containment.ts";
 import { chromiumLaunchOptions } from "./tests/helpers/browserChromiumTemp.ts";
 import { browserCommands } from "./tests/helpers/browserCommands.ts";
@@ -62,6 +68,9 @@ const isolatedUnit = [
   // Stands in for a runtime without ML-KEM by mocking node:crypto, which a
   // shared worker may already hold through another file's import.
   "src/core/standby/noKem.test.ts",
+  // Draws change ids in falling order by mocking node:crypto, which a shared
+  // worker may already hold through another file's import.
+  "src/core/storage/changeStore.ownFirst.test.ts",
   // Stands in for a sandbox probe that passes by mocking node:child_process,
   // which a shared worker may already hold through packageCopy's other importers.
   "src/core/helper/packageCopy.test.ts",
@@ -110,6 +119,9 @@ const isolatedUnit = [
   // Reads which Claude Code plugins are on through the Claude SDK's reader.
   "src/core/pi/codingSession.projectResources.test.ts",
   "tests/crewmate-fixed-context.test.ts",
+  // Counts the crew groups' starts by mocking ../src/core/crewGroups, and runs
+  // the journey runner's setup, which writes the process environment.
+  "tests/e2e-worker-crew-groups.test.ts",
   // Its artifact-expiry fixture pins Date.now while real HTTP timers keep running.
   "src/core/forge/providers/gitlab/workflows.test.ts",
   "src/core/helper/sessionHost.test.ts",
@@ -325,6 +337,12 @@ export default defineConfig({
     // finishing (docs/testing.md, "Every test makes an assertion"). Only the
     // config file reaches the projects: a command-line flag does not.
     expect: { requireAssertions: true },
+    // A worker the in-memory cohorts share across files (`isolate: false`) is
+    // replaced before its next file once its resident memory passes the share
+    // inMemoryWorkers counts it by, so the workers stay within the job's memory
+    // however many files each runs. Published Vitest reads this limit only for
+    // its vm pools; patches/vitest@4.1.12.patch holds the forks pool to it too.
+    vmMemoryLimit: TEST_PROCESS_MEMORY_BYTES,
     projects: [
       {
         extends: true,

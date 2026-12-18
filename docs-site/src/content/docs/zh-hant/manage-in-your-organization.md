@@ -3,13 +3,13 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "aee144d2a9279662"
+    "4bb3c12c24754c83"
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
-    "66c1a478bc69b9e8"
+    "74c2ed780ebd2606"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
@@ -89,11 +89,12 @@ description: 給管理員看的。透過 Mac 設定描述檔、Windows 群組原
 | `disableBrowser` | 船員的瀏覽器。任何任務都不會在自己的瀏覽器裡開啟網頁，任務也沒有 **瀏覽器** 分頁。已經開啟的瀏覽器會關閉。 |
 | `disableRemoteAccess` | 和其他裝置之間的所有連線。手機、平板和其他電腦都無法配對或連線，內建的 Tailscale、透過 SSH 的連線、保存在另一台電腦上的大副副本和手機通知都會停止。只有受管理的電腦自己的視窗和命令列能連到它的大副。 |
 | `disableDiagnostics` | 診斷。Infinitary 不會保留或傳送來自受管理的電腦或與它配對的手機的診斷，並會忘記它的安裝 ID 和等待傳送的事件。 |
+| `disableCardSharing` | 以連結分享卡片。沒有卡片會提供 **分享**，開啟中的連結仍列在設定中，可以複製或結束。 |
 | `disableUsageConnection` | 個人自己的用量回報。無法在設定中新增或編輯回報連線，已儲存的連線不再傳送任何內容，但仍提供 **移除**。Claude Code 受管理設定中的公司回報設定不屬於這種連線，會繼續回報。 |
 
 每台電腦讀取自己的原則。
 任務在這個人的另一台電腦上執行時，會遵循兩台電腦的原則中較嚴格的那一個，所以大副所在電腦上的原則，對它送到別處的工作同樣有效。
-診斷和用量回報連線只從大副所在的電腦傳送，所以 `disableDiagnostics` 和 `disableUsageConnection` 在那台電腦上生效。
+診斷、用量回報連線和分享的卡片只從大副所在的電腦傳送，所以 `disableDiagnostics`、`disableUsageConnection` 和 `disableCardSharing` 在那台電腦上生效。
 
 不認識某個鍵的 Infinitary 版本會在設定中列出它，但不會因它關閉任何東西。
 
@@ -149,6 +150,8 @@ description: 給管理員看的。透過 Mac 設定描述檔、Windows 群組原
 
 讀取檔案，以及在船員自己的專案副本中編輯，在每種模式下都會執行。
 這個模式適用於船員使用的每個模型，不論由哪個供應商執行。
+整合的呼叫和 GitHub 寫入會在應用程式自己的同意檢查中遵循模式：它們的讀取在每種模式下都會執行；在**自動審查**下，審查者會在任何先前的同意放行之前檢查每項變更或傳送；在**先問過你**下，每項變更或傳送只有在本人於其專屬卡片上同意一次後才會執行。
+在每種模式下，交付自身工作的任務仍會在沒有卡片、也不經審查的情況下寫入它在 GitHub 上的自有專案。
 
 在沒有任何位置設定 `allowedApprovalModes` 時，每種模式都允許，預設為 **完整存取**。
 一旦有位置設定了它，只有每個設定它的位置都列出的模式才會保持允許。

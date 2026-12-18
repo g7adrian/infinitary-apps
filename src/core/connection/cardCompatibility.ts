@@ -81,6 +81,9 @@ export const DEVICE_ADDS_BY_ADDRESS = contractChange("device-adds-by-address");
 export const COMPUTER_UPDATING = contractChange("computer-updating");
 /** A computer the home follows the restart of reads restarting (`computer-restarting.md`). */
 export const COMPUTER_RESTARTING = contractChange("computer-restarting");
+
+/** A computer's line about staying awake while it works, on its row and the home's own names (`computer-awake.md`). */
+export const COMPUTER_AWAKE = contractChange("computer-awake");
 /** Only views listing this change can read `joinFailed` on the strict device list (`work-joins-home.md`). */
 export const WORK_JOINS_HOME = contractChange("work-joins-home");
 /** A device's own name beside the name the person chose for it (`device-saved-names.md`). */
@@ -103,6 +106,10 @@ export const MCP_COMMAND_EDIT = contractChange("mcp-command-edit");
 export const SIGN_IN_ATTEMPTS = contractChange("integration-sign-in-attempts");
 /** A view that reads where an MCP server's row runs (`integration-runs-at.md`), which an older view reads strictly. */
 export const INTEGRATION_RUNS_AT = contractChange("integration-runs-at");
+/** A view that reads a row's Use on (`integration-use-on.md`), which an older view reads strictly. */
+export const INTEGRATION_USE_ON = contractChange("integration-use-on");
+/** The integrations row fields an older view without `integration-use-on` cannot read. */
+export const INTEGRATION_USE_ON_FIELDS = ["takesUseOn", "useOn", "useOnUnread", "several"] as const;
 /** The person's own app for an MCP server's sign-in (`mcp-own-app.md`). */
 export const MCP_OWN_APPS = contractChange("mcp-own-app");
 /**
@@ -144,6 +151,7 @@ export const REMOTE_ALLOW_LIST = contractChange("remote-allow-list");
 const POLICY_FIXED_UNREAD = "abilityFixedPolicy";
 
 const DEVICE_FIELDS = [
+  "awake",
   "keepsOwnCopy",
   "updateWork",
   "updating",
@@ -411,9 +419,12 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     type Listed = { integrations: object[]; signingIn?: object };
     const view = value as Partial<Listed> & { view?: Listed };
     const strip = (listed: Listed): object => {
-      const rowFields = ["runsRevision", "runsAt", "outOfCredits"].filter((field) =>
-        unread.includes(field),
-      );
+      const rowFields = [
+        "runsRevision",
+        "runsAt",
+        "outOfCredits",
+        ...INTEGRATION_USE_ON_FIELDS,
+      ].filter((field) => unread.includes(field));
       const rows =
         rowFields.length > 0
           ? {
@@ -503,6 +514,7 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
     (unread.includes("runsRevision") ||
       unread.includes("runsAt") ||
       unread.includes("outOfCredits") ||
+      INTEGRATION_USE_ON_FIELDS.some((field) => unread.includes(field)) ||
       unread.includes("signInAttempt") ||
       unread.includes("signInTokenHost"))
   );

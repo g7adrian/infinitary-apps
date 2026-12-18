@@ -18,8 +18,11 @@ Two switches on Settings → General → Sharing are the only switches that send
 | Contribution | Off | Redacted records of the first mate's own decisions: the R2 `decided` task events, in the shapes the corpus export packages, run through the same redaction | Nowhere yet. The switch is absent from every build until the terms are published (`DATA_TERMS.published`), and there is no sender - the seam is `contributionSender` on the service |
 
 Whatever the switches say, the update check an installed copy already makes carries a yes/no active mark ("The update check's active mark" below), and the section says so in a line under them.
-The one other thing that reaches a service of ours is a card notification for a paired phone that turned them on, sealed under that phone's key so we cannot read it, through the push relay (`docs/phone-push.md`, and the draft terms' section 2).
-That relay is the one service of ours a person's work passes through, and it cannot open what it forwards.
+Two other things reach a service of ours.
+One is a card notification for a paired phone that turned them on, sealed under that phone's key so we cannot read it, through the push relay (`docs/phone-push.md`, and the draft terms' section 2).
+The other is a card the person shares as a link, which leaves only on their press of Create link or Update link, sealed under the link's own key so we cannot read it, to the share service, and ending the link deletes it (`docs/card-links.md`, "Sharing from the app").
+Before that press, a card's menu asks the share service only whether it takes links, carrying nothing of the card, and only as the menu opens.
+Those two are the services of ours a person's work passes through, and neither can open what it keeps or forwards.
 When built-in Tailscale is turned on in Settings → Devices (off by default), Tailscale's log upload stays off (`ts_omit_logtail`), while Tailscale's coordination server learns the device's name, addresses and online times.
 A `/feedback` report is not a switch: the person reads it whole and publishes it themselves, as a public issue on Infinitary's own project (`docs/feedback.md`).
 A phone's Report is not a switch either: the person sends one report of a model's words, as typed facts and never the words ("A report of a model's words" below).
@@ -55,9 +58,11 @@ Days and months are Pacific, the stats page's own day, so a copy counts at most 
 - `src/core/update/activeMark.ts` owns it: `createActiveMarks(dataRoot)` answers the mark the next read carries, or none once the day is marked.
   The copy keeps only the last day and month it marked, in `active-mark.json` in the data root, written once the server answered; a failed or offline read, or a missing feed, leaves the mark for the next read.
   There is no counter, no ID and no time of day.
-- Only an installed copy sends it, and only to the download server: a direct Mac copy's feed read (`src/main/host/macUpdates.ts` sets it on the update library's request headers for the check alone, so a download never carries it), and a Linux package's read of the builds file, never its fallback to the tap.
-  A Homebrew copy reads its tap on GitHub, a Windows copy reads nothing, and a development, source or test run marks nothing.
-  The project's own checks that open a packaged copy with a fresh data folder (`scripts/check-app-launch.sh`, `scripts/check-user-data-dir.sh` and the Linux package checks' `tests/installed/installedApp.ts`) write today's `active-mark.json` there first, so they are never counted.
+- Only an installed copy sends it, and only to the download server: a direct Mac copy's feed read (`src/main/host/macUpdates.ts` sets it on the update library's request headers for the check alone, so a download never carries it), and a Linux package's or an installed Windows copy's read of the builds file, never its fallback to the tap.
+  The server counts a mark by the path read, so a Windows copy reads the builds file as `infinitary-builds.json?system=windows`, the same file, and is counted apart from Linux, which reads it with no query.
+  A Homebrew copy reads its tap on GitHub, and a development, source or test run marks nothing.
+  The project's own checks that open a packaged copy with a fresh data folder (`scripts/check-app-launch.sh`, `scripts/check-user-data-dir.sh`, the Linux package checks' and the Windows journeys' `tests/installed/installedApp.ts`, and `windows.yml`'s check job, which runs `node tests/helpers/activeMark.ts` on the person's own data folder before its install opens the app) write today's `active-mark.json` there first, so they are never counted.
+  The Windows update journeys read the clean machine's own feed, so their marks reach no count.
   So does a journey's emulated installed build (`launchApp`'s `packaged` launch in `tests/e2e/launch.ts`, through `tests/helpers/activeMark.ts`), which reads the real builds file as a Linux copy on any computer.
 - `src/core/update/activeMark.test.ts`, `src/core/update/updateChecker.test.ts` and `src/main/host/macUpdateFeed.test.ts` hold the days, the months, the read it rides and the reads it never rides.
 

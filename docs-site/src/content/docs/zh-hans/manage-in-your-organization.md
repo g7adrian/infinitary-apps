@@ -3,13 +3,13 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "aee144d2a9279662"
+    "4bb3c12c24754c83"
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
-    "66c1a478bc69b9e8"
+    "74c2ed780ebd2606"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
@@ -89,11 +89,12 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 | `disableBrowser` | 船员的浏览器。任何任务都不会在自己的浏览器中打开网页，任务也没有“**浏览器**”标签页。已经打开的浏览器会关闭。 |
 | `disableRemoteAccess` | 与其他设备之间的所有连接。手机、平板电脑和其他电脑都无法配对或连接，内置的 Tailscale、通过 SSH 的连接、保存在另一台电脑上的大副副本和手机通知都会停止。只有被管理的电脑自己的窗口和命令行能连到它的大副。 |
 | `disableDiagnostics` | 诊断。Infinitary 不会保留或发送来自被管理的电脑或与它配对的手机的诊断，并会忘记它的安装 ID 和等待发送的事件。 |
+| `disableCardSharing` | 以链接分享卡片。没有卡片提供“**分享**”，已打开的链接仍列在设置中，可以复制或结束。 |
 | `disableUsageConnection` | 个人自己的用量报告。无法在设置中添加或编辑报告连接，已保存的连接不再发送任何内容，但仍提供“**移除**”。Claude Code 托管设置中的公司报告设置不属于这种连接，会继续报告。 |
 
 每台电脑读取自己的策略。
 任务在这个人的另一台电脑上运行时，会遵循两台电脑的策略中更严格的那一个，所以大副所在电脑上的策略，对它发往别处的工作同样有效。
-诊断和用量报告连接只从大副所在的电脑发送，所以 `disableDiagnostics` 和 `disableUsageConnection` 在那台电脑上生效。
+诊断、用量报告连接和分享的卡片只从大副所在的电脑发送，所以 `disableDiagnostics`、`disableUsageConnection` 和 `disableCardSharing` 在那台电脑上生效。
 
 不认识某个键的 Infinitary 版本会在设置中列出它，但不会因它关闭任何内容。
 
@@ -149,6 +150,8 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 
 读取文件，以及在船员自己的项目副本中编辑，在每种模式下都会运行。
 这个模式适用于船员使用的每个模型，无论由哪个服务商运行。
+集成的调用和 GitHub 写入在应用自己的同意检查中遵循模式：它们的读取在每种模式下都会运行；在“**自动审查**”下，审查者会在任何先前的同意放行之前检查每项更改或发送；在“**先询问**”下，每项更改或发送只有在本人于其专属卡片上同意一次后才会运行。
+在每种模式下，交付自身工作的任务仍会在没有卡片、也不经审查的情况下写入它在 GitHub 上的自有项目。
 
 在没有任何位置设置 `allowedApprovalModes` 时，每种模式都允许，默认为“**完全访问**”。
 一旦有位置设置了它，只有每个设置它的位置都列出的模式才保持允许。

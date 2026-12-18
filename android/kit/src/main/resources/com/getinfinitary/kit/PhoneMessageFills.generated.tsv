@@ -878,6 +878,9 @@ cardFirstmateCrewOnlyOpen
 cardFirstmateCrewOnlyTitle	model	
 cardGateStripHeading	label	
 cardGateStripNote		
+cardGotIt		
+cardGotItRest		
+cardGotItRestRecord	key	
 cardHeadMoreProjects	count	
 cardHeadMoreProjectsLabel	count	count
 cardHeadProject	key	
@@ -885,6 +888,7 @@ cardHeadingAfter
 cardHeadingBefore		
 cardHeadingWhatChanged		
 cardHeadingWhy		
+cardIntegrationAskAccount	account	
 cardKnowledgeConceptRef	id,title	
 cardKnowledgeFindingRef	id,title	
 cardKnowledgeRetired		
@@ -1090,6 +1094,66 @@ cardSavedResetCrewWaits
 cardSavedResetCrewWaitsThere	where	
 cardSavedResetsNow	account,count	count
 cardSavedResetsOpenPage	site	
+cardShareAllowance	inUse,links	
+cardShareChanged		
+cardShareClose		
+cardShareClosed		
+cardShareCopied		
+cardShareCopyLink		
+cardShareCreate		
+cardShareDayCount	count	count
+cardShareDays		
+cardShareDetailCount	count	count
+cardShareDetailShow	text	
+cardShareDetailsHeading		
+cardShareDetailsLead		
+cardShareDetailsNone		
+cardShareEnd		
+cardShareFirstWeek	days,fullDays,fullLinks,links	
+cardShareFirstWeekGrows	date,days,fullDays,fullLinks,links	
+cardShareHideHeading		
+cardShareHideLead		
+cardShareHideSelection		
+cardShareHideWords		
+cardShareKeyNeverShown		
+cardShareKindAddress		
+cardShareKindComputer		
+cardShareKindEmail		
+cardShareKindKey		
+cardShareKindPath		
+cardShareLead		
+cardShareLinkUntil	date	
+cardShareMenu		
+cardShareName		
+cardShareNameLead		
+cardShareNotOffered		
+cardShareOpen		
+cardSharePictureLeaveOut		
+cardSharePictureNumber	number	
+cardSharePicturesHeading		
+cardSharePicturesLead		
+cardSharePreview		
+cardShareReading		
+cardShareRefusedChanged		
+cardShareRefusedClosed		
+cardShareRefusedDisabled		
+cardShareRefusedGone		
+cardShareRefusedNotShareable		
+cardShareRefusedOpenLinks		
+cardShareRefusedTooBig		
+cardShareRefusedTooMany		
+cardShareRefusedUnavailable		
+cardShareRefusedUnreachable		
+cardShareScripts		
+cardShareShowDecision		
+cardShareShowDecisionLead		
+cardShareStays		
+cardShareStaysFiles	names	
+cardShareStaysHeading		
+cardShareStaysRecordings		
+cardShareTitle		
+cardShareUnhide		
+cardShareUpdate		
 cardSignInAgainNotNow		
 cardSinceSeenApproved	when	
 cardSinceSeenChose	button,when	
@@ -1248,6 +1312,8 @@ commandCardsPreviousTabWords
 commandCardsQuestionWords		
 commandCardsSelectWords		
 commandCardsSelectWordsWords		
+commandCardsShare		
+commandCardsShareWords		
 commandCardsShowActivity		
 commandCardsShowActivityWords		
 commandCardsShowBrowser		
@@ -1483,6 +1549,7 @@ correctionOfferUntilMerges	task
 correctionOfferYourCorrection		
 crewAPart		
 crewFirstmateLabel	state	
+crewLabelReview	name	
 crewLabels		
 crewNextComputers		
 crewNextProjects		
@@ -1543,6 +1610,8 @@ crewmateMoveReviewAsksFirstmate
 crewmateMoveReviewReadsValidation		
 crewmateMoveSourceConfirms	computer	
 crewmateMoveSourceSilent	computer	
+crewmateMoveSpentThere	computer,model,time	
+crewmateMoveSpentThereUnread	computer,model	
 crewmateNoOutput		
 crewmateNoResult		
 crewmateOpen		
@@ -2045,6 +2114,8 @@ feedContainerFinished
 feedContainerStopped		
 feedCrewMemoryHeld	program	
 feedCrewMemoryHeldAny		
+feedCrewMemoryRefused	program	
+feedCrewMemoryRefusedAny		
 feedCrewMemoryStopped	program	
 feedCrewMemoryStoppedAny		
 feedDeliveryBatched		
@@ -2062,7 +2133,10 @@ feedFileSettingsApplied	commit,name
 feedFileSettingsCleared	commit,name	
 feedFileSettingsWaiting	commit,name	
 feedFinished		
+feedFirstMateMovedKeptConversation	model,provider	
+feedFirstMateMovedNewConversation	model,provider	
 feedFirstMateProblem	problem	
+feedFirstMateRenewedInstructions	model,provider	
 feedFirstMateSaid	text	
 feedFirstMateSet	text	
 feedFirstmateStepFiled	change	
@@ -2082,6 +2156,9 @@ feedNoted	text
 feedPersonalized	text	
 feedProblem	problem	
 feedProblemFirstMateTold		
+feedProblemNamedFirstMateTold	problem	
+feedProblemRetriedOnItsOwn	problem	
+feedProblemRetryStopped	problem	
 feedProblemUnnamed		
 feedProgramParts	done,title,total	
 feedProgramPartsStopped	done,stopped,title,total	
@@ -2240,6 +2317,7 @@ integrationsAskAlwaysPlaceLine	place
 integrationsAskChangeProject		
 integrationsAskChangeTitle	place	
 integrationsAskDeny		
+integrationsAskFirstLine		
 integrationsAskOnce		
 integrationsAskOnceLine		
 integrationsAskProject		
@@ -2331,6 +2409,8 @@ integrationsGoogleTurnOnCloud
 integrationsGoogleTurnOnSteps		
 integrationsGoogleWithoutDrive		
 integrationsGoogleWithoutDriveDetail		
+integrationsGroupNone	name	
+integrationsGroupSendsAsk		
 integrationsMcpAdd	name	
 integrationsMcpBlocked		
 integrationsMcpBlockedDetail		
@@ -2774,6 +2854,12 @@ mergeHeldEarlier
 mergeHeldOther		
 mergeHeldPushed		
 mergeHeldUnpushed		
+mergeReadingAllLow		
+mergeReadingAskAnyHigh		
+mergeReadingAskHigh	dimension	
+mergeReadingAskNotAllLow		
+mergeReadingNoHigh		
+mergeReadingNone		
 mergeRecheckAsk	changes,id	
 mergeRecheckDirectionAdded	id	
 mergeRecheckDirectionChanged	id	
@@ -3255,6 +3341,24 @@ phoneAskedPicture
 phoneAskedReplied		
 phoneAskedRepliedOn	card	
 phoneAskedSaid		
+phoneCallAgain		
+phoneCallBusy		
+phoneCallConnecting		
+phoneCallControls		
+phoneCallDropped		
+phoneCallEnd		
+phoneCallLeft		
+phoneCallLevel		
+phoneCallMicrophoneOff		
+phoneCallMute		
+phoneCallMuted		
+phoneCallNoModel	computer	
+phoneCallNotStarted		
+phoneCallOpenSettings		
+phoneCallPlaceholder		
+phoneCallSpoken		
+phoneCallStart		
+phoneCallUnavailable	computer	
 phoneCardBrowser		
 phoneCardFileMismatch		
 phoneCardFileProgress	received,total	
@@ -3389,6 +3493,12 @@ phoneGoogleSignedIn	computer
 phoneGoogleSignedInAs	account,computer	
 phoneGoogleWithoutDriveDetail	computer	
 phoneHideKeyboard		
+phoneHomeUpdateAvailable	version	
+phoneHomeUpdateCheck		
+phoneHomeUpdateChecked	age	
+phoneHomeUpdateCheckedNow		
+phoneHomeUpdateChecking		
+phoneHomeUpdateStillAvailable	version	
 phoneIdentityNotKept		
 phoneIdentityUnreadable		
 phoneJoinAddressLine		
@@ -3472,6 +3582,7 @@ phonePanelWebTooLarge
 phonePromptCamera		
 phonePromptFaceId		
 phonePromptLocalNetwork		
+phonePromptMicrophone		
 phonePromptPhotosAdd		
 phonePushAskLine	computer,device	
 phonePushAskLineGoogle	computer,device	
@@ -4018,6 +4129,13 @@ placeDirectedRoomWait	computer,direction
 placeHeldRoomWait		
 placeHere		
 placeHoldWait	computer	
+placeHoursMoveAsked	direction,from,to	
+placeHoursMoveAskedPlain	from,to	
+placeHoursMoved	direction,from,to	
+placeHoursMovedPlain	from,to	
+placeHoursPaused	computer,direction	
+placeHoursPausedPlain	computer	
+placeHoursResumed	computer	
 placeModelWait		
 placeNamedModelWait	model	
 placeOn	computer	
@@ -4411,6 +4529,7 @@ refuseTheseAreTheLastComputers
 refuseTheseAreTheLastProjects		
 refuseThisCardAsksNoQuestions		
 refuseThisCardCannotBeFound		
+refuseThisCardCannotBeShared		
 refuseThisCardHasNoBodyToSelect		
 refuseThisCardHasNoButtons		
 refuseThisCardHasNoChangeLinks		
@@ -4783,6 +4902,7 @@ settingsAutomationFilterSlackMentionChannel
 settingsAutomationFilterSlackThread		
 settingsAutomationFilterTaggedTag		
 settingsAutomationFilterTaggedTasks		
+settingsAutomationFilterXFrom		
 settingsAutomationFirstMateGets		
 settingsAutomationFri		
 settingsAutomationFriday		
@@ -4907,6 +5027,8 @@ settingsAutomationTurnOnQuestion
 settingsAutomationUnreadable		
 settingsAutomationUpdateForTimes		
 settingsAutomationUpdateHomeForTimes		
+settingsAutomationUseOnNote		
+settingsAutomationUseOnWhen		
 settingsAutomationVersion	version	
 settingsAutomationWed		
 settingsAutomationWednesday		
@@ -5001,6 +5123,8 @@ settingsCrewActionsFull
 settingsCrewActionsRunsAs	mode	
 settingsDecisionUseActionReviewName		
 settingsDecisionUseActionReviewReads		
+settingsDecisionUseAwakeName		
+settingsDecisionUseAwakeReads		
 settingsDecisionUseCardReaderChoice		
 settingsDecisionUseCardReaderCost		
 settingsDecisionUseCardReaderName		
@@ -5036,6 +5160,13 @@ settingsDecisionsAnswerActionData
 settingsDecisionsAnswerActionHardDeny		
 settingsDecisionsAnswerActionSignIn		
 settingsDecisionsAnswerActionSoftDeny		
+settingsDecisionsAnswerAwakeAnyTime		
+settingsDecisionsAnswerAwakeKeep		
+settingsDecisionsAnswerAwakeNamed		
+settingsDecisionsAnswerAwakeNone		
+settingsDecisionsAnswerAwakeSleep		
+settingsDecisionsAnswerAwakeTimed		
+settingsDecisionsAnswerAwakeUsual		
 settingsDecisionsAnswerComputerKeep		
 settingsDecisionsAnswerComputerNamed		
 settingsDecisionsAnswerComputerOther		
@@ -5178,6 +5309,12 @@ settingsDevicesAddressOnlyHere
 settingsDevicesAddressSay	sshOn	
 settingsDevicesAddressTitle		
 settingsDevicesAnotherUserHere		
+settingsDevicesAwakeBattery		
+settingsDevicesAwakeCannot		
+settingsDevicesAwakeKeeps		
+settingsDevicesAwakeKeepsDirection	direction	
+settingsDevicesAwakeSleeps		
+settingsDevicesAwakeSleepsDirection	direction	
 settingsDevicesBringingWork		
 settingsDevicesBringingWorkOf	projects	
 settingsDevicesCancel		
@@ -5605,6 +5742,7 @@ settingsGeneralResetDescriptionBoth	home
 settingsGeneralResetKeep		
 settingsGeneralResetKeeps		
 settingsGeneralResetKeptFiles	size	
+settingsGeneralResetOpenLinks	count	count
 settingsGeneralResetOpenTasks	count	count
 settingsGeneralResetQuestion		
 settingsGeneralResetQuestionBoth	home	
@@ -5739,6 +5877,7 @@ settingsIntegrationsActionsLabel	name
 settingsIntegrationsAs	account	
 settingsIntegrationsAskerLine	asker	
 settingsIntegrationsCheckNow		
+settingsIntegrationsCliCrewReach		
 settingsIntegrationsCommandIntro	computer	
 settingsIntegrationsCommandOff		
 settingsIntegrationsCommandOffKept		
@@ -5747,6 +5886,27 @@ settingsIntegrationsConnectionsLead
 settingsIntegrationsConnectionsTitle		
 settingsIntegrationsCopying		
 settingsIntegrationsData		
+settingsIntegrationsDestructive		
+settingsIntegrationsDirectionYesCount	count	count
+settingsIntegrationsDirectionYesEverywhere		
+settingsIntegrationsDirectionYesOpen		
+settingsIntegrationsDirectionYesProject	project	
+settingsIntegrationsDirectionYeses		
+settingsIntegrationsDirectionYesesNote		
+settingsIntegrationsFind		
+settingsIntegrationsFindNone		
+settingsIntegrationsFindPlaceholder		
+settingsIntegrationsGroupAddedLater	rule	
+settingsIntegrationsGroupAllDestructive		
+settingsIntegrationsGroupChanges		
+settingsIntegrationsGroupDestructive	count	count
+settingsIntegrationsGroupMixed	allowed,count	
+settingsIntegrationsGroupNoneOn		
+settingsIntegrationsGroupNote		
+settingsIntegrationsGroupNoteSends		
+settingsIntegrationsGroupReads		
+settingsIntegrationsGroupRuleLabel	group,rule	
+settingsIntegrationsGroupSends		
 settingsIntegrationsHomeLine	count,hosts	count
 settingsIntegrationsHomeLineNone		
 settingsIntegrationsIntro		
@@ -5780,6 +5940,7 @@ settingsIntegrationsTaskYesesNote
 settingsIntegrationsThroughCli		
 settingsIntegrationsTitle		
 settingsIntegrationsUnreachable		
+settingsIntegrationsUseOnUnread		
 settingsKeepHomeFailed		
 settingsKeepHomeHere		
 settingsKeepHomeLabel		
@@ -6047,6 +6208,7 @@ settingsPhoneSignInAction
 settingsPhoneStoppedThere	home,reason	
 settingsPhoneTodayPartial		
 settingsPhoneUsageThere	home	
+settingsPhoneUseOnThere	home	
 settingsPlaceMissing	setting	
 settingsPlacePath	section,setting	
 settingsPlaceSection	section	
@@ -6098,6 +6260,8 @@ settingsPolicyBrowserHeadersNone
 settingsPolicyBrowserHttp		
 settingsPolicyBrowserHttpOff		
 settingsPolicyBrowserOff		
+settingsPolicyCardSharing		
+settingsPolicyCardSharingOff		
 settingsPolicyDiagnostics		
 settingsPolicyDiagnosticsOff		
 settingsPolicyFrom	sources	
@@ -6287,6 +6451,9 @@ settingsProjectsFolderPickerFailed
 settingsProjectsFolderSave		
 settingsProjectsFolderUseDefault		
 settingsProjectsGroupNameDescription	key	
+settingsProjectsIntegrations		
+settingsProjectsIntegrationsDescription		
+settingsProjectsIntegrationsNone		
 settingsProjectsIntro		
 settingsProjectsLabel		
 settingsProjectsMoveChoose		
@@ -6542,6 +6709,12 @@ settingsSecretsDeviceCode	code
 settingsSecretsEndAllowance		
 settingsSecretsExportFailed		
 settingsSecretsExportHistory		
+settingsSecretsFailedMissingBeside		
+settingsSecretsFailedNamesCopy		
+settingsSecretsFailedNotStarted		
+settingsSecretsFailedReadOnlyCopy		
+settingsSecretsFailedSignal	signal	
+settingsSecretsFailedTaskCommand		
 settingsSecretsFinishForm		
 settingsSecretsFinishFormOrChange		
 settingsSecretsForgetRemovesThere	mac	
@@ -6616,6 +6789,10 @@ settingsSharingAskBody
 settingsSharingAskContribute		
 settingsSharingAskNotNow		
 settingsSharingAskTitle		
+settingsSharingCardLinkUntil	date	
+settingsSharingCardLinks		
+settingsSharingCardLinksDescription		
+settingsSharingCardLinksNone		
 settingsSharingCatalog		
 settingsSharingCatalogNote		
 settingsSharingContribution		
@@ -7259,6 +7436,7 @@ shareGuest	guest
 shareIncompleteHeading		
 shareIncompleteSaid		
 shareLinkHeading		
+shareLinkOwnRefusedSaid		
 shareLinkRefusedHeading		
 shareLinkRefusedSaid		
 shareLinkSaid	name	
@@ -7590,6 +7768,7 @@ taskPosturePutOffWord
 taskPostureReview	who	
 taskPostureReviewUnnamed		
 taskPostureWaitingFor	who	
+taskQueueWaitCouldNotStartRetries	reason	
 taskQueueWaitEvent	event	
 taskQueueWaitFilingUnread		
 taskQueueWaitFilingYours		
@@ -7600,12 +7779,15 @@ taskQueueWaitTag	tasks
 taskRecordCrashHeldGuidance		
 taskRecordCrashHeldNote		
 taskRecordCrewRefusedNote	provider	
+taskRecordHoldEnded	tasks	
 taskRecordLeftBacklogHeldFirstmate		
 taskRecordLeftBacklogHeldYou		
 taskRecordRenewedBoth		
 taskRecordRenewedInstructions		
+taskRecordRenewedPersonal		
 taskRecordRenewedTools		
 taskRecordRenewedUpdate		
+taskRecordStartAgainRoom		
 taskStartWaitsTag	task	
 taskStartWithFirstmate	task	
 taskStatusComputerCatchingUp	computer,time	
@@ -7910,7 +8092,6 @@ viewHomeUpdateRow	name
 viewHomeUpdateSaving	name	
 viewHomeUpdateStarting	name	
 viewHomeUpdateTryAgain		
-viewHomeUpdateWaitingFor	tasks	
 viewLineControlOff		
 viewModelCheckUpdateThere	mac	
 viewOnlyOn	places	

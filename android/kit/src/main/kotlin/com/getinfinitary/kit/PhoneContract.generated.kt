@@ -39,8 +39,15 @@ object PhoneContract {
     const val appStorePage = "https://apps.apple.com/app/infinitary/id6838484382"
     const val messagesWhileReading = "messages-while-reading"
     const val homeUpdate = "home-update"
+    const val homeUpdateChecks = "home-update-check"
     const val homeUpdateFolded = 17
+    const val homeUpdateSaveMinutes = 2
     const val connectionPort = 47623
+    const val callsOffered = "calls-offered"
+    const val liveVoiceSources = "live-voice-sources"
+    const val callLive = "inf:call:live"
+    const val callAudioInRate = 16000
+    const val callAudioOutRate = 24000
     const val takeBackMessage = "take-back-message"
     const val ownThemesWorked = "own-themes-worked"
     const val crewGrouping = "crew-grouping"
@@ -48,6 +55,7 @@ object PhoneContract {
     const val automationSeveralTimes = "automation-several-times"
     const val automationPreviewRule = "automation-preview-rule"
     const val projectFileRules = "project-file-rules"
+    const val integrationUseOn = "integration-use-on"
     const val sentPictures = "sent-pictures"
     const val sentFiles = "sent-files"
     const val pictureSets = "message-picture-sets"
@@ -182,9 +190,16 @@ enum class PhoneRequest(val raw: String) {
     `homeUpdate`("inf:home-update:status"),
     `homeUpdateInstall`("inf:home-update:install"),
     `homeUpdateLater`("inf:home-update:later"),
+    `homeUpdateCheck`("inf:home-update:check"),
     `devicesPush`("inf:devices:push"),
     `devicesPhoneTailscale`("inf:devices:phone-tailscale"),
     `takeBack`("inf:conversation:take-back"),
+    `liveVoice`("inf:settings:live-voice"),
+    `callShown`("inf:call:shown"),
+    `callStart`("inf:call:start"),
+    `callAudio`("inf:call:audio"),
+    `callCard`("inf:call:card"),
+    `callEnd`("inf:call:end"),
     `crewGrouping`("inf:settings:crew-grouping:get"),
     `ownThemes`("inf:settings:own-themes:get"),
     `sentPicture`("inf:pictures:sent"),
@@ -197,7 +212,7 @@ enum class PhoneRequest(val raw: String) {
 
     val changes: Boolean
         get() = when (this) {
-            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `homeUpdateInstall`, `homeUpdateLater`, `devicesPush`, `takeBack`, `viewAnswer`, `devicesAddedAddressAdd`, `report` -> true
+            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `viewAnswer`, `devicesAddedAddressAdd`, `report` -> true
             else -> false
         }
 
@@ -507,12 +522,13 @@ object PhoneRecordWords {
 }
 
 object PhonePastEnding {
-    /** A past card's ending in words: how it ended, who ended it and the label of the choice, as the Mac's pastEndingWords says it. */
-    fun words(ended: String?, endedBy: String?, label: String?): String {
+    /** A past card's ending in words: how it ended, who ended it and the action and label of the choice, as the Mac's pastEndingWords says it. */
+    fun words(ended: String?, endedBy: String?, label: String?, actionId: String?): String {
         val shown = label ?: PhoneMessages.`pastEndingAnOption`()
         val how = ended ?: "unknown"
         val by = endedBy ?: "captain"
         return when {
+            how == "chose" && actionId == "settled-by-reply" -> PhoneMessages.`pastEndingSettledByReply`()
             how == "chose" && (by == "firstmate") -> PhoneMessages.`pastEndingFirstmateChose`(`label` = shown)
             how == "chose" && (by == "crewmate") -> PhoneMessages.`pastEndingCrewmateChose`(`label` = shown)
             how == "chose" && (by == "host") -> PhoneMessages.`pastEndingChosenAutomatically`(`label` = shown)

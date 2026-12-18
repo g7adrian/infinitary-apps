@@ -387,6 +387,24 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "watch answers what it has with its cursor; the next watch --after reads on",
     ),
   },
+  // The app's git endpoint (docs/forge.md, "Crew git through the app")
+  // holds what it must read whole in memory, and git's own packet size.
+  "src/core/forge/gitEndpoint/gitEndpoint.ts": {
+    READ_WHOLE_MAX: physical(
+      "a host's advertisement or Git LFS reply over 64 MiB is refused with a 502 git shows, and its health line; the person reaches that repository over SSH",
+    ),
+    PUSH_OPENING_MAX: physical(
+      "a push naming more than 8 MiB of ref commands is refused in git's own words; the crewmate pushes its refs in smaller pushes",
+    ),
+    REPORT_COPY_MAX: physical(
+      "a push whose reply passes 4 MiB still goes through, but the branches it created are not recorded as the task's; the crewmate opens its change from that branch through the app, which declares it",
+    ),
+  },
+  "src/core/forge/gitEndpoint/pktLine.ts": {
+    PKT_MAX: outside(
+      "git's protocol caps a packet line at 65520 bytes; a longer one is git's or the host's fault and is refused in words",
+    ),
+  },
   "src/core/axi/channel.ts": {
     CAP_MARGIN_MS: physical("the op keeps running; the shell's next command gets its kept answer"),
     REQUEST_MAX: physical("refused in words: arguments too long; the 1 MiB bound is not named"),
@@ -1178,6 +1196,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "as many as a link carries, since installed readers refuse more; the computer's own last addresses drop first and every Tailscale one stays",
     ),
   },
+  // A computer that runs work, older or newer than its home, checks the awake order against this schema.
+  "src/shared/awake.ts": {
+    AWAKE_DIRECTION_MAX: record(
+      "the home cuts a longer direction to it with an ellipsis before it names the direction on a row; the whole direction stays in Knowledge",
+    ),
+  },
   "src/shared/devices.ts": {
     PAIRING_LINK_ALSO_MAX: outside("installed readers refuse more; a link carries the first, the welcome all"),
   },
@@ -1269,6 +1293,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       rests: "consent",
       way: "none needed: a near-floor allowance still serves, after every one above it",
     },
+  },
+  "src/shared/cardLinks.ts": {
+    HIDDEN_WORDS_MAX: physical("bounds the words each preview hides across the whole card; a word hides everywhere it appears, so hide the shared part once"),
+    HIDDEN_WORD_MAX: physical("bounds each word each preview searches the whole card for; the field stops there, so hide the part that names it"),
+    SHARE_STYLE_MAX: outside("the shared card's own bound on its stylesheet, which the share service carries; the window's card stylesheet is far below it"),
   },
   "src/shared/share/sharedCard.ts": {
     SHARED_CARD_MAX_BYTES: outside("the share service refuses a larger sealed card; share a card with smaller pictures"),
@@ -1430,6 +1459,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/placed/crewMemory.ts": {
     CREW_EVENTS_MAX: physical(
       "the oldest events leave the reading; each was already told to its crewmate once",
+    ),
+  },
+  "src/core/placed/windowsProcesses.ts": {
+    PORT_READS_MAX: physical(
+      "messages past it wait on the crew job's port for the next look, five seconds later",
     ),
   },
 };

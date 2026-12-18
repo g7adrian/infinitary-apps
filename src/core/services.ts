@@ -1,4 +1,5 @@
 import { join, resolve } from "node:path";
+import { deviceLabel } from "@shared/devices";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
 import { speakChoice } from "@shared/i18n/start";
@@ -14,6 +15,7 @@ import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
 import { openHomeCalls } from "./call/homeCalls";
+import { startHomeCardLinks } from "./cardLinks/homeCardLinks";
 import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
 import { ClaudeAuthBackend } from "./claude/claudeAuth";
 import { primeClaudeExecutable } from "./claude/claudeCli";
@@ -37,6 +39,7 @@ import { startHomeFeedback } from "./feedback/feedbackHost";
 import { homeCardFileReads } from "./files/cardFileReads";
 import { startHomeFiles } from "./files/homeFiles";
 import { startFirstLaunch } from "./firstLaunch";
+import { isRepository, openGitRoute } from "./forge/gitEndpoint/openGitRoute";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { PassSteps, type StepRunner } from "./freeze/passSteps";
@@ -47,6 +50,7 @@ import type { HostCapabilities } from "./host";
 import { captureLoginPath } from "./hostEnv";
 import { HomeImages } from "./image/homeImages";
 import type { IntegrationKeys } from "./integrations";
+import { directionYeses } from "./integrations/directionYeses";
 import { startHomeIntegrations } from "./integrations/homeIntegrations";
 import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
 import { type JobExit, JobManager } from "./jobs/jobManager";
@@ -77,6 +81,7 @@ import { PiAuthService } from "./pi/piAuth";
 import { standInProviders } from "./pi/providerAddress";
 import { attachComputerNotices } from "./placed/computerNotices";
 import { startHomeAutomaticPlacement } from "./placed/homeAutomaticPlacement";
+import { startHomeAwake } from "./placed/homeAwake";
 import { startHomeFseventsd } from "./placed/homeFseventsd";
 import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
@@ -85,6 +90,7 @@ import { shellGroupsOf } from "./placed/shellGroups";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
 import { actionGateAtHome } from "./policy/actionGateAtHome";
+import type { ActionGate } from "./policy/actionGateService";
 import { policyOnComputer, SaidPolicies } from "./policy/computerPolicies";
 import { crewApprovals } from "./policy/crewApprovals";
 import { startLocalYes } from "./policy/localYesWiring";
@@ -108,7 +114,7 @@ import { readSelfSource, readSelfSourceIdentity, resolveSelfSourceDir } from "./
 import { SessionBinder } from "./session/binding";
 import { JobEnds, type Told } from "./session/conversationRules";
 import { startHomeSessionFactories } from "./session/homeSessionFactories";
-import type { SessionFactories } from "./session/session";
+import { LOCAL_MACHINE_ID, type SessionFactories } from "./session/session";
 import { startHomeSharing } from "./sharing/homeSharing";
 import { newestProvider, OutputReports } from "./sharing/outputReport";
 import { SqlService } from "./sql/sqlService";
@@ -316,6 +322,18 @@ export async function createServices(
   });
   startTimings.mark("forges");
   const forgeSignIns = forges.signIns;
+  // Every child's git reaches a host the app signs in to through the app's
+  // git endpoint, which alone adds the sign-in (docs/forge.md, "Crew git
+  // through the app"); opened before any child starts.
+  const gitRoute = await openGitRoute({
+    dir: paths.gitEndpointDir,
+    helper: host.app.packaged
+      ? join(host.app.resourcesDir, "git-credential-infinitary")
+      : join(host.app.appDir, "resources", "git-credential-infinitary"),
+    signIns: forgeSignIns,
+    packaged: host.app.packaged,
+    resetHosts: () => forgeSignIns.gitHosts(),
+  });
   const forgeFor = forges.forgeFor;
   knownForgeHosts = () => forgeSignIns.knownHosts();
   // The host's one clock and one interval (P5, docs/architecture.md §17):
@@ -345,6 +363,34 @@ export async function createServices(
     strict: !host.app.packaged,
     now: ticker.now,
     readFacts: (read) => readTaskFacts(read),
+  });
+  // What a task's push may move (docs/forge.md, "Crew git through the app"):
+  // its recorded branch and each branch it named through the app by
+  // opening a change from it; a closed task's key opens nothing.
+  gitRoute.attach({
+    ownedBranches: (taskId) => {
+      const task = tasks.get(taskId);
+      const declared = tasks
+        .changesFor(taskId)
+        .filter((change) => change.raisedBy.task === taskId)
+        .map((change) => change.head.branch);
+      return [...(task?.branch ? [task.branch] : []), ...declared];
+    },
+    workingBranches: (forgeHost, repository) =>
+      repos
+        .list()
+        .flatMap((repo) =>
+          repo.workingBranch && isRepository(repo.origin ?? undefined, forgeHost, repository)
+            ? [repo.workingBranch]
+            : [],
+        ),
+  });
+  tasks.onChange((change) => {
+    for (const taskId of change.removed) gitRoute.endpoint.revoke(taskId);
+    for (const taskId of change.taskIds) {
+      const status = tasks.get(taskId)?.status;
+      if (status === "done" || status === "dropped") gitRoute.endpoint.revoke(taskId);
+    }
   });
   const cardStore = new CardStore(db);
   const preferences = new ShellPreferencesService(settings, emit);
@@ -410,6 +456,7 @@ export async function createServices(
   const crewLive = new CrewLiveText();
   let scheduleWorkPresentation: (trigger?: string) => void = () => {};
   let crewCountsPass: () => void = () => {};
+  let awakeBackgroundMoved: () => void = () => {};
   // Every event broadcast passes one seam (eventSeam.ts).
   const eventSeam = createEventSeam({ tasks, activity, sharing, crewLive, emit });
   const broadcastEvent = eventSeam.broadcastEvent;
@@ -450,7 +497,10 @@ export async function createServices(
     rows: jobRows,
     onExit: (exit) => jobEnds.exited(exit),
     now: ticker.now,
-    onChange: () => scheduleWorkPresentation("jobs"),
+    onChange: () => {
+      scheduleWorkPresentation("jobs");
+      awakeBackgroundMoved();
+    },
     shellGroups,
   });
   // A refresh can un-bench a quota-benched Firstmate; wired after creation.
@@ -725,6 +775,8 @@ export async function createServices(
     use: async (input) =>
       (await integrationSecrets?.use(input)) ?? { state: "unavailable" as const },
   });
+  // The home's action gate, built once the decision models exist below.
+  let actionGate: ActionGate;
   // Integrations (docs/integrations.md): every binding, the inbox and the asks.
   const {
     integrations,
@@ -748,7 +800,16 @@ export async function createServices(
     policy: { home: policy, on: devicePolicy },
     now: ticker.now,
     emit,
+    port: () => computerPort,
+    directionYeses: () => directionYeses(knowledge.directions, (repoId) => repos.get(repoId)?.name),
     audit: (owner, call) => org.telemetry.audit(owner, call),
+    // The one consent check reads the crew's mode where the task runs, and
+    // under Automatic review the action gate's reviewer, built below.
+    crewMode: {
+      mode: (taskId) => crewApproval(tasks.get(taskId)?.deviceId ?? LOCAL_MACHINE_ID).mode,
+      review: (taskId, call) =>
+        actionGate.reviewWrite(taskId, tasks.get(taskId)?.deviceId ?? LOCAL_MACHINE_ID, call),
+    },
   });
   forges.attachIntegrations(() => integrations.changed());
   // Personal extensions: seed the workspace, compile what is there, watch it
@@ -916,8 +977,9 @@ export async function createServices(
   // scheduler only once the supervisor exists: until then the line names each
   // rule by its file, and reading the scheduler itself would fail the start.
   let automationScheduler: ReturnType<typeof startHomeAutomation>["scheduler"] | undefined;
+  actionGate = actionGateAtHome(tasks, crewApproval, crewRecords, decisions);
   const supervisor: CrewSupervisor = startHomeCrew({
-    actionGate: actionGateAtHome(tasks, crewApproval, crewRecords, decisions),
+    actionGate,
     webSearch,
     images,
     captainPlaces,
@@ -984,7 +1046,11 @@ export async function createServices(
     quota,
     broadcastEvent,
     scheduleWorkPresentation: () => scheduleWorkPresentation("crew"),
-    crewCountsPass: () => crewCountsPass(),
+    // A crewmate's client, or the computer running it, counts its background work through this.
+    crewCountsPass: () => {
+      crewCountsPass();
+      awakeBackgroundMoved();
+    },
     notifier,
     cardDrafts,
     emit,
@@ -1105,12 +1171,32 @@ export async function createServices(
   servePlacedToCrew({ placed, supervisor, workDevices, ticker });
   // Your devices, Remove and Update, and each computer's setup and update
   // cards (docs/devices.md), now that the supervisor holds the stack.
+  // Staying awake while the crew works (docs/helper.md, "Staying awake while it works").
+  let awakeComputers: { refresh(): void } | undefined;
+  const awake = startHomeAwake({
+    host,
+    tasks,
+    jobs,
+    crew: supervisor.facts,
+    models: decisions,
+    directions: knowledge.directions,
+    work: workDevices,
+    nameOf: (computerId) => {
+      if (computerId === null) return devices.names.own() ?? sourceComputer;
+      const device = deviceById(computerId);
+      return device ? deviceLabel(device) : computerId;
+    },
+    changed: () => awakeComputers?.refresh(),
+  });
+  awakeBackgroundMoved = awake.backgroundMoved;
   const { computers, setup: deviceSetup } = homeDevices.attachCrew({
     supervisor,
     placed,
     repos,
     ticker,
+    awake: (deviceId) => awake.line(deviceId),
   });
+  awakeComputers = computers;
   // The boot sweep (R1): overdue parked decisions return, and time gates
   // that passed while the app was closed dispatch once, now.
   void supervisor.watch.sweepGates(ticker.now());
@@ -1281,6 +1367,30 @@ export async function createServices(
   });
   sayOnCall = (askId, words) => calls.say(askId, words);
   homeDevices.cardAdds.attach((wake) => firstmate.notifyOp(wake, "agent"));
+  // Cards shared as links (docs/card-links.md): built, sealed and sent here, whichever window asked.
+  const cardLinks = startHomeCardLinks({
+    db,
+    paths,
+    emit,
+    policy,
+    tasks,
+    card: (cardId) => cardStore.get(cardId),
+    answeredWith: (cardId) => {
+      const action = cardStore.chosenAction(cardId);
+      if (action === undefined) return undefined;
+      const id = action.replace(/^host:/, "");
+      const said = cardStore.get(cardId)?.actions.find((one) => one.id === id)?.label;
+      return said ? { said } : {};
+    },
+    homeKey: () => devices.identity().key,
+    computerNames: () => [
+      homeName(),
+      sourceComputer,
+      ...devices.list().map((device) => device.name),
+    ],
+    ...(standIns.shareServiceUrl ? { serviceAddress: standIns.shareServiceUrl } : {}),
+  });
+  supervisor.cards.setAnsweredListener((card, said) => void cardLinks.answered(card.id, said));
   const terminalStepsUse = { homeName, tasks, supervisor, devices, workDevices, standIns };
   startTerminalSteps({ ...terminalStepsUse, tell: (wake) => firstmate.notifyOp(wake, "agent") });
   const observeFseventsd = startHomeFseventsd({
@@ -1538,6 +1648,7 @@ export async function createServices(
     corrections,
     tagging,
     stopLivenessSweep: () => {
+      awake.stop();
       stopPolicyPush();
       yesAtHome.stop();
       stopTailscalePolicy();
@@ -1548,6 +1659,7 @@ export async function createServices(
       return usageRoutes.stop(() => usage.usageReporter.stop().then(() => org.telemetry.stop()));
     },
     stopWorkPresentation: () => workPresentation.dispose(),
+    stopGitRoute: () => gitRoute.close(),
     supervisor,
     tasks,
     taskProtocol,
@@ -1595,6 +1707,7 @@ export async function createServices(
     keptFiles,
     devices,
     ownComputerName: sourceComputer,
+    ownAwakeLine: () => awake.line(null),
     settledBeforeAct,
     computers,
     inviteDevice: homeDevices.inviteDevice,
@@ -1650,6 +1763,7 @@ export async function createServices(
       taskProvider: (taskId) => newestProvider(tasks.archive.recordedSessions(taskId)),
       firstmateProvider: () => firstmate.modelRef()?.provider ?? null,
     }),
+    cardLinks,
     activity,
     knowledge,
     updateChecker,

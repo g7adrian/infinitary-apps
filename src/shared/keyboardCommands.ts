@@ -83,9 +83,10 @@ export type KeyboardCommand = {
   /**
    * The part of the app it acts in, which this build may not offer, such as
    * Devices behind the multi-machine gate (docs/devices.md), Secrets in a
-   * build without protected storage (docs/secrets.md) or calls outside an
-   * alpha (docs/live-voice.md): command search and Keyboard settings list it
-   * only where that part shows, and it is refused anywhere else.
+   * build without protected storage (docs/secrets.md) or calls where the
+   * first mate's computer runs a stable build from before calls left alpha
+   * (docs/live-voice.md): command search and Keyboard settings list it only
+   * where that part shows, and it is refused anywhere else.
    */
   section?: CommandSection;
 } & (
@@ -656,6 +657,21 @@ export const KEYBOARD_COMMANDS = {
     keys: [],
     get searchWords() {
       return searchWords(m.commandCardsMaximizeWords());
+    },
+  },
+  // Share in the card's menu (docs/card-links.md, "The Share panel"): opens the shown card's Share panel. INF-15064
+  // gives it ⇧⌘S once Share moved into the ⋯ menu, a key no other command, preset or system key holds.
+  "cards.share": {
+    get label() {
+      return m.commandCardsShare();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "s", meta: true, shift: true }],
+    get searchWords() {
+      return searchWords(m.commandCardsShareWords());
     },
   },
   // INF-5167's plan: ⌘F finds words in the shown card, as ⌘F finds in a

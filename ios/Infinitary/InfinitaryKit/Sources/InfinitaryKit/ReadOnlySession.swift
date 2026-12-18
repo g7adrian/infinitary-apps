@@ -50,7 +50,9 @@ import Observation
     public var projectPills: PhoneProjectFocus.Pills { homeReadings.projectPills }
     /// Whether the bar offers Filter, apart from the pills' counts, which change far more often.
     public var projectFilterShown: Bool { homeReadings.projectFilterShown }
-    public private(set) var lastTurn: PhoneLastTurn?
+    public private(set) var lastTurn: PhoneLastTurn? {
+        didSet { call.turned(from: oldValue, to: lastTurn) }
+    }
     public private(set) var firstRun: PhoneFirstRun?
     /// INF-6366: the conversation's newest rounds for the strip, nil before the first read and while the computer
     /// cannot answer it; the strip then shows the last turn alone (`stripRounds`).
@@ -146,6 +148,14 @@ import Observation
     /// INF-6763's plan, part 3: the computer takes back the captain's newest message (`take-back-message`), so the strip
     /// offers the revert icon and Edit while changes are on.
     public private(set) var homeTakesBack = false
+    /// The call with the first mate this phone holds, if any (docs/live-voice.md, "From a phone").
+    public let call = PhoneCall()
+    /// The first mate's computer runs a build that offers calls (docs/live-voice.md, "Where calls are offered"): asked
+    /// each time it is in reach, of a computer whose welcome lists `calls-offered`, and false until one says so.
+    public private(set) var homeOffersCalls = false
+    @ObservationIgnored private var homeSaysCalls = false
+    /// Whether the message box offers a call now.
+    public var offersCall: Bool { homeOffersCalls && canChange && !isSample }
     /// Whether the revert icon and Edit may stand beside the newest message now.
     public var canTakeBack: Bool { homeTakesBack && canChange }
     /// How the computer's own crew animation groups the crew (`crew-grouping`, docs/ios.md, "Grouping the crew"), as
@@ -217,6 +227,12 @@ import Observation
     /// implied by the major that folded it in; `homeUpdate` is its last answer (docs/ios.md, "Updating the computer").
     public private(set) var homeUpdates = false
     public private(set) var homeUpdate: PhoneHomeUpdate?
+    /// INF-14651's plan, part 2: the computer answers Check for updates (`home-update-check`), which reads its release
+    /// source now; `homeUpdateChecking` while a pressed check reads there, and `homeUpdateCheckFailed` once one did not
+    /// reach that source, until an answer from it comes, keeping the version known before.
+    public private(set) var homeUpdateChecks = false
+    public private(set) var homeUpdateChecking = false
+    public private(set) var homeUpdateCheckFailed = false
     /// INF-6888's part 3: the person's own color themes as the computer last worked them out, read from a computer whose
     /// welcome lists `own-themes-worked` and again whenever its look changes; a computer without it leaves the list
     /// this phone last read from it (`PhoneOwnThemes`), which the app's appearance keeps.
@@ -232,7 +248,8 @@ import Observation
         if homeNotBack { return PhoneMessages.viewHomeUpdateNotBack(name: mac.name) }
         if homeRestartingSince != nil { return PhoneMessages.viewHomeUpdateRestarting(name: mac.name) }
         guard homeUpdates, contact == "in-reach" else { return nil }
-        return homeUpdate?.line(name: mac.name)
+        return homeUpdate?.line(name: mac.name, checks: homeUpdateChecks, now: Date().timeIntervalSince1970 * 1000,
+                                checkFailed: homeUpdateCheckFailed)
     }
     /// The phone reads the update again every few seconds only while it moves on by itself, or while the versions
     /// differ, when bringing the computer up to date is the way back to changes.
@@ -322,6 +339,8 @@ import Observation
     @ObservationIgnored private let phone: PhoneIdentity?
     /// The made-up computer the first screen offers (`PhoneSampleHome`): its connection is answered on this phone.
     @ObservationIgnored private let sampleHome: PhoneSampleHome?
+    /// The computers a test has the phone reach in turn, as Android's `PhoneSession` takes one; without it the phone dials.
+    @ObservationIgnored private let dialer: (() -> any PhoneSocket)?
     /// Whether this is the sample rather than a joined computer.
     public var isSample: Bool { sampleHome != nil }
     @ObservationIgnored private var loop: Task<Void, Never>?
@@ -446,9 +465,32 @@ import Observation
         ownThemes = answer.themes
     }
 
+    private func readCallsOffered() async throws {
+        let answer = try await request(.callShown, as: PhoneCallsShown.self)
+        homeOffersCalls = answer.shown
+    }
+
     public func readHomeUpdate() async throws {
         guard homeUpdates else { return }
-        homeUpdate = try await request(.homeUpdate, as: PhoneHomeUpdate.self)
+        keepHomeUpdate(try await request(.homeUpdate, as: PhoneHomeUpdate.self))
+    }
+
+    /// Keeps an answer; one whose release source answered since ends what a failed check said.
+    private func keepHomeUpdate(_ next: PhoneHomeUpdate) {
+        if PhoneHomeUpdate.answered(next, since: homeUpdate?.checkedAt) { homeUpdateCheckFailed = false }
+        homeUpdate = next
+    }
+
+    /// Check for updates: the computer reads its release source now. A check whose answer is no newer than the one
+    /// before, or that is not answered, failed, and the version known before stays offered.
+    public func checkHomeUpdate() async {
+        guard homeUpdateChecks, !homeUpdateChecking else { return }
+        let before = homeUpdate?.checkedAt
+        homeUpdateChecking = true
+        homeUpdateCheckFailed = false
+        if let answer = try? await request(.homeUpdateCheck, as: PhoneHomeUpdate.self) { homeUpdate = answer }
+        homeUpdateChecking = false
+        homeUpdateCheckFailed = !PhoneHomeUpdate.answered(homeUpdate, since: before)
     }
 
     /// Update: the computer saves its crew's work and installs the offered version, as its own Version row does.
@@ -473,6 +515,7 @@ import Observation
             homeRestartingSince = nil; homeNotBack = false
             if homeUpdates { Task { [weak self] in try? await self?.readHomeUpdate() } }
             if homeWorksOutOwnThemes { Task { [weak self] in try? await self?.readOwnThemes() } }
+            if homeSaysCalls { Task { [weak self] in try? await self?.readCallsOffered() } }
             return
         }
         guard was == "in-reach", homeRestartingSince == nil, homeUpdate?.aboutToRestart == true else { return }
@@ -642,7 +685,8 @@ import Observation
         guard let (changes, continuation) = calls.removeValue(forKey: id) else { return }
         continuation.resume(throwing: changes ? PhoneError.unconfirmed : PhoneError.unavailable)
     }
-    private func failCalls() { for id in Array(calls.keys) { failCall(id) } }
+    /// The connection ended: no answer still owed arrives, and the home ended the phone's call with it.
+    private func failCalls() { call.dropped(); for id in Array(calls.keys) { failCall(id) } }
     private func abandonRead(_ id: Int) {
         waitingSince.removeValue(forKey: id)
         calls.removeValue(forKey: id)?.1.resume(throwing: CancellationError())
@@ -828,8 +872,8 @@ import Observation
         return ReadOnlySession(mac: home.mac, phone: nil, sampleHome: home)
     }
 
-    private init(mac: JoinedMac, phone: PhoneIdentity?, sampleHome: PhoneSampleHome?) {
-        self.mac = mac; self.phone = phone; self.sampleHome = sampleHome
+    init(mac: JoinedMac, phone: PhoneIdentity?, sampleHome: PhoneSampleHome?, dialer: (() -> any PhoneSocket)? = nil) {
+        self.mac = mac; self.phone = phone; self.sampleHome = sampleHome; self.dialer = dialer
         ownThemes = PhoneOwnThemes.saved()[mac.pin] ?? []
         savedProjectFocus = PhoneProjectFocus.saved(computer: mac.pin)
         cardDrafts = PhoneCardDrafts(
@@ -838,6 +882,7 @@ import Observation
                 return try await self.ask(.draft, [.string(cardID), change])
             },
             canSend: { [weak self] in self?.homeKeepsDrafts == true && self?.canChange == true })
+        call.link = self
         // An initializer's own writes run no observers, so the saved focus holds from the start (`PhoneProjectFocus.held`).
         settleHome()
     }
@@ -1136,6 +1181,7 @@ import Observation
             // A replacement that opened while its doubted connection was cut is served without dialing again.
             var dialed = replacement; replacement = nil
             if dialed == nil, let sampleHome { dialed = Dialed(address: sampleHome.address, transport: nil, socket: sampleHome.connect(), overTailscale: false) }
+            if dialed == nil, let dialer { dialed = Dialed(address: "", transport: nil, socket: dialer(), overTailscale: false) }
             if dialed == nil { dialed = await dial(PhoneAddresses.preferred(mac.addresses + discoveries), generation: current) }
             guard alive(current) else { dialed?.transport?.close(); return }
             if let dialed, await serve(dialed, generation: current) {
@@ -1171,8 +1217,10 @@ import Observation
                         PhoneContract.removalNotice,
                         PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
                         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
+                        PhoneContract.integrationUseOn,
                         PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
-                        PhoneContract.homeMoveReachPhone]]
+                        PhoneContract.homeMoveReachPhone,
+                        PhoneContract.liveVoiceSources]]
         if let epoch { hello["cursor"] = ["epoch": epoch, "seq": sequence] }
         // Its own version, as Settings shows it, which the computer's Devices lists.
         if let version = PhoneAppVersion.forHello(Bundle.main.infoDictionary) { hello["appVersion"] = version }
@@ -1329,6 +1377,8 @@ import Observation
             homeHoldsTranscripts = homeChanges.contains(PhoneContract.crewmateTranscriptHeld)
             homeHearsShown = homeChanges.contains(PhoneContract.catchUpShown)
             homeTakesBack = homeChanges.contains(PhoneContract.takeBackMessage)
+            homeSaysCalls = homeChanges.contains(PhoneContract.callsOffered)
+            if !homeSaysCalls { homeOffersCalls = false }
             homeGroupsCrew = homeChanges.contains(PhoneContract.crewGrouping)
             homePreviewsRule = homeChanges.contains(PhoneContract.automationPreviewRule)
             if !homeGroupsCrew { crewGrouping = nil }
@@ -1345,6 +1395,8 @@ import Observation
             if catchUp == "reload" { resyncOnReach = true }
             homeUpdates = PhoneHomeUpdate.supported(homeVersion: frame["protocolVersion"] as? String,
                                                     changes: homeChanges)
+            homeUpdateChecks = homeUpdates && PhoneHomeUpdate.checks(homeVersion: frame["protocolVersion"] as? String,
+                                                                     changes: homeChanges)
             if !homeUpdates { homeUpdate = nil }
             homeHearsWhileReading = folded
                 || homeChanges.contains(PhoneContract.messagesWhileReading)
@@ -1542,6 +1594,10 @@ import Observation
             markReady(channel)
             if dirty.remove(channel) != nil { try await refresh(channel, on: socket) }
         case "live":
+            if frame["channel"] as? String == PhoneContract.callLive, let payload = frame["payload"],
+               let value = try? PhoneJSON.read(payload), let (id, live) = PhoneCallLive.read(value) {
+                call.heard(id, live)
+            }
             // INF-5445 piece 2: another screen changed a card's draft. A frame missed while away is read at the next welcome.
             if frame["channel"] as? String == "inf:cards:draft", let payload = frame["payload"],
                let value = try? PhoneJSON.read(payload), let draft = PhoneCardDraft(value) {
@@ -1687,4 +1743,20 @@ import Observation
         guard let text = String(data: data, encoding: .utf8) else { throw PhoneError.invalidReply }
         try await socket.send(.string(text))
     }
+}
+
+/// The phone's call over the paired connection. A start, a card and an end are changes; speech is too, but one piece
+/// the home is slow to answer, or a voice slow to open, is never a home that stopped answering.
+extension ReadOnlySession: PhoneCallLink {
+    public func liveVoiceState() async throws -> String { try await request(.liveVoice, as: PhoneLiveVoice.self).state }
+    public func startCall(card: String?) async throws -> PhoneCallStarted {
+        try await request(.callStart, args: [card.map { ["cardId": $0] } ?? [:]], as: PhoneCallStarted.self, waits: false)
+    }
+    public func sendSpeech(_ callID: String, _ pcm: Data) async throws {
+        _ = try await request(.callAudio, args: [callID, pcm.base64EncodedString()], as: PhoneJSON.self, waits: false)
+    }
+    public func showOnCall(_ callID: String, card: String?) async throws {
+        _ = try await request(.callCard, args: [callID, card ?? NSNull()], as: PhoneJSON.self)
+    }
+    public func endCall(_ callID: String) async throws { _ = try await request(.callEnd, args: [callID], as: PhoneJSON.self) }
 }

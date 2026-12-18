@@ -39,6 +39,7 @@ import type { PlacedSessions } from "../placed/placedSessions";
 import { captainWords } from "../policy/actionGateService";
 import { taskPolicy } from "../policy/computerPolicies";
 import type { ProgramQuestions } from "../program/programQuestions";
+import { timeZoneFact } from "../prompts/timeZone";
 import type { HomeQuota } from "../quota/homeQuota";
 import type { QuotaService } from "../quota/quotaService";
 import type { RecordReader } from "../recordReads/recordReader";
@@ -286,6 +287,7 @@ export function startHomeCrew({
   });
   const supervisor: CrewSupervisor = new CrewSupervisor({
     captainPlaces,
+    captainTimeZone: (at) => timeZoneFact(at),
     fileRules: (repoId) => later.fileRules(repoId),
     commitName: (cwd, taskId) => {
       const task = tasks.get(taskId);
@@ -306,12 +308,24 @@ export function startHomeCrew({
           crewRecords.crewTranscripts.of(record, tasks.timeline(record.id), false).lines,
         ),
       directions: (repo) => knowledge.directions.applying(repo),
+      // A read ahead runs at start and after every knowledge change, a purge
+      // included; reading the directions opens the collection, which would
+      // create its file again, so a collection with nothing held reads none.
+      everyDirection: () =>
+        knowledge.held()
+          ? knowledge.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false })
+          : [],
     },
     readerCheck: cardReader(decisions),
     reviewerChooser: reviewerChooser(decisions, knowledge.directions),
     prepareContribution: (taskId) => later.projectContributions().prepareTask(taskId, tasks, false),
     automaticPlacement,
     automaticReadsHours: () => readsHours(decisions),
+    hoursEnd: {
+      models: decisions,
+      directions: (repo) => knowledge.directions.applying(repo).map((row) => row.text),
+      computers: () => automaticPlacement.hoursComputers(),
+    },
     // A program's script runs in a process of its own; its ask() is one typed read.
     ...(host.programProcess ? { programProcess: host.programProcess } : {}),
     answerJson: (caller, instruction, text, signal) =>

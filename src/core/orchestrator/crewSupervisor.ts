@@ -21,6 +21,7 @@ import type { AppToolWordsMode } from "../axi/appToolWords";
 import { resolveFirstmateCardId } from "../pi/cardTool";
 import { crewmateToolsFor } from "../pi/crewmateTaskTools";
 import type { PlacedHost } from "../placed/crewMachines";
+import type { HoursEnd } from "../placed/hoursEnd";
 import { CrewPrograms, ProgramRunner } from "../program/programRunner";
 import { JobEnds, memoryJobRows } from "../session/conversationRules";
 import type { WritingModel } from "../session/session";
@@ -56,6 +57,7 @@ import { mergeCardBehindWake } from "./deliveryWakes";
 import { HoldRules } from "./holdRules";
 import { premiumRetryPossible } from "./holds";
 import { HostOps } from "./hostOps";
+import { hoursEndOf } from "./hoursEndHost";
 import { IdleLadder } from "./idleLadder";
 import { InPlaceWork } from "./inPlaceWork";
 import { TaskIntake } from "./intake";
@@ -143,6 +145,8 @@ export class CrewSupervisor {
   readonly placement: TaskPlacement;
   /** A started task's moves: to another provider between turns, and to another computer at a safe pause. */
   readonly moves: TaskMoves;
+  /** Work already on a computer once the hours in a standing direction end; absent without its option. */
+  readonly hoursEnd: HoursEnd | undefined;
   /** A started task with no commits of its own, moved to another repository of its project. */
   readonly repositoryMoves: RepositoryMoves;
   /** The captain's overrides of a soft hold: declared, withdrawn, and the words they cite. */
@@ -215,7 +219,14 @@ export class CrewSupervisor {
 
   constructor(private readonly options: CrewSupervisorOptions) {
     this.mergeDirections = options.mergeDecision
-      ? new MergeDirections(options, options.mergeDecision)
+      ? new MergeDirections(options, {
+          ...options.mergeDecision,
+          rule: (taskId) => {
+            const rule = this.ruleNotes?.ruleOf(taskId);
+            const name = this.ruleNotes?.pointer(taskId)?.name;
+            return rule && name ? { name, spec: rule.spec } : undefined;
+          },
+        })
       : undefined;
     const now = options.now;
     this.now = now ? () => now() : () => Date.now();
@@ -304,6 +315,9 @@ export class CrewSupervisor {
       },
       get moves() {
         return supervisor.moves;
+      },
+      get hoursEnd() {
+        return supervisor.hoursEnd;
       },
       get overrides() {
         return supervisor.overrides;
@@ -514,7 +528,9 @@ export class CrewSupervisor {
       broadcastCrewCounts: () => this.facts.broadcastCrewCounts(),
       stopForSwitch: (taskId) => this.steer.interruptFromCrewmateTab(taskId, { switching: true }),
       carryOn: (task) => this.turns.carryOn(task),
+      tellFirstmate: (taskId, wake) => this.routeCrewEvent(taskId, wake, "agent"),
     });
+    this.hoursEnd = options.hoursEnd && hoursEndOf(options.hoursEnd, options, this);
     const runbooks = options.runbooks;
     this.settling = createSettleOwners({
       now: this.now,
@@ -935,8 +951,10 @@ export class CrewSupervisor {
 
   /**
    * `CaptainOverrides.directionsChanged`, and each kept approval a direction
-   * issued that asks its question again (`KeptMerge.directionsChanged`), run
-   * from a hook or at start where a throw would be lost.
+   * issued that asks its question again (`KeptMerge.directionsChanged`), and
+   * the risk radar reading of each direction whose words have none kept
+   * (`MergeDirections.readAhead`), run from a hook or at start where a throw
+   * would be lost.
    */
   private directionsChanged(): void {
     try {
@@ -949,6 +967,9 @@ export class CrewSupervisor {
     } catch (caught) {
       console.warn("[crew] approvals issued under a direction could not be checked:", caught);
     }
+    this.mergeDirections?.readAhead().catch((caught) => {
+      console.warn("[crew] directions' risk radar readings could not be read ahead:", caught);
+    });
   }
 
   /**
@@ -1413,12 +1434,18 @@ export class CrewSupervisor {
    * A task that runs on a computer that runs work, whose conversation no
    * crewmate here holds - this Mac restarted, and that computer runs its
    * turn or asks about it first - opens here now (src/core/placed/).
+   * Never while its work crosses to another computer: that computer let go
+   * of the conversation for the move, and what it says now, such as its
+   * client's end, waits there and is refused once the move commits
+   * (docs/helper.md, "The work crossing").
    */
   async adoptPlaced(taskId: string): Promise<void> {
     if (this.tasks.get(taskId)?.session) return;
     const record = this.options.tasks.get(taskId);
     if (!record?.deviceId || !TaskService.isResumable(record))
       throw new Error(`Task ${taskId} does not run on another computer.`);
+    if (this.moves.isCrossing(taskId) && record.shape?.computer_move?.from === record.deviceId)
+      throw new Error(`Task ${taskId} is moving off that computer.`);
     await this.sessions.resumeTask(taskId);
   }
 
@@ -1441,6 +1468,7 @@ export class CrewSupervisor {
       task.heldReview = undefined;
       task.heldPending = undefined;
       task.heldComputers = undefined;
+      task.heldTimeZone = undefined;
       if (task.turn.busy && !this.restarts.observing(taskId)) {
         this.restarts.observe(taskId);
         this.restarts.recordRestartOutcome(

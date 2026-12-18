@@ -3,7 +3,7 @@
 The accepted load design (INF-1621 piece 2) puts heavy programs in one admission line on the computer that runs them.
 It does not put crewmates in a load queue or change task placement.
 The caller runs work directly only when it knows before launch that the whole run needs little CPU and memory.
-For heavy or possibly heavy work, the caller judges and declares the entire run's processor and memory needs before launch, independent of process count; the app neither estimates a request nor enforces a running process's use, except that on Linux with a user systemd every task program runs under the crew's memory ceiling ([helper.md](helper.md), "Task programs in groups of their own").
+For heavy or possibly heavy work, the caller judges and declares the entire run's processor and memory needs before launch, independent of process count; the app neither estimates a request nor enforces a running process's use, except that on Linux with a user systemd every task program runs under the crew's memory ceiling ([helper.md](helper.md), "Task programs in groups of their own"), and on Windows every crew shell command does ([windows.md](windows.md), "Task programs under one memory ceiling").
 `LoadLine` (`src/core/placed/loadLine.ts`) is the one writer of declarations, admission and saved group ownership on each computer.
 The home owns its local line and each work computer owns its own line.
 
@@ -104,7 +104,7 @@ Missing or stale readings admit nothing.
 The shared `resourceCapacity` owner retains the existing placement margins: 80 percent of observed idle processor capacity, and available memory minus the greater of 512 MiB or 10 percent of installed memory.
 With no admitted run, the first waiting request starts when its memory declaration is at most installed memory less that same memory margin, regardless of processor load or today's available memory (INF-1685 and INF-2165, direction A).
 It still needs a fresh reading with a memory figure and normal pressure.
-Where task programs run in groups of their own on Linux, the most is the lower of that and the crew's memory ceiling, which every task's programs share, and the room for a run beside others is never more than the ceiling less what the running runs hold, each the larger of its declaration and its use (`crewCeiling`, `src/core/crewGroups.ts`); a recorded override still passes it.
+Where task programs run under the crew's memory ceiling, in groups of their own on Linux or in the crew job on Windows, the most is the lower of that and the crew's memory ceiling, which every task's programs share, and the room for a run beside others is never more than the ceiling less what the running runs hold, each the larger of its declaration and its use (`crewCeiling`, `src/core/crewGroups.ts`); a recorded override still passes it.
 A claim that declares more memory than that, read from a fresh reading, can never start, so the line refuses it at once with words naming the most it may declare in MiB, unless a recorded override passes its task (INF-6381).
 A waiting run that can never fit, such as one saved before this rule or claimed without a fresh reading, leaves the line at the next fresh reading, and its next claim is refused.
 Further requests need 80 percent of whole-computer observed idle processors, minus the full processor declarations of admitted starts not yet covered by a qualifying aggregate interval.
@@ -195,7 +195,7 @@ A keep holds until the task closes, and only on the computer it was made on, so 
 It never blocks a move: `move_task` with a computer still moves a kept task on the captain's ask, by a reply or another card.
 The notice stops no work and changes no automatic placement.
 
-The app itself never kills, pauses, slows or moves a running program on a memory pressure change; on Linux the kernel slows task programs held at the crew's memory ceiling, and the crewmate hears it ([helper.md](helper.md), "Task programs in groups of their own").
+The app itself never kills, pauses, slows or moves a running program on a memory pressure change; on Linux the kernel slows task programs held at the crew's memory ceiling, on Windows the system refuses them memory past it, and the crewmate hears either ([helper.md](helper.md), "Task programs in groups of their own"; [windows.md](windows.md), "Task programs under one memory ceiling").
 The disk floor below is independent of memory pressure.
 With Computer cleanup enabled, on a memory warning or a finished-task line blockage, the first mate offers a read-only cleanup look on the reporting computer before spending the captain’s plan’s allowance, and starts it only on yes.
 The runbook owns that procedure, not the pressure wake: disabling it withdraws the offer guidance and the skill for new looks, without cancelling running conversations or suppressing the pressure facts.
@@ -308,7 +308,7 @@ A running group keeps its hold whatever becomes of its caller, and a hold saved 
 
 A waiting run that leaves because its group or its caller ended keeps its place for `KEPT_PLACE_MS` (2 minutes), such as when a shell's time limit stopped its wrapper (INF-8949).
 The next new claim from the same task with the same processors and memory within that time takes the kept place back: it rejoins ahead of every run that joined after it, keeps its first join time, so its wait counts on, and keeps its passing window's start if it was first in line.
-A run that leaves for a task's move or because it can never fit keeps no place, and the kept places live in memory, so a restart drops them.
+A run that leaves for a task's move keeps its place until the move ends instead ("A task that moves"); one that can never fit keeps no place, and the kept places live in memory, so a restart drops them.
 `ProcessRoots` registers group ownership separately from process roots, so an unrelated process that reuses the departed leader's PID cannot inherit its task attribution.
 
 The line persists only the task id, request id, declaration, group id, birth stamp, waiting/running state, when the run joined the line, when it was admitted if known, optional verified payload identity and optional caller identity in its own `load/holds.json`, under the home or work data folder.
@@ -327,8 +327,9 @@ Processes that escape the group, including work a system service starts, cannot 
 The caller includes that work's needs in its declaration and keeps the wrapped run alive until it finishes.
 This project's local virtual Macs borrow a virtual place through `borrow-virtual-mac` instead (`docs/testing.md`, "A virtual Mac as a runner").
 Their phone and journey gates reuse `BORROWED_PLACE` and do not ask this load line; the virtual Mac appears here only as measured load.
-Programs that never declare a run stay visible through measured resource use; on a Mac or Windows the app does not contain them.
+Programs that never declare a run stay visible through measured resource use; on a Mac the app does not contain them.
 On Linux with a user systemd that delegates memory, every program the app starts for a task, declared or not, runs in its task's group under the crew's memory ceiling, at a lower processor weight than the app ([helper.md](helper.md), "Task programs in groups of their own").
+On Windows every crew shell command, declared or not, runs in the crew job under the same ceiling, and a run's job nests inside its shell's ([windows.md](windows.md), "Task programs under one memory ceiling").
 On Linux, when memory and swap run out, the kernel's out-of-memory killer stops a task's program before the app, since every program the app starts for a task starts with a higher score, and the app's user services keep running after it ([helper.md](helper.md), "Which programs the system stops first").
 
 ## Cancelling a run
@@ -373,7 +374,7 @@ A program's own crash or broken pipe is its own exit status and prints nothing.
 
 While a task's move to another computer waits for its safe pause ([Running work for another Mac](helper.md), "A safe pause"), the line on the computer it leaves takes that task's waiting runs out and refuses its claims.
 Nothing has started in a waiting run, so nothing is stopped: the hold leaves at the line's next pass, and the journal records the release and why.
-Once that computer's line has the move, the wrapper's next claim, within its two-second cadence, is refused before any program starts, and the wrapper ends saying that nothing ran and that the crewmate should end its turn and run the command again once the task continues on the other computer.
+Once that computer's line has the move, the wrapper's next claim, within its two-second cadence, is refused before any program starts, and the wrapper ends saying that nothing ran, that the run keeps its place in line until the move ends, and that the crewmate will be woken then and should run the same command again.
 A run the line has saved as running but whose wrapper has not yet been told it may start leaves the same way, since its program has not started either.
 A run whose wrapper was told to start, including one restored as running after a restart, keeps its place, and the move still waits for it to finish.
 A claim while the process table is unreadable is refused too, also when the move arrives during that read, since a moving task's claim is never granted whatever the table says.
@@ -392,6 +393,17 @@ The two-second rounds keep carrying the change until that computer answers.
 A move off a computer out of reach does not wait for an answer, since it leaves that computer as it is ([Running work for another Mac](helper.md)); if that computer is back before the move crosses, the move takes everything there and waits for that computer's answer first.
 Such a move is on no list that computer reads, so its cancel counts at once, unless it replaced a move or an unconfirmed cancel that computer may still list (`ComputerMove.listed`); any other move's cancel waits for that computer's answer even while it is out of reach, since it may already have the move, and counts once that computer is back and answers.
 A computer without that field ignores it, and a move off it waits for its waiting runs as before.
+
+A waiting run that leaves for a move keeps its place until the move ends, however long the move takes (INF-15034).
+The line names it among its ended runs with `place`, the part of its passing window it had used if it was first in line (`load-moved-places.md`), and the home keeps that place on the task's record in `line_places`, beside the run's join time, as it keeps every ended run ("A run that ended").
+When the move ends, the home marks each place due on the computer where the task now runs: the one it moved to once the move lands, or the one it left when the move failed before or after crossing, was cancelled, or ended because Infinitary stopped while the work crossed.
+The home's own line takes its due places on its next pass; a computer that runs work takes them from the `places` field of the `inf:computer:load` order, which the home sends at once, and answers their ids in `placed`, after which the home removes them from the record.
+A line that is given a place keeps it for `MOVED_PLACE_MS` (30 minutes): the task's next claim with the same processors and memory rejoins ahead of every run that joined after the first join, its wait counted from that join, and its passing window goes on where it stopped.
+A claim of that task and size already waiting behind that join, one that came before its place, moves ahead at once.
+An order sent again lists the same places, and the line gives none twice.
+A place that arrives after its move already ended is due at once, and none is given while the task is moving again.
+At each end of a move the crewmate is woken once, with the computer the task runs on now and the processors and memory of each run that kept its place; it then runs the same command again, and a run with other processors or memory joins at the back.
+A computer without the `load-moved-places` change is sent no places, so a task that continues there rejoins its line at the back, and a place given to a line lives in memory, so a restart of that computer drops it.
 
 ## On Windows
 

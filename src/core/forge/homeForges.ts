@@ -1,4 +1,3 @@
-import { join } from "node:path";
 import type { FmEvent } from "@shared/events";
 import { GITHUB_COM, kindOfHost } from "@shared/forge";
 import { type ChangeRequestKind, changeRequestHostAt, changeRequestKind } from "@shared/forgeKinds";
@@ -10,7 +9,6 @@ import {
   forgeSignInCardId,
 } from "@shared/forges";
 import type { HostCapabilities } from "../host";
-import { configureGitSignIn } from "../hostEnv";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { FirstmateAgentOptions } from "../orchestrator/firstmateAgent";
 import type { AppPaths } from "../paths";
@@ -118,11 +116,9 @@ export function startHomeForges(options: {
     servers: forgeSignInServers({ ...forgeEndpoints, githubFetch: githubReads }),
     projectHosts: () =>
       repos
-        .list()
-        .flatMap((repo) =>
-          repo.host?.name && repo.host.kind !== "git"
-            ? [{ host: repo.host.name, kind: repo.host.kind }]
-            : [],
+        .hosts()
+        .flatMap(({ host }) =>
+          host?.name && host.kind !== "git" ? [{ host: host.name, kind: host.kind }] : [],
         ),
     // A host now known: its projects stamped plain Git hosts are its kind's.
     onSignedIn: (known) => repos.stampKnownHosts([known]),
@@ -300,17 +296,6 @@ export function startHomeForges(options: {
     rows.sort((a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""));
     return { signedIn: true, reachable, changes: rows };
   };
-  // Git that never prompts, and answers GitHub only with that sign-in:
-  // every child the core starts carries the app's helper (hostEnv.ts). The
-  // hosts are read at each spawn, so a GitHub Enterprise sign-in made since
-  // is answered by the app's alone too.
-  configureGitSignIn({
-    askpass: host.app.packaged
-      ? join(host.app.resourcesDir, "git-askpass")
-      : join(host.app.appDir, "resources", "git-askpass"),
-    signInDir: paths.forgesDir,
-    hosts: () => forgeSignIns.gitHosts(),
-  });
   return {
     signIns: forgeSignIns,
     forgeFor,

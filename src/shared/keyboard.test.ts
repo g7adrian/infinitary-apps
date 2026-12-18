@@ -205,6 +205,8 @@ describe("the command catalog", () => {
       "cards.done",
       "cards.decline",
       "cards.maximize",
+      // INF-14427's plan: the shell opens the shown card's Share panel.
+      "cards.share",
       "cards.find",
       "cards.find-next",
       "cards.find-previous",

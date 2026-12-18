@@ -413,6 +413,44 @@ So the work mode on Linux draws on a display of its own, as Orca's windowless mo
   With no X session's display to draw on instead, the work mode says "Xvfb is installed on this computer, but it would not start, and Infinitary needs it to run with no screen.", then why: "Xvfb said:" and Xvfb's last line, which is the fatal error an X server ends on, or what the system said when it could not run Xvfb at all, such as a library it could not load; "Xvfb stopped without saying why." when it said nothing; or "Xvfb was still starting when Infinitary stopped waiting for it." after those 10 seconds.
   It ends with "Fix what keeps Xvfb from starting, then run this again." and exits 1.
 
+## Staying awake while it works
+
+While a crewmate works on a computer, Infinitary keeps that computer from going to sleep when it is idle, so work left running overnight is not stopped by idle sleep.
+A crewmate works while its turn runs, one it carried on by itself included, and while a command or subagent it left running in the background continues after its turn.
+The display may still sleep, and closing a laptop's lid still sleeps it.
+
+- **The hold.**
+  `AwakeHold` (`src/core/placed/stayAwake.ts`) is on exactly while work runs on that computer and its rule allows, and is let go when the last turn and the last background run there end and when Infinitary or its work mode quits.
+  On a Mac and a Windows PC it is Electron's `prevent-app-suspension` blocker, which macOS lists under `pmset -g assertions` as the app's NoIdleSleepAssertion, counted under PreventUserIdleSystemSleep, and Windows under `powercfg /requests` as EXECUTION; the system lets it go if the process ends, a crash included.
+  Windows documents an execution request as holding off idle sleep only on a PC that sleeps by S3, so a Modern Standby laptop may still go to sleep when idle.
+  On Linux it is the desktop's own block on idle sleep, asked over the session bus: GNOME's session manager, with its suspend flag alone, or the freedesktop power service that KDE and Xfce answer (`src/main/host/desktopSleepInhibit.ts`).
+  Electron's own blocker is not used there, since on Linux it also keeps the display on and does not say whether a desktop took it.
+  Where no desktop answers, as on a computer working with no one signed in to its screen, it is `systemd-inhibit --what=idle` around a `cat` that reads Infinitary's pipe.
+  Each ends with the process, and the two are never held together (`src/main/linuxAwakeHold.ts`).
+  The idle lock never refuses the person's own Suspend.
+  GNOME's session manager takes systemd's lock on sleep itself while it keeps any app's block, and from systemd 257 a lock of the kind GNOME up to 49 takes also refuses the person's own Suspend until the work ends.
+  The hold looks again each minute, so it follows a person signing in to the desktop or out of it.
+  The idle lock stops only logind's own idle sleep: a sign-in screen or a desktop that suspends by itself and answers neither service may still sleep.
+  A computer with neither way cannot hold, and its row says so.
+  A system that refuses the hold leaves it off until the next start, end, rule or power change.
+- **Where work runs.**
+  The home follows its own task records for turns (`TaskService.workingDevices`), its job list for commands crewmates left running on it, and the crew's facts for the runs an agent's own client keeps (`startHomeAwake`, `src/core/placed/homeAwake.ts`).
+  A computer that runs work holds on its own turns and background runs, its crewmates' own continuations included, which its `SessionHost` hears start and end (`onWorking`), so it keeps holding while the home is out of reach.
+  A background run counts until it ends, so a program a crewmate forgot to stop keeps its computer awake until it stops.
+  The first mate's own turns and background runs never count.
+- **The rule.**
+  By default a computer stays awake while it works only while it is plugged in, and sleeps as usual on battery.
+  Standing directions can say otherwise: the home asks the awake question (`docs/decision-models.md`, "The uses") for a computer when work starts there, reading the local time, whether that computer is plugged in or on battery, and every current standing direction, and the answer covers both power sources, so a power change follows the kept answer without asking again.
+  An answer is asked again at each local quarter hour while work runs anywhere, unless the answer says the directions do not depend on the time and, where it keeps the computer awake or lets it sleep, names the direction that decided; that one is kept until the directions change or the person turns the decision use "Keep a computer awake while it works" on or off.
+  Either change is read at the next quarter hour while work runs, or when work next starts there.
+  No direction, an unsure answer, a failure or the use turned off keeps the default.
+  The home holds its own rule and sends each computer that runs work its rule with `inf:computer:awake` (`src/shared/contract-changes/computer-awake.md`), which answers that computer's power source and whether it can hold; a computer that never heard a rule, such as one older than the order, follows the default.
+- **The row.**
+  Settings -> Devices shows one line on each computer's row: "Stays awake while it works", "Sleeps as usual: on battery", "Sleeps as usual" where a direction lets it sleep plugged in and the answer names none, the direction that decided, quoted, or "Infinitary cannot keep it awake" (`docs/devices.md`, "Staying awake while it works").
+  A helper's line is read when work starts there and each quarter hour while work runs, so its power source may be up to a quarter hour old.
+- **In a test.**
+  `INFINITARY_STAND_IN_POWER` (`plugged` or `battery`) stands in for the power source outside the packaged app.
+
 ## A Mac that also controls
 
 A Mac (`mac`) is one device on its home's list with one key, and two halves: its work, which runs from this folder with no window, and Infinitary opened there with its window, which controls the home (`docs/view.md`, "A Mac that runs work").
@@ -872,6 +910,7 @@ infinitary.slice                          CPUWeight=20
   A systemd before 253 (Ubuntu 22.04's 249, Debian 12's 252) refuses `OOMPolicy` on a scope, so there the scopes start without it; that systemd already leaves a scope's other programs running after the kernel stops one.
   A launch before that startup check finishes starts the same way.
   A journey's isolated resources skip the groups, so no journey touches a real systemd.
+  On Windows one crew job holds task programs under the same ceiling ([windows.md](windows.md), "Task programs under one memory ceiling").
 
 
 ## Holding a conversation
@@ -904,6 +943,8 @@ A home opens one for a task whose record names this computer (`task_execution.de
   On the home's own Mac, as another user joined by the command for one or added at this Mac's own address, they stay below the UI, which the home's window draws there, as that user's whole run keeps low priority (above, "In the background"; `separateMac`, `src/core/helper/background.ts`; captain on INF-255).
 - **What the home asks** (orders): `inf:session:roster` lists what this Mac holds, the folder its tasks live under and the one its working copies do, which the home writes the crewmate's instructions with, and whether it keeps task browsers; `open`, `prompt`, `steer`, `abort`, `detach` and `close` drive a conversation; `copy` brings its record home, from where the home's copy of each file ends; `delete-outside` replaces the words from outside it holds once due (below, "Words from outside"); `remove` deletes the folder of a task the home no longer records here (below, "Leftovers"); the `inf:working-copy:` orders make, read, keep and retire its working copy (below); the `inf:task-browser:` orders are the captain's side of a task's browser here, each answered live and never kept, since an answer may hold a sign-in; the `inf:files:` orders list a folder here and set aside, read and let go one file for the files command, each answered live (`docs/files.md`).
   `prompt` answers once its turn has started, and the turn's end is an event.
+  That end comes after the completed tool calls the turn wrote (`docs/tool-repetition.md`): it waits for the completion follower's next pass (`Following.caughtUp`), since a pass hands its facts on only once its database thread keeps them, and anything else of the task meanwhile - an order, an event or a flush for the home - writes the end at once, so nothing overtakes it.
+  A stop here, quitting or closing the conversation, writes a running turn's end as interrupted after the follower's last pass has handed on what the turn wrote.
   A steer that reaches a turn that already ended answers `delivered: false`, so the home puts its words back on the lane.
   A steer carrying `first` is the app's own input, such as a crewmate's recovery line after a fold, and goes ahead of the steers still queued (`steerFirst`); a session here that cannot put input first takes it as a steer, and the home sends `first` only to a computer that lists the `steer-first` contract change.
 - **What it asks the home** (work requests, `reach: "work"`): one per tool callback - a card, a refused merge card, closing a card, a follow-up, a progress note, a report, a reply, a look at the task list, a workflow log, a GitHub read or write, opening or checking its change, downloading an artifact, a read or write of the home's knowledge (`docs/knowledge.md`, "The tools"), an unsafe data reader's integrations, integration use and web page read (`docs/agents-reach.md`, "An unsafe data reader"), what a bare task command shows of its task, asked only of a home that lists the `task-command-facts` contract change (`inf:work:task-command-facts`, `docs/axi-commands.md`), a list, show or call of the home's integrations (`inf:work:integrations`, `inf:work:use-integration`), an ask ahead for a task's integration calls, sent only to a home that lists the `integrations-ask-ahead` contract change (`inf:work:ask-integrations-ahead`, `docs/integrations.md`, "Asking ahead"), the computers, a listing or a copy for the files command (`inf:work:files`, `inf:work:copy-file`), a list of the home's Secrets catalog, metadata only (`inf:work:secrets`), and for a task whose spec carries `secretUses`, a Secrets use the home decides and the values of one it approved, taken once (`inf:work:secret-use`, `inf:work:secret-take`, `docs/secrets.md`, "On a computer that runs work"), and for a task whose spec carries `secretAsks`, an ask to keep a secret raised on the home's own card, never a value (`inf:work:secret-ask`, `docs/secrets.md`, "Asking to keep a secret"), and for a task whose spec carries `secretBrings`, a bring from another tool there raised on the home's own card, its press and the ticked values sent once (`inf:work:secret-bring`, `docs/secrets.md`, "Bringing secrets from another tool") - plus a card picture's bytes before its card, a demo recording's after its poster in pieces of at most 1 MB (`inf:work:media`), each project font of this task's own that a card's preview names before that card (`inf:work:typeface`), each data file of this task's own that a card's script reads before that card, as a card's media in the same pieces (`inf:work:media`), a background job's end, the numbered events of what the conversation did, and what a task's browser here has the home do once (`inf:work:browser-event`), whose `audit` kind also carries the audit events of its browsers and sessions here, answered live and never kept (`docs/audit-stream.md`).
@@ -1151,6 +1192,9 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
   A continuation's end keeps one final coalesced copy for its completed text or the tail left by a client exit, without repeating afterward.
   Live copies never hold up a step's events; a turn's end waits for any transfer already in flight before flushing its final record.
   A turn's end, reconnect and session release flush the copy without the live throttle, from where each file's copy ends; Observe and the Crewmate tab read that copy for a task on another computer.
+  Copy orders to one computer share one lane across every record it holds: the home has one `inf:session:copy` order in flight to it at a time, each named once its turn comes, and a failed order lets the next one go (`WorkDevices.askCopy`, #1958).
+  A computer answers every order it gets at once, and its own ping waits behind those answers on its upload, so a reconnect that sent each held record's copy together could fill a slow upload for longer than the computer's ping waits and cut the link it had just made.
+  A turn's end waits in that lane behind the orders already queued, at most one per other record there; it shared the upload with those same answers before, so on a slow link it comes home no later, and on a fast one the wait is the other records' small live copies.
   Where each file's copy ends is read from disk for the record's own files only: the skills each session staged under `staged/` are walked once when their session's folder first appears, then kept from what each copy writes, so a copy lists `staged/` once instead of reading every staged file (`RecordCopy`).
   One copy order names at most `SESSION_COPY_FROM_MAX` files, and the computer removes a session's staged skills once a later session stages its own, while this Mac's copy still holds them.
   So a copy whose files do not fit in one order names the record's own files and only the staged skills that came back in that copy: the computer sends whole each session's skills it still holds, and once that copy runs to its end this Mac removes the staged skills that never came back, the same way for what earlier versions staged at the record's top (INF-4240).
@@ -1600,7 +1644,7 @@ The first mate sets it only from the captain's words, never by judging, and only
   The task then starts where it now runs, routed among that place's own subscriptions, and is never routed or held for the computer it left.
   Whatever Automatic chose, a computer or this Mac, still counts as Automatic, so its own choice never starts it over.
   From that check to the claim nothing waits, and once claimed the task has started, so a move is refused.
-  A started task stays where it started unless the captain moves it (below, "Moving a started task").
+  A started task stays where it started unless the captain moves it (below, "Moving a started task"), or the hours a standing direction gives its computer end (below, "When the hours in a direction end").
   Start again and a stronger-model retry carry the ask to the new task, as they carry `autonomy_ask` (`workShape`).
 - **Refusals, in plain words.**
   `TaskPlacement.runsOnRefusal` refuses a started task ("has started, so it finishes where it started, on Mac mini."), the personal workspace, a project kept on this Mac only, a review, and a device id that is not a computer that runs work on the list; `update_task` then changes nothing, and `spawn_crewmate` starts nothing ("Nothing was spawned.").
@@ -1621,13 +1665,14 @@ The first mate sets it only from the captain's words, never by judging, and only
 ## Moving a started task
 
 The captain can move a started task to another computer that runs work, or to this computer, and it keeps its key, branch, files and record (INF-1713's plan, which the captain narrowed to moving only).
-It moves only when the captain asks: the record's Move to a computer, the `task.move-computer` command that presses it, or the first mate's `move_task` on the captain's words.
-Nothing moves work on its own, to balance load or to fail over.
+It moves when the captain asks: the record's Move to a computer, the `task.move-computer` command that presses it, or the first mate's `move_task` on the captain's words.
+The app asks a move itself only when the hours a standing direction gives a computer end (below, "When the hours in a direction end"); nothing moves work on its own to balance load or to fail over.
 
 - **What may move.**
   Started work with a working copy of its own moves; the personal workspace, work in a project's own folder and an independent review do not (`ComputerMoveEligibility.moveBlocker`).
   A computer that runs work takes a move only when it takes work on the home's contract major (`PlacedSessions.takesMoves`); an older one is named with "Update it first."
   A destination must be in reach and must serve the task's own model through a signed-in account of its own (`ComputerMoveEligibility.destinationRefusal`); the task changes model on the way only when its model left every level, as the conversation it opens there routes again (`docs/routing.md`, "A model that left every level").
+  Its allowance for that model must not be spent: where the account that would serve it there reads a spent allowance that does not keep going on credits, as routing reads a named model there (`docs/routing.md`, "Choosing a model"), the move is refused, offered by no line wait, and its words name when the allowance resets, or that no reading says (`spentWhereServed`, `src/core/routing/spentAllowance.ts`); an allowance with no reading still takes the move.
   It must also be able to run the task, read as a start reads it: the system and chip the project or task names, the programs it needs, and, for a project that lives on a forge, its own sign-in there, read from the sign-ins it lists rather than from whether it can reach the project, which a public project answers without one (`AutomaticPlacement.moveRefusal`); a move back to this computer reads this computer's own list the same way, so a sign-in that needs renewing counts as none, and a list that cannot be read, or a sign-in in unknown health because its file is unreadable or its health is not read yet, is named as unread.
   A refusal says which, such as "Mac mini is not signed in to github.com, where meter lives."
   A project kept on this computer only, or cloned from a folder of this computer, moves too: it has no address the destination can clone, so its commits cross in a bundle of the whole branch into an empty project there (`local`, `WorkingCopies.localProject`), which then starts on the branch a local merge lands in on this computer, its default branch (`landingBranch`), at the commit the task's branch left it at (`base`), so the copy there is read and removed as a clone's is.
@@ -1635,7 +1680,7 @@ Nothing moves work on its own, to balance load or to fail over.
 - **A safe pause.**
   The ask is kept on the record as `WorkShape.computer_move` (`ComputerMove`) in phase `waiting`, so a quit finds it.
   The task moves once its crewmate's turn ends, the commands it started finish, its merge is settled, its independent review finishes, its switch to another model ends ([Task record](task-record.md), "Switching a started task to another model"), its browser is closed and both computers are in reach (`ComputerMoveEligibility.pauseBlockers`; a move off a computer out of reach waits for less, below); no turn is cut short, and no live page, or one in the captain's hands, moves or closes.
-  A heavy run already running finishes first; one still waiting in the line of the computer the task leaves leaves that line before it starts, and its command ends, telling the crewmate to run it again once the task continues there, except while the task's own independent review is open, when its runs stay in the line so the move and the review never wait on each other; the move and its cancel count only once that computer's line answered an order sent after them ([Declared heavy runs](heavy-runs.md), "A task that moves").
+  A heavy run already running finishes first; one still waiting in the line of the computer the task leaves leaves that line before it starts and keeps its place until the move ends, and its command ends, telling the crewmate it will be woken then to run it again where the task continues, except while the task's own independent review is open, when its runs stay in the line so the move and the review never wait on each other; the move and its cancel count only once that computer's line answered an order sent after them ([Declared heavy runs](heavy-runs.md), "A task that moves").
   The crewmate keeps working where it is meanwhile: a waiting move holds no lane, so steers, job results and the review's findings reach it, as what the move waits for, such as its own review, may need its next turn.
   At each turn's end the move looks before any waiting message (`afterTurn`), so once nothing else stops it, it starts at that pause rather than behind a new turn.
   A background job that ends while the crewmate is idle is looked at the same way (`CrewWatch.deliverJobResult`): the move goes first when it can, and the job's exit waits for the task to open on the new computer.
@@ -1645,6 +1690,8 @@ Nothing moves work on its own, to balance load or to fail over.
   A move the first mate asks from the captain's choice on a card names that card (`move_task`'s `from_card`, kept as `ComputerMove.card`); its cancel by the first mate then needs `why`, which the app writes in that card's thread as the first mate's line ([Card threads](card-threads.md), "The settle hand-off, with no classifier").
 - **The work crossing** (`TaskMoves.runComputerMove`, phase `moving`).
   The crewmate's conversation is let go, never closed, so a move that does not finish reopens it where it was.
+  While the work crosses off that computer, what it says of the task, such as its model client's end on the let-go, never reopens the conversation there (`CrewSupervisor.adoptPlaced`): it waits on that computer and is refused once the move commits.
+  An account switch waits too: while the work crosses, `TaskMoves.switchAccount` refuses, so it never opens the conversation again on the computer the move leaves, and a run-out switch is tried again at the next sync.
   The work is packed where the task runs (`src/core/workspace/workMove.ts`): the branch's commits cross as a git bundle, and one pack carries what is staged and what is not, as two binary patches against the commit the checkout is at, the files git does not track and does not ignore, the ignored files the move names to keep, and the task's evidence, card bodies, source cards, sessions and handed files.
   A file git ignores stays behind and goes with the old copy unless the ask names it in `keep` (`move_task`), as paths inside the working copy; a kept path that is not there, or that leaves the working copy or passes through a link, refuses the pack.
   No commit is made to carry them, a checkout off its branch or in a merge, rebase, cherry-pick, revert or bisect is refused, as is one with changes inside a submodule, which git's trees cannot check, or a submodule at a commit none of its remotes holds, or submodules git cannot list, and a link is kept as a link.
@@ -1660,7 +1707,9 @@ Nothing moves work on its own, to balance load or to fail over.
   Before that, what this computer kept of the task's conversation on another computer is set aside (`PlacedSessions.forgetExecution`) at every move, one off this computer included, since a home move's hand-over can leave a place from an earlier conversation; so the new one there starts fresh.
   The commit also writes the conversation it left (`restartFrom`), so whichever path resumes the task first - the move itself, the next tick or a quit's reopen - opens a new conversation on the destination through the same session factory, told it moved, with its brief and where its earlier conversation is (`conversationRestartWake`, `changed: "computer"`), and never the old one.
   It keeps the model it had only while a level that the destination's accounts serve holds it, or the task names it; otherwise it routes again there first (docs/routing.md, "A model that left every level").
-  The lane stays held until the destination installed its dependencies, as a first turn's are (`prepareFirstTurn`): the commit marks the move `preparing`, the install's end clears it, and a quit before then installs again at the next launch; then what waited on it goes next.
+  The lane stays held until the destination installed its dependencies, as a first turn's are (`prepareFirstTurn`): the commit marks the move `preparing`, the install's end clears it, and a quit before then installs again at the next launch.
+  Then the crewmate goes on at once, as after a model switch (`TaskMoves.goOnAfterMove`, `CrewTurns.carryOn`): what waited on its lane goes as its next turn, or else a turn on its own that carries on its work, the restart words first, since they ride the next full turn and never start one (`CrewFacts.served`); a task in the backlog or stopped takes only words sent to it, and a held lane none, a lane stuck at its provider or held after the app stopped under its turn included, which a computer move does not answer (docs/inbox.md).
+  That turn carries one wake, written once per move, naming where the task runs now and each heavy run that kept its place in line for the move, whose places then go to the new computer's line ([Declared heavy runs](heavy-runs.md), "A task that moves"; `MovedPlaces`).
   The work crossing and that install run beside the shared tick, never inside it, so a large pack or a long install holds nothing else.
   The task keeps its cards, threads, policies and limits, and no consent carries over that it did not already have.
 - **The old copy goes** (phase `retiring`).
@@ -1671,7 +1720,28 @@ Nothing moves work on its own, to balance load or to fail over.
 - **A move that does not finish.**
   A failure before the commit, or a quit while the work crossed, ends the move: the task stays where it was with its work and conversation, and its timeline and the feed say why ("its move to Mac mini did not finish: …").
   What the move made on the destination is removed (phase `undoing`), tried again while that computer is out of reach, and the lane's held work goes on where the task runs.
+  As the move ends, before that removal, and also when a cancel counts, the crewmate is woken once, saying the move did not finish or was called off and that the task stays where it was, with each heavy run that kept its place in line, whose places go back to that computer's line (`MovedPlaces`).
   A task branch there with no folder beside it stays, since it may hold work that never moved, such as a branch the move refused to replace; the leftover rule saves its unmerged work here before it goes (above, "Leftovers").
+  The first mate hears it once as a typed fact (`computer-move-unfinished`, with the task, both computers, the reason, who asked and the card it was asked on), and answers in that card's thread, or tells the captain where they asked when no card names it.
+
+### When the hours in a direction end
+
+Work already on a computer follows the standing directions after it starts, as the captain chose on INF-14670's plan: "Move at its turn's end; pause if no computer may take it" (`src/core/placed/hoursEnd.ts`).
+Only a task whose start answer depended on the time or on someone using a computer is watched: Automatic keeps that on the record when it starts the task (`WorkShape.hours_watch`), and Start now keeps nothing.
+While `readsHours` holds, each computer running watched work is asked about once per local quarter hour, all its watched tasks in one call (`hoursEndAsk`), the first time right after Infinitary starts, so a night it was closed across is caught up at once; a computer out of reach is asked once it is back.
+The call reads the same facts as the start question: the directions that apply to any of those tasks' projects, each task's title, goal, project, what it delivers and the names of the directions that apply to its own project, the local time and weekday, and on each computer's line whether someone is using it now.
+For each task it asks whether the directions named for it let it stay on the computer it runs on now, what they say about each other computer now, what work already running there does once kept off (move, pause, finish there, or nothing said), and which direction decided.
+An answer holds for its quarter hour and only about the computer it was asked about, so a task that moved waits for its new computer's answer.
+A task the answer keeps off its computer waits for a safe pause, the move's own (`ComputerMoveEligibility.pauseBlockers`), so no turn is cut and no running heavy run stops (`hoursEndStep`).
+Then, unless a direction says to pause or to finish there, it moves to the first computer the answer allows that can take it (`destinationRefusal`), through the move path above with `ComputerMove.hours`, at most once a quarter hour.
+A task that cannot move now (`moveBlocker`: its computer catching up, being updated or unable to take moves) pauses instead, and a task with a move under way is left to that move until it lands or ends.
+With no such computer, or a direction that says to pause, it pauses where it is (`hours_watch.paused`): the lane is held, so messages wait, and the first mate is told why if it steers it (`LaneHold` `hours`).
+A direction that says work already there may finish there leaves it running.
+A paused task comes back at the first answer that lets it stay, once a direction about it is retired, or once the use is off; it moves once an allowed computer can take it.
+A task whose computer the captain named, on the task, its parent or its project, one the captain kept there (`WorkShape.line_kept`), one the captain moved, or one whose move for the hours was cancelled (Cancel move, or `move_task` with `cancel`), is never asked about, moved or paused again, and one paused comes back.
+Activity says each step, quoting the direction that decided, in every catalog language, and the phone apps word the same saved fact: the move asked, the move done, the pause and the return; the return once the use is off writes no line.
+A move asked this way that does not finish wakes the first mate with `computer-move-unfinished`, which says the app asks again at the next quarter hour.
+A move ignores the destination's room, as a captain's move does.
 
 ### Moving a task off a computer that is out of reach
 

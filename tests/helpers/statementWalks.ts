@@ -22,6 +22,8 @@ export const BOUNDED_TABLES: Record<string, string> = {
     "filled once by its migration with the messages open at the update to one thread per message; nothing adds a row after",
   card_drafts:
     "rows only for open cards: its triggers delete a card's rows when the card is resolved or removed",
+  card_links:
+    "CardLinks.create refuses past the allowance's open links (CARD_LINK_ALLOWANCE), CardLinkStore.open deletes expired rows and End link deletes its row",
 };
 
 /**
@@ -276,6 +278,14 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
       walks: ["SCAN repos", "USE TEMP B-TREE FOR ORDER BY"],
       reason: "one row per project the captain adds",
     },
+  "SELECT id, name, path FROM repos ORDER BY added_at": {
+    walks: ["SCAN repos", "USE TEMP B-TREE FOR ORDER BY"],
+    reason: "one row per project the captain adds",
+  },
+  "SELECT id, origin, forge_kind, forge_host FROM repos ORDER BY added_at": {
+    walks: ["SCAN repos", "USE TEMP B-TREE FOR ORDER BY"],
+    reason: "one row per project the captain adds",
+  },
   "SELECT 1 FROM repos WHERE kind != 'personal' LIMIT 1": {
     walks: ["SCAN repos"],
     reason:

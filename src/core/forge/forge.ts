@@ -260,6 +260,14 @@ export type ForgeRuleset = {
  */
 export type MergeAnswer = {
   sha?: string;
+  /**
+   * Where the branch work goes into stood before a merge that moved it
+   * straight to `sha`, as a plain Git host's push and GitHub's rebase merge
+   * do: the merge brought in every commit `git rev-list from..sha` names,
+   * which for a fast-forward or a rebase of several commits is more than
+   * `sha` alone.
+   */
+  from?: string;
   queued?: true;
   /**
    * The full source version the host says it merged. A fallback reading or

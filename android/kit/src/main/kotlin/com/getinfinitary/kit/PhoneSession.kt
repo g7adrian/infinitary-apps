@@ -163,7 +163,10 @@ class PhoneSession(
      * card is shown on Home, the notice is opened or dismissed, or the connection stops (the iPhone's `notice`).
      */
     val notice: StateFlow<PhoneNotice?> = attention.notice
-    private val strip = PhoneSessionStrip(scope, { contact }, { generation }, { channel, args -> read(channel, args) })
+    /** The call with the first mate this phone holds, if any (docs/live-voice.md, "From a phone"). */
+    val call = PhoneCall(scope, PhoneSessionCallLink(::ask), now)
+    private val strip = PhoneSessionStrip(scope, { contact }, { generation }, { channel, args -> read(channel, args) },
+        call::turned)
     /**
      * INF-6366, the iPhone's `stripRounds`: the message area's rounds, newest first, from the conversation's newest page
      * with each message's reply taken from the last turn (`PhoneConversation.strip`); the last turn's two messages alone
@@ -263,6 +266,14 @@ class PhoneSession(
      * Send waits.
      */
     val homeTakesReports: StateFlow<Boolean> = _homeTakesReports.asStateFlow()
+    private val _homeOffersCalls = MutableStateFlow(false)
+    private var homeSaysCalls = false
+    /**
+     * The first mate's computer runs a build that offers calls (docs/live-voice.md, "Where calls are offered"), so the
+     * message box offers one while changes are on: asked each time it is in reach, of a computer whose welcome lists
+     * `calls-offered`, and false until one says so.
+     */
+    val homeOffersCalls: StateFlow<Boolean> = _homeOffersCalls.asStateFlow()
     private val _homeTakesChoiceAttachments = MutableStateFlow(false)
     /**
      * The computer takes a card button's press carrying the field's photos and queued notes (`choice-attachments`); one
@@ -305,6 +316,9 @@ class PhoneSession(
      */
     val homeUpdates: Boolean get() = update.homeUpdates
     val homeUpdate: StateFlow<PhoneHomeUpdate?> = update.homeUpdate
+    val homeUpdateChecks: Boolean get() = update.homeUpdateChecks
+    val homeUpdateChecking: StateFlow<Boolean> = update.homeUpdateChecking
+    val homeUpdateCheckFailed: StateFlow<Boolean> = update.homeUpdateCheckFailed
     /**
      * The connection ended just as the computer was about to restart for its update: the line says Restarting, never
      * Out of reach, and after `PhoneHomeUpdate.RESTART_PATIENCE_MS` says it has not come back. It never claims the update worked.
@@ -701,7 +715,7 @@ class PhoneSession(
             "viewFloor" to JsonPrimitive(PhoneContract.viewFloor),
             "system" to JsonPrimitive(PinnedTransport.SYSTEM),
             "spellings" to JsonArray(listOf(JsonPrimitive("inf"))),
-            "changes" to JsonArray(HELLO_CHANGES.map(::JsonPrimitive)),
+            "changes" to JsonArray(PhoneHello.CHANGES.map(::JsonPrimitive)),
         )
         epoch?.let { fields["cursor"] = PhoneJson.obj("epoch" to JsonPrimitive(it), "seq" to JsonPrimitive(sequence)) }
         appVersion?.let { fields["appVersion"] = JsonPrimitive(it) }
@@ -729,10 +743,17 @@ class PhoneSession(
         refreshChangesOff()
         settleReach()
         if (value != was) update.noteHomeContact(was)
+        if (value == PhoneReach.InReach && was != value && homeSaysCalls) scope.launch {
+            runCatching { _homeOffersCalls.value = ask(PhoneRequest.`callShown`)["shown"].flag }
+                .onFailure { if (it is CancellationException) throw it }
+        }
     }
 
     /** Reads the computer's own update; a computer that does not answer it leaves nothing to read. */
     suspend fun readHomeUpdate() = update.readHomeUpdate()
+
+    /** Check for updates: the computer reads its release source now, as its own Check for updates does. */
+    suspend fun checkHomeUpdate() = update.checkHomeUpdate()
 
     /** Update: the computer saves its crew's work and installs the offered version, as its own Version row does. */
     suspend fun installHomeUpdate() = update.installHomeUpdate()
@@ -774,6 +795,7 @@ class PhoneSession(
             "push" -> push(decoded, socket)
             "result" -> result(decoded, socket)
             "live" -> when (frame["channel"].text) {
+                PhoneContract.callLive -> PhoneCallLive.read(frame["payload"])?.let { (id, live) -> call.heard(id, live) }
                 "inf:cards:draft" -> frame["payload"]?.let(PhoneCardDraft::read)?.let(drafts::heard)
                 // The computers that keep a copy, and the routes, as the home now lists them.
                 PhoneStandbyContract.routes -> PhoneTakeOver.routed(_mac.value, frame["payload"])?.let(::updateMac)
@@ -845,6 +867,8 @@ class PhoneSession(
         _homeTakesPictureSets.value = PhoneContract.pictureSets in changes
         _homeTakesBack.value = PhoneContract.takeBackMessage in changes
         _homeTakesReports.value = PhoneContract.outputReport in changes
+        homeSaysCalls = PhoneContract.callsOffered in changes && !isSample
+        if (!homeSaysCalls) _homeOffersCalls.value = false
         _homeTakesChoiceAttachments.value = PhoneContract.choiceAttachments in changes
         _homeWorksOwnThemes.value = PhoneContract.ownThemesWorked in changes
         homePreviewsRule = PhoneContract.automationPreviewRule in changes
@@ -1519,7 +1543,7 @@ class PhoneSession(
     private suspend fun invoke(channel: String, changes: Boolean, args: List<JsonElement>, waits: Boolean = true): JsonElement {
         val socket = socket
         if (contact != PhoneReach.InReach || socket == null || removed) throw PhoneError.Unavailable
-        if (changes && !(messagesWhileReading && plainWords(channel, args)) && !(homeUpdates && homeUpdateAsk(channel, args))) {
+        if (changes && !(messagesWhileReading && plainWords(channel, args)) && !(homeUpdates && PhoneSessionHomeUpdate.homeUpdateAsk(channel, args))) {
             changeRefusal?.let { throw PhoneError.Refused(it) }
         }
         nextId += 1
@@ -1544,7 +1568,8 @@ class PhoneSession(
         } else continuation.resumeWithException(PhoneError.Unavailable)
     }
 
-    private fun failCalls() { calls.keys.toList().forEach(::failCall) }
+    /** The connection ended: no answer still owed arrives, and the computer ended the phone's call with it. */
+    private fun failCalls() { call.dropped(); calls.keys.toList().forEach(::failCall) }
 
     private fun clearContent() {
         wakeReachWaiters()
@@ -1654,36 +1679,6 @@ class PhoneSession(
         const val LEAVE_WAIT_MS = 15_000L
         /** How long a session the app left keeps its connection: about the background time iOS gives the iPhone app. */
         const val AWAY_KEEP_MS = 30_000L
-
-        /** The contract changes this phone understands, which the computer reads in its hello. */
-        val HELLO_CHANGES = listOf(
-            PhoneContract.frameParts, PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts,
-            PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown, PhoneContract.removalNotice,
-            PhoneContract.planStepsInBody, PhoneContract.sentPictures, PhoneContract.sentFiles, PhoneContract.pastCardFiles,
-            PhoneContract.secretsAsk, PhoneContract.secretsBring,
-            PhoneContract.crewmateTranscriptTails, // A read naming the revision it holds gets only the lines after it.
-            // A past card's `carried`, the notes, pictures and files that went with its closing choice, which the computer
-            // leaves out for a phone that does not list it.
-            PhoneContract.choiceAttachments,
-            // A card line's notes come as notes for the thread to draw; a phone without this reads them folded into words.
-            PhoneContract.cardAnnotations,
-            // A panel that reads the computer's settings is sent to a phone that says it reads them.
-            PhoneContract.settingsCurrent,
-            PhoneGoogleWords.signInReturn,
-            // The look's crew grouping, which a computer leaves out of the look for a phone that does not list it, and
-            // No grouping in it, which a computer sends a phone that does not list it as by computer.
-            PhoneContract.crewGrouping,
-            PhoneContract.crewGroupingNone,
-            // A phone that lists it is asked to dial a move's addresses before the move.
-            PhoneContract.homeMoveReachPhone,
-        )
-
-        /**
-         * Update and Update later of the computer's own update, with no arguments: the other changes a reading-only phone
-         * sends, the shape the computer's `READ_ONLY_ASKS` lets through (src/shared/contractFeatures.ts).
-         */
-        internal fun homeUpdateAsk(channel: String, args: List<JsonElement>): Boolean =
-            args.isEmpty() && (channel == PhoneRequest.`homeUpdateInstall`.raw || channel == PhoneRequest.`homeUpdateLater`.raw)
 
         /** Plain words to the first mate, the one change a computer that hears them takes from a phone reading only. */
         internal fun plainWords(channel: String, args: List<JsonElement>): Boolean {

@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#when-a-change-takes-effect":
-    "d245630863d6f852"
+    "a72ea3757fd70b9a"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":
@@ -118,9 +118,10 @@ Um sie zu löschen, entferne beide Dateien aus dem Standard-Branch.
 
 ## Wann eine Änderung gilt {#when-a-change-takes-effect}
 
-- Eine Änderung, die du selbst zusammengeführt hast, mit einem Klick auf ihre Karte zum Zusammenführen, gilt, sobald sie auf dem Standard-Branch ist.
+- Eine Änderung, die Infinitary zusammengeführt hat, gilt, sobald sie auf dem Standard-Branch ist, ob du auf ihre Karte zum Zusammenführen geklickt hast oder sie von selbst zusammengeführt wurde, wie es die Einstellungen deines Projekts oder eine Vorgabe erlauben.
   Kommt sie vom Arbeitsbranch in einem einzigen zusammengefassten Commit dorthin, wartet sie stattdessen auf **Übernehmen**.
-- Jede andere Änderung wartet, etwa eine, die jemand anderes oder jemand ohne dich zu fragen zusammengeführt hat, oder eine, die direkt in den Standard-Branch gepusht wurde.
+  Sie wartet auch auf **Übernehmen**, wenn der Host des Projekts einen Push zusammengeführt hat, der nach der Freigabe des Zusammenführens kam.
+- Jede andere Änderung wartet, etwa eine, die jemand anderes außerhalb von Infinitary zusammengeführt hat, oder eine, die direkt in den Standard-Branch gepusht wurde.
   Die Seite des Projekts oder die Seite der Automatisierung zeigt **Vorher**, **Nachher** und **Übernehmen** und behält, was du freigegeben hast, bis du **Übernehmen** wählst.
 - Wenn du ein Repository hinzufügst, dessen Ordner schon etwas festlegt, warten seine Einstellungen auf **Übernehmen**, und seine Automatisierungen kommen als Entwürfe an.
 
