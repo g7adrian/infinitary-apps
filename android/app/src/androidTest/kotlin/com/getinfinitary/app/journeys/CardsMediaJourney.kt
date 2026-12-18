@@ -269,6 +269,9 @@ class CardsMediaJourney : Journey() {
             device.findObject(By.res("card-browser-line"))?.let { textOf(it) }?.takeIf { it.startsWith("tides.example.com") }
         }
         pressOnlyOnAComputer("card-browser", "the stopped browser's strip")
+        // Animations are off here, so that press has already pulsed and ended: these are the tags' widths at rest, from the
+        // same face, before access changes or anything is pressed again.
+        val resting = eventually("Both tags never showed before access changed") { tagWidths().takeIf { it.size == 2 } }
         // Reading only, the strip is off as every choice is: no tag says it works elsewhere.
         home("read-only")
         eventually("The foot never said why its buttons are off", REACH_CHANGE_MS) {
@@ -307,8 +310,7 @@ class CardsMediaJourney : Journey() {
             assertTrue("The tags did not come back with access\n${dump()}", seen.isNotEmpty())
             assertTrue("Too few readings of the tags to tell a pulse: ${seen.size} in ${TAG_WINDOW_MS} ms", seen.size >= TAG_MIN_READINGS)
             // A pulse already under way when the window opens would hold its widths near the top, so the readings are also
-            // compared with the widths the tags come to rest at once any pulse has ended.
-            val resting = restingTagWidths()
+            // compared with the widths taken before access changed.
             for (tag in 0..1) {
                 val widths = seen.map { it[tag] }
                 assertTrue("A tag pulsed as access returned, with no press: widths $widths, resting ${resting[tag]}", widths.max() - widths.min() <= 2 && widths.max() <= resting[tag] + 2)
@@ -349,21 +351,6 @@ class CardsMediaJourney : Journey() {
     private fun saysWhereAndSendsNothing(why: String) {
         noticeReads("Do this on Test Mac mini.", why)
         assertTrue("The notice clears\n${dump()}", waitForGone(By.res("change-notice")))
-    }
-
-    /** The widths of both tags once they have stopped changing for [TAG_STILL_READINGS] readings in a row; a slowed pulse ends within seconds. */
-    private fun restingTagWidths(): List<Int> {
-        var last: List<Int>? = null
-        var still = 0
-        val until = SystemClock.uptimeMillis() + TAG_REST_MS
-        while (SystemClock.uptimeMillis() < until) {
-            val now = tagWidths().takeIf { it.size == 2 }
-            still = if (now != null && now == last) still + 1 else 0
-            last = now
-            if (still >= TAG_STILL_READINGS) return now!!
-            SystemClock.sleep(TAG_SAMPLE_MS)
-        }
-        throw AssertionError("The tags never came to rest: last widths $last\n${dump()}")
     }
 
     /** The width on screen of each tag shown, top to bottom; a pulse scales a tag, so its width grows. */
@@ -760,9 +747,6 @@ class CardsMediaJourney : Journey() {
         const val TAG_WINDOW_MS = 1_000L
         /** Fewer readings than this in the window show a run too starved to tell a still tag from a pulse. */
         const val TAG_MIN_READINGS = 10
-        /** The longest wait for both tags to rest: a pulse takes 360 ms at full speed, so 3.6 s at a tenth of it. */
-        const val TAG_REST_MS = 8_000L
-        const val TAG_STILL_READINGS = 15
         const val HELD_PRESS_MS = 1_500L
         const val TAP_HOLD_MS = 40L
         const val TAP_GAP_MS = 100L
