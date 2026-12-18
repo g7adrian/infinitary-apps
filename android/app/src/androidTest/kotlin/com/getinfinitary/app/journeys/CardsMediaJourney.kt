@@ -284,7 +284,8 @@ class CardsMediaJourney : Journey() {
         reveal("the reply field", By.res("card-reply")).click()
         assertTrue("No keyboard came for the card's field\n${dump()}", CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) != null })
         device.executeShellCommand("input text Later")
-        requireVisible(By.res("card-action-settings"), "Settings above the keyboard").click()
+        // A compact screen leaves the choices under the keyboard, so the scroll reaches Settings above it first.
+        reveal("Settings above the keyboard", By.res("card-action-settings")).click()
         assertTrue("The tap did not put the keyboard away\n${dump()}", CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) == null })
         requireAbsent(By.res("change-notice"), "The tap that puts the keyboard away answers nothing")
         pressOnlyOnAComputer("card-action-settings", "Settings on the face")
