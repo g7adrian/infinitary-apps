@@ -277,8 +277,27 @@ class CardsMediaJourney : Journey() {
         assertEquals("Reading only, the card says why once\n${dump()}", 1, device.findObjects(By.text(PhoneMessages.`phoneSessionUpdatePhone`())).size)
         assertFalse("Reading only, the strip is off\n${dump()}", reveal("the stopped browser's strip", By.res("card-browser")).isEnabled)
         requireAbsent(By.res("card-elsewhere-tag"), "Reading only, no tag")
+        // The runner turns animations off, and Compose then finishes a pulse in no time: they run for this reading.
+        val animatorScale = device.executeShellCommand("settings get global animator_duration_scale").trim().takeIf { it.toFloatOrNull() != null } ?: "1"
+        device.executeShellCommand("settings put global animator_duration_scale 1")
         home("within-floor")
         assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("changes-off"), REACH_CHANGE_MS))
+        // The strip was pressed before access went, so a count kept across the read-only spell would pulse its tag as it
+        // returns. A pulse scales the tag (`ElsewhereTag`), which moves its bounds: still, with no press, they stay put.
+        // The face holds two tags, the Settings choice's and the strip's, and each comes back as access does.
+        assertTrue("The tags did not come back with access\n${dump()}", CardNodes.waitUntil(WAIT_MS) { tagWidths().size == 2 })
+        val resting = tagWidths()
+        repeat(TAG_SAMPLES) {
+            assertEquals("A tag pulsed or went as access returned, with no press", resting, tagWidths())
+            SystemClock.sleep(TAG_SAMPLE_MS)
+        }
+        // The same reading sees a pulse when there is one: a press on the strip scales its tag.
+        reveal("the stopped browser's strip", By.res("card-browser")).click()
+        assertTrue("A press never pulsed a tag, so the reading above sees nothing\n${dump()}", CardNodes.waitUntil(WAIT_MS) {
+            tagWidths().let { now -> now.size == resting.size && now.indices.any { now[it] > resting[it] + 2 } }
+        })
+        saysWhereAndSendsNothing("the stopped browser's strip, pressed after access returned")
+        device.executeShellCommand("settings put global animator_duration_scale $animatorScale")
         pressOnlyOnAComputer("card-action-settings", "Settings on the face")
         turnTheCard()
         requireVisible(By.res("card-back"), "the card's back")
@@ -306,6 +325,9 @@ class CardsMediaJourney : Journey() {
         noticeReads("Do this on Test Mac mini.", why)
         assertTrue("The notice clears\n${dump()}", waitForGone(By.res("change-notice")))
     }
+
+    /** The width on screen of each tag shown, top to bottom; a pulse scales a tag, so its width grows. */
+    private fun tagWidths(): List<Int> = device.findObjects(By.res("card-elsewhere-tag")).mapNotNull { runCatching { it.visibleBounds.width() }.getOrNull() }
 
     private fun turnTheCard() = device.pressKeyCode(KeyEvent.KEYCODE_BACKSLASH, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
 
@@ -692,6 +714,9 @@ class CardsMediaJourney : Journey() {
         const val PLAYER_MS = 15_000L
         const val LOG_MS = 20_000L
         const val POLL_MS = 250L
+        /** Readings of the tags' width over the second after access returns, spaced to cover one 360 ms pulse several times. */
+        const val TAG_SAMPLES = 12
+        const val TAG_SAMPLE_MS = 80L
         const val HELD_PRESS_MS = 1_500L
         const val TAP_HOLD_MS = 40L
         const val TAP_GAP_MS = 100L
