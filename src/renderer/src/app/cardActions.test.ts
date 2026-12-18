@@ -474,6 +474,9 @@ describe("card action receipts", () => {
     expect(ipc.act).toHaveBeenCalledWith("use", "deny", "chrome", undefined, gesture());
     ipc.resolve();
     await denied;
+    // The pulse is a moment's feedback: it goes with the card, never kept for a closed one.
+    useShellStore.getState().applyCards([]);
+    expect(useShellStore.getState().awayPresses).toEqual({});
   });
 
   // INF-1352's plan, piece 3: any view shows a task's browser; only a first mate too old to

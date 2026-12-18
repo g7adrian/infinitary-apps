@@ -1185,7 +1185,7 @@ internal fun CardPage(
             // A past card keeps every choice in one row, so the chosen one reads where it was made; a phone that may only
             // read keeps them there too, off under its own line.
             val elsewhere = if (card.isPast || refusal != null) emptyList() else card.actions.filter { PhoneSwipeDecision.onMac(it, card) }
-            if (elsewhere.isNotEmpty()) ComputerChoices(card, elsewhere, computer, enabled && !carry.holds) {
+            if (elsewhere.isNotEmpty()) ComputerChoices(card, elsewhere, computer, enabled && revealed && !carry.holds, typing = replyTyping) {
                 if (replyTyping) keyboardDown() else choose(it)
             }
             // The line names what goes with a button, so it shows only over a foot that has one.

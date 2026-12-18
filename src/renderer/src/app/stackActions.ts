@@ -921,6 +921,9 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
           cardActionErrors: Object.fromEntries(
             Object.entries(s.cardActionErrors).filter(([id]) => present.has(id)),
           ),
+          awayPresses: Object.fromEntries(
+            Object.entries(s.awayPresses).filter(([id]) => present.has(id)),
+          ),
           cardAnswers: Object.fromEntries(
             Object.entries(s.cardAnswers).filter(([id]) => present.has(id)),
           ),

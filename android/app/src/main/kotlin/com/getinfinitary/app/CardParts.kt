@@ -292,9 +292,10 @@ internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment
                     modifier = Modifier.testTag("card-browser-line"),
                 )
                 if (!attachment["handoff"].flag) {
-                    var presses by remember { mutableIntStateOf(0) }
                     // While the phone may change nothing the button is off as every choice is: no tag and no pulse.
                     val readOnly = session.changesOff.collectAsState().value != null
+                    // Keyed by it, so access coming back does not replay a pulse the tag showed before.
+                    var presses by remember(readOnly) { mutableIntStateOf(0) }
                     Column(horizontalAlignment = Alignment.End) {
                         if (!readOnly) ElsewhereTag(computer = null, presses)
                         PhoneButton(attachment["label"].text ?: PhoneMessages.`phoneCardOpenBrowser`(), tag = "card-browser", away = !readOnly, enabled = !readOnly) {
@@ -359,6 +360,7 @@ internal fun ComputerChoices(
     actions: List<JsonElement>,
     computer: String,
     enabled: Boolean,
+    typing: Boolean,
     onChoose: (JsonElement) -> Unit,
 ) {
     // A run for what any computer controlling the first mate makes, and one for what only its own makes.
@@ -370,7 +372,8 @@ internal fun ComputerChoices(
                     primary = action["default"].flag, danger = action["danger"].flag,
                     enabled = enabled, tag = "card-action-${action["id"].text}", away = true,
                 ) {
-                    pulse()
+                    // The first tap while the reply field has the keyboard only puts it away, as on every choice.
+                    if (!typing) pulse()
                     onChoose(action)
                 }
             }

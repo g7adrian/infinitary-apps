@@ -307,10 +307,11 @@ export class MacApprover {
   /**
    * The home's own cards as this Mac's window shows them, as a phone shows
    * them: a use card offers Only this time, Allow for this task where the
-   * card and the home offer it, and Not now while this Mac approves, and
-   * only Not now with where to set it up while it does not, or where to
+   * card and the home offer it, and Not now while this Mac approves. While it
+   * does not, every choice the home offers stays, each allow off under a tag
+   * naming the devices that can make it, and only Not now with where to
    * answer where no approver can exist here; Always allow and Allow for 10
-   * minutes stay the home's. A bring that hands kept keys to its
+   * minutes name the home alone. A bring that hands kept keys to its
    * program says, while this Mac does not approve, where to set it up or
    * where to answer. Its enrollment card for this Mac carries the code this
    * Mac computes from its own key.
