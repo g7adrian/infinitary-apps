@@ -1543,41 +1543,6 @@ private class CardSidesFocus {
     val back = Side()
 }
 
-/** Why the buttons are off while the computer lets this phone only read; out of reach is said once, by the reach line. */
-@Composable
-private fun ChangesOffLine(session: PhoneSession) {
-    val inReach = session.reach.collectAsState().value == PhoneReach.InReach
-    val off = session.changesOff.collectAsState().value.takeIf { inReach } ?: return
-    Text(off, style = PhoneFonts.caption, color = LocalPalette.current.secondary,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4).testTag("card-changes-off"))
-}
-
-/** The choices only a computer makes: off under a tag naming it; a press sends nothing and says the same. */
-@Composable
-private fun ComputerChoices(
-    card: PhoneCard,
-    actions: List<JsonElement>,
-    computer: String,
-    enabled: Boolean,
-    onChoose: (JsonElement) -> Unit,
-) {
-    // A run for what any computer controlling the first mate makes, and one for what only its own makes.
-    for ((home, run) in actions.groupBy { PhoneSwipeDecision.homeOnly(it) }.toSortedMap()) {
-        Elsewhere(computer.takeIf { home }, Modifier.padding(horizontal = PhoneTheme.space4)) { pulse ->
-            for (action in run) {
-                PhoneButton(
-                    card.label(action) ?: PhoneMessages.`phoneCardsChooseFallback`(),
-                    primary = action["default"].flag, danger = action["danger"].flag,
-                    enabled = enabled, tag = "card-action-${action["id"].text}", away = true,
-                ) {
-                    pulse()
-                    onChoose(action)
-                }
-            }
-        }
-    }
-}
-
 /**
  * Your computer: the computer shown, its reach and the address reached, and Leave, or Forget while it is out of reach;
  * the other kept computers, and Add another computer.
