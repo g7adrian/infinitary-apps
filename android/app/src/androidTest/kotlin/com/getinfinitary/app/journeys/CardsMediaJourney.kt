@@ -280,10 +280,12 @@ class CardsMediaJourney : Journey() {
         }
         assertFalse("Reading only, the strip is off\n${dump()}", reveal("the stopped browser's strip", By.res("card-browser")).isEnabled)
         requireAbsent(By.res("card-elsewhere-tag"), "Reading only, no tag")
-        // The runner turns animations off, and Compose then finishes a pulse in no time: they run for this reading.
+        // The runner turns animations off, and Compose then finishes a pulse in no time. They run for this reading at a tenth
+        // of their speed: a pulse then lasts 3.6 s, which a reading that takes a few hundred milliseconds on a small
+        // emulator still catches (a pulse at full speed, 360 ms, passed between readings there).
         // Its previous value, or its absence, goes back whatever the reading ends with.
         val animatorScale = device.executeShellCommand("settings get global animator_duration_scale").trim()
-        device.executeShellCommand("settings put global animator_duration_scale 1")
+        device.executeShellCommand("settings put global animator_duration_scale 10")
         try {
             home("within-floor")
             // The strip was pressed before access went, so a count kept across the read-only spell would pulse its tag from
@@ -301,6 +303,8 @@ class CardsMediaJourney : Journey() {
                 } else if (backAt == 0L && SystemClock.uptimeMillis() > firstUntil) break
                 SystemClock.sleep(TAG_SAMPLE_MS)
             }
+            // Kept in the run's output so that a pass shows what was measured.
+            println("CARDSMEDIA tags after access returned: ${seen.size} readings, widths ${seen.map { it.joinToString("/") }}")
             assertTrue("The tags did not come back with access\n${dump()}", seen.isNotEmpty())
             assertTrue("Too few readings of the tags to tell a pulse: ${seen.size} in ${TAG_WINDOW_MS} ms", seen.size >= TAG_MIN_READINGS)
             for (tag in 0..1) {
