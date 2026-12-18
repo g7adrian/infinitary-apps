@@ -25,7 +25,7 @@ class CardsKeyboardTapJourney : Journey() {
         cardTitle("Your phone is reading your Mac")
         val title = home("computer-choices-card", body = """{"number":1}""").getString("title")
         showCard(title)
-        val settings = requireVisible(By.res("card-action-settings"), "Settings before the keyboard rises")
+        val wholeHeight = requireVisible(By.res("card-action-settings"), "Settings before the keyboard rises").visibleBounds.height()
         val reply = requireVisible(By.res("card-reply"), "the reply field")
         val writes = actWrites()
         reply.click()
@@ -33,7 +33,7 @@ class CardsKeyboardTapJourney : Journey() {
         device.executeShellCommand("input text Later")
         val keyboardTop = requireNotNull(CardNodes.keyboard(instrumentation)) { "The keyboard went away before the tap\n${dump()}" }.top
         val raised = requireVisible(By.res("card-action-settings"), "Settings above the raised keyboard")
-        assertTrue("Settings is cut off by the keyboard\n${dump()}", raised.visibleBounds.let { it.height() >= settings.visibleBounds.height() && it.bottom <= keyboardTop })
+        assertTrue("Settings is cut off by the keyboard\n${dump()}", raised.visibleBounds.let { it.height() >= wholeHeight && it.bottom <= keyboardTop })
         assertEquals("The text typed before the tap", "Later", requireVisible(By.res("card-reply"), "the reply field").text)
         raised.click()
         assertTrue("The tap did not put the keyboard away\n${dump()}", CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) == null })
