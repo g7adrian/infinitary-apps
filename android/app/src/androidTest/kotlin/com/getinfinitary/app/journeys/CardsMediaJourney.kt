@@ -281,11 +281,17 @@ class CardsMediaJourney : Journey() {
         assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("changes-off"), REACH_CHANGE_MS))
         // With the reply field holding the keyboard, the first tap on an off button only puts the keyboard away: it
         // answers nothing, as on every choice.
-        reveal("the reply field", By.res("card-reply")).click()
+        // A drag puts the keyboard away, so no scrolling happens once it is up: Settings is scrolled in beside the reply
+        // field first, and the field's own tap raises the keyboard over the rest of a compact screen.
+        reveal("Settings beside the reply field", By.res("card-action-settings"))
+        val field = device.findObject(By.res("card-reply")) ?: reveal("the reply field", By.res("card-reply"))
+        field.click()
         assertTrue("No keyboard came for the card's field\n${dump()}", CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) != null })
         device.executeShellCommand("input text Later")
-        // A compact screen leaves the choices under the keyboard, so the scroll reaches Settings above it first.
-        reveal("Settings above the keyboard", By.res("card-action-settings")).click()
+        val settings = device.findObject(By.res("card-action-settings"))
+        val keyboardTop = CardNodes.keyboard(instrumentation)?.top
+        assertTrue("Settings is not above the keyboard\n${dump()}", settings != null && keyboardTop != null && settings.visibleBounds.bottom <= keyboardTop)
+        settings!!.click()
         assertTrue("The tap did not put the keyboard away\n${dump()}", CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) == null })
         requireAbsent(By.res("change-notice"), "The tap that puts the keyboard away answers nothing")
         pressOnlyOnAComputer("card-action-settings", "Settings on the face")
