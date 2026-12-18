@@ -280,9 +280,8 @@ class CardsMediaJourney : Journey() {
         }
         assertFalse("Reading only, the strip is off\n${dump()}", reveal("the stopped browser's strip", By.res("card-browser")).isEnabled)
         requireAbsent(By.res("card-elsewhere-tag"), "Reading only, no tag")
-        // The runner turns animations off, and Compose then finishes a pulse in no time. They run for this reading at a tenth
-        // of their speed: a pulse then lasts 3.6 s, which a reading that takes a few hundred milliseconds on a small
-        // emulator still catches (a pulse at full speed, 360 ms, passed between readings there).
+        // The runner turns animations off, and Compose then finishes a pulse in no time. They run for this reading, at a tenth
+        // of their speed so that a pulse lasts long enough to be read in the tag's bounds.
         // Its previous value, or its absence, goes back whatever the reading ends with.
         val animatorScale = device.executeShellCommand("settings get global animator_duration_scale").trim()
         device.executeShellCommand("settings put global animator_duration_scale 10")
@@ -738,10 +737,11 @@ class CardsMediaJourney : Journey() {
         const val PLAYER_MS = 15_000L
         const val LOG_MS = 20_000L
         const val POLL_MS = 250L
-        /** Tag widths are read every 20 ms, so a 360 ms pulse is read many times, for 1 s once both tags are back. */
+        /** The pause between two readings of the tag widths. */
         const val TAG_SAMPLE_MS = 20L
+        /** How long they are read once both tags are back. */
         const val TAG_WINDOW_MS = 1_000L
-        /** Fewer readings than this in the window, at 20 ms apart plus the time a reading takes, show a starved run, not a still tag. */
+        /** Fewer readings than this in the window show a run too starved to tell a still tag from a pulse. */
         const val TAG_MIN_READINGS = 10
         const val HELD_PRESS_MS = 1_500L
         const val TAP_HOLD_MS = 40L
