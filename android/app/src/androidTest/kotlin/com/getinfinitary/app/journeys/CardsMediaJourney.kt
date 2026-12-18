@@ -290,13 +290,19 @@ class CardsMediaJourney : Journey() {
             // the moment it returns. A pulse scales the tag (`ElsewhereTag`), which moves its bounds, so they are read from
             // here until a second after both tags (the Settings choice's and the strip's) are back: with no press they stay put.
             val seen = mutableListOf<List<Int>>()
-            val readUntil = SystemClock.uptimeMillis() + REACH_CHANGE_MS
+            val firstUntil = SystemClock.uptimeMillis() + REACH_CHANGE_MS
             var backAt = 0L
-            while (SystemClock.uptimeMillis() < readUntil && (backAt == 0L || SystemClock.uptimeMillis() - backAt < TAG_WINDOW_MS)) {
-                tagWidths().takeIf { it.size == 2 }?.let { seen += it; if (backAt == 0L) backAt = SystemClock.uptimeMillis() }
+            // The window starts at the first reading with both tags and runs its whole length, however late that is.
+            while (backAt == 0L || SystemClock.uptimeMillis() - backAt < TAG_WINDOW_MS) {
+                val now = tagWidths().takeIf { it.size == 2 }
+                if (now != null) {
+                    seen += now
+                    if (backAt == 0L) backAt = SystemClock.uptimeMillis()
+                } else if (backAt == 0L && SystemClock.uptimeMillis() > firstUntil) break
                 SystemClock.sleep(TAG_SAMPLE_MS)
             }
             assertTrue("The tags did not come back with access\n${dump()}", seen.isNotEmpty())
+            assertTrue("Too few readings of the tags to tell a pulse: ${seen.size} in ${TAG_WINDOW_MS} ms", seen.size >= TAG_MIN_READINGS)
             for (tag in 0..1) {
                 val widths = seen.map { it[tag] }
                 assertTrue("A tag pulsed as access returned, with no press: widths $widths", widths.max() - widths.min() <= 2)
@@ -731,6 +737,8 @@ class CardsMediaJourney : Journey() {
         /** Tag widths are read every 20 ms, so a 360 ms pulse is read many times, for 1 s once both tags are back. */
         const val TAG_SAMPLE_MS = 20L
         const val TAG_WINDOW_MS = 1_000L
+        /** Fewer readings than this in the window, at 20 ms apart plus the time a reading takes, show a starved run, not a still tag. */
+        const val TAG_MIN_READINGS = 10
         const val HELD_PRESS_MS = 1_500L
         const val TAP_HOLD_MS = 40L
         const val TAP_GAP_MS = 100L
