@@ -8620,7 +8620,6 @@
     <string name="viewControlOnAgain">이 컴퓨터에서 %1$s의 일등항해사를 다시 조작할 수 있어요.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">컴퓨터를 추가하면서 할 수 있는 일을 선택하려면 먼저 %1$s의 Infinitary를 업데이트하세요.</string>
     <string name="viewFromHomeOnly">이 항목은 %1$s의 설정에만 있어요. 그곳에서 이 카드로 선택하세요.</string>
-    <string name="viewFromHomeOnlyOn">이 항목은 %1$s의 설정에만 있어요. 그곳에서 이 카드로 선택하세요.</string>
     <string name="viewFromHomeOnlyThere">이 항목은 일등항해사의 컴퓨터 설정에만 있어요. 그곳에서 이 카드로 선택하세요.</string>
     <string name="viewGoogleUpdateThere">여기서 Google에 로그인하려면 %1$s의 Infinitary를 업데이트하세요.</string>
     <string name="viewHomeUpdateAskedFrom">%1$s에서 이 업데이트를 요청했어요.</string>

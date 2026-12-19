@@ -4,7 +4,6 @@
   "viewControlOnAgain": "このコンピューターから {name} の一等航海士をまた操作できます。",
   "viewDevicesAddAbilitiesUpdateThere": "コンピューターを追加するときにできることを選ぶには、{mac} の Infinitary をアップデートしてください。",
   "viewFromHomeOnly": "これは {mac} の設定にしかありません。そちらでこのカードから選んでください。",
-  "viewFromHomeOnlyOn": "これは {computer} の設定にしかありません。そちらでこのカードから選んでください。",
   "viewFromHomeOnlyThere": "これは一等航海士のコンピューターの設定にしかありません。そちらでこのカードから選んでください。",
   "viewGoogleUpdateThere": "ここから Google にサインインするには、{mac} の Infinitary をアップデートしてください。",
   "viewHomeUpdateAskedFrom": "{name} がこのアップデートを依頼しました。",

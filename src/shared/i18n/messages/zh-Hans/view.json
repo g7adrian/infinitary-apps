@@ -4,7 +4,6 @@
   "viewControlOnAgain": "这台电脑又可以控制 {name} 上的大副了。",
   "viewDevicesAddAbilitiesUpdateThere": "请先更新 {mac} 上的 Infinitary，才能在添加电脑时选择它能做什么。",
   "viewFromHomeOnly": "这只在 {mac} 的设置里。请在那里的这张卡片上选择。",
-  "viewFromHomeOnlyOn": "这只在 {computer} 的设置里。请在那里的这张卡片上选择。",
   "viewFromHomeOnlyThere": "这只在大副的电脑的设置里。请在那里的这张卡片上选择。",
   "viewGoogleUpdateThere": "请更新 {mac} 上的 Infinitary，才能从这里登录 Google。",
   "viewHomeUpdateAskedFrom": "{name} 请求了这次更新。",

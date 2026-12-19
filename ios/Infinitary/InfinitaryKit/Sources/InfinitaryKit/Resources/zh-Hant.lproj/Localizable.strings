@@ -7789,7 +7789,6 @@
 "viewControlOnAgain" = "這部電腦又可以控制 %1$@ 上的大副了。";
 "viewDevicesAddAbilitiesUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能在加入電腦時選擇它能做什麼。";
 "viewFromHomeOnly" = "這只在 %1$@ 的設定裡。請在那裡的這張卡片上選擇。";
-"viewFromHomeOnlyOn" = "這只在 %1$@ 的設定裡。請在那裡的這張卡片上選擇。";
 "viewFromHomeOnlyThere" = "這只在大副的電腦的設定裡。請在那裡的這張卡片上選擇。";
 "viewGoogleUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能從這裡登入 Google。";
 "viewHomeUpdateAskedFrom" = "%1$@ 要求了這次更新。";

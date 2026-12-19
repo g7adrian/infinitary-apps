@@ -7789,7 +7789,6 @@
 "viewControlOnAgain" = "このコンピューターから %1$@ の一等航海士をまた操作できます。";
 "viewDevicesAddAbilitiesUpdateThere" = "コンピューターを追加するときにできることを選ぶには、%1$@ の Infinitary をアップデートしてください。";
 "viewFromHomeOnly" = "これは %1$@ の設定にしかありません。そちらでこのカードから選んでください。";
-"viewFromHomeOnlyOn" = "これは %1$@ の設定にしかありません。そちらでこのカードから選んでください。";
 "viewFromHomeOnlyThere" = "これは一等航海士のコンピューターの設定にしかありません。そちらでこのカードから選んでください。";
 "viewGoogleUpdateThere" = "ここから Google にサインインするには、%1$@ の Infinitary をアップデートしてください。";
 "viewHomeUpdateAskedFrom" = "%1$@ がこのアップデートを依頼しました。";

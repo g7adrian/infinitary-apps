@@ -8896,7 +8896,6 @@
     <string name="viewControlOnAgain">This computer can control your first mate on %1$s again.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Update Infinitary on %1$s before choosing what a computer can do as you add it.</string>
     <string name="viewFromHomeOnly">This is in Settings on %1$s only. Choose it on this card there.</string>
-    <string name="viewFromHomeOnlyOn">This is in Settings on %1$s only. Choose it on this card there.</string>
     <string name="viewFromHomeOnlyThere">This is in Settings on your first mate\'s computer only. Choose it on this card there.</string>
     <string name="viewGoogleUpdateThere">Update Infinitary on %1$s to sign in to Google from here.</string>
     <string name="viewHomeUpdateAskedFrom">%1$s asked for this update.</string>

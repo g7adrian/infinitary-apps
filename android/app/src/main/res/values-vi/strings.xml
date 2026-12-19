@@ -8620,7 +8620,6 @@
     <string name="viewControlOnAgain">Máy tính này lại có thể điều khiển thuyền phó của bạn trên %1$s.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Cập nhật Infinitary trên %1$s trước khi chọn những gì một máy tính làm được khi bạn thêm nó.</string>
     <string name="viewFromHomeOnly">Mục này chỉ có trong Cài đặt trên %1$s. Hãy chọn trên thẻ này ở máy đó.</string>
-    <string name="viewFromHomeOnlyOn">Mục này chỉ có trong Cài đặt trên %1$s. Hãy chọn trên thẻ này ở máy đó.</string>
     <string name="viewFromHomeOnlyThere">Mục này chỉ có trong Cài đặt trên máy tính của thuyền phó. Hãy chọn trên thẻ này ở máy đó.</string>
     <string name="viewGoogleUpdateThere">Cập nhật Infinitary trên %1$s để đăng nhập Google từ đây.</string>
     <string name="viewHomeUpdateAskedFrom">%1$s đã yêu cầu bản cập nhật này.</string>

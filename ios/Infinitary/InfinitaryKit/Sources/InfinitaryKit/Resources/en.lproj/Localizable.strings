@@ -7789,7 +7789,6 @@
 "viewControlOnAgain" = "This computer can control your first mate on %1$@ again.";
 "viewDevicesAddAbilitiesUpdateThere" = "Update Infinitary on %1$@ before choosing what a computer can do as you add it.";
 "viewFromHomeOnly" = "This is in Settings on %1$@ only. Choose it on this card there.";
-"viewFromHomeOnlyOn" = "This is in Settings on %1$@ only. Choose it on this card there.";
 "viewFromHomeOnlyThere" = "This is in Settings on your first mate's computer only. Choose it on this card there.";
 "viewGoogleUpdateThere" = "Update Infinitary on %1$@ to sign in to Google from here.";
 "viewHomeUpdateAskedFrom" = "%1$@ asked for this update.";

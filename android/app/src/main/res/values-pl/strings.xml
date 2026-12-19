@@ -5701,7 +5701,7 @@
     <string name="secretsMoveWaitingTitle">Twoje Sekrety czekają na pęk kluczy tego komputera</string>
     <string name="secretsPcCannotAllow">Ten komputer PC nie może tego dopuścić. Zezwól na to na %1$s albo skonfiguruj ten komputer PC w Ustawieniach, Urządzenia.</string>
     <string name="secretsPcCode">Ten komputer pokazuje kod %1$s.</string>
-    <string name="secretsPcNoHello">Ten komputer nie może zatwierdzać użyć sekretów, dopóki nie zostanie na nim skonfigurowana funkcja Windows Hello. Skonfiguruj PIN, odcisk palca lub rozpoznawanie twarzy w Ustawieniach systemu Windows: Konta → Opcje logowania, albo zezwól na to użycie na komputerze %1$s.</string>
+    <string name="secretsPcNoHello">Ten komputer nie może zatwierdzać użyć sekretów, dopóki nie zostanie na nim skonfigurowana funkcja Windows Hello. Skonfiguruj PIN, odcisk palca lub rozpoznawanie twarzy w Ustawieniach systemu Windows: Konta → Opcje logowania, albo zezwól na to użycie na %1$s.</string>
     <string name="secretsPcNotConfirmed">Na nic nie zezwolono. Windows Hello nie potwierdziło, że to ty.</string>
     <string name="secretsPcSaveOnHome">Decyzję zapiszesz na komputerze %1$s. Ten komputer może zezwolić tylko tym razem.</string>
     <string name="secretsPcSaveOnHomeTask">Decyzję zapiszesz na komputerze %1$s. Ten komputer może zezwolić tylko tym razem albo dla tego zadania.</string>
@@ -9448,7 +9448,6 @@
     <string name="viewControlOnAgain">Ten komputer znów może sterować twoim pierwszym oficerem na komputerze %1$s.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, zanim wybierzesz, co komputer może robić, gdy go dodajesz.</string>
     <string name="viewFromHomeOnly">To jest tylko w Ustawieniach na komputerze %1$s. Wybierz to tam, na tej karcie.</string>
-    <string name="viewFromHomeOnlyOn">To jest tylko w Ustawieniach na %1$s. Wybierz to tam, na tej karcie.</string>
     <string name="viewFromHomeOnlyThere">To jest tylko w Ustawieniach na komputerze twojego pierwszego oficera. Wybierz to tam, na tej karcie.</string>
     <string name="viewGoogleUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, żeby zalogować się stąd do Google.</string>
     <string name="viewHomeUpdateAskedFrom">O tę aktualizację poproszono z urządzenia %1$s.</string>

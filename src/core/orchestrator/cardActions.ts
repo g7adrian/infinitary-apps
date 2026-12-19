@@ -535,7 +535,7 @@ export class CardActions {
       !(chosen.effect.section === "secrets" && askingViewLists(SECRETS_FROM_A_VIEW))
     ) {
       const computer = this.core.options.captainPlaces?.homeComputerName?.();
-      throw new Error(computer ? m.viewFromHomeOnlyOn({ computer }) : m.viewFromHomeOnlyThere());
+      throw new Error(computer ? m.viewFromHomeOnly({ mac: computer }) : m.viewFromHomeOnlyThere());
     }
     if (chosen.effect?.kind === "host")
       this.core.hostOps.checkFseventsdPress(card, chosen.effect, source);

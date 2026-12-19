@@ -4,7 +4,6 @@
   "viewControlOnAgain": "Ten komputer znów może sterować twoim pierwszym oficerem na komputerze {name}.",
   "viewDevicesAddAbilitiesUpdateThere": "Zaktualizuj Infinitary na komputerze {mac}, zanim wybierzesz, co komputer może robić, gdy go dodajesz.",
   "viewFromHomeOnly": "To jest tylko w Ustawieniach na komputerze {mac}. Wybierz to tam, na tej karcie.",
-  "viewFromHomeOnlyOn": "To jest tylko w Ustawieniach na {computer}. Wybierz to tam, na tej karcie.",
   "viewFromHomeOnlyThere": "To jest tylko w Ustawieniach na komputerze twojego pierwszego oficera. Wybierz to tam, na tej karcie.",
   "viewGoogleUpdateThere": "Zaktualizuj Infinitary na komputerze {mac}, żeby zalogować się stąd do Google.",
   "viewHomeUpdateAskedFrom": "O tę aktualizację poproszono z urządzenia {name}.",

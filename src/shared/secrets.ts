@@ -1158,7 +1158,7 @@ export const SECRET_PC_WORDS = {
     return m.secretsPcNotConfirmed();
   },
   /** A PC whose Windows Hello is not set up keeps no key, so it says how to set Hello up. */
-  noHello: (places: string) => m.secretsPcNoHello({ home: places }),
+  noHello: (places: string) => m.secretsPcNoHello({ places }),
 };
 
 /** The secrets a title names: "the X secret", "the X and Y secrets", or a count, from names `secretNames.secretName` gave. */

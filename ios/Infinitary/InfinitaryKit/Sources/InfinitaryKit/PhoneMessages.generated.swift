@@ -4743,7 +4743,7 @@ public enum PhoneMessages {
     public static func `secretsMoveWaitingTitle`() -> String { PhoneWords.format("secretsMoveWaitingTitle", []) }
     public static func `secretsPcCannotAllow`(`places`: String) -> String { PhoneWords.format("secretsPcCannotAllow", [`places`]) }
     public static func `secretsPcCode`(`code`: String) -> String { PhoneWords.format("secretsPcCode", [`code`]) }
-    public static func `secretsPcNoHello`(`home`: String) -> String { PhoneWords.format("secretsPcNoHello", [`home`]) }
+    public static func `secretsPcNoHello`(`places`: String) -> String { PhoneWords.format("secretsPcNoHello", [`places`]) }
     public static func `secretsPcNotConfirmed`() -> String { PhoneWords.format("secretsPcNotConfirmed", []) }
     public static func `secretsPcSaveOnHome`(`home`: String) -> String { PhoneWords.format("secretsPcSaveOnHome", [`home`]) }
     public static func `secretsPcSaveOnHomeTask`(`home`: String) -> String { PhoneWords.format("secretsPcSaveOnHomeTask", [`home`]) }
@@ -8070,7 +8070,6 @@ public enum PhoneMessages {
     public static func `viewControlOnAgain`(`name`: String) -> String { PhoneWords.format("viewControlOnAgain", [`name`]) }
     public static func `viewDevicesAddAbilitiesUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewDevicesAddAbilitiesUpdateThere", [`mac`]) }
     public static func `viewFromHomeOnly`(`mac`: String) -> String { PhoneWords.format("viewFromHomeOnly", [`mac`]) }
-    public static func `viewFromHomeOnlyOn`(`computer`: String) -> String { PhoneWords.format("viewFromHomeOnlyOn", [`computer`]) }
     public static func `viewFromHomeOnlyThere`() -> String { PhoneWords.format("viewFromHomeOnlyThere", []) }
     public static func `viewGoogleUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewGoogleUpdateThere", [`mac`]) }
     public static func `viewHomeUpdateAskedFrom`(`name`: String) -> String { PhoneWords.format("viewHomeUpdateAskedFrom", [`name`]) }
@@ -12944,7 +12943,7 @@ extension PhoneWords {
         "secretsMoveWaitingTitle": [],
         "secretsPcCannotAllow": ["places"],
         "secretsPcCode": ["code"],
-        "secretsPcNoHello": ["home"],
+        "secretsPcNoHello": ["places"],
         "secretsPcNotConfirmed": [],
         "secretsPcSaveOnHome": ["home"],
         "secretsPcSaveOnHomeTask": ["home"],
@@ -16271,7 +16270,6 @@ extension PhoneWords {
         "viewControlOnAgain": ["name"],
         "viewDevicesAddAbilitiesUpdateThere": ["mac"],
         "viewFromHomeOnly": ["mac"],
-        "viewFromHomeOnlyOn": ["computer"],
         "viewFromHomeOnlyThere": [],
         "viewGoogleUpdateThere": ["mac"],
         "viewHomeUpdateAskedFrom": ["name"],

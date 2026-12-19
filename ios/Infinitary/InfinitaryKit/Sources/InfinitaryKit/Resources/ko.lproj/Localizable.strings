@@ -7791,7 +7791,6 @@
 "viewControlOnAgain" = "이 컴퓨터에서 %1$@의 일등항해사를 다시 조작할 수 있어요.";
 "viewDevicesAddAbilitiesUpdateThere" = "컴퓨터를 추가하면서 할 수 있는 일을 선택하려면 먼저 %1$@의 Infinitary를 업데이트하세요.";
 "viewFromHomeOnly" = "이 항목은 %1$@의 설정에만 있어요. 그곳에서 이 카드로 선택하세요.";
-"viewFromHomeOnlyOn" = "이 항목은 %1$@의 설정에만 있어요. 그곳에서 이 카드로 선택하세요.";
 "viewFromHomeOnlyThere" = "이 항목은 일등항해사의 컴퓨터 설정에만 있어요. 그곳에서 이 카드로 선택하세요.";
 "viewGoogleUpdateThere" = "여기서 Google에 로그인하려면 %1$@의 Infinitary를 업데이트하세요.";
 "viewHomeUpdateAskedFrom" = "%1$@에서 이 업데이트를 요청했어요.";

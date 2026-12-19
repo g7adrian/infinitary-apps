@@ -129285,38 +129285,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `This PC shows the code ${code}.`;
   }
   function secretsPcNoHello(input2) {
-    const home = input2.home;
+    const places = input2.places;
     switch (currentLanguage()) {
       case "ar":
-        return `لا يستطيع هذا الحاسوب الموافقة على استخدام الأسرار حتى يُضبط Windows Hello عليه. اضبط رقم PIN أو بصمة أو الوجه من إعدادات Windows، الحسابات، خيارات تسجيل الدخول، أو اسمح بهذا الاستخدام على ${home}.`;
+        return `لا يستطيع هذا الحاسوب الموافقة على استخدام الأسرار حتى يُضبط Windows Hello عليه. اضبط رقم PIN أو بصمة أو الوجه من إعدادات Windows، الحسابات، خيارات تسجيل الدخول، أو اسمح بهذا الاستخدام على ${places}.`;
       case "de":
-        return `Dieser PC kann erst Geheimnisse freigeben, wenn Windows Hello auf ihm eingerichtet ist. Richte eine PIN, einen Fingerabdruck oder die Gesichtserkennung unter Windows-Einstellungen, Konten, Anmeldeoptionen ein, oder erlaube diese Verwendung auf ${home}.`;
+        return `Dieser PC kann erst Geheimnisse freigeben, wenn Windows Hello auf ihm eingerichtet ist. Richte eine PIN, einen Fingerabdruck oder die Gesichtserkennung unter Windows-Einstellungen, Konten, Anmeldeoptionen ein, oder erlaube diese Verwendung auf ${places}.`;
       case "es":
-        return `Este PC no puede aprobar usos de secretos hasta que Windows Hello esté configurado en él. Configura un PIN, una huella o el reconocimiento facial en Configuración de Windows, Cuentas, Opciones de inicio de sesión, o permite este uso en ${home}.`;
+        return `Este PC no puede aprobar usos de secretos hasta que Windows Hello esté configurado en él. Configura un PIN, una huella o el reconocimiento facial en Configuración de Windows, Cuentas, Opciones de inicio de sesión, o permite este uso en ${places}.`;
       case "fr":
-        return `Ce PC ne peut pas approuver l’utilisation des secrets tant que Windows Hello n’y est pas configuré. Configurez un code PIN, une empreinte ou la reconnaissance faciale dans Paramètres Windows, Comptes, Options de connexion, ou autorisez cette utilisation sur ${home}.`;
+        return `Ce PC ne peut pas approuver l’utilisation des secrets tant que Windows Hello n’y est pas configuré. Configurez un code PIN, une empreinte ou la reconnaissance faciale dans Paramètres Windows, Comptes, Options de connexion, ou autorisez cette utilisation sur ${places}.`;
       case "ja":
-        return `この PC で Windows Hello を設定するまで、シークレットの使用は承認できません。Windows の設定、アカウント、サインイン オプションで PIN、指紋、または顔認証を設定するか、${home}でこの使用を許可してください。`;
+        return `この PC で Windows Hello を設定するまで、シークレットの使用は承認できません。Windows の設定、アカウント、サインイン オプションで PIN、指紋、または顔認証を設定するか、${places}でこの使用を許可してください。`;
       case "ko":
-        return `이 PC에 Windows Hello를 설정하기 전에는 비밀 정보 사용을 승인할 수 없어요. Windows 설정, 계정, 로그인 옵션에서 PIN, 지문 또는 얼굴 인식을 설정하거나, ${home}에서 이 사용을 허용하세요.`;
+        return `이 PC에 Windows Hello를 설정하기 전에는 비밀 정보 사용을 승인할 수 없어요. Windows 설정, 계정, 로그인 옵션에서 PIN, 지문 또는 얼굴 인식을 설정하거나, ${places}에서 이 사용을 허용하세요.`;
       case "pl":
-        return `Ten komputer nie może zatwierdzać użyć sekretów, dopóki nie zostanie na nim skonfigurowana funkcja Windows Hello. Skonfiguruj PIN, odcisk palca lub rozpoznawanie twarzy w Ustawieniach systemu Windows: Konta → Opcje logowania, albo zezwól na to użycie na komputerze ${home}.`;
+        return `Ten komputer nie może zatwierdzać użyć sekretów, dopóki nie zostanie na nim skonfigurowana funkcja Windows Hello. Skonfiguruj PIN, odcisk palca lub rozpoznawanie twarzy w Ustawieniach systemu Windows: Konta → Opcje logowania, albo zezwól na to użycie na ${places}.`;
       case "pt-BR":
-        return `Este PC não pode aprovar usos de segredos até que o Windows Hello esteja configurado nele. Configure um PIN, uma digital ou o reconhecimento facial em Configurações do Windows, Contas, Opções de entrada, ou permita este uso em ${home}.`;
+        return `Este PC não pode aprovar usos de segredos até que o Windows Hello esteja configurado nele. Configure um PIN, uma digital ou o reconhecimento facial em Configurações do Windows, Contas, Opções de entrada, ou permita este uso em ${places}.`;
       case "ru":
-        return `Этот ПК не может одобрять использование секретов, пока на нём не настроен Windows Hello. Настройте PIN-код, отпечаток пальца или распознавание лица в разделе Параметры Windows → Учётные записи → Варианты входа или разрешите это использование на ${home}.`;
+        return `Этот ПК не может одобрять использование секретов, пока на нём не настроен Windows Hello. Настройте PIN-код, отпечаток пальца или распознавание лица в разделе Параметры Windows → Учётные записи → Варианты входа или разрешите это использование на ${places}.`;
       case "vi":
-        return `Máy tính này chưa thể duyệt việc dùng bí mật cho đến khi Windows Hello được thiết lập trên nó. Hãy thiết lập mã PIN, vân tay hoặc khuôn mặt trong Cài đặt Windows, Tài khoản, Tùy chọn đăng nhập, hoặc cho phép lần dùng này trên ${home}.`;
+        return `Máy tính này chưa thể duyệt việc dùng bí mật cho đến khi Windows Hello được thiết lập trên nó. Hãy thiết lập mã PIN, vân tay hoặc khuôn mặt trong Cài đặt Windows, Tài khoản, Tùy chọn đăng nhập, hoặc cho phép lần dùng này trên ${places}.`;
       case "zh-Hans":
-        return `在这台电脑上设置 Windows Hello 之前，它无法批准机密使用。请在 Windows 设置、帐户、登录选项中设置 PIN、指纹或人脸，或在 ${home} 上允许这次使用。`;
+        return `在这台电脑上设置 Windows Hello 之前，它无法批准机密使用。请在 Windows 设置、帐户、登录选项中设置 PIN、指纹或人脸，或在 ${places} 上允许这次使用。`;
       case "zh-Hant":
-        return `在這台電腦上設定 Windows Hello 之前，它無法核准使用機密。請在 Windows 設定、帳戶、登入選項中設定 PIN、指紋或臉部辨識，或在 ${home} 上允許這次使用。`;
+        return `在這台電腦上設定 Windows Hello 之前，它無法核准使用機密。請在 Windows 設定、帳戶、登入選項中設定 PIN、指紋或臉部辨識，或在 ${places} 上允許這次使用。`;
       case "en-XA":
-        return `[Ţĥîš ÞÇ çáññöţ áþþŕöṽé Šéçŕéţš ûšéš ûñţîļ Ŵîñðöŵš Ĥéļļö îš šéţ ûþ öñ îţ. Šéţ ûþ á ÞÎÑ, ƒîñĝéŕþŕîñţ öŕ ƒáçé îñ Ŵîñðöŵš Šéţţîñĝš, Åççöûñţš, Šîĝñ-îñ öþţîöñš, öŕ áļļöŵ ţĥîš ûšé öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ÞÇ çáññöţ áþþŕöṽé Šéçŕéţš ûšéš ûñţîļ Ŵîñðöŵš Ĥéļļö îš šéţ ûþ öñ îţ. Šéţ ûþ á ÞÎÑ, ƒîñĝéŕþŕîñţ öŕ ƒáçé îñ Ŵîñðöŵš Šéţţîñĝš, Åççöûñţš, Šîĝñ-îñ öþţîöñš, öŕ áļļöŵ ţĥîš ûšé öñ ${places}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This PC cannot approve Secrets uses until Windows Hello is set up on it. Set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options, or allow this use on ‬${home}‮.‬`;
+        return `‮This PC cannot approve Secrets uses until Windows Hello is set up on it. Set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options, or allow this use on ‬${places}‮.‬`;
     }
-    return `This PC cannot approve Secrets uses until Windows Hello is set up on it. Set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options, or allow this use on ${home}.`;
+    return `This PC cannot approve Secrets uses until Windows Hello is set up on it. Set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options, or allow this use on ${places}.`;
   }
   function secretsPcNotConfirmed() {
     switch (currentLanguage()) {
@@ -247611,40 +247611,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This is in Settings on ${mac} only. Choose it on this card there.`;
   }
-  function viewFromHomeOnlyOn(input2) {
-    const computer = input2.computer;
-    switch (currentLanguage()) {
-      case "ar":
-        return `هذا موجود في الإعدادات على ${computer} فقط. اختره من هذه البطاقة هناك.`;
-      case "de":
-        return `Das gibt es nur in den Einstellungen auf ${computer}. Wähle es dort auf dieser Karte.`;
-      case "es":
-        return `Esto solo está en Configuración en ${computer}. Elígelo allí en esta tarjeta.`;
-      case "fr":
-        return `Ceci ne se trouve que dans les Réglages sur ${computer}. Choisissez-le là-bas sur cette carte.`;
-      case "ja":
-        return `これは ${computer} の設定にしかありません。そちらでこのカードから選んでください。`;
-      case "ko":
-        return `이 항목은 ${computer}의 설정에만 있어요. 그곳에서 이 카드로 선택하세요.`;
-      case "pl":
-        return `To jest tylko w Ustawieniach na ${computer}. Wybierz to tam, na tej karcie.`;
-      case "pt-BR":
-        return `Isso só está nos Ajustes em ${computer}. Escolha lá, neste cartão.`;
-      case "ru":
-        return `Этот параметр есть в Настройках только на компьютере ${computer}. Выберите его там, в этой же карточке.`;
-      case "vi":
-        return `Mục này chỉ có trong Cài đặt trên ${computer}. Hãy chọn trên thẻ này ở máy đó.`;
-      case "zh-Hans":
-        return `这只在 ${computer} 的设置里。请在那里的这张卡片上选择。`;
-      case "zh-Hant":
-        return `這只在 ${computer} 的設定裡。請在那裡的這張卡片上選擇。`;
-      case "en-XA":
-        return `[Ţĥîš îš îñ Šéţţîñĝš öñ ${computer} öñļý. Çĥööšé îţ öñ ţĥîš çáŕð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮This is in Settings on ‬${computer}‮ only. Choose it on this card there.‬`;
-    }
-    return `This is in Settings on ${computer} only. Choose it on this card there.`;
-  }
   function viewFromHomeOnlyThere() {
     switch (currentLanguage()) {
       case "ar":
@@ -258737,7 +258703,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewControlOnAgain,
     viewDevicesAddAbilitiesUpdateThere,
     viewFromHomeOnly,
-    viewFromHomeOnlyOn,
     viewFromHomeOnlyThere,
     viewGoogleUpdateThere,
     viewHomeUpdateAskedFrom,
@@ -262225,7 +262190,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsMoveWaitingTitle": [],
     "secretsPcCannotAllow": ["places"],
     "secretsPcCode": ["code"],
-    "secretsPcNoHello": ["home"],
+    "secretsPcNoHello": ["places"],
     "secretsPcNotConfirmed": [],
     "secretsPcSaveOnHome": ["home"],
     "secretsPcSaveOnHomeTask": ["home"],
@@ -265552,7 +265517,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewControlOnAgain": ["name"],
     "viewDevicesAddAbilitiesUpdateThere": ["mac"],
     "viewFromHomeOnly": ["mac"],
-    "viewFromHomeOnlyOn": ["computer"],
     "viewFromHomeOnlyThere": [],
     "viewGoogleUpdateThere": ["mac"],
     "viewHomeUpdateAskedFrom": ["name"],

@@ -4546,7 +4546,7 @@
 "secretsMoveWaitingTitle" = "Twoje Sekrety czekają na pęk kluczy tego komputera";
 "secretsPcCannotAllow" = "Ten komputer PC nie może tego dopuścić. Zezwól na to na %1$@ albo skonfiguruj ten komputer PC w Ustawieniach, Urządzenia.";
 "secretsPcCode" = "Ten komputer pokazuje kod %1$@.";
-"secretsPcNoHello" = "Ten komputer nie może zatwierdzać użyć sekretów, dopóki nie zostanie na nim skonfigurowana funkcja Windows Hello. Skonfiguruj PIN, odcisk palca lub rozpoznawanie twarzy w Ustawieniach systemu Windows: Konta → Opcje logowania, albo zezwól na to użycie na komputerze %1$@.";
+"secretsPcNoHello" = "Ten komputer nie może zatwierdzać użyć sekretów, dopóki nie zostanie na nim skonfigurowana funkcja Windows Hello. Skonfiguruj PIN, odcisk palca lub rozpoznawanie twarzy w Ustawieniach systemu Windows: Konta → Opcje logowania, albo zezwól na to użycie na %1$@.";
 "secretsPcNotConfirmed" = "Na nic nie zezwolono. Windows Hello nie potwierdziło, że to ty.";
 "secretsPcSaveOnHome" = "Decyzję zapiszesz na komputerze %1$@. Ten komputer może zezwolić tylko tym razem.";
 "secretsPcSaveOnHomeTask" = "Decyzję zapiszesz na komputerze %1$@. Ten komputer może zezwolić tylko tym razem albo dla tego zadania.";
@@ -7789,7 +7789,6 @@
 "viewControlOnAgain" = "Ten komputer znów może sterować twoim pierwszym oficerem na komputerze %1$@.";
 "viewDevicesAddAbilitiesUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, zanim wybierzesz, co komputer może robić, gdy go dodajesz.";
 "viewFromHomeOnly" = "To jest tylko w Ustawieniach na komputerze %1$@. Wybierz to tam, na tej karcie.";
-"viewFromHomeOnlyOn" = "To jest tylko w Ustawieniach na %1$@. Wybierz to tam, na tej karcie.";
 "viewFromHomeOnlyThere" = "To jest tylko w Ustawieniach na komputerze twojego pierwszego oficera. Wybierz to tam, na tej karcie.";
 "viewGoogleUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, żeby zalogować się stąd do Google.";
 "viewHomeUpdateAskedFrom" = "O tę aktualizację poproszono z urządzenia %1$@.";

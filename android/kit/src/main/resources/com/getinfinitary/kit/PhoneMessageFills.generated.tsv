@@ -4737,7 +4737,7 @@ secretsMoveWaitingRetry
 secretsMoveWaitingTitle		
 secretsPcCannotAllow	places	
 secretsPcCode	code	
-secretsPcNoHello	home	
+secretsPcNoHello	places	
 secretsPcNotConfirmed		
 secretsPcSaveOnHome	home	
 secretsPcSaveOnHomeTask	home	
@@ -8064,7 +8064,6 @@ viewBrowserHttpUpdateThere	mac
 viewControlOnAgain	name	
 viewDevicesAddAbilitiesUpdateThere	mac	
 viewFromHomeOnly	mac	
-viewFromHomeOnlyOn	computer	
 viewFromHomeOnlyThere		
 viewGoogleUpdateThere	mac	
 viewHomeUpdateAskedFrom	name	

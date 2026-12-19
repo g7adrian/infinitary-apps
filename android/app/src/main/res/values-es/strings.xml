@@ -9172,7 +9172,6 @@
     <string name="viewControlOnAgain">Esta computadora puede volver a controlar a tu primer oficial en %1$s.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Actualiza Infinitary en %1$s antes de elegir qué puede hacer una computadora al agregarla.</string>
     <string name="viewFromHomeOnly">Esto solo está en Configuración en %1$s. Elígelo allí en esta tarjeta.</string>
-    <string name="viewFromHomeOnlyOn">Esto solo está en Configuración en %1$s. Elígelo allí en esta tarjeta.</string>
     <string name="viewFromHomeOnlyThere">Esto solo está en Configuración en la computadora de tu primer oficial. Elígelo allí en esta tarjeta.</string>
     <string name="viewGoogleUpdateThere">Actualiza Infinitary en %1$s para iniciar sesión en Google desde aquí.</string>
     <string name="viewHomeUpdateAskedFrom">%1$s pidió esta actualización.</string>

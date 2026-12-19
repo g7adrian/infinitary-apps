@@ -113,7 +113,7 @@ describe("FirstmateAgent", () => {
     const open = card.actions.find((action) => action.default);
     expect(() =>
       asAView(() => supervisor.cardActions.act(card.id, open?.id ?? ""), { view: "air" }),
-    ).toThrow(m.viewFromHomeOnlyOn({ computer: "harbour-linux" }));
+    ).toThrow(m.viewFromHomeOnly({ mac: "harbour-linux" }));
     session.emitTurnEnd("Offered.");
     session.resolveNextPrompt();
     await tick();

@@ -8896,7 +8896,6 @@
     <string name="viewControlOnAgain">Dieser Computer kann deinen ersten Offizier auf %1$s wieder steuern.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Aktualisiere Infinitary auf %1$s, bevor du beim Hinzufügen eines Computers auswählst, was er kann.</string>
     <string name="viewFromHomeOnly">Das gibt es nur in den Einstellungen auf %1$s. Wähle es dort auf dieser Karte.</string>
-    <string name="viewFromHomeOnlyOn">Das gibt es nur in den Einstellungen auf %1$s. Wähle es dort auf dieser Karte.</string>
     <string name="viewFromHomeOnlyThere">Das gibt es nur in den Einstellungen auf dem Computer deines ersten Offiziers. Wähle es dort auf dieser Karte.</string>
     <string name="viewGoogleUpdateThere">Aktualisiere Infinitary auf %1$s, um dich von hier aus bei Google anzumelden.</string>
     <string name="viewHomeUpdateAskedFrom">%1$s hat dieses Update angefragt.</string>
