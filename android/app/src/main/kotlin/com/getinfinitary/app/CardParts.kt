@@ -55,6 +55,7 @@ import com.getinfinitary.kit.list
 import com.getinfinitary.kit.numeric
 import com.getinfinitary.kit.text
 import kotlinx.serialization.json.JsonElement
+import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneSwipeDecision
 
 /**
@@ -342,6 +343,15 @@ internal fun stepMomentLines(action: JsonElement?): List<String> = listOfNotNull
     } else null,
     action["waits_for"]["why"].text?.let { PhoneMessages.`planNeedEvent`(event = it) },
 ).map { PhoneMessages.`planStepAsksAfter`(need = it) }
+
+/** Why the buttons are off while the computer lets this phone only read; out of reach is said once, by the reach line. */
+@Composable
+internal fun ChangesOffLine(session: PhoneSession) {
+    val inReach = session.reach.collectAsState().value == PhoneReach.InReach
+    val off = session.changesOff.collectAsState().value.takeIf { inReach } ?: return
+    Text(off, style = PhoneFonts.caption, color = LocalPalette.current.secondary,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4).testTag("card-changes-off"))
+}
 
 /** The choices only a computer makes: off under a tag naming it; a press sends nothing and says the same. */
 @Composable
