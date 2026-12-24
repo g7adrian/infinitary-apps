@@ -4,16 +4,15 @@
       "id": "name-answering-devices",
       "kind": "fix",
       "area": "cards",
-      "title": "Buttons your device can't press are marked, and name the device that can",
-      "body": "A button that does not work where you are reading the card is now dimmed under an orange tag saying where it does, such as \"Only on Studio\", on computers, iPhone, iPad and Android, so you see it before you press. Settings-button cards name the computer they work on, and Not now on a Secrets card refuses from any phone.",
+      "title": "Card buttons show which computer to use",
+      "body": "On a linked computer, iPhone, iPad or Android device, a dimmed button now tells you where it works. An orange label names the computer when only one can open the requested settings.",
       "picture": {
         "dark": "name-answering-devices-dark.webp",
         "light": "name-answering-devices-light.webp",
-        "alt": "A Secrets card on a linked computer: its allow buttons are dimmed under an orange tag reading Only on MacBook Pro."
+        "alt": "On a linked computer, Only on MacBook Pro appears above the dimmed Open Mac mini button."
       },
       "docsSite": [
-        "iphone-and-ipad",
-        "secrets"
+        "iphone-and-ipad"
       ],
       "provenance": {
         "origin": "change"

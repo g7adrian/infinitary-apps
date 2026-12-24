@@ -4523,7 +4523,6 @@
 "secretsBringNote" = "Infinitary samo uruchamia polecenie lub odczytuje plik i zachowuje tylko to, co zaznaczysz. Żadna wartość nie jest tu pokazywana.";
 "secretsBringPicks" = "Zaznacz każdy sekret do przeniesienia";
 "secretsBringReplaces" = "Już jest w Sekretach, wersja %1$@. Zaznacz, aby go zastąpić.";
-"secretsComputerCannotAllow" = "Ten komputer nie zatwierdza użyć sekretów. Zezwól na to użycie na %1$@.";
 "secretsDeny" = "Nie teraz";
 "secretsDevicesNeedsWindowsHello" = "Komputer %1$@ wymaga Windows Hello, zanim będzie mógł zatwierdzać. Na komputerze %1$@ skonfiguruj PIN, odcisk palca lub twarz w Ustawieniach systemu Windows: Konta, Opcje logowania.";
 "secretsEnrollConfirmHere" = "System poprosi cię o potwierdzenie.";
@@ -4531,11 +4530,9 @@
 "secretsEnrollConfirmReason" = "pozwolić urządzeniu %1$@ zatwierdzać użycia Sekretów na komputerze %2$@";
 "secretsEnrollHomeReason" = "Pozwól, aby urządzenie %1$@ zatwierdzało użycia sekretów.";
 "secretsHistoryExportTitle" = "Eksportuj historię Sekretów";
-"secretsHomeAloneAllow" = "Taką zgodę może wyrazić tylko %1$@.";
 "secretsKeyOpenTitle" = "Wybierz jego osobny klucz odzyskiwania";
 "secretsKeySaveMessage" = "Przechowuj ten klucz osobno od archiwum. Każdy, kto ma jedno i drugie, może odczytać zapisane sekrety. Klucza nie da się zresetować.";
 "secretsKeySaveTitle" = "Zapisz osobny klucz odzyskiwania";
-"secretsMacCannotAllow" = "Ten Mac nie może tego dopuścić. Zezwól na to na %1$@ albo skonfiguruj ten Mac w Ustawieniach, Urządzenia.";
 "secretsMacConfirmBring" = "przekazać raz zachowane klucze programowi, aby przenieść sekrety na komputerze %1$@";
 "secretsMacHomeCannotConfirm" = "Komputer %2$@ nie może potwierdzić, że to ty, więc zezwól na to użycie tutaj: %1$@.";
 "secretsMacSaveOnHomeTask" = "Decyzję zapiszesz na komputerze %1$@. Ten komputer może zezwolić tylko tym razem albo dla tego zadania.";
@@ -4544,10 +4541,10 @@
 "secretsMoveWaitingBody" = "Twoje Sekrety przyszły razem z twoim pierwszym oficerem, zapieczętowane tak, aby mógł je otworzyć tylko ten komputer. Jego pęk kluczy był zablokowany lub zajęty, więc nie są jeszcze otwarte. Odblokuj go na tym komputerze, a potem naciśnij „Spróbuj ponownie”.";
 "secretsMoveWaitingRetry" = "Spróbuj ponownie";
 "secretsMoveWaitingTitle" = "Twoje Sekrety czekają na pęk kluczy tego komputera";
-"secretsPcCannotAllow" = "Ten komputer PC nie może tego dopuścić. Zezwól na to na %1$@ albo skonfiguruj ten komputer PC w Ustawieniach, Urządzenia.";
 "secretsPcCode" = "Ten komputer pokazuje kod %1$@.";
-"secretsPcNoHello" = "Ten komputer nie może zatwierdzać użyć sekretów, dopóki nie zostanie na nim skonfigurowana funkcja Windows Hello. Skonfiguruj PIN, odcisk palca lub rozpoznawanie twarzy w Ustawieniach systemu Windows: Konta → Opcje logowania, albo zezwól na to użycie na %1$@.";
+"secretsPcNoHello" = "Ten komputer nie może zatwierdzać użyć sekretów, dopóki nie zostanie na nim skonfigurowana funkcja Windows Hello. Skonfiguruj PIN, odcisk palca lub rozpoznawanie twarzy w Ustawieniach systemu Windows: Konta → Opcje logowania, albo zezwól na to użycie na komputerze %1$@.";
 "secretsPcNotConfirmed" = "Na nic nie zezwolono. Windows Hello nie potwierdziło, że to ty.";
+"secretsPcNotSetUp" = "Ten komputer nie zatwierdza użyć sekretów. Aby to ustawić, włącz „Zatwierdza użycia sekretów” w jego wierszu w sekcji Ustawienia → Urządzenia, a potem potwierdź to na komputerze %1$@.";
 "secretsPcSaveOnHome" = "Decyzję zapiszesz na komputerze %1$@. Ten komputer może zezwolić tylko tym razem.";
 "secretsPcSaveOnHomeTask" = "Decyzję zapiszesz na komputerze %1$@. Ten komputer może zezwolić tylko tym razem albo dla tego zadania.";
 "secretsRowsAllow" = "Zezwól";

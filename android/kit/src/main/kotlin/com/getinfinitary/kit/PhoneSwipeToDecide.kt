@@ -185,22 +185,21 @@ object PhoneSwipeDecision {
     }
 
     /** Whether a footer action happens only on the computer, as the iPhone's `PhoneCardFoot.onMac` reads it. */
-    fun onMac(action: JsonElement, card: PhoneCard): Boolean {
+    fun onMac(action: JsonElement, card: PhoneCard): Boolean =
+        computerAction(action) || PhoneSecrets.onComputer(action, card)
+
+    /** Approval choices have their own footer and are not ordinary computer actions. */
+    fun computerAction(action: JsonElement): Boolean {
         val effect = action["effect"]
         val kind = effect["kind"].text
         return (kind == "open" && !(effect["target"].text == "browser" && effect["savedSignIn"].flag)) ||
-            (kind == "host" && effect["op"].text == "restore-account") ||
-            PhoneSecrets.onComputer(action, card)
+            (kind == "host" && effect["op"].text == "restore-account")
     }
 
-    /**
-     * Whether only the first mate's own computer makes an `onMac` choice: an act Settings shows only there (Secrets opens
-     * in any window that controls it) and a Secrets decision. A controlling computer's window makes the rest.
-     */
+    /** A controlling computer can also open the Secrets page in Settings. */
     fun homeOnly(action: JsonElement): Boolean {
         val effect = action["effect"]
-        return if (effect["kind"].text == "open") effect["fromHome"].flag && effect["section"].text != "secrets"
-        else effect["op"].text == "secrets-decision"
+        return effect["kind"].text == "open" && effect["fromHome"].flag && effect["section"].text != "secrets"
     }
 
     fun isDanger(action: JsonElement): Boolean = action["danger"].flag || action["variant"].text == "danger"

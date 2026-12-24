@@ -5286,7 +5286,6 @@
     <string name="secretsBringNote">Infinitary führt den Befehl selbst aus oder liest die Datei selbst und behält nur, was du anhakst. Hier wird kein Wert angezeigt.</string>
     <string name="secretsBringPicks">Hake jedes Geheimnis an, das übernommen werden soll</string>
     <string name="secretsBringReplaces">Schon in Geheimnisse, Version %1$s. Anhaken, um es zu ersetzen.</string>
-    <string name="secretsComputerCannotAllow">Dieser Computer kann keine Geheimnisse freigeben. Erlaube diese Verwendung auf %1$s.</string>
     <string name="secretsDeny">Nicht jetzt</string>
     <string name="secretsDevicesNeedsWindowsHello">%1$s braucht Windows Hello, bevor er freigeben kann. Richte auf %1$s eine PIN, einen Fingerabdruck oder die Gesichtserkennung ein: Windows-Einstellungen, Konten, Anmeldeoptionen.</string>
     <string name="secretsEnrollConfirmHere">Das System bittet dich um eine Bestätigung.</string>
@@ -5294,11 +5293,9 @@
     <string name="secretsEnrollConfirmReason">%1$s Nutzungen von Geheimnisse auf %2$s freigeben lassen</string>
     <string name="secretsEnrollHomeReason">%1$s Geheimnisse freigeben lassen.</string>
     <string name="secretsHistoryExportTitle">Verlauf der Geheimnisse exportieren</string>
-    <string name="secretsHomeAloneAllow">Diese Art von Erlaubnis kann nur %1$s erteilen.</string>
     <string name="secretsKeyOpenTitle">Den zugehörigen Wiederherstellungsschlüssel wählen</string>
     <string name="secretsKeySaveMessage">Bewahre diesen Schlüssel getrennt vom Archiv auf. Wer beides hat, kann die gespeicherten Geheimnisse lesen. Der Schlüssel lässt sich nicht zurücksetzen.</string>
     <string name="secretsKeySaveTitle">Separaten Wiederherstellungsschlüssel sichern</string>
-    <string name="secretsMacCannotAllow">Dieser Mac kann dies nicht erlauben. Erlaube es auf %1$s, oder richte diesen Mac unter Einstellungen, Geräte ein.</string>
     <string name="secretsMacConfirmBring">einem Programm einmal aufbewahrte Schlüssel geben, um Geheimnisse auf %1$s zu übernehmen</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="one">%1$s Nutzung der Geheimnisse auf %2$s einmal erlauben</item>
@@ -5315,10 +5312,10 @@
     <string name="secretsMoveWaitingBody">Deine Geheimnisse sind mit deinem ersten Offizier gekommen, so versiegelt, dass nur dieser Computer sie öffnen kann. Sein Schlüsselbund war gesperrt oder belegt, daher sind sie noch nicht geöffnet. Entsperre ihn auf diesem Computer und wähle dann „Erneut versuchen“.</string>
     <string name="secretsMoveWaitingRetry">Erneut versuchen</string>
     <string name="secretsMoveWaitingTitle">Deine Geheimnisse warten auf den Schlüsselbund dieses Computers</string>
-    <string name="secretsPcCannotAllow">Dieser PC kann dies nicht erlauben. Erlaube es auf %1$s, oder richte diesen PC unter Einstellungen, Geräte ein.</string>
     <string name="secretsPcCode">Dieser PC zeigt den Code %1$s.</string>
     <string name="secretsPcNoHello">Dieser PC kann erst Geheimnisse freigeben, wenn Windows Hello auf ihm eingerichtet ist. Richte eine PIN, einen Fingerabdruck oder die Gesichtserkennung unter Windows-Einstellungen, Konten, Anmeldeoptionen ein, oder erlaube diese Verwendung auf %1$s.</string>
     <string name="secretsPcNotConfirmed">Nichts wurde erlaubt. Windows Hello hat dich nicht bestätigt.</string>
+    <string name="secretsPcNotSetUp">Dieser PC gibt keine Geheimnisse frei. Schalte dazu in seiner Zeile unter Einstellungen, Geräte die Option Gibt Geheimnisse frei ein und bestätige es dann auf %1$s.</string>
     <string name="secretsPcSaveOnHome">Speichere eine Entscheidung auf %1$s. Dieser PC kann nur für dieses Mal erlauben.</string>
     <string name="secretsPcSaveOnHomeTask">Speichere eine Entscheidung auf %1$s. Dieser PC kann nur für dieses Mal oder für diese Aufgabe erlauben.</string>
     <string name="secretsRowsAllow">Erlauben</string>

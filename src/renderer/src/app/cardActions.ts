@@ -409,11 +409,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         .cards.find((card) => card.id === cardId)
         ?.actions.find((action) => action.id === actionId);
       if (chosen && awayOf(thisMac, chosen)) {
-        // A choice made on another device - a Secrets use this window cannot
-        // allow, a task's browser page that stays on the other computer, a
-        // Settings section a first mate on an older version answers no window
-        // (docs/view.md): nothing is sent, so the card stays up, and its tag
-        // and the button's words say where.
+        // Shortcuts and footer presses share this check so neither sends an unavailable choice.
         set((s) => ({
           awayPresses: {
             ...s.awayPresses,

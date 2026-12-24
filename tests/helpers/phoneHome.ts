@@ -70,7 +70,7 @@ import { phoneChoiceBody, STALL_SCRIPT } from "./phoneChoiceCard";
 import { raiseHeroCard, raiseRestoreCard } from "./phoneChoiceCards";
 import { controlBody } from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
-import { addCardLine, raiseComputerChoicesCard, unopenedBrowser } from "./phoneElsewhereCards";
+import { raiseComputerChoicesCard, unopenedBrowser } from "./phoneElsewhereCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
 import { phoneHeavyCards } from "./phoneHeavyCards";
 import { phoneHomeUpdateStandIn } from "./phoneHomeUpdate";
@@ -614,7 +614,6 @@ export async function startPhoneHome(
             "inf:cards:seen-update",
             "inf:cards:media",
             "inf:cards:minimize",
-            "inf:secrets:decide",
           ].includes(channel)
         )
           cardRequests.push({ channel, args });
@@ -1131,8 +1130,6 @@ export async function startPhoneHome(
             // The stand-in calendar received the entry exactly when this is the bearer of the invented token.
             sent: secretSends.map((header) => header === `Bearer ${SECRET_TOKEN}`),
             rows: secretUses.rows(),
-            decisions: cardRequests.filter((sent) => /secrets:decide|cards:act/.test(sent.channel))
-              .length,
             confirmed: secretConfirms,
           };
           observations.push({ check: "secrets", result });
@@ -1505,9 +1502,6 @@ export async function startPhoneHome(
         }
         case "POST computer-choices-card":
           result = raiseComputerChoicesCard(core, userData, await controlBody(request));
-          break;
-        case "POST card-line":
-          result = addCardLine(core, await controlBody(request));
           break;
         // INF-1610: a card about a long message of the captain's, which the phone draws as its "You asked" line.
         case "POST move-card":

@@ -563,12 +563,6 @@ const secretApprovalsShape = {
    */
   approvers: z.array(z.string()).optional(),
   /**
-   * The label of each enrolled phone, Mac or Windows PC that can allow a use,
-   * whether or not the home can confirm the person too, so a window that
-   * cannot allow names them beside the home; absent from an older home.
-   */
-  allowers: z.array(z.string()).optional(),
-  /**
    * Each waiting bring that hands kept keys to its program (`uses`), whose
    * Bring into Secrets an enrolled device signs as it signs an Only this time
    * (`secrets-bring-signed.md`); absent from an older home.
@@ -1124,11 +1118,11 @@ export const SECRET_MAC_WORDS = {
   confirmBring: (home: string) => m.secretsMacConfirmBring({ home }),
   /** Added to the home's enrollment card in this Mac's window, for the comparison. */
   code: (code: string) => `This Mac shows the code ${code}.`,
-  notSetUp: (places: string) => m.secretsMacCannotAllow({ places }),
+  notSetUp: (home: string) =>
+    `This Mac does not approve Secrets uses. To set it up, turn on Approves secret uses on its row in Settings, Devices, then confirm it on ${home}.`,
   /** Where this window cannot keep an approval key at all, as on Linux. */
-  cannotApprove: (places: string) => m.secretsComputerCannotAllow({ places }),
-  /** Why Always allow and Allow for 10 minutes work nowhere but the home, whatever a window signs. */
-  homeAloneAllows: (home: string) => m.secretsHomeAloneAllow({ home }),
+  cannotApprove: (home: string) =>
+    `This computer cannot approve Secrets uses. Allow this use on ${home}, or on a phone, Mac or Windows PC set up to approve them.`,
   saveOnHome: (home: string) =>
     `Save a decision on ${home}. ${HERE.This} can allow only this time.`,
   /** Under a use card, while the home also reads Allow for this task signed here. */
@@ -1151,14 +1145,14 @@ export const SECRET_MAC_WORDS = {
 export const SECRET_PC_WORDS = {
   ...SECRET_MAC_WORDS,
   code: (code: string) => m.secretsPcCode({ code }),
-  notSetUp: (places: string) => m.secretsPcCannotAllow({ places }),
+  notSetUp: (home: string) => m.secretsPcNotSetUp({ home }),
   saveOnHome: (home: string) => m.secretsPcSaveOnHome({ home }),
   saveOnHomeTask: (home: string) => m.secretsPcSaveOnHomeTask({ home }),
   get notConfirmed() {
     return m.secretsPcNotConfirmed();
   },
   /** A PC whose Windows Hello is not set up keeps no key, so it says how to set Hello up. */
-  noHello: (places: string) => m.secretsPcNoHello({ places }),
+  noHello: (home: string) => m.secretsPcNoHello({ home }),
 };
 
 /** The secrets a title names: "the X secret", "the X and Y secrets", or a count, from names `secretNames.secretName` gave. */

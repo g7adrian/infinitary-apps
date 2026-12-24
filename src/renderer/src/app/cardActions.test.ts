@@ -442,43 +442,6 @@ describe("card action receipts", () => {
     });
   });
 
-  // The user's ask that a button this device cannot press be clearly unpressable:
-  // a press of one, from the footer, its key or the body, sends nothing.
-  it("sends nothing for a choice the card marks as made on another device, and counts each press", async () => {
-    const ipc = request();
-    const use = card({
-      id: "use",
-      status: "ready",
-      body: "A secret use.",
-      actions: [
-        { id: "deny", label: "Not now" },
-        {
-          id: "once",
-          label: "Only this time",
-          default: true,
-          elsewhere: { places: ["MacBook Pro"], why: "Allow it on MacBook Pro." },
-        },
-      ],
-    });
-    useShellStore.setState({ cards: [use], thisMac: null, cardActionErrors: {}, awayPresses: {} });
-    await useShellStore.getState().actOnCard("use", "once");
-    await useShellStore.getState().actOnCard("use", "once", "frame");
-    expect(ipc.act).not.toHaveBeenCalled();
-    expect(useShellStore.getState()).toMatchObject({
-      cards: [use],
-      pendingCardActions: {},
-      awayPresses: { use: { actionId: "once", count: 2 } },
-    });
-    // The choice that works here is still sent.
-    const denied = useShellStore.getState().actOnCard("use", "deny");
-    expect(ipc.act).toHaveBeenCalledWith("use", "deny", "chrome", undefined, gesture());
-    ipc.resolve();
-    await denied;
-    // The pulse is a moment's feedback: it goes with the card, never kept for a closed one.
-    useShellStore.getState().applyCards([]);
-    expect(useShellStore.getState().awayPresses).toEqual({});
-  });
-
   // INF-1352's plan, piece 3: any view shows a task's browser; only a first mate too old to
   // send its pictures keeps the take-over there, and says to update it (docs/view.md).
   it("on a Mac controlling an older first mate, sends no take-over of a task's browser and says to update it, while a saved sign-in is sent and opens the page here (docs/view.md)", async () => {

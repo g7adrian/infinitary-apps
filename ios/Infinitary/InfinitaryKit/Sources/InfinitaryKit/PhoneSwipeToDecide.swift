@@ -216,21 +216,23 @@ public enum PhoneSwipeDecision {
     /// Whether a footer action is handled only on the computer, matching `PhoneCardFoot.onMac`.
     public static func onMac(_ action: PhoneJSON, on card: PhoneCard) -> Bool {
         let effect = action["effect"]
-        return (effect["kind"].text == "open" && !(effect["target"].text == "browser" && effect["savedSignIn"].flag))
-            || (effect["kind"].text == "host" && effect["op"].text == "restore-account")
+        return computerAction(action)
             || (effect["kind"].text == "host" && effect["op"].text == "secrets-decision"
-                // A use's Not now hands nothing out, so any phone sends it, as one use's own foot does.
-                && !(action["id"].text?.hasPrefix("deny:") ?? false)
                 && !(PhoneSecretAsk.of(card) != nil && action["declines"].flag)
                 && !PhoneSecretBring.isDecision(action, on: card))
     }
 
-    /// Whether only the first mate's own computer makes an `onMac` choice: an act Settings shows only there (Secrets
-    /// opens in any window that controls it) and a Secrets decision. A controlling computer's window makes the rest.
+    /// Approval choices have their own footer and are not ordinary computer actions.
+    public static func computerAction(_ action: PhoneJSON) -> Bool {
+        let effect = action["effect"]
+        return (effect["kind"].text == "open" && !(effect["target"].text == "browser" && effect["savedSignIn"].flag))
+            || (effect["kind"].text == "host" && effect["op"].text == "restore-account")
+    }
+
+    /// A controlling computer can also open the Secrets page in Settings.
     public static func homeOnly(_ action: PhoneJSON) -> Bool {
         let effect = action["effect"]
-        return effect["kind"].text == "open" ? effect["fromHome"].flag && effect["section"].text != "secrets"
-            : effect["op"].text == "secrets-decision"
+        return effect["kind"].text == "open" && effect["fromHome"].flag && effect["section"].text != "secrets"
     }
 
     /// Whether an action is marked danger by typed fields (`danger: true` or `variant: "danger"`).

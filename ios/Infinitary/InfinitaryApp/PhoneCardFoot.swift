@@ -107,7 +107,7 @@ extension PhoneCardPane {
     var footReady: Bool { host.revealed || (card.actions.isEmpty && host.failure != nil) }
 
     @ViewBuilder var choiceRow: some View {
-            // Over every live footer that has a button, so a Secrets use and a note's Got it say it too.
+            // The read-only reason replaces the tags while every choice is unavailable.
             if !card.isPast, !card.actions.isEmpty || card.value["noteDone"]["label"].text != nil, let off = session.changesOffLine {
                 Text(off).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("card-changes-off")
             }
@@ -133,7 +133,7 @@ extension PhoneCardPane {
                 // A past card keeps every choice in one row, so the chosen one reads where it was made; a phone that may
                 // only read keeps them there too, off under its own line.
                 let tags = !card.isPast && session.canChange
-                let elsewhere = tags ? drawn.filter(onMac) : []
+                let elsewhere = tags ? drawn.filter(PhoneSwipeDecision.computerAction) : []
                 if !elsewhere.isEmpty { computerChoices(elsewhere) }
                 PhoneChoiceRow {
                     // The Mac's Chat on a card with a masked field: the reply is typed on the thread's back, never beside it.
@@ -147,7 +147,7 @@ extension PhoneCardPane {
                     if asking, let count = host.reading["of"].numeric {
                         answersCount(Int(count)).layoutValue(key: PhoneChoiceRow.Leading.self, value: true)
                     }
-                    ForEach(Array(drawn.filter { !tags || !onMac($0) }.enumerated()), id: \.offset) { _, action in
+                    ForEach(Array(drawn.filter { !elsewhere.contains($0) }.enumerated()), id: \.offset) { _, action in
                         Button { if !endsTypingInstead() { choose(action) } } label: {
                             HStack(spacing: 6) {
                                 Text(card.label(of: action) ?? PhoneMessages.phoneCardsChooseFallback())
@@ -323,7 +323,7 @@ extension PhoneCardPane {
     /// "right now it's not even clear what secrets are being requested", so each is named as the computer's card names
     /// it (`named`, INF-1690's plan). A title already naming one or two ("the X secret", "the X and Y secrets") keeps the
     /// names, rather than the foot saying them twice beside a three-line title; otherwise the foot names every secret.
-    /// A choice only the computer makes is off under its tag, on a line of its own, so the choices made here keep one row.
+    /// A choice only the computer makes is a small link beside the note, so the choices made here keep one row.
     func approvalFoot(_ use: PhoneApprovals.Use, _ secrets: PhoneSecrets) -> some View {
         let names = use.secrets.map(use.named)
         let phrases = names.count == 1 ? ["the \(names[0]) secret to "] // i18n-exempt: matched in the computer's own title, not shown
@@ -342,21 +342,18 @@ extension PhoneCardPane {
                     if let words = choice.notice(computer: computer, approvers: secrets.approvals?.approvers) { host.notice = words }
                 } else if choice == .deny && secrets.shares(card: card.id) { self.choose(action) }
                 else { decide { try await secrets.decide(choice, use, card: card.id, pass: action["id"].text, answers: host.reading["answers"].list) } } }
-            if let note = secrets.note(use, computer: computer) {
-                Text(note).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("approval-note")
-            }
-            // A phone that may only read keeps every choice in one row, off under its own line.
-            let away = Array(choices.enumerated()).filter { session.canChange && $0.element.1 == .onComputer }
-            if !away.isEmpty {
-                PhoneElsewhere(computer: computer) { pulse in
-                    ForEach(away, id: \.offset) { _, pair in
-                        Button(card.label(of: pair.0) ?? PhoneMessages.phoneCardsChooseFallback()) { pulse(); choose(pair.0, pair.1) }
-                            .buttonStyle(PhoneChoiceStyle(footerKind(pair.0), away: true)).accessibilityIdentifier(pair.1.identifier(pair.0["id"].text))
-                    }
-                }.disabled(host.changing || !host.revealed)
-            }
+            PhoneCaptionLinks {
+                if let note = secrets.note(use, computer: computer) {
+                    Text(note).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("approval-note")
+                }
+            } links: {
+                ForEach(Array(choices.enumerated()).filter { $0.element.1 == .onComputer }, id: \.offset) { _, pair in
+                    Button(card.label(of: pair.0) ?? PhoneMessages.phoneCardsChooseFallback()) { choose(pair.0, pair.1) }.font(PhoneFont.caption)
+                        .foregroundStyle(PhoneTheme.accent).buttonStyle(.plain).accessibilityIdentifier(pair.1.identifier(pair.0["id"].text))
+                }
+            }.disabled(host.changing || !session.canChange || !host.revealed)
             PhoneChoiceRow {
-                ForEach(Array(choices.enumerated()).filter { !session.canChange || $0.element.1 != .onComputer }, id: \.offset) { _, pair in
+                ForEach(Array(choices.enumerated()).filter { $0.element.1 != .onComputer }, id: \.offset) { _, pair in
                     Button(card.label(of: pair.0) ?? PhoneMessages.phoneCardsChooseFallback()) { choose(pair.0, pair.1) }
                         .buttonStyle(PhoneChoiceStyle(footerKind(pair.0))).accessibilityIdentifier(pair.1.identifier(pair.0["id"].text))
                 }

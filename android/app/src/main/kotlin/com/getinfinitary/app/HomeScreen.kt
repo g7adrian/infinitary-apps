@@ -1177,14 +1177,12 @@ internal fun CardPage(
     /** The choices, on either side: Chat leads them on a secret ask's face, and the back leaves Save secret and Bring on the face. */
     @Composable
     fun Choices(back: Boolean) {
-        // The reply field says the reason itself; a secret ask's face has no field, so its foot says it.
-        if (!back && ask != null && !card.isPast && (card.actions.isNotEmpty() || card.value["noteDone"]["label"].text != null)) ChangesOffLine(session)
         if (use != null && secrets != null) {
-            ApprovalFoot(card, use, secrets, computer, enabled && revealed, tags = refusal == null, onChoose = ::decide)
+            ApprovalFoot(card, use, secrets, computer, enabled && revealed, ::decide)
         } else {
             // A past card keeps every choice in one row, so the chosen one reads where it was made; a phone that may only
             // read keeps them there too, off under its own line.
-            val elsewhere = if (card.isPast || refusal != null) emptyList() else card.actions.filter { PhoneSwipeDecision.onMac(it, card) }
+            val elsewhere = if (card.isPast || refusal != null) emptyList() else card.actions.filter { PhoneSwipeDecision.computerAction(it) }
             if (elsewhere.isNotEmpty()) ComputerChoices(card, elsewhere, computer, enabled && revealed && !carry.holds, typing = replyTyping) {
                 if (replyTyping) keyboardDown() else choose(it)
             }

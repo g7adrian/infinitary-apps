@@ -5666,7 +5666,6 @@
     <string name="secretsBringNote">Infinitary сам запускает команду или читает файл и сохраняет только то, что вы отметите. Значения здесь не показываются.</string>
     <string name="secretsBringPicks">Отметьте секреты, которые нужно перенести</string>
     <string name="secretsBringReplaces">Уже есть в Секретах, версия %1$s. Отметьте, чтобы заменить.</string>
-    <string name="secretsComputerCannotAllow">Этот компьютер не может одобрять использование секретов. Разрешите это использование на %1$s.</string>
     <string name="secretsDeny">Не сейчас</string>
     <string name="secretsDevicesNeedsWindowsHello">%1$s сможет одобрять только после настройки Windows Hello. На %1$s настройте PIN-код, отпечаток пальца или распознавание лица в разделе Параметры Windows → Учётные записи → Варианты входа.</string>
     <string name="secretsEnrollConfirmHere">Система попросит подтвердить.</string>
@@ -5674,11 +5673,9 @@
     <string name="secretsEnrollConfirmReason">разрешить %1$s одобрять использование Секретов на компьютере %2$s</string>
     <string name="secretsEnrollHomeReason">Разрешить %1$s одобрять использование Секретов.</string>
     <string name="secretsHistoryExportTitle">Экспортировать историю Секретов</string>
-    <string name="secretsHomeAloneAllow">Такое разрешение можно выдать только на %1$s.</string>
     <string name="secretsKeyOpenTitle">Выберите отдельный ключ восстановления</string>
     <string name="secretsKeySaveMessage">Храните этот ключ отдельно от архива. Любой, у кого есть и то и другое, может прочитать сохранённые секреты. Сбросить ключ нельзя.</string>
     <string name="secretsKeySaveTitle">Сохранить отдельный ключ восстановления</string>
-    <string name="secretsMacCannotAllow">Этот Mac не может это разрешить. Разрешите на %1$s или настройте этот Mac в разделе Настройки → Устройства.</string>
     <string name="secretsMacConfirmBring">передать сохранённые ключи программе один раз, чтобы перенести секреты на компьютере %1$s</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="one">разрешить один раз %1$s использование Секретов на компьютере %2$s</item>
@@ -5699,10 +5696,10 @@
     <string name="secretsMoveWaitingBody">Ваши Секреты переехали вместе со старпомом в запечатанном виде: открыть их может только этот компьютер. Его связка ключей была заблокирована или занята, поэтому они ещё не открыты. Разблокируйте её на этом компьютере, затем нажмите «Повторить».</string>
     <string name="secretsMoveWaitingRetry">Повторить</string>
     <string name="secretsMoveWaitingTitle">Ваши Секреты ждут доступа к связке ключей этого компьютера</string>
-    <string name="secretsPcCannotAllow">Этот ПК не может это разрешить. Разрешите на %1$s или настройте этот ПК в разделе Настройки → Устройства.</string>
     <string name="secretsPcCode">Этот ПК показывает код %1$s.</string>
     <string name="secretsPcNoHello">Этот ПК не может одобрять использование секретов, пока на нём не настроен Windows Hello. Настройте PIN-код, отпечаток пальца или распознавание лица в разделе Параметры Windows → Учётные записи → Варианты входа или разрешите это использование на %1$s.</string>
     <string name="secretsPcNotConfirmed">Ничего не разрешено. Windows Hello не подтвердил, что это вы.</string>
+    <string name="secretsPcNotSetUp">Этот ПК не одобряет использование секретов. Чтобы настроить это, включите «Одобряет использование секретов» в его строке в разделе Настройки → Устройства, а затем подтвердите на %1$s.</string>
     <string name="secretsPcSaveOnHome">Сохраните решение на %1$s. Этот ПК может разрешить только в этот раз.</string>
     <string name="secretsPcSaveOnHomeTask">Сохраните решение на %1$s. Этот ПК может разрешить только в этот раз или для этой задачи.</string>
     <string name="secretsRowsAllow">Разрешить</string>

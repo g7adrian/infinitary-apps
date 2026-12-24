@@ -89,13 +89,3 @@ function raiseNoReplyCard(core: Core, title: string, choice: boolean) {
   });
   return { title };
 }
-
-/** A thread line on a card already up, so a journey can turn it over. */
-export function addCardLine(core: Core, body: string) {
-  const { title } = JSON.parse(body) as { title?: unknown };
-  const { cards } = core.services.supervisor;
-  const card = cards.snapshot().find((one) => one.title === title);
-  if (!card) throw new Error(`No card is titled ${String(title)}`);
-  cards.addMessage(card.id, "firstmate", "This one waits for you.");
-  return { ok: true };
-}

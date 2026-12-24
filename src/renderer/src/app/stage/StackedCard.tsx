@@ -15,7 +15,6 @@ import {
   splitMergeClosesLine,
 } from "@shared/cards";
 import { carriedWithChoiceWords } from "@shared/choiceCarried";
-import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { wordedCardText } from "@shared/i18n/said";
 import { CARD_CHOICE_COMMANDS } from "@shared/keyboard";
@@ -1021,19 +1020,19 @@ function AnswerDone({ done }: { done: NonNullable<Card["answerDone"]> }) {
  */
 function tagged(
   actions: readonly CardAction[],
-  elsewhereOf: (action: CardAction) => CardAction["elsewhere"] | null,
+  elsewhereOf: (action: CardAction) => ReturnType<typeof awayOf>,
   press: { actionId: string; count: number } | undefined,
   draw: (action: CardAction) => React.ReactElement,
 ): React.ReactNode[] {
-  const runs: { places: string[] | undefined; actions: CardAction[] }[] = [];
+  const runs: { computer: string | undefined; actions: CardAction[] }[] = [];
   for (const action of actions) {
-    const places = elsewhereOf(action)?.places;
+    const computer = elsewhereOf(action)?.computer;
     const run = runs.at(-1);
-    if (run && String(run.places) === String(places)) run.actions.push(action);
-    else runs.push({ places, actions: [action] });
+    if (run && run.computer === computer) run.actions.push(action);
+    else runs.push({ computer, actions: [action] });
   }
-  return runs.flatMap(({ places, actions: run }) => {
-    if (!places) return run.map(draw);
+  return runs.flatMap(({ computer, actions: run }) => {
+    if (computer === undefined) return run.map(draw);
     return [
       <span
         key={`elsewhere-${run[0]?.id}`}
@@ -1048,8 +1047,7 @@ function tagged(
         }}
       >
         <ElsewhereTag
-          words={m.viewOnlyOn({ places: formatList(places, "or") })}
-          several={places.length > 1}
+          words={m.viewOnlyOn({ places: computer })}
           pulse={press && run.some((action) => action.id === press.actionId) ? press.count : 0}
         />
         <span

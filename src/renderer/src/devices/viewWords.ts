@@ -175,19 +175,10 @@ export function doneThereWords(mac: ViewMac, action: Pick<CardAction, "effect">)
   return null;
 }
 
-/**
- * Where a card's button works when this app cannot press it: what the card
- * itself says (a Secrets use this window cannot allow), or the first mate's
- * computer for a button done only there. Null for a button that works here.
- */
-export function awayOf(
-  thisMac: ThisMac | null,
-  action: Pick<CardAction, "effect" | "elsewhere">,
-): NonNullable<CardAction["elsewhere"]> | null {
-  if (action.elsewhere) return action.elsewhere;
+export function awayOf(thisMac: ThisMac | null, action: Pick<CardAction, "effect">) {
   if (!isView(thisMac)) return null;
   const why = doneThereWords(thisMac, action);
-  return why === null ? null : { places: [thisMac.name], why };
+  return why === null ? null : { computer: thisMac.name, why };
 }
 
 /**

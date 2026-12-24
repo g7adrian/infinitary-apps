@@ -4712,7 +4712,6 @@ secretsBringCannotTooLarge
 secretsBringNote		
 secretsBringPicks		
 secretsBringReplaces	version	
-secretsComputerCannotAllow	places	
 secretsDeny		
 secretsDevicesNeedsWindowsHello	name	
 secretsEnrollConfirmHere		
@@ -4720,11 +4719,9 @@ secretsEnrollConfirmOn	computer,home
 secretsEnrollConfirmReason	device,home	
 secretsEnrollHomeReason	device	
 secretsHistoryExportTitle		
-secretsHomeAloneAllow	home	
 secretsKeyOpenTitle		
 secretsKeySaveMessage		
 secretsKeySaveTitle		
-secretsMacCannotAllow	places	
 secretsMacConfirmBring	home	
 secretsMacConfirmRows	count,home	count
 secretsMacConfirmTask	count,home	count
@@ -4735,10 +4732,10 @@ secretsMoveReplaceReason
 secretsMoveWaitingBody		
 secretsMoveWaitingRetry		
 secretsMoveWaitingTitle		
-secretsPcCannotAllow	places	
 secretsPcCode	code	
-secretsPcNoHello	places	
+secretsPcNoHello	home	
 secretsPcNotConfirmed		
+secretsPcNotSetUp	home	
 secretsPcSaveOnHome	home	
 secretsPcSaveOnHomeTask	home	
 secretsRowsAllow		
