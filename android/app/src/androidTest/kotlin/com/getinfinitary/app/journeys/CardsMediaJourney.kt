@@ -232,8 +232,7 @@ class CardsMediaJourney : Journey() {
         reveal("the thread's latest line on the face", By.res("thread-cue")).tapWhenStill()
         reveal("the answer that landed in the thread", line)
         picture("card-thread")
-        // Open browser opens only on the computer: a tag over its off button names it before any press, on the thread's side too, and a
-        // press sends no choice. The body's own choice, sent later, does (`chooseFromTheBody`).
+        // The thread needs the same warning before a press as the face. Only the body's own choice sends (`chooseFromTheBody`).
         // The thread side pins its buttons under the thread, outside the column `reveal` scrolls.
         assertEquals("Only on a computer", textOf(requireVisible(By.res("card-elsewhere-tag"), "the computer's tag")))
         val chosen = actWrites()

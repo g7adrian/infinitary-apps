@@ -196,13 +196,6 @@ object PhoneSwipeDecision {
             (kind == "host" && effect["op"].text == "restore-account")
     }
 
-    /** A current linked window can also open the move controls and the Secrets page. */
-    fun homeOnly(action: JsonElement): Boolean {
-        val effect = action["effect"]
-        return effect["kind"].text == "open" && effect["fromHome"].flag
-            && effect["target"].text != "devices" && effect["section"].text != "secrets"
-    }
-
     fun isDanger(action: JsonElement): Boolean = action["danger"].flag || action["variant"].text == "danger"
 
     fun isSecretAction(action: JsonElement, isSecretsApproval: Boolean): Boolean =

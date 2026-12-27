@@ -228,8 +228,7 @@ extension PhoneJourney {
         try await pressPhoneKey("\\", modifiers: .command, in: app)
         XCTAssertTrue(waitForPhonePredicate(NSPredicate { _, _ in cue.value as? String == "\(sent.count + 1) messages" }, object: cue, timeout: 10) == .completed,
                       app.debugDescription)
-        // Open browser opens only on the computer: a tag over its off button names that computer before any press, on the
-        // face and on the thread's side, and a press sends nothing.
+        // Open browser needs the same warning on both sides of the card; only a press names the computer.
         let actWrites: ([String: Any]) -> Int = { state in (state["calls"] as? [[String: Any]] ?? []).filter { $0["channel"] as? String == "inf:cards:act" }.count }
         let unpressed = actWrites(try await home("card-state", method: "GET"))
         let computerTag = "Only on a computer"

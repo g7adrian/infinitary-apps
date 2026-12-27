@@ -455,9 +455,7 @@ on both sides of the card and before any press;
 a press sends nothing,
 pulses the tag and says "Do this on {computer}.",
 and a throw's pill reads "On {computer}".
-The tag reads "Only on {computer}" where only the first mate's computer makes the choice (`PhoneSwipeDecision.homeOnly`),
-and "Only on a computer" where any computer that controls it can,
-such as a button that opens Settings or a task's browser.
+The tag reads "Only on a computer" for every such choice.
 While changes are off, the line that says so sits over every live footer that has a button, a Secrets use's and a note's Got it or Done included, not only under the message box.
 A card's browser strip draws Open browser off under the tag "Only on a computer".
 A deciding let-go flies the card off from its first frame at the finger's speed on the row's release spring and frame driver, reading the card's answers in flight; a reading that fails glides the card back and its pane says why.

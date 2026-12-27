@@ -4426,7 +4426,6 @@
     <string name="phoneCardsChoosePhotos">選擇照片</string>
     <string name="phoneCardsChosen">已選擇</string>
     <string name="phoneCardsDoThisOn">請在 %1$s 上進行。</string>
-    <string name="phoneCardsOnlyOn">僅限 %1$s</string>
     <string name="phoneCardsOnlyOnAComputer">僅限電腦</string>
     <string name="phoneCardsPagerPast">過去的卡片</string>
     <string name="phoneCardsPagerPosition">%1$s/%2$s</string>

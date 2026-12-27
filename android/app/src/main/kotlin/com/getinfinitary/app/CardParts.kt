@@ -56,7 +56,6 @@ import com.getinfinitary.kit.numeric
 import com.getinfinitary.kit.text
 import kotlinx.serialization.json.JsonElement
 import com.getinfinitary.kit.PhoneReach
-import com.getinfinitary.kit.PhoneSwipeDecision
 
 /**
  * Where a card's links lead, given once by the workspace that holds Home: a task key opens its record, and an asked line
@@ -302,7 +301,7 @@ internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment
                     // Keyed by it, so access coming back does not replay a pulse the tag showed before.
                     var presses by remember(readOnly) { mutableIntStateOf(0) }
                     Column(horizontalAlignment = Alignment.End) {
-                        if (!readOnly) ElsewhereTag(computer = null, presses)
+                        if (!readOnly) ElsewhereTag(presses)
                         PhoneButton(attachment["label"].text ?: PhoneMessages.`phoneCardOpenBrowser`(), tag = "card-browser", away = !readOnly, enabled = !readOnly) {
                             presses++
                             session.say(PhoneMessages.`phoneCardsDoThisOn`(computer = computer), card.id)
@@ -358,29 +357,25 @@ internal fun ChangesOffLine(session: PhoneSession) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4).testTag("card-changes-off"))
 }
 
-/** The choices only a computer makes: off under a tag naming it; a press sends nothing and says the same. */
+/** The tag is shared; only the response to a press names the computer. */
 @Composable
 internal fun ComputerChoices(
     card: PhoneCard,
     actions: List<JsonElement>,
-    computer: String,
     enabled: Boolean,
     typing: Boolean,
     onChoose: (JsonElement) -> Unit,
 ) {
-    // A run for what any computer controlling the first mate makes, and one for what only its own makes.
-    for ((home, run) in actions.groupBy { PhoneSwipeDecision.homeOnly(it) }.toSortedMap()) {
-        Elsewhere(computer.takeIf { home }, Modifier.padding(horizontal = PhoneTheme.space4)) { pulse ->
-            for (action in run) {
-                PhoneButton(
-                    card.label(action) ?: PhoneMessages.`phoneCardsChooseFallback`(),
-                    primary = action["default"].flag, danger = action["danger"].flag,
-                    enabled = enabled, tag = "card-action-${action["id"].text}", away = true,
-                ) {
-                    // The first tap while the reply field has the keyboard only puts it away, as on every choice.
-                    if (!typing) pulse()
-                    onChoose(action)
-                }
+    Elsewhere(Modifier.padding(horizontal = PhoneTheme.space4)) { pulse ->
+        for (action in actions) {
+            PhoneButton(
+                card.label(action) ?: PhoneMessages.`phoneCardsChooseFallback`(),
+                primary = action["default"].flag, danger = action["danger"].flag,
+                enabled = enabled, tag = "card-action-${action["id"].text}", away = true,
+            ) {
+                // The first tap while the reply field has the keyboard only puts it away, as on every choice.
+                if (!typing) pulse()
+                onChoose(action)
             }
         }
     }

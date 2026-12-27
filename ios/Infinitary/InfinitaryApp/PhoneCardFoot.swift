@@ -219,22 +219,15 @@ extension PhoneCardPane {
             }
     }
 
-    /// The choices only a computer makes: off under a tag naming it; a press sends nothing and says the same
-    /// (docs/ios.md, "Cards on the phone").
+    /// The tag is shared; only the response to a press names the computer.
     @ViewBuilder func computerChoices(_ actions: [PhoneJSON]) -> some View {
-        // A run for what any computer controlling the first mate makes, and one for what only its own makes.
-        ForEach([false, true], id: \.self) { home in
-            let run = actions.filter { PhoneSwipeDecision.homeOnly($0) == home }
-            if !run.isEmpty {
-                PhoneElsewhere(computer: home ? session.mac.name : nil) { pulse in
-                    ForEach(Array(run.enumerated()), id: \.offset) { _, action in
-                        Button(card.label(of: action) ?? PhoneMessages.phoneCardsChooseFallback()) { if !endsTypingInstead() { pulse(); choose(action) } }
-                            .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), away: true))
-                            .accessibilityIdentifier("card-action-\(action["id"].text ?? "")")
-                    }
-                }.disabled(host.changing || !session.canChange || !host.cardReady || carry.holds)
+        PhoneElsewhere { pulse in
+            ForEach(Array(actions.enumerated()), id: \.offset) { _, action in
+                Button(card.label(of: action) ?? PhoneMessages.phoneCardsChooseFallback()) { if !endsTypingInstead() { pulse(); choose(action) } }
+                    .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), away: true))
+                    .accessibilityIdentifier("card-action-\(action["id"].text ?? "")")
             }
-        }
+        }.disabled(host.changing || !session.canChange || !host.cardReady || carry.holds)
     }
 
     /// The Mac's count of the picks, as a stepper through the frame's reachable questions (docs/keyboard.md, "Moving between a

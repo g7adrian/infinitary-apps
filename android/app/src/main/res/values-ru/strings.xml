@@ -4864,7 +4864,6 @@
     <string name="phoneCardsChoosePhotos">Выбрать фото</string>
     <string name="phoneCardsChosen">Выбрано</string>
     <string name="phoneCardsDoThisOn">Сделайте это на компьютере %1$s.</string>
-    <string name="phoneCardsOnlyOn">Только на %1$s</string>
     <string name="phoneCardsOnlyOnAComputer">Только на компьютере</string>
     <string name="phoneCardsPagerPast">Прошлая карточка</string>
     <string name="phoneCardsPagerPosition">%1$s из %2$s</string>

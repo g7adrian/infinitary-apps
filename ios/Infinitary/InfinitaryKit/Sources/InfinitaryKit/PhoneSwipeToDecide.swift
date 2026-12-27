@@ -229,13 +229,6 @@ public enum PhoneSwipeDecision {
             || (effect["kind"].text == "host" && effect["op"].text == "restore-account")
     }
 
-    /// A current linked window can also open the move controls and the Secrets page.
-    public static func homeOnly(_ action: PhoneJSON) -> Bool {
-        let effect = action["effect"]
-        return effect["kind"].text == "open" && effect["fromHome"].flag
-            && effect["target"].text != "devices" && effect["section"].text != "secrets"
-    }
-
     /// Whether an action is marked danger by typed fields (`danger: true` or `variant: "danger"`).
     public static func isDanger(_ action: PhoneJSON) -> Bool {
         action["danger"].flag || action["variant"].text == "danger"

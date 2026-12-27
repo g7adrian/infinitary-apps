@@ -4426,7 +4426,6 @@
     <string name="phoneCardsChoosePhotos">写真を選択</string>
     <string name="phoneCardsChosen">選択済み</string>
     <string name="phoneCardsDoThisOn">%1$s で操作してください。</string>
-    <string name="phoneCardsOnlyOn">%1$s でのみ</string>
     <string name="phoneCardsOnlyOnAComputer">コンピューターでのみ</string>
     <string name="phoneCardsPagerPast">過去のカード</string>
     <string name="phoneCardsPagerPosition">%1$s/%2$s</string>

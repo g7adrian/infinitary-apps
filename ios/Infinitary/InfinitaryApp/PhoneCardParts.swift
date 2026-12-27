@@ -307,7 +307,7 @@ struct PhoneBrowserRow: View {
 
     private func choice(_ label: String) -> some View {
         VStack(alignment: .trailing, spacing: 2) {
-            if !readOnly { PhoneElsewhereTag(computer: nil, presses: presses) }
+            if !readOnly { PhoneElsewhereTag(presses: presses) }
             Button(label) { presses += 1; open() }.buttonStyle(PhoneChoiceStyle(.secondary, away: !readOnly)).disabled(readOnly)
                 .accessibilityIdentifier("card-browser")
         }

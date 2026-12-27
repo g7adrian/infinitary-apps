@@ -113,6 +113,12 @@ for (const older of [true, false]) {
           const tag = card.locator("[data-elsewhere-tag]");
           await expect(tag).toHaveText(m.viewOnlyOn({ places: "MacBook Pro" }));
           await expect(button).toHaveAttribute("aria-disabled", "true");
+          // Chat shares the button row, not the combined height of the button and its tag.
+          const chat = card.locator("[data-card-chat]");
+          await expect(chat).toHaveJSProperty(
+            "offsetHeight",
+            await button.evaluate((b: HTMLElement) => b.offsetHeight),
+          );
           await regionShot(shownEntry(page), test.info().outputPath("view-away-card.png"));
           await pressKey(button, "Enter");
           await expect(page.locator("[data-icon-label]")).toHaveText(

@@ -725,6 +725,11 @@ html[data-panel-dragging] iframe {
   margin-top: 0;
 }
 
+/* The tag adds height above its button, not to Chat or its keyboard hint beside it. */
+[data-card-footer-end]:has(> [data-card-elsewhere]) {
+  align-items: flex-end;
+}
+
 /* A press on a button this device cannot press pulses its tag once; reduced motion zeroes the duration, so it is a cut. */
 @keyframes inf-elsewhere-pulse {
   35% {

@@ -338,12 +338,11 @@ struct PhoneChoiceRow: Layout {
 /// Where a choice this phone cannot make is made, over its off button, so it reads before any press (design skill
 /// Button, "A choice made on another device"). Each press pulses it once.
 struct PhoneElsewhereTag: View {
-    /// The first mate's computer, for a choice only it makes; nil where any computer that controls it can.
-    let computer: String?
     let presses: Int
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        let words = PhoneMessages.phoneCardsOnlyOnAComputer()
         let shape = RoundedRectangle(cornerRadius: 6, style: .continuous)
         HStack(spacing: 5) {
             Image(systemName: "desktopcomputer").foregroundStyle(PhoneTheme.warning)
@@ -364,22 +363,17 @@ struct PhoneElsewhereTag: View {
             LinearKeyframe(1.0, duration: 0.22)
         }
     }
-
-    private var words: String {
-        computer.map { PhoneMessages.phoneCardsOnlyOn(computer: $0) } ?? PhoneMessages.phoneCardsOnlyOnAComputer()
-    }
 }
 
 /// A card's choices made only elsewhere: their tag over their off buttons, at the trailing edge as the choices are.
 /// `buttons` is handed the pulse each press gives the tag.
 struct PhoneElsewhere<Buttons: View>: View {
-    let computer: String?
     @ViewBuilder let buttons: (_ pulse: @escaping () -> Void) -> Buttons
     @State private var presses = 0
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 2) {
-            PhoneElsewhereTag(computer: computer, presses: presses)
+            PhoneElsewhereTag(presses: presses)
             PhoneChoiceRow { buttons { presses += 1 } }
         }
         .frame(maxWidth: .infinity, alignment: .trailing)

@@ -4572,7 +4572,6 @@
     <string name="phoneCardsChoosePhotos">Fotos auswählen</string>
     <string name="phoneCardsChosen">Gewählt</string>
     <string name="phoneCardsDoThisOn">Erledige das auf %1$s.</string>
-    <string name="phoneCardsOnlyOn">Nur auf %1$s</string>
     <string name="phoneCardsOnlyOnAComputer">Nur auf einem Computer</string>
     <string name="phoneCardsPagerPast">Frühere Karte</string>
     <string name="phoneCardsPagerPosition">%1$s von %2$s</string>

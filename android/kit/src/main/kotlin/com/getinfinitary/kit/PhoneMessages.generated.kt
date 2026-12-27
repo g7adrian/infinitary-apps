@@ -4136,7 +4136,6 @@ object PhoneMessages {
     fun `phoneCardsChoosePhotos`(): String = PhoneWords.format("phoneCardsChoosePhotos", listOf())
     fun `phoneCardsChosen`(): String = PhoneWords.format("phoneCardsChosen", listOf())
     fun `phoneCardsDoThisOn`(`computer`: String): String = PhoneWords.format("phoneCardsDoThisOn", listOf(`computer`))
-    fun `phoneCardsOnlyOn`(`computer`: String): String = PhoneWords.format("phoneCardsOnlyOn", listOf(`computer`))
     fun `phoneCardsOnlyOnAComputer`(): String = PhoneWords.format("phoneCardsOnlyOnAComputer", listOf())
     fun `phoneCardsPagerPast`(): String = PhoneWords.format("phoneCardsPagerPast", listOf())
     fun `phoneCardsPagerPosition`(`position`: String, `total`: String): String = PhoneWords.format("phoneCardsPagerPosition", listOf(`position`, `total`))

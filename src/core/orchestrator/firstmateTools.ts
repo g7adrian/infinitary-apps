@@ -2,7 +2,6 @@ import { randomUUID } from "node:crypto";
 import { homedir } from "node:os";
 import type { AttachmentRef } from "@shared/attachments";
 import { shownToCaptain } from "@shared/cardPlace";
-import { needsOwnSettings } from "@shared/cardShellClicks";
 import { type CardMutation, TURN_IMAGES_MAX, type TurnImage } from "@shared/cards";
 import { HOME, namedOffer } from "@shared/deviceNames";
 import { deviceUpdateCardOfOffer } from "@shared/deviceUpdateNudge";
@@ -1123,15 +1122,12 @@ export function buildFirstmateTools(
         // The first mate answers where the button works, so it never sends the
         // captain to press it on a phone.
         const computer = home ?? HOME.the;
-        const fromHome = needsOwnSettings(card.actions[0]?.effect, { move: true, secrets: true });
         // Secrets also opens from a paired window that has its page (`cardActions.ts`).
         const secrets =
           offer.arrival && "section" in offer.arrival && offer.arrival.section === "secrets";
         const where = secrets
           ? `in Infinitary's window on ${computer}, or in another computer's window that shows Secrets, not on a phone`
-          : fromHome
-            ? `only in Infinitary's window on ${computer}`
-            : `only in Infinitary's window on a computer, not on a phone; the first mate's computer is ${computer}`;
+          : `only in Infinitary's window on a computer, not on a phone; the first mate's computer is ${computer}`;
         return `Settings button offered on ${id}. It works ${where}.`;
       },
       // The setup card is the host's own, written from the checked
