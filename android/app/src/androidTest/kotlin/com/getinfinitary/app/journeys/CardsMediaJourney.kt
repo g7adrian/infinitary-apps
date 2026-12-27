@@ -237,7 +237,7 @@ class CardsMediaJourney : Journey() {
         // The thread side pins its buttons under the thread, outside the column `reveal` scrolls.
         assertEquals("Only on a computer", textOf(requireVisible(By.res("card-elsewhere-tag"), "the computer's tag")))
         val chosen = actWrites()
-        requireVisible(By.res("card-action-browser"), "Open browser").click()
+        requireVisible(By.res("card-action-browser"), "Open browser").tapWhenStill()
         noticeReads("Do this on Test Mac mini.", "Open browser on the thread's side")
         assertEquals("A choice only the computer makes is never sent", chosen, actWrites())
         assertTrue("The notice clears\n${dump()}", waitForGone(By.res("change-notice")))
@@ -265,12 +265,12 @@ class CardsMediaJourney : Journey() {
         showCard(title)
         assertEquals("Only on a computer", textOf(reveal("the computer's tag", By.res("card-elsewhere-tag"))))
         val chosen = actWrites()
-        reveal("Sign in again", By.res("card-action-restore")).click()
+        reveal("Sign in again", By.res("card-action-restore")).tapWhenStill()
         noticeReads("Do this on Test Mac mini.", "Sign in again")
         assertEquals("A choice only the computer makes is never sent", chosen, actWrites())
         assertTrue("The notice clears\n${dump()}", waitForGone(By.res("change-notice")))
         // The same footer's ordinary choice does send, so the count above would have seen a send.
-        reveal("Keep waiting", By.res("card-action-wait")).click()
+        reveal("Keep waiting", By.res("card-action-wait")).tapWhenStill()
         eventually("The ordinary choice never reached the computer") { (actWrites() == chosen + 1).takeIf { it } }
         assertTrue("The answered card leaves\n${dump()}", waitForGone(By.res("card-title").text(title)))
     }
@@ -312,21 +312,17 @@ class CardsMediaJourney : Journey() {
             // The strip was pressed before access went, so a count kept across the read-only spell would pulse its tag from
             // the moment it returns. A pulse scales the tag (`ElsewhereTag`), which moves its bounds, so they are read from
             // here until a second after both tags (the Settings choice's and the strip's) are back: with no press they stay put.
-            val seen = mutableListOf<List<Int>>()
-            val firstUntil = SystemClock.uptimeMillis() + REACH_CHANGE_MS
-            var backAt = 0L
-            // The window starts at the first reading with both tags and runs its whole length, however late that is.
-            while (backAt == 0L || SystemClock.uptimeMillis() - backAt < TAG_WINDOW_MS) {
-                val now = tagWidths().takeIf { it.size == 2 }
-                if (now != null) {
-                    seen += now
-                    if (backAt == 0L) backAt = SystemClock.uptimeMillis()
-                } else if (backAt == 0L && SystemClock.uptimeMillis() > firstUntil) break
-                SystemClock.sleep(TAG_SAMPLE_MS)
+            // Keep the first pair too: a pulse can already be in progress when both tags return.
+            val first = CardNodes.observe(REACH_CHANGE_MS, ::tagWidths, TAG_SAMPLE_MS) { it.size == 2 }
+            if (first.size != 2) throw AssertionError("The tags did not come back with access\n${dump()}")
+            val seen = mutableListOf(first)
+            CardNodes.staysTrue(TAG_WINDOW_MS, "A restored tag disappeared before a press", TAG_SAMPLE_MS) {
+                val pair = tagWidths()
+                seen += pair
+                pair.size == 2
             }
             // Kept in the run's output so that a pass shows what was measured.
             println("CARDSMEDIA tags after access returned: ${seen.size} readings, widths ${seen.map { it.joinToString("/") }}")
-            assertTrue("The tags did not come back with access\n${dump()}", seen.isNotEmpty())
             assertTrue("Too few readings of the tags to tell a pulse: ${seen.size} in ${TAG_WINDOW_MS} ms", seen.size >= TAG_MIN_READINGS)
             // A pulse already under way when the window opens would hold its widths near the top, so the readings are also
             // compared with the widths taken before access changed.
@@ -336,7 +332,7 @@ class CardsMediaJourney : Journey() {
             }
             assertTrue("Back in full access the reason leaves\n${dump()}", waitForGone(By.res("changes-off"), REACH_CHANGE_MS))
             // The same reading sees a pulse when there is one: a press on the strip scales its tag.
-            reveal("the stopped browser's strip", By.res("card-browser")).click()
+            reveal("the stopped browser's strip", By.res("card-browser")).tapWhenStill()
             assertTrue("A press never pulsed a tag, so the reading above sees nothing\n${dump()}", CardNodes.waitUntil(WAIT_MS) {
                 tagWidths().let { now -> now.size == resting.size && now.indices.any { now[it] > resting[it] + 2 } }
             })
@@ -353,17 +349,17 @@ class CardsMediaJourney : Journey() {
         assertTrue("The face hides the back\n${dump()}", waitForGone(By.res("card-back")))
         assertEquals("A choice only the computer makes is never sent", chosen, actWrites())
         // Answered, so the steps after it find their own card in front.
-        reveal("Keep waiting", By.res("card-action-keep")).click()
+        reveal("Keep waiting", By.res("card-action-keep")).tapWhenStill()
         assertTrue("The answered card leaves\n${dump()}", waitForGone(By.res("card-title").text(title)))
     }
 
     private fun pressOnlyOnAComputer(tag: String, why: String) {
-        reveal(why, By.res(tag)).click()
+        reveal(why, By.res(tag)).tapWhenStill()
         saysWhereAndSendsNothing(why)
     }
 
     private fun pressPinnedOnlyOnAComputer(tag: String, why: String) {
-        requireVisible(By.res(tag), why).click()
+        requireVisible(By.res(tag), why).tapWhenStill()
         saysWhereAndSendsNothing(why)
     }
 
