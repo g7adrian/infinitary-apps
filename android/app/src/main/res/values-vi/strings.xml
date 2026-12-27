@@ -2299,6 +2299,7 @@
     <string name="devicesAddControlOnlyTitle">Thêm máy tính chỉ để điều khiển thuyền phó của bạn</string>
     <string name="devicesAddControlOnlyTitleNamed">Thêm %1$s của bạn chỉ để điều khiển thuyền phó</string>
     <string name="devicesAddOnlyOpen">Mở biểu mẫu tại đây với chỉ công tắc đó được bật, sau đó thêm máy bằng địa chỉ, liên kết hoặc lệnh.</string>
+    <string name="devicesAddOnlyOpenOnComputer">Mở biểu mẫu trong Infinitary trên một máy tính, với chỉ công tắc đó được bật, sau đó thêm máy bằng địa chỉ, liên kết hoặc lệnh.</string>
     <string name="devicesAddWorkOnlyResult">Thuyền phó của bạn vẫn ở trên %1$s. Máy tính kia chỉ chạy các dự án bạn giao cho nó và không thể điều khiển thuyền phó của bạn.</string>
     <string name="devicesAddWorkOnlyTitle">Thêm máy tính chỉ để nhận công việc</string>
     <string name="devicesAddWorkOnlyTitleNamed">Thêm %1$s của bạn chỉ để nhận công việc</string>
@@ -2312,7 +2313,9 @@
     <string name="devicesAddressFormNotNow">Để sau</string>
     <string name="devicesAddressFormOpen">Mở biểu mẫu tại đây, sau đó nhập địa chỉ hoặc chọn máy từ các máy tính trên mạng này.</string>
     <string name="devicesAddressFormOpenButton">Mở biểu mẫu</string>
+    <string name="devicesAddressFormOpenOnComputer">Mở biểu mẫu trong Infinitary trên một máy tính, sau đó nhập địa chỉ hoặc chọn máy từ các máy tính trên mạng của %1$s.</string>
     <string name="devicesAddressFormSetUp">Tôi thiết lập máy đó từ máy tính này qua SSH, bằng khóa SSH của chính bạn, và giữ cho máy đó luôn cập nhật.</string>
+    <string name="devicesAddressFormSetUpOver">Tôi thiết lập máy đó từ %1$s qua SSH, bằng khóa SSH của chính bạn, và giữ cho máy đó luôn cập nhật.</string>
     <string name="devicesAddressFormTitle">Thêm máy tính theo địa chỉ</string>
     <string name="devicesAddressFormTitleNamed">Thêm %1$s của bạn theo địa chỉ</string>
     <string name="devicesAdminBusy">Đang chạy qua SSH…</string>
@@ -4529,6 +4532,7 @@
     <string name="phoneCardsChoosePhotos">Chọn ảnh</string>
     <string name="phoneCardsChosen">Đã chọn</string>
     <string name="phoneCardsDoThisOn">Thực hiện việc này trên %1$s.</string>
+    <string name="phoneCardsOnlyOnAComputer">Chỉ trên máy tính</string>
     <string name="phoneCardsPagerPast">Thẻ trước đây</string>
     <string name="phoneCardsPagerPosition">%1$s / %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Không thể thêm ảnh này. Hãy chọn ảnh khác.</string>
@@ -11477,6 +11481,7 @@
     <string name="viewHomeUpdateTryAgain">Thử lại</string>
     <string name="viewLineControlOff">không điều khiển được từ đây</string>
     <string name="viewModelCheckUpdateThere">Cập nhật Infinitary trên %1$s trước khi kiểm tra mô hình mới ở đây.</string>
+    <string name="viewOnlyOn">Chỉ trên %1$s</string>
     <string name="viewOwnListOutOfReach">%1$s đang ngoài tầm với. Hãy thử lại khi máy trở lại.</string>
     <string name="viewOwnUpdatePastHome">Máy tính này theo máy tính của thuyền phó, máy đó đang chạy %1$s. Hãy cập nhật máy tính đó trước.</string>
     <string name="viewPillControlOff">Máy tính này nhận công việc cho thuyền phó của bạn trên %1$s. Máy không điều khiển được thuyền phó. Để điều khiển từ đây, hãy bật Có thể điều khiển thuyền phó của bạn cho máy tính này trong Cài đặt → Thiết bị trên %1$s.</string>

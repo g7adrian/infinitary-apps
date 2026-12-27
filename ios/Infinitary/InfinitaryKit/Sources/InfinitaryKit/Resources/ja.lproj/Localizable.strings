@@ -2023,6 +2023,7 @@
 "devicesAddControlOnlyTitle" = "一等航海士の操作だけを行うコンピューターを追加";
 "devicesAddControlOnlyTitleNamed" = "%1$@ を一等航海士の操作専用として追加";
 "devicesAddOnlyOpen" = "そのスイッチだけをオンにしたフォームをここで開き、アドレス、リンク、コマンドのいずれかで追加してください。";
+"devicesAddOnlyOpenOnComputer" = "コンピューターの Infinitary で、そのスイッチだけをオンにしたフォームを開き、アドレス、リンク、コマンドのいずれかで追加してください。";
 "devicesAddWorkOnlyResult" = "一等航海士は%1$@に残ります。そのコンピューターは渡したプロジェクトだけを実行し、一等航海士は操作できません。";
 "devicesAddWorkOnlyTitle" = "作業を引き受けるだけのコンピューターを追加";
 "devicesAddWorkOnlyTitleNamed" = "%1$@ を作業の引き受け専用として追加";
@@ -2036,7 +2037,9 @@
 "devicesAddressFormNotNow" = "今はしない";
 "devicesAddressFormOpen" = "ここでフォームを開き、アドレスを入力するか、このネットワーク上のコンピューターから選んでください。";
 "devicesAddressFormOpenButton" = "フォームを開く";
+"devicesAddressFormOpenOnComputer" = "コンピューターの Infinitary でフォームを開き、アドレスを入力するか、%1$@のネットワーク上のコンピューターから選んでください。";
 "devicesAddressFormSetUp" = "このコンピューターから SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。";
+"devicesAddressFormSetUpOver" = "%1$@から SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。";
 "devicesAddressFormTitle" = "コンピューターをアドレスで追加";
 "devicesAddressFormTitleNamed" = "%1$@ をアドレスで追加";
 "devicesAdminBusy" = "SSH で実行中…";
@@ -4088,6 +4091,7 @@
 "phoneCardsChoosePhotos" = "写真を選択";
 "phoneCardsChosen" = "選択済み";
 "phoneCardsDoThisOn" = "%1$@ で操作してください。";
+"phoneCardsOnlyOnAComputer" = "コンピューターでのみ";
 "phoneCardsPagerPast" = "過去のカード";
 "phoneCardsPagerPosition" = "%1$@/%2$@";
 "phoneCardsPhotoNotAdded" = "この写真を追加できませんでした。別の写真を選んでください。";
@@ -10379,6 +10383,7 @@
 "viewHomeUpdateTryAgain" = "もう一度試す";
 "viewLineControlOff" = "ここからは操作できません";
 "viewModelCheckUpdateThere" = "ここで新しいモデルを確認するには、%1$@ の Infinitary をアップデートしてください。";
+"viewOnlyOn" = "%1$@ でのみ";
 "viewOwnListOutOfReach" = "%1$@ と連絡がつきません。連絡がついたら、もう一度お試しください。";
 "viewOwnUpdatePastHome" = "このコンピューターは一等航海士のコンピューターに追従しており、そちらは %1$@ を実行しています。先にそちらのコンピューターをアップデートしてください。";
 "viewPillControlOff" = "このコンピューターは %1$@ の一等航海士のために作業を引き受けています。操作はできません。ここから操作するには、%1$@ の「設定 → デバイス」でこのコンピューターの「一等航海士を操作できる」をオンにしてください。";

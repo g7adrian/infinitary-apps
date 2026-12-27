@@ -2023,6 +2023,7 @@
 "devicesAddControlOnlyTitle" = "Einen Computer hinzufügen, der nur deinen ersten Offizier steuert";
 "devicesAddControlOnlyTitleNamed" = "Deinen %1$@ nur zum Steuern deines ersten Offiziers hinzufügen";
 "devicesAddOnlyOpen" = "Öffne hier das Formular, in dem nur dieser Schalter an ist, dann füg ihn über seine Adresse, einen Link oder einen Befehl hinzu.";
+"devicesAddOnlyOpenOnComputer" = "Öffne das Formular in Infinitary auf einem Computer, in dem nur dieser Schalter an ist, dann füg ihn über seine Adresse, einen Link oder einen Befehl hinzu.";
 "devicesAddWorkOnlyResult" = "Dein erster Offizier bleibt auf %1$@. Der andere Computer führt nur die Projekte aus, die du ihm gibst, und kann deinen ersten Offizier nicht steuern.";
 "devicesAddWorkOnlyTitle" = "Einen Computer hinzufügen, der nur Arbeit übernimmt";
 "devicesAddWorkOnlyTitleNamed" = "Deinen %1$@ nur zum Übernehmen von Arbeit hinzufügen";
@@ -2036,7 +2037,9 @@
 "devicesAddressFormNotNow" = "Nicht jetzt";
 "devicesAddressFormOpen" = "Öffne hier das Formular, dann gib seine Adresse ein oder wähl ihn aus den Computern in diesem Netzwerk.";
 "devicesAddressFormOpenButton" = "Formular öffnen";
+"devicesAddressFormOpenOnComputer" = "Öffne das Formular in Infinitary auf einem Computer, dann gib seine Adresse ein oder wähl ihn aus den Computern im Netzwerk von %1$@.";
 "devicesAddressFormSetUp" = "Ich richte ihn von diesem Computer aus über SSH mit deinem eigenen SSH-Schlüssel ein und halte ihn aktuell.";
+"devicesAddressFormSetUpOver" = "Ich richte ihn von %1$@ aus über SSH mit deinem eigenen SSH-Schlüssel ein und halte ihn aktuell.";
 "devicesAddressFormTitle" = "Einen Computer über seine Adresse hinzufügen";
 "devicesAddressFormTitleNamed" = "Deinen %1$@ über seine Adresse hinzufügen";
 "devicesAdminBusy" = "Ausführung über SSH…";
@@ -4088,6 +4091,7 @@
 "phoneCardsChoosePhotos" = "Fotos auswählen";
 "phoneCardsChosen" = "Gewählt";
 "phoneCardsDoThisOn" = "Erledige das auf %1$@.";
+"phoneCardsOnlyOnAComputer" = "Nur auf einem Computer";
 "phoneCardsPagerPast" = "Frühere Karte";
 "phoneCardsPagerPosition" = "%1$@ von %2$@";
 "phoneCardsPhotoNotAdded" = "Dieses Foto konnte nicht hinzugefügt werden. Wähl ein anderes.";
@@ -10379,6 +10383,7 @@
 "viewHomeUpdateTryAgain" = "Erneut versuchen";
 "viewLineControlOff" = "kann von hier nicht gesteuert werden";
 "viewModelCheckUpdateThere" = "Aktualisiere Infinitary auf %1$@, bevor du hier nach neuen Modellen suchst.";
+"viewOnlyOn" = "Nur auf %1$@";
 "viewOwnListOutOfReach" = "%1$@ ist außer Reichweite. Versuche es erneut, sobald er wieder erreichbar ist.";
 "viewOwnUpdatePastHome" = "Dieser Computer folgt dem Computer des ersten Offiziers, auf dem %1$@ läuft. Aktualisiere zuerst den Computer des ersten Offiziers.";
 "viewPillControlOff" = "Dieser Computer übernimmt Arbeit für deinen ersten Offizier auf %1$@. Er kann ihn nicht steuern. Um ihn von hier zu steuern, schalte auf %1$@ unter Einstellungen → Geräte für diesen Computer Kann deinen ersten Offizier steuern ein.";

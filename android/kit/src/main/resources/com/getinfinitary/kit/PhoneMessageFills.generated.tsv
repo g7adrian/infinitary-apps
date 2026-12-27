@@ -2113,6 +2113,7 @@ devicesAddControlOnlyResult	computer
 devicesAddControlOnlyTitle		
 devicesAddControlOnlyTitleNamed	device	
 devicesAddOnlyOpen		
+devicesAddOnlyOpenOnComputer		
 devicesAddWorkOnlyResult	computer	
 devicesAddWorkOnlyTitle		
 devicesAddWorkOnlyTitleNamed	device	
@@ -2126,7 +2127,9 @@ devicesAddressCardTitle	address
 devicesAddressFormNotNow		
 devicesAddressFormOpen		
 devicesAddressFormOpenButton		
+devicesAddressFormOpenOnComputer	computer	
 devicesAddressFormSetUp		
+devicesAddressFormSetUpOver	computer	
 devicesAddressFormTitle		
 devicesAddressFormTitleNamed	device	
 devicesAdminBusy		
@@ -4233,6 +4236,7 @@ phoneCardsChooseFallback
 phoneCardsChoosePhotos		
 phoneCardsChosen		
 phoneCardsDoThisOn	computer	
+phoneCardsOnlyOnAComputer		
 phoneCardsPagerPast		
 phoneCardsPagerPosition	position,total	
 phoneCardsPhotoNotAdded		
@@ -10743,6 +10747,7 @@ viewHomeUpdateStarting	name
 viewHomeUpdateTryAgain		
 viewLineControlOff		
 viewModelCheckUpdateThere	mac	
+viewOnlyOn	places	
 viewOwnListOutOfReach	mac	
 viewOwnUpdatePastHome	version	
 viewPillControlOff	name	

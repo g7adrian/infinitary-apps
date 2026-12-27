@@ -2481,6 +2481,7 @@
     <string name="devicesAddControlOnlyTitle">Ajouter un ordinateur qui contrôle seulement votre second</string>
     <string name="devicesAddControlOnlyTitleNamed">Ajouter votre %1$s pour seulement contrôler votre second</string>
     <string name="devicesAddOnlyOpen">Ouvrez le formulaire ici avec seulement cet interrupteur activé, puis ajoutez-le par son adresse, un lien ou une commande.</string>
+    <string name="devicesAddOnlyOpenOnComputer">Ouvrez le formulaire dans Infinitary sur un ordinateur, avec seulement cet interrupteur activé, puis ajoutez-le par son adresse, un lien ou une commande.</string>
     <string name="devicesAddWorkOnlyResult">Votre second reste sur %1$s. L’autre ordinateur n’exécute que les projets que vous lui confiez et ne peut pas contrôler votre second.</string>
     <string name="devicesAddWorkOnlyTitle">Ajouter un ordinateur qui prend seulement du travail</string>
     <string name="devicesAddWorkOnlyTitleNamed">Ajouter votre %1$s pour seulement prendre du travail</string>
@@ -2494,7 +2495,9 @@
     <string name="devicesAddressFormNotNow">Pas maintenant</string>
     <string name="devicesAddressFormOpen">Ouvrez le formulaire ici, puis tapez son adresse ou choisissez-le parmi les ordinateurs de ce réseau.</string>
     <string name="devicesAddressFormOpenButton">Ouvrir le formulaire</string>
+    <string name="devicesAddressFormOpenOnComputer">Ouvrez le formulaire dans Infinitary sur un ordinateur, puis tapez son adresse ou choisissez-le parmi les ordinateurs du réseau de %1$s.</string>
     <string name="devicesAddressFormSetUp">Je le configure depuis cet ordinateur par SSH, avec votre propre clé SSH, et je le tiens à jour.</string>
+    <string name="devicesAddressFormSetUpOver">Je le configure depuis %1$s par SSH, avec votre propre clé SSH, et je le tiens à jour.</string>
     <string name="devicesAddressFormTitle">Ajouter un ordinateur par son adresse</string>
     <string name="devicesAddressFormTitleNamed">Ajouter votre %1$s par son adresse</string>
     <string name="devicesAdminBusy">Exécution via SSH…</string>
@@ -4821,6 +4824,7 @@
     <string name="phoneCardsChoosePhotos">Choisir des photos</string>
     <string name="phoneCardsChosen">Choisi</string>
     <string name="phoneCardsDoThisOn">Faites-le sur %1$s.</string>
+    <string name="phoneCardsOnlyOnAComputer">Uniquement sur un ordinateur</string>
     <string name="phoneCardsPagerPast">Carte passée</string>
     <string name="phoneCardsPagerPosition">%1$s sur %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Impossible d’ajouter cette photo. Choisissez-en une autre.</string>
@@ -12207,6 +12211,7 @@
     <string name="viewHomeUpdateTryAgain">Réessayer</string>
     <string name="viewLineControlOff">ne peut pas être contrôlé d’ici</string>
     <string name="viewModelCheckUpdateThere">Mettez à jour Infinitary sur %1$s avant de rechercher de nouveaux modèles ici.</string>
+    <string name="viewOnlyOn">Uniquement sur %1$s</string>
     <string name="viewOwnListOutOfReach">%1$s est hors de portée. Réessayez une fois qu’il est de retour.</string>
     <string name="viewOwnUpdatePastHome">Cet ordinateur suit l’ordinateur du second, qui exécute %1$s. Mettez d’abord à jour cet ordinateur-là.</string>
     <string name="viewPillControlOff">Cet ordinateur prend du travail pour votre second sur %1$s. Il ne peut pas le contrôler. Pour le contrôler d’ici, activez Peut contrôler votre second pour cet ordinateur dans Réglages → Appareils sur %1$s.</string>

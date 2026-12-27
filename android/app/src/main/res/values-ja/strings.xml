@@ -2299,6 +2299,7 @@
     <string name="devicesAddControlOnlyTitle">一等航海士の操作だけを行うコンピューターを追加</string>
     <string name="devicesAddControlOnlyTitleNamed">%1$s を一等航海士の操作専用として追加</string>
     <string name="devicesAddOnlyOpen">そのスイッチだけをオンにしたフォームをここで開き、アドレス、リンク、コマンドのいずれかで追加してください。</string>
+    <string name="devicesAddOnlyOpenOnComputer">コンピューターの Infinitary で、そのスイッチだけをオンにしたフォームを開き、アドレス、リンク、コマンドのいずれかで追加してください。</string>
     <string name="devicesAddWorkOnlyResult">一等航海士は%1$sに残ります。そのコンピューターは渡したプロジェクトだけを実行し、一等航海士は操作できません。</string>
     <string name="devicesAddWorkOnlyTitle">作業を引き受けるだけのコンピューターを追加</string>
     <string name="devicesAddWorkOnlyTitleNamed">%1$s を作業の引き受け専用として追加</string>
@@ -2312,7 +2313,9 @@
     <string name="devicesAddressFormNotNow">今はしない</string>
     <string name="devicesAddressFormOpen">ここでフォームを開き、アドレスを入力するか、このネットワーク上のコンピューターから選んでください。</string>
     <string name="devicesAddressFormOpenButton">フォームを開く</string>
+    <string name="devicesAddressFormOpenOnComputer">コンピューターの Infinitary でフォームを開き、アドレスを入力するか、%1$sのネットワーク上のコンピューターから選んでください。</string>
     <string name="devicesAddressFormSetUp">このコンピューターから SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。</string>
+    <string name="devicesAddressFormSetUpOver">%1$sから SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。</string>
     <string name="devicesAddressFormTitle">コンピューターをアドレスで追加</string>
     <string name="devicesAddressFormTitleNamed">%1$s をアドレスで追加</string>
     <string name="devicesAdminBusy">SSH で実行中…</string>
@@ -4529,6 +4532,7 @@
     <string name="phoneCardsChoosePhotos">写真を選択</string>
     <string name="phoneCardsChosen">選択済み</string>
     <string name="phoneCardsDoThisOn">%1$s で操作してください。</string>
+    <string name="phoneCardsOnlyOnAComputer">コンピューターでのみ</string>
     <string name="phoneCardsPagerPast">過去のカード</string>
     <string name="phoneCardsPagerPosition">%1$s/%2$s</string>
     <string name="phoneCardsPhotoNotAdded">この写真を追加できませんでした。別の写真を選んでください。</string>
@@ -11477,6 +11481,7 @@
     <string name="viewHomeUpdateTryAgain">もう一度試す</string>
     <string name="viewLineControlOff">ここからは操作できません</string>
     <string name="viewModelCheckUpdateThere">ここで新しいモデルを確認するには、%1$s の Infinitary をアップデートしてください。</string>
+    <string name="viewOnlyOn">%1$s でのみ</string>
     <string name="viewOwnListOutOfReach">%1$s と連絡がつきません。連絡がついたら、もう一度お試しください。</string>
     <string name="viewOwnUpdatePastHome">このコンピューターは一等航海士のコンピューターに追従しており、そちらは %1$s を実行しています。先にそちらのコンピューターをアップデートしてください。</string>
     <string name="viewPillControlOff">このコンピューターは %1$s の一等航海士のために作業を引き受けています。操作はできません。ここから操作するには、%1$s の「設定 → デバイス」でこのコンピューターの「一等航海士を操作できる」をオンにしてください。</string>

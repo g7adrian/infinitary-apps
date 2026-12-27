@@ -61,6 +61,7 @@ La barre du haut comporte **Accueil**, **Tâches** et **Activité**.
 
 - **Accueil** affiche vos cartes, une à la fois ; balayez pour passer à la suivante.
   Répondez à une carte sur le téléphone comme sur votre ordinateur.
+  Un bouton qui ne fonctionne que sur un ordinateur y apparaît désactivé, sous une étiquette orange : **Uniquement sur un ordinateur**.
 - **Tâches** liste vos tâches dans les mêmes groupes que votre ordinateur, comme **En attente de vous**, **En cours** et **En attente**.
   Touchez une tâche pour ouvrir sa carte ou sa fiche, où vous pouvez la démarrer ou la poursuivre.
 - **Activité** montre ce qui s’est passé, le plus récent en bas.

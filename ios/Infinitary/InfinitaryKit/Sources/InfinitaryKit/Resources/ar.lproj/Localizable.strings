@@ -2023,6 +2023,7 @@
 "devicesAddControlOnlyTitle" = "إضافة حاسوب يتحكم في نائب القبطان فقط";
 "devicesAddControlOnlyTitleNamed" = "إضافة %1$@ للتحكم في نائب القبطان فقط";
 "devicesAddOnlyOpen" = "افتح الاستمارة هنا مع تشغيل ذلك المفتاح وحده، ثم أضِفه بعنوانه أو برابط أو بأمر.";
+"devicesAddOnlyOpenOnComputer" = "افتح النموذج في Infinitary على حاسوب، مع تشغيل ذلك المفتاح وحده، ثم أضِفه بعنوانه أو برابط أو بأمر.";
 "devicesAddWorkOnlyResult" = "يبقى نائب القبطان على %1$@. ولا يشغّل ذلك الحاسوب إلا المشاريع التي تعطيها له، ولا يمكنه التحكم في نائب القبطان.";
 "devicesAddWorkOnlyTitle" = "إضافة حاسوب يأخذ العمل فقط";
 "devicesAddWorkOnlyTitleNamed" = "إضافة %1$@ ليأخذ العمل فقط";
@@ -2036,7 +2037,9 @@
 "devicesAddressFormNotNow" = "ليس الآن";
 "devicesAddressFormOpen" = "افتح النموذج هنا، ثم اكتب عنوانه أو اختره من الحواسيب على هذه الشبكة.";
 "devicesAddressFormOpenButton" = "فتح النموذج";
+"devicesAddressFormOpenOnComputer" = "افتح النموذج في Infinitary على حاسوب، ثم اكتب عنوانه أو اختره من الحواسيب على شبكة %1$@.";
 "devicesAddressFormSetUp" = "أُعدّه من هذا الحاسوب عبر SSH، بمفتاح SSH الخاص بك، وأُبقيه محدّثًا.";
+"devicesAddressFormSetUpOver" = "أُعدّه من %1$@ عبر SSH، بمفتاح SSH الخاص بك، وأُبقيه محدّثًا.";
 "devicesAddressFormTitle" = "إضافة حاسوب بعنوانه";
 "devicesAddressFormTitleNamed" = "إضافة %1$@ بعنوانه";
 "devicesAdminBusy" = "جارٍ التشغيل عبر SSH…";
@@ -4088,6 +4091,7 @@
 "phoneCardsChoosePhotos" = "اختيار صور";
 "phoneCardsChosen" = "مُختار";
 "phoneCardsDoThisOn" = "نفّذ هذا على %1$@.";
+"phoneCardsOnlyOnAComputer" = "على حاسوب فقط";
 "phoneCardsPagerPast" = "بطاقة سابقة";
 "phoneCardsPagerPosition" = "%1$@ من %2$@";
 "phoneCardsPhotoNotAdded" = "تعذّرت إضافة هذه الصورة. اختر صورة أخرى.";
@@ -10379,6 +10383,7 @@
 "viewHomeUpdateTryAgain" = "حاول مرة أخرى";
 "viewLineControlOff" = "لا يمكن التحكم فيه من هنا";
 "viewModelCheckUpdateThere" = "حدّث Infinitary على %1$@ قبل التحقق من نماذج جديدة هنا.";
+"viewOnlyOn" = "فقط على %1$@";
 "viewOwnListOutOfReach" = "%1$@ خارج المتناول. حاول مرة أخرى عند عودته.";
 "viewOwnUpdatePastHome" = "يتبع هذا الحاسوب حاسوب نائب القبطان، الذي يشغّل %1$@. حدِّث ذلك الحاسوب أولًا.";
 "viewPillControlOff" = "يأخذ هذا الحاسوب العمل لنائب القبطان على %1$@، لكنه لا يستطيع التحكم فيه. للتحكم فيه من هنا، فعّل يمكنه التحكم في نائب القبطان لهذا الحاسوب من الإعدادات ← الأجهزة على %1$@.";

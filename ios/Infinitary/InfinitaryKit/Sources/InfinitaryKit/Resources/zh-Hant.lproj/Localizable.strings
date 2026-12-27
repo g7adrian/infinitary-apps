@@ -2023,6 +2023,7 @@
 "devicesAddControlOnlyTitle" = "加入只控制你的大副的電腦";
 "devicesAddControlOnlyTitleNamed" = "加入你的 %1$@，只用來控制你的大副";
 "devicesAddOnlyOpen" = "在這裡打開只開啟該開關的表單，然後透過它的位址、連結或指令加入它。";
+"devicesAddOnlyOpenOnComputer" = "在電腦上的 Infinitary 中打開只開啟該開關的表單，然後透過它的位址、連結或指令加入它。";
 "devicesAddWorkOnlyResult" = "你的大副留在%1$@上。那台電腦只執行你交給它的專案，無法控制你的大副。";
 "devicesAddWorkOnlyTitle" = "加入只接工作的電腦";
 "devicesAddWorkOnlyTitleNamed" = "加入你的 %1$@，只用來接工作";
@@ -2036,7 +2037,9 @@
 "devicesAddressFormNotNow" = "暫時不要";
 "devicesAddressFormOpen" = "在這裡打開表單，然後輸入它的位址，或從這個網路上的電腦中選擇它。";
 "devicesAddressFormOpenButton" = "打開表單";
+"devicesAddressFormOpenOnComputer" = "在電腦上的 Infinitary 中打開表單，然後輸入它的位址，或從%1$@所在網路上的電腦中選擇它。";
 "devicesAddressFormSetUp" = "我會從這台電腦透過 SSH、用你自己的 SSH 金鑰設定它，並讓它保持最新。";
+"devicesAddressFormSetUpOver" = "我會從%1$@透過 SSH、用你自己的 SSH 金鑰設定它，並讓它保持最新。";
 "devicesAddressFormTitle" = "用位址加入電腦";
 "devicesAddressFormTitleNamed" = "用位址加入你的 %1$@";
 "devicesAdminBusy" = "正在透過 SSH 執行…";
@@ -4088,6 +4091,7 @@
 "phoneCardsChoosePhotos" = "選擇照片";
 "phoneCardsChosen" = "已選擇";
 "phoneCardsDoThisOn" = "請在 %1$@ 上進行。";
+"phoneCardsOnlyOnAComputer" = "僅限電腦";
 "phoneCardsPagerPast" = "過去的卡片";
 "phoneCardsPagerPosition" = "%1$@/%2$@";
 "phoneCardsPhotoNotAdded" = "無法加入這張照片。請選擇另一張。";
@@ -10379,6 +10383,7 @@
 "viewHomeUpdateTryAgain" = "再試一次";
 "viewLineControlOff" = "無法從這裡控制";
 "viewModelCheckUpdateThere" = "請先更新 %1$@ 上的 Infinitary，再在這裡檢查新模型。";
+"viewOnlyOn" = "僅限 %1$@";
 "viewOwnListOutOfReach" = "%1$@ 連絡不上。恢復連絡後請再試一次。";
 "viewOwnUpdatePastHome" = "這台電腦跟隨大副所在的電腦，那台電腦執行的是 %1$@。請先更新那台電腦。";
 "viewPillControlOff" = "這部電腦為 %1$@ 上的大副接工作，但不能控制它。要從這裡控制，請在 %1$@ 的「設定 → 裝置」中為這部電腦開啟「可以控制你的大副」。";

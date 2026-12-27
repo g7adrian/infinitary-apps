@@ -2119,6 +2119,7 @@ public enum PhoneMessages {
     public static func `devicesAddControlOnlyTitle`() -> String { PhoneWords.format("devicesAddControlOnlyTitle", []) }
     public static func `devicesAddControlOnlyTitleNamed`(`device`: String) -> String { PhoneWords.format("devicesAddControlOnlyTitleNamed", [`device`]) }
     public static func `devicesAddOnlyOpen`() -> String { PhoneWords.format("devicesAddOnlyOpen", []) }
+    public static func `devicesAddOnlyOpenOnComputer`() -> String { PhoneWords.format("devicesAddOnlyOpenOnComputer", []) }
     public static func `devicesAddWorkOnlyResult`(`computer`: String) -> String { PhoneWords.format("devicesAddWorkOnlyResult", [`computer`]) }
     public static func `devicesAddWorkOnlyTitle`() -> String { PhoneWords.format("devicesAddWorkOnlyTitle", []) }
     public static func `devicesAddWorkOnlyTitleNamed`(`device`: String) -> String { PhoneWords.format("devicesAddWorkOnlyTitleNamed", [`device`]) }
@@ -2132,7 +2133,9 @@ public enum PhoneMessages {
     public static func `devicesAddressFormNotNow`() -> String { PhoneWords.format("devicesAddressFormNotNow", []) }
     public static func `devicesAddressFormOpen`() -> String { PhoneWords.format("devicesAddressFormOpen", []) }
     public static func `devicesAddressFormOpenButton`() -> String { PhoneWords.format("devicesAddressFormOpenButton", []) }
+    public static func `devicesAddressFormOpenOnComputer`(`computer`: String) -> String { PhoneWords.format("devicesAddressFormOpenOnComputer", [`computer`]) }
     public static func `devicesAddressFormSetUp`() -> String { PhoneWords.format("devicesAddressFormSetUp", []) }
+    public static func `devicesAddressFormSetUpOver`(`computer`: String) -> String { PhoneWords.format("devicesAddressFormSetUpOver", [`computer`]) }
     public static func `devicesAddressFormTitle`() -> String { PhoneWords.format("devicesAddressFormTitle", []) }
     public static func `devicesAddressFormTitleNamed`(`device`: String) -> String { PhoneWords.format("devicesAddressFormTitleNamed", [`device`]) }
     public static func `devicesAdminBusy`() -> String { PhoneWords.format("devicesAdminBusy", []) }
@@ -4239,6 +4242,7 @@ public enum PhoneMessages {
     public static func `phoneCardsChoosePhotos`() -> String { PhoneWords.format("phoneCardsChoosePhotos", []) }
     public static func `phoneCardsChosen`() -> String { PhoneWords.format("phoneCardsChosen", []) }
     public static func `phoneCardsDoThisOn`(`computer`: String) -> String { PhoneWords.format("phoneCardsDoThisOn", [`computer`]) }
+    public static func `phoneCardsOnlyOnAComputer`() -> String { PhoneWords.format("phoneCardsOnlyOnAComputer", []) }
     public static func `phoneCardsPagerPast`() -> String { PhoneWords.format("phoneCardsPagerPast", []) }
     public static func `phoneCardsPagerPosition`(`position`: String, `total`: String) -> String { PhoneWords.format("phoneCardsPagerPosition", [`position`, `total`]) }
     public static func `phoneCardsPhotoNotAdded`() -> String { PhoneWords.format("phoneCardsPhotoNotAdded", []) }
@@ -10749,6 +10753,7 @@ public enum PhoneMessages {
     public static func `viewHomeUpdateTryAgain`() -> String { PhoneWords.format("viewHomeUpdateTryAgain", []) }
     public static func `viewLineControlOff`() -> String { PhoneWords.format("viewLineControlOff", []) }
     public static func `viewModelCheckUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewModelCheckUpdateThere", [`mac`]) }
+    public static func `viewOnlyOn`(`places`: String) -> String { PhoneWords.format("viewOnlyOn", [`places`]) }
     public static func `viewOwnListOutOfReach`(`mac`: String) -> String { PhoneWords.format("viewOwnListOutOfReach", [`mac`]) }
     public static func `viewOwnUpdatePastHome`(`version`: String) -> String { PhoneWords.format("viewOwnUpdatePastHome", [`version`]) }
     public static func `viewPillControlOff`(`name`: String) -> String { PhoneWords.format("viewPillControlOff", [`name`]) }
@@ -12970,6 +12975,7 @@ extension PhoneWords {
         "devicesAddControlOnlyTitle": [],
         "devicesAddControlOnlyTitleNamed": ["device"],
         "devicesAddOnlyOpen": [],
+        "devicesAddOnlyOpenOnComputer": [],
         "devicesAddWorkOnlyResult": ["computer"],
         "devicesAddWorkOnlyTitle": [],
         "devicesAddWorkOnlyTitleNamed": ["device"],
@@ -12983,7 +12989,9 @@ extension PhoneWords {
         "devicesAddressFormNotNow": [],
         "devicesAddressFormOpen": [],
         "devicesAddressFormOpenButton": [],
+        "devicesAddressFormOpenOnComputer": ["computer"],
         "devicesAddressFormSetUp": [],
+        "devicesAddressFormSetUpOver": ["computer"],
         "devicesAddressFormTitle": [],
         "devicesAddressFormTitleNamed": ["device"],
         "devicesAdminBusy": [],
@@ -15090,6 +15098,7 @@ extension PhoneWords {
         "phoneCardsChoosePhotos": [],
         "phoneCardsChosen": [],
         "phoneCardsDoThisOn": ["computer"],
+        "phoneCardsOnlyOnAComputer": [],
         "phoneCardsPagerPast": [],
         "phoneCardsPagerPosition": ["position", "total"],
         "phoneCardsPhotoNotAdded": [],
@@ -21600,6 +21609,7 @@ extension PhoneWords {
         "viewHomeUpdateTryAgain": [],
         "viewLineControlOff": [],
         "viewModelCheckUpdateThere": ["mac"],
+        "viewOnlyOn": ["places"],
         "viewOwnListOutOfReach": ["mac"],
         "viewOwnUpdatePastHome": ["version"],
         "viewPillControlOff": ["name"],

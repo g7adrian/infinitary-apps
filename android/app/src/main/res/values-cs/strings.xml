@@ -2572,6 +2572,7 @@
     <string name="devicesAddControlOnlyTitle">Přidat počítač, který jen ovládá vašeho prvního důstojníka</string>
     <string name="devicesAddControlOnlyTitleNamed">Přidat počítač %1$s jen pro ovládání vašeho prvního důstojníka</string>
     <string name="devicesAddOnlyOpen">Otevřete tady formulář, ve kterém bude zapnutý jen tento přepínač, a pak počítač přidejte podle jeho adresy, odkazem nebo příkazem.</string>
+    <string name="devicesAddOnlyOpenOnComputer">V aplikaci Infinitary na počítači otevřete formulář, ve kterém bude zapnutý jen tento přepínač, a pak počítač přidejte podle jeho adresy, odkazem nebo příkazem.</string>
     <string name="devicesAddWorkOnlyResult">Domovem vašeho prvního důstojníka zůstane %1$s. Nový počítač bude spouštět jen projekty, které mu svěříte, a vašeho prvního důstojníka ovládat nemůže.</string>
     <string name="devicesAddWorkOnlyTitle">Přidat počítač, který jen přijímá práci</string>
     <string name="devicesAddWorkOnlyTitleNamed">Přidat počítač %1$s jen pro přijímání práce</string>
@@ -2585,7 +2586,9 @@
     <string name="devicesAddressFormNotNow">Teď ne</string>
     <string name="devicesAddressFormOpen">Otevřete tady formulář a pak zadejte adresu počítače nebo ho vyberte z počítačů v této síti.</string>
     <string name="devicesAddressFormOpenButton">Otevřít formulář</string>
+    <string name="devicesAddressFormOpenOnComputer">V aplikaci Infinitary na počítači otevřete formulář a pak zadejte adresu počítače nebo ho vyberte z počítačů v síti počítače %1$s.</string>
     <string name="devicesAddressFormSetUp">Nastavím ho z tohoto počítače přes SSH vaším vlastním klíčem SSH a budu ho udržovat aktuální.</string>
+    <string name="devicesAddressFormSetUpOver">Nastavím ho z počítače %1$s přes SSH vaším vlastním klíčem SSH a budu ho udržovat aktuální.</string>
     <string name="devicesAddressFormTitle">Přidat počítač podle adresy</string>
     <string name="devicesAddressFormTitleNamed">Přidat počítač %1$s podle adresy</string>
     <string name="devicesAdminBusy">Příkaz běží přes SSH…</string>
@@ -4967,6 +4970,7 @@
     <string name="phoneCardsChoosePhotos">Vybrat fotky</string>
     <string name="phoneCardsChosen">Vybráno</string>
     <string name="phoneCardsDoThisOn">Udělejte to na počítači %1$s.</string>
+    <string name="phoneCardsOnlyOnAComputer">Jen na počítači</string>
     <string name="phoneCardsPagerPast">Dřívější karta</string>
     <string name="phoneCardsPagerPosition">%1$s z %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Tuto fotku se nepodařilo přidat. Vyberte jinou.</string>
@@ -12572,6 +12576,7 @@
     <string name="viewHomeUpdateTryAgain">Zkusit znovu</string>
     <string name="viewLineControlOff">odsud ho nelze ovládat</string>
     <string name="viewModelCheckUpdateThere">Než tu zkontrolujete nové modely, aktualizujte Infinitary na počítači %1$s.</string>
+    <string name="viewOnlyOn">Jen na počítači %1$s</string>
     <string name="viewOwnListOutOfReach">Počítač %1$s je mimo dosah. Zkuste to znovu, až bude zpět.</string>
     <string name="viewOwnUpdatePastHome">Tento počítač sleduje počítač prvního důstojníka, na kterém běží verze %1$s. Nejdřív aktualizujte ten počítač.</string>
     <string name="viewPillControlOff">Tento počítač přijímá práci pro vašeho prvního důstojníka na počítači %1$s. Ovládat ho nemůže. Chcete-li ho ovládat odsud, zapněte pro tento počítač „Může ovládat vašeho prvního důstojníka“ v Nastavení → Zařízení na počítači %1$s.</string>
