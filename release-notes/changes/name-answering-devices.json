@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "name-answering-devices",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Card buttons show which computer to use",
+      "body": "On a linked computer, iPhone, iPad or Android device, a dimmed button now tells you where it works. An orange label names the computer when only one can open the requested settings.",
+      "picture": {
+        "dark": "name-answering-devices-dark.webp",
+        "light": "name-answering-devices-light.webp",
+        "alt": "On a linked computer, Only on MacBook Pro appears above the dimmed Open Mac mini button."
+      },
+      "docsSite": [
+        "iphone-and-ipad"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

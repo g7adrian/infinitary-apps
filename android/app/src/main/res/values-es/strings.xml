@@ -2433,6 +2433,7 @@
     <string name="devicesAddControlOnlyTitle">Agregar una computadora que solo controle a tu primer oficial</string>
     <string name="devicesAddControlOnlyTitleNamed">Agregar tu %1$s solo para controlar a tu primer oficial</string>
     <string name="devicesAddOnlyOpen">Abre aquí el formulario con solo ese interruptor activado y luego agrégala por su dirección, un enlace o un comando.</string>
+    <string name="devicesAddOnlyOpenOnComputer">Abre el formulario en Infinitary en una computadora, con solo ese interruptor activado, y luego agrégala por su dirección, un enlace o un comando.</string>
     <string name="devicesAddWorkOnlyResult">Tu primer oficial se queda en %1$s. Esa computadora solo ejecuta los proyectos que le des y no puede controlar a tu primer oficial.</string>
     <string name="devicesAddWorkOnlyTitle">Agregar una computadora que solo acepte trabajo</string>
     <string name="devicesAddWorkOnlyTitleNamed">Agregar tu %1$s solo para aceptar trabajo</string>
@@ -2446,7 +2447,9 @@
     <string name="devicesAddressFormNotNow">Ahora no</string>
     <string name="devicesAddressFormOpen">Abre el formulario aquí y luego escribe su dirección o elígela entre las computadoras de esta red.</string>
     <string name="devicesAddressFormOpenButton">Abrir el formulario</string>
+    <string name="devicesAddressFormOpenOnComputer">Abre el formulario en Infinitary en una computadora y luego escribe su dirección o elígela entre las computadoras de la red de %1$s.</string>
     <string name="devicesAddressFormSetUp">La configuro desde esta computadora por SSH, con tu propia clave SSH, y la mantengo actualizada.</string>
+    <string name="devicesAddressFormSetUpOver">La configuro desde %1$s por SSH, con tu propia clave SSH, y la mantengo actualizada.</string>
     <string name="devicesAddressFormTitle">Agregar una computadora por su dirección</string>
     <string name="devicesAddressFormTitleNamed">Agregar tu %1$s por su dirección</string>
     <string name="devicesAdminBusy">Ejecutando por SSH…</string>
@@ -4715,6 +4718,8 @@
     <string name="phoneCardsChoosePhotos">Elegir fotos</string>
     <string name="phoneCardsChosen">Elegida</string>
     <string name="phoneCardsDoThisOn">Haz esto en %1$s.</string>
+    <string name="phoneCardsOnlyOn">Solo en %1$s</string>
+    <string name="phoneCardsOnlyOnAComputer">Solo en una computadora</string>
     <string name="phoneCardsPagerPast">Tarjeta anterior</string>
     <string name="phoneCardsPagerPosition">%1$s de %2$s</string>
     <string name="phoneCardsPhotoNotAdded">No se pudo agregar esta foto. Elige otra.</string>
@@ -12039,6 +12044,7 @@
     <string name="viewHomeUpdateTryAgain">Volver a intentar</string>
     <string name="viewLineControlOff">no se puede controlar desde aquí</string>
     <string name="viewModelCheckUpdateThere">Actualiza Infinitary en %1$s antes de buscar modelos nuevos aquí.</string>
+    <string name="viewOnlyOn">Solo en %1$s</string>
     <string name="viewOwnListOutOfReach">%1$s está fuera de alcance. Vuelve a intentarlo cuando vuelva.</string>
     <string name="viewOwnUpdatePastHome">Esta computadora sigue a la computadora del primer oficial, que ejecuta %1$s. Actualiza primero esa computadora.</string>
     <string name="viewPillControlOff">Esta computadora acepta trabajo para tu primer oficial en %1$s. No puede controlarlo. Para controlarlo desde aquí, activa Puede controlar a tu primer oficial para esta computadora en Configuración → Dispositivos en %1$s.</string>

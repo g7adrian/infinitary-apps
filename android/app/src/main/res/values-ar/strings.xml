@@ -2706,6 +2706,7 @@
     <string name="devicesAddControlOnlyTitle">إضافة حاسوب يتحكم في نائب القبطان فقط</string>
     <string name="devicesAddControlOnlyTitleNamed">إضافة %1$s للتحكم في نائب القبطان فقط</string>
     <string name="devicesAddOnlyOpen">افتح الاستمارة هنا مع تشغيل ذلك المفتاح وحده، ثم أضِفه بعنوانه أو برابط أو بأمر.</string>
+    <string name="devicesAddOnlyOpenOnComputer">افتح النموذج في Infinitary على حاسوب، مع تشغيل ذلك المفتاح وحده، ثم أضِفه بعنوانه أو برابط أو بأمر.</string>
     <string name="devicesAddWorkOnlyResult">يبقى نائب القبطان على %1$s. ولا يشغّل ذلك الحاسوب إلا المشاريع التي تعطيها له، ولا يمكنه التحكم في نائب القبطان.</string>
     <string name="devicesAddWorkOnlyTitle">إضافة حاسوب يأخذ العمل فقط</string>
     <string name="devicesAddWorkOnlyTitleNamed">إضافة %1$s ليأخذ العمل فقط</string>
@@ -2719,7 +2720,9 @@
     <string name="devicesAddressFormNotNow">ليس الآن</string>
     <string name="devicesAddressFormOpen">افتح النموذج هنا، ثم اكتب عنوانه أو اختره من الحواسيب على هذه الشبكة.</string>
     <string name="devicesAddressFormOpenButton">فتح النموذج</string>
+    <string name="devicesAddressFormOpenOnComputer">افتح النموذج في Infinitary على حاسوب، ثم اكتب عنوانه أو اختره من الحواسيب على شبكة %1$s.</string>
     <string name="devicesAddressFormSetUp">أُعدّه من هذا الحاسوب عبر SSH، بمفتاح SSH الخاص بك، وأُبقيه محدّثًا.</string>
+    <string name="devicesAddressFormSetUpOver">أُعدّه من %1$s عبر SSH، بمفتاح SSH الخاص بك، وأُبقيه محدّثًا.</string>
     <string name="devicesAddressFormTitle">إضافة حاسوب بعنوانه</string>
     <string name="devicesAddressFormTitleNamed">إضافة %1$s بعنوانه</string>
     <string name="devicesAdminBusy">جارٍ التشغيل عبر SSH…</string>
@@ -5153,6 +5156,8 @@
     <string name="phoneCardsChoosePhotos">اختيار صور</string>
     <string name="phoneCardsChosen">مُختار</string>
     <string name="phoneCardsDoThisOn">نفّذ هذا على %1$s.</string>
+    <string name="phoneCardsOnlyOn">فقط على %1$s</string>
+    <string name="phoneCardsOnlyOnAComputer">على حاسوب فقط</string>
     <string name="phoneCardsPagerPast">بطاقة سابقة</string>
     <string name="phoneCardsPagerPosition">%1$s من %2$s</string>
     <string name="phoneCardsPhotoNotAdded">تعذّرت إضافة هذه الصورة. اختر صورة أخرى.</string>
@@ -13134,6 +13139,7 @@
     <string name="viewHomeUpdateTryAgain">حاول مرة أخرى</string>
     <string name="viewLineControlOff">لا يمكن التحكم فيه من هنا</string>
     <string name="viewModelCheckUpdateThere">حدّث Infinitary على %1$s قبل التحقق من نماذج جديدة هنا.</string>
+    <string name="viewOnlyOn">فقط على %1$s</string>
     <string name="viewOwnListOutOfReach">%1$s خارج المتناول. حاول مرة أخرى عند عودته.</string>
     <string name="viewOwnUpdatePastHome">يتبع هذا الحاسوب حاسوب نائب القبطان، الذي يشغّل %1$s. حدِّث ذلك الحاسوب أولًا.</string>
     <string name="viewPillControlOff">يأخذ هذا الحاسوب العمل لنائب القبطان على %1$s، لكنه لا يستطيع التحكم فيه. للتحكم فيه من هنا، فعّل يمكنه التحكم في نائب القبطان لهذا الحاسوب من الإعدادات ← الأجهزة على %1$s.</string>

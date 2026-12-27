@@ -7,11 +7,14 @@ import type { Card } from "../../src/shared/cards";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { type ConnectionClient, connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
+import { countCardActs, pressAwayEveryWay } from "./awayPresses";
 import { abilitySwitch, BUILDER } from "./deviceFixtures";
 import { handoverCard, offeredCard } from "./handoverCards";
 import { askFirstmate } from "./lastTurn";
 import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
+import { regionShot, windowShot } from "./pictures";
+import { shownEntry } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -87,6 +90,7 @@ for (const older of [true, false]) {
 
         if (!older) {
           const card = await handoverCard(page, offer);
+          await expect(card.locator("[data-elsewhere-tag]")).toHaveCount(0);
           await pressKey(card.getByRole("button", { name: offer.label, exact: true }), "Enter");
           for (const role of ["run", "runs"] as const)
             await expect(abilitySwitch(page, value.deviceId, role)).toHaveAttribute(
@@ -99,12 +103,25 @@ for (const older of [true, false]) {
           return;
         }
 
-        await test.step("its button on the view says where to choose it, and the card stays up on both", async () => {
+        // A current pairing opens the switches. The older pairing must signal the restriction
+        // even when the press comes through a shortcut rather than the footer.
+        const app = air.app;
+        const sent = await countCardActs(app);
+        await test.step("its button names the other computer before any press and sends no action", async () => {
           const card = await handoverCard(page, offer);
-          await pressKey(card.getByRole("button", { name: offer.label, exact: true }), "Enter");
-          await expect(card.getByRole("alert")).toHaveText(
+          const button = card.getByRole("button", { name: offer.label, exact: true });
+          const tag = card.locator("[data-elsewhere-tag]");
+          await expect(tag).toHaveText(m.viewOnlyOn({ places: "MacBook Pro" }));
+          await expect(button).toHaveAttribute("aria-disabled", "true");
+          await regionShot(shownEntry(page), test.info().outputPath("view-away-card.png"));
+          await pressKey(button, "Enter");
+          await expect(page.locator("[data-icon-label]")).toHaveText(
             m.viewFromHomeOnly({ mac: "MacBook Pro" }),
           );
+          await windowShot(page, test.info().outputPath("view-away-pressed.png"));
+          await pressAwayEveryWay(app, tag, button);
+          expect(await sent()).toBe(0);
+          await expect(card.getByRole("alert")).toHaveCount(0);
           await expect(page.locator("[data-settings-column]")).toHaveCount(0);
           expect((await cardIn(pro))?.status).toBe("ready");
         });
@@ -132,7 +149,7 @@ for (const older of [true, false]) {
           try {
             await expect(
               client.invoke("inf:cards:act", [shown?.id ?? "", open?.id ?? "", "chrome"]),
-            ).rejects.toThrow(m.viewFromHomeOnlyThere());
+            ).rejects.toThrow(m.viewFromHomeOnly({ mac: "MacBook Pro" }));
           } finally {
             await client.close();
           }

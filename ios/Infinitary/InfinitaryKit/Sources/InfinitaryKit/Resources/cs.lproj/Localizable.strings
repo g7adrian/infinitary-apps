@@ -1975,6 +1975,7 @@
 "devicesAddControlOnlyTitle" = "Přidat počítač, který jen ovládá vašeho prvního důstojníka";
 "devicesAddControlOnlyTitleNamed" = "Přidat počítač %1$@ jen pro ovládání vašeho prvního důstojníka";
 "devicesAddOnlyOpen" = "Otevřete tady formulář, ve kterém bude zapnutý jen tento přepínač, a pak počítač přidejte podle jeho adresy, odkazem nebo příkazem.";
+"devicesAddOnlyOpenOnComputer" = "V aplikaci Infinitary na počítači otevřete formulář, ve kterém bude zapnutý jen tento přepínač, a pak počítač přidejte podle jeho adresy, odkazem nebo příkazem.";
 "devicesAddWorkOnlyResult" = "Domovem vašeho prvního důstojníka zůstane %1$@. Nový počítač bude spouštět jen projekty, které mu svěříte, a vašeho prvního důstojníka ovládat nemůže.";
 "devicesAddWorkOnlyTitle" = "Přidat počítač, který jen přijímá práci";
 "devicesAddWorkOnlyTitleNamed" = "Přidat počítač %1$@ jen pro přijímání práce";
@@ -1988,7 +1989,9 @@
 "devicesAddressFormNotNow" = "Teď ne";
 "devicesAddressFormOpen" = "Otevřete tady formulář a pak zadejte adresu počítače nebo ho vyberte z počítačů v této síti.";
 "devicesAddressFormOpenButton" = "Otevřít formulář";
+"devicesAddressFormOpenOnComputer" = "V aplikaci Infinitary na počítači otevřete formulář a pak zadejte adresu počítače nebo ho vyberte z počítačů v síti počítače %1$@.";
 "devicesAddressFormSetUp" = "Nastavím ho z tohoto počítače přes SSH vaším vlastním klíčem SSH a budu ho udržovat aktuální.";
+"devicesAddressFormSetUpOver" = "Nastavím ho z počítače %1$@ přes SSH vaším vlastním klíčem SSH a budu ho udržovat aktuální.";
 "devicesAddressFormTitle" = "Přidat počítač podle adresy";
 "devicesAddressFormTitleNamed" = "Přidat počítač %1$@ podle adresy";
 "devicesAdminBusy" = "Příkaz běží přes SSH…";
@@ -3982,6 +3985,8 @@
 "phoneCardsChoosePhotos" = "Vybrat fotky";
 "phoneCardsChosen" = "Vybráno";
 "phoneCardsDoThisOn" = "Udělejte to na počítači %1$@.";
+"phoneCardsOnlyOn" = "Jen na počítači %1$@";
+"phoneCardsOnlyOnAComputer" = "Jen na počítači";
 "phoneCardsPagerPast" = "Dřívější karta";
 "phoneCardsPagerPosition" = "%1$@ z %2$@";
 "phoneCardsPhotoNotAdded" = "Tuto fotku se nepodařilo přidat. Vyberte jinou.";
@@ -10211,6 +10216,7 @@
 "viewHomeUpdateTryAgain" = "Zkusit znovu";
 "viewLineControlOff" = "odsud ho nelze ovládat";
 "viewModelCheckUpdateThere" = "Než tu zkontrolujete nové modely, aktualizujte Infinitary na počítači %1$@.";
+"viewOnlyOn" = "Jen na počítači %1$@";
 "viewOwnListOutOfReach" = "Počítač %1$@ je mimo dosah. Zkuste to znovu, až bude zpět.";
 "viewOwnUpdatePastHome" = "Tento počítač sleduje počítač prvního důstojníka, na kterém běží verze %1$@. Nejdřív aktualizujte ten počítač.";
 "viewPillControlOff" = "Tento počítač přijímá práci pro vašeho prvního důstojníka na počítači %1$@. Ovládat ho nemůže. Chcete-li ho ovládat odsud, zapněte pro tento počítač „Může ovládat vašeho prvního důstojníka“ v Nastavení → Zařízení na počítači %1$@.";

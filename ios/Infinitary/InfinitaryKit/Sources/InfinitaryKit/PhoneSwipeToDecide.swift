@@ -216,11 +216,24 @@ public enum PhoneSwipeDecision {
     /// Whether a footer action is handled only on the computer, matching `PhoneCardFoot.onMac`.
     public static func onMac(_ action: PhoneJSON, on card: PhoneCard) -> Bool {
         let effect = action["effect"]
-        return (effect["kind"].text == "open" && !(effect["target"].text == "browser" && effect["savedSignIn"].flag))
-            || (effect["kind"].text == "host" && effect["op"].text == "restore-account")
+        return computerAction(action)
             || (effect["kind"].text == "host" && effect["op"].text == "secrets-decision"
                 && !(PhoneSecretAsk.of(card) != nil && action["declines"].flag)
                 && !PhoneSecretBring.isDecision(action, on: card))
+    }
+
+    /// Approval choices have their own footer and are not ordinary computer actions.
+    public static func computerAction(_ action: PhoneJSON) -> Bool {
+        let effect = action["effect"]
+        return (effect["kind"].text == "open" && !(effect["target"].text == "browser" && effect["savedSignIn"].flag))
+            || (effect["kind"].text == "host" && effect["op"].text == "restore-account")
+    }
+
+    /// A current linked window can also open the move controls and the Secrets page.
+    public static func homeOnly(_ action: PhoneJSON) -> Bool {
+        let effect = action["effect"]
+        return effect["kind"].text == "open" && effect["fromHome"].flag
+            && effect["target"].text != "devices" && effect["section"].text != "secrets"
     }
 
     /// Whether an action is marked danger by typed fields (`danger: true` or `variant: "danger"`).

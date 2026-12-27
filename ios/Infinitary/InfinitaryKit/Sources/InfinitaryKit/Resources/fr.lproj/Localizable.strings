@@ -1975,6 +1975,7 @@
 "devicesAddControlOnlyTitle" = "Ajouter un ordinateur qui contrôle seulement votre second";
 "devicesAddControlOnlyTitleNamed" = "Ajouter votre %1$@ pour seulement contrôler votre second";
 "devicesAddOnlyOpen" = "Ouvrez le formulaire ici avec seulement cet interrupteur activé, puis ajoutez-le par son adresse, un lien ou une commande.";
+"devicesAddOnlyOpenOnComputer" = "Ouvrez le formulaire dans Infinitary sur un ordinateur, avec seulement cet interrupteur activé, puis ajoutez-le par son adresse, un lien ou une commande.";
 "devicesAddWorkOnlyResult" = "Votre second reste sur %1$@. L’autre ordinateur n’exécute que les projets que vous lui confiez et ne peut pas contrôler votre second.";
 "devicesAddWorkOnlyTitle" = "Ajouter un ordinateur qui prend seulement du travail";
 "devicesAddWorkOnlyTitleNamed" = "Ajouter votre %1$@ pour seulement prendre du travail";
@@ -1988,7 +1989,9 @@
 "devicesAddressFormNotNow" = "Pas maintenant";
 "devicesAddressFormOpen" = "Ouvrez le formulaire ici, puis tapez son adresse ou choisissez-le parmi les ordinateurs de ce réseau.";
 "devicesAddressFormOpenButton" = "Ouvrir le formulaire";
+"devicesAddressFormOpenOnComputer" = "Ouvrez le formulaire dans Infinitary sur un ordinateur, puis tapez son adresse ou choisissez-le parmi les ordinateurs du réseau de %1$@.";
 "devicesAddressFormSetUp" = "Je le configure depuis cet ordinateur par SSH, avec votre propre clé SSH, et je le tiens à jour.";
+"devicesAddressFormSetUpOver" = "Je le configure depuis %1$@ par SSH, avec votre propre clé SSH, et je le tiens à jour.";
 "devicesAddressFormTitle" = "Ajouter un ordinateur par son adresse";
 "devicesAddressFormTitleNamed" = "Ajouter votre %1$@ par son adresse";
 "devicesAdminBusy" = "Exécution via SSH…";
@@ -3982,6 +3985,8 @@
 "phoneCardsChoosePhotos" = "Choisir des photos";
 "phoneCardsChosen" = "Choisi";
 "phoneCardsDoThisOn" = "Faites-le sur %1$@.";
+"phoneCardsOnlyOn" = "Uniquement sur %1$@";
+"phoneCardsOnlyOnAComputer" = "Uniquement sur un ordinateur";
 "phoneCardsPagerPast" = "Carte passée";
 "phoneCardsPagerPosition" = "%1$@ sur %2$@";
 "phoneCardsPhotoNotAdded" = "Impossible d’ajouter cette photo. Choisissez-en une autre.";
@@ -10211,6 +10216,7 @@
 "viewHomeUpdateTryAgain" = "Réessayer";
 "viewLineControlOff" = "ne peut pas être contrôlé d’ici";
 "viewModelCheckUpdateThere" = "Mettez à jour Infinitary sur %1$@ avant de rechercher de nouveaux modèles ici.";
+"viewOnlyOn" = "Uniquement sur %1$@";
 "viewOwnListOutOfReach" = "%1$@ est hors de portée. Réessayez une fois qu’il est de retour.";
 "viewOwnUpdatePastHome" = "Cet ordinateur suit l’ordinateur du second, qui exécute %1$@. Mettez d’abord à jour cet ordinateur-là.";
 "viewPillControlOff" = "Cet ordinateur prend du travail pour votre second sur %1$@. Il ne peut pas le contrôler. Pour le contrôler d’ici, activez Peut contrôler votre second pour cet ordinateur dans Réglages → Appareils sur %1$@.";

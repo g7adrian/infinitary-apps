@@ -62,6 +62,7 @@ Com dois projetos ou mais, **Filtro** à direita da barra superior foca o celula
 
 - **Início** mostra seus cartões, um de cada vez; deslize para ir ao próximo.
   Responda a um cartão no celular como faria no computador.
+  Um botão que só funciona em um computador aparece ali desativado, sob uma etiqueta laranja: **Somente em um computador** ou, quando só o computador do seu first mate pode fazer isso, o nome dele, como **Só em Studio**.
 - **Tarefas** lista suas tarefas nos mesmos grupos do seu computador, como **Aguardando você**, **Trabalhando** e **Na fila**.
   Toque em uma tarefa para abrir o cartão ou o registro dela, onde você pode iniciá-la ou continuá-la.
 - **Atividade** mostra o que aconteceu, com o mais recente embaixo.

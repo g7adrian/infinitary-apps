@@ -2251,6 +2251,7 @@
     <string name="devicesAddControlOnlyTitle">加入只控制你的大副的電腦</string>
     <string name="devicesAddControlOnlyTitleNamed">加入你的 %1$s，只用來控制你的大副</string>
     <string name="devicesAddOnlyOpen">在這裡打開只開啟該開關的表單，然後透過它的位址、連結或指令加入它。</string>
+    <string name="devicesAddOnlyOpenOnComputer">在電腦上的 Infinitary 中打開只開啟該開關的表單，然後透過它的位址、連結或指令加入它。</string>
     <string name="devicesAddWorkOnlyResult">你的大副留在%1$s上。那台電腦只執行你交給它的專案，無法控制你的大副。</string>
     <string name="devicesAddWorkOnlyTitle">加入只接工作的電腦</string>
     <string name="devicesAddWorkOnlyTitleNamed">加入你的 %1$s，只用來接工作</string>
@@ -2264,7 +2265,9 @@
     <string name="devicesAddressFormNotNow">暫時不要</string>
     <string name="devicesAddressFormOpen">在這裡打開表單，然後輸入它的位址，或從這個網路上的電腦中選擇它。</string>
     <string name="devicesAddressFormOpenButton">打開表單</string>
+    <string name="devicesAddressFormOpenOnComputer">在電腦上的 Infinitary 中打開表單，然後輸入它的位址，或從%1$s所在網路上的電腦中選擇它。</string>
     <string name="devicesAddressFormSetUp">我會從這台電腦透過 SSH、用你自己的 SSH 金鑰設定它，並讓它保持最新。</string>
+    <string name="devicesAddressFormSetUpOver">我會從%1$s透過 SSH、用你自己的 SSH 金鑰設定它，並讓它保持最新。</string>
     <string name="devicesAddressFormTitle">用位址加入電腦</string>
     <string name="devicesAddressFormTitleNamed">用位址加入你的 %1$s</string>
     <string name="devicesAdminBusy">正在透過 SSH 執行…</string>
@@ -4423,6 +4426,8 @@
     <string name="phoneCardsChoosePhotos">選擇照片</string>
     <string name="phoneCardsChosen">已選擇</string>
     <string name="phoneCardsDoThisOn">請在 %1$s 上進行。</string>
+    <string name="phoneCardsOnlyOn">僅限 %1$s</string>
+    <string name="phoneCardsOnlyOnAComputer">僅限電腦</string>
     <string name="phoneCardsPagerPast">過去的卡片</string>
     <string name="phoneCardsPagerPosition">%1$s/%2$s</string>
     <string name="phoneCardsPhotoNotAdded">無法加入這張照片。請選擇另一張。</string>
@@ -11309,6 +11314,7 @@
     <string name="viewHomeUpdateTryAgain">再試一次</string>
     <string name="viewLineControlOff">無法從這裡控制</string>
     <string name="viewModelCheckUpdateThere">請先更新 %1$s 上的 Infinitary，再在這裡檢查新模型。</string>
+    <string name="viewOnlyOn">僅限 %1$s</string>
     <string name="viewOwnListOutOfReach">%1$s 連絡不上。恢復連絡後請再試一次。</string>
     <string name="viewOwnUpdatePastHome">這台電腦跟隨大副所在的電腦，那台電腦執行的是 %1$s。請先更新那台電腦。</string>
     <string name="viewPillControlOff">這部電腦為 %1$s 上的大副接工作，但不能控制它。要從這裡控制，請在 %1$s 的「設定 → 裝置」中為這部電腦開啟「可以控制你的大副」。</string>

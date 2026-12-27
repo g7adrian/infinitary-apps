@@ -1975,6 +1975,7 @@
 "devicesAddControlOnlyTitle" = "Thêm máy tính chỉ để điều khiển thuyền phó của bạn";
 "devicesAddControlOnlyTitleNamed" = "Thêm %1$@ của bạn chỉ để điều khiển thuyền phó";
 "devicesAddOnlyOpen" = "Mở biểu mẫu tại đây với chỉ công tắc đó được bật, sau đó thêm máy bằng địa chỉ, liên kết hoặc lệnh.";
+"devicesAddOnlyOpenOnComputer" = "Mở biểu mẫu trong Infinitary trên một máy tính, với chỉ công tắc đó được bật, sau đó thêm máy bằng địa chỉ, liên kết hoặc lệnh.";
 "devicesAddWorkOnlyResult" = "Thuyền phó của bạn vẫn ở trên %1$@. Máy tính kia chỉ chạy các dự án bạn giao cho nó và không thể điều khiển thuyền phó của bạn.";
 "devicesAddWorkOnlyTitle" = "Thêm máy tính chỉ để nhận công việc";
 "devicesAddWorkOnlyTitleNamed" = "Thêm %1$@ của bạn chỉ để nhận công việc";
@@ -1988,7 +1989,9 @@
 "devicesAddressFormNotNow" = "Để sau";
 "devicesAddressFormOpen" = "Mở biểu mẫu tại đây, sau đó nhập địa chỉ hoặc chọn máy từ các máy tính trên mạng này.";
 "devicesAddressFormOpenButton" = "Mở biểu mẫu";
+"devicesAddressFormOpenOnComputer" = "Mở biểu mẫu trong Infinitary trên một máy tính, sau đó nhập địa chỉ hoặc chọn máy từ các máy tính trên mạng của %1$@.";
 "devicesAddressFormSetUp" = "Tôi thiết lập máy đó từ máy tính này qua SSH, bằng khóa SSH của chính bạn, và giữ cho máy đó luôn cập nhật.";
+"devicesAddressFormSetUpOver" = "Tôi thiết lập máy đó từ %1$@ qua SSH, bằng khóa SSH của chính bạn, và giữ cho máy đó luôn cập nhật.";
 "devicesAddressFormTitle" = "Thêm máy tính theo địa chỉ";
 "devicesAddressFormTitleNamed" = "Thêm %1$@ của bạn theo địa chỉ";
 "devicesAdminBusy" = "Đang chạy qua SSH…";
@@ -3982,6 +3985,8 @@
 "phoneCardsChoosePhotos" = "Chọn ảnh";
 "phoneCardsChosen" = "Đã chọn";
 "phoneCardsDoThisOn" = "Thực hiện việc này trên %1$@.";
+"phoneCardsOnlyOn" = "Chỉ trên %1$@";
+"phoneCardsOnlyOnAComputer" = "Chỉ trên máy tính";
 "phoneCardsPagerPast" = "Thẻ trước đây";
 "phoneCardsPagerPosition" = "%1$@ / %2$@";
 "phoneCardsPhotoNotAdded" = "Không thể thêm ảnh này. Hãy chọn ảnh khác.";
@@ -10211,6 +10216,7 @@
 "viewHomeUpdateTryAgain" = "Thử lại";
 "viewLineControlOff" = "không điều khiển được từ đây";
 "viewModelCheckUpdateThere" = "Cập nhật Infinitary trên %1$@ trước khi kiểm tra mô hình mới ở đây.";
+"viewOnlyOn" = "Chỉ trên %1$@";
 "viewOwnListOutOfReach" = "%1$@ đang ngoài tầm với. Hãy thử lại khi máy trở lại.";
 "viewOwnUpdatePastHome" = "Máy tính này theo máy tính của thuyền phó, máy đó đang chạy %1$@. Hãy cập nhật máy tính đó trước.";
 "viewPillControlOff" = "Máy tính này nhận công việc cho thuyền phó của bạn trên %1$@. Máy không điều khiển được thuyền phó. Để điều khiển từ đây, hãy bật Có thể điều khiển thuyền phó của bạn cho máy tính này trong Cài đặt → Thiết bị trên %1$@.";

@@ -1975,6 +1975,7 @@
 "devicesAddControlOnlyTitle" = "Add a computer that only controls your first mate";
 "devicesAddControlOnlyTitleNamed" = "Add your %1$@ to only control your first mate";
 "devicesAddOnlyOpen" = "Open the form here with only that switch on, then add it by its address, a link or a command.";
+"devicesAddOnlyOpenOnComputer" = "Open the form in Infinitary on a computer, with only that switch on, then add it by its address, a link or a command.";
 "devicesAddWorkOnlyResult" = "Your first mate stays on %1$@. That computer runs only the projects you give it and cannot control your first mate.";
 "devicesAddWorkOnlyTitle" = "Add a computer that only takes work";
 "devicesAddWorkOnlyTitleNamed" = "Add your %1$@ to only take work";
@@ -1988,7 +1989,9 @@
 "devicesAddressFormNotNow" = "Not now";
 "devicesAddressFormOpen" = "Open the form here, then type its address or pick it from the computers on this network.";
 "devicesAddressFormOpenButton" = "Open the form";
+"devicesAddressFormOpenOnComputer" = "Open the form in Infinitary on a computer, then type its address or pick it from the computers on %1$@'s network.";
 "devicesAddressFormSetUp" = "I set it up from this computer over SSH, with your own SSH key, and keep it updated.";
+"devicesAddressFormSetUpOver" = "I set it up from %1$@ over SSH, with your own SSH key, and keep it updated.";
 "devicesAddressFormTitle" = "Add a computer by its address";
 "devicesAddressFormTitleNamed" = "Add your %1$@ by its address";
 "devicesAdminBusy" = "Running over SSH…";
@@ -3982,6 +3985,8 @@
 "phoneCardsChoosePhotos" = "Choose photos";
 "phoneCardsChosen" = "Chosen";
 "phoneCardsDoThisOn" = "Do this on %1$@.";
+"phoneCardsOnlyOn" = "Only on %1$@";
+"phoneCardsOnlyOnAComputer" = "Only on a computer";
 "phoneCardsPagerPast" = "Past card";
 "phoneCardsPagerPosition" = "%1$@ of %2$@";
 "phoneCardsPhotoNotAdded" = "Could not add this photo. Choose another.";
@@ -10211,6 +10216,7 @@
 "viewHomeUpdateTryAgain" = "Try again";
 "viewLineControlOff" = "cannot be controlled from here";
 "viewModelCheckUpdateThere" = "Update Infinitary on %1$@ before checking for new models here.";
+"viewOnlyOn" = "Only on %1$@";
 "viewOwnListOutOfReach" = "%1$@ is out of reach. Try again once it is back.";
 "viewOwnUpdatePastHome" = "This computer follows the first mate's computer, which runs %1$@. Update that computer first.";
 "viewPillControlOff" = "This computer takes work for your first mate on %1$@. It cannot control it. To control it from here, turn on Can control your first mate for this computer in Settings → Devices on %1$@.";

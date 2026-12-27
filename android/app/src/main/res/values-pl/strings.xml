@@ -2524,6 +2524,7 @@
     <string name="devicesAddControlOnlyTitle">Dodaj komputer, który tylko steruje twoim pierwszym oficerem</string>
     <string name="devicesAddControlOnlyTitleNamed">Dodaj swoje urządzenie %1$s, aby tylko sterowało twoim pierwszym oficerem</string>
     <string name="devicesAddOnlyOpen">Otwórz tutaj formularz z włączonym tylko tym przełącznikiem, a potem dodaj komputer przez jego adres, link lub polecenie.</string>
+    <string name="devicesAddOnlyOpenOnComputer">Otwórz formularz w Infinitary na komputerze, z włączonym tylko tym przełącznikiem, a potem dodaj go przez adres, link lub polecenie.</string>
     <string name="devicesAddWorkOnlyResult">Domem twojego pierwszego oficera pozostaje %1$s. Tamten komputer uruchamia tylko projekty, które mu przydzielisz, i nie może sterować twoim pierwszym oficerem.</string>
     <string name="devicesAddWorkOnlyTitle">Dodaj komputer, który tylko przyjmuje pracę</string>
     <string name="devicesAddWorkOnlyTitleNamed">Dodaj swoje urządzenie %1$s, aby tylko przyjmowało pracę</string>
@@ -2537,7 +2538,9 @@
     <string name="devicesAddressFormNotNow">Nie teraz</string>
     <string name="devicesAddressFormOpen">Otwórz tutaj formularz, a potem wpisz adres komputera lub wybierz go spośród komputerów w tej sieci.</string>
     <string name="devicesAddressFormOpenButton">Otwórz formularz</string>
+    <string name="devicesAddressFormOpenOnComputer">Otwórz formularz w Infinitary na komputerze, a potem wpisz jego adres albo wybierz go spośród komputerów w sieci %1$s.</string>
     <string name="devicesAddressFormSetUp">Konfiguruję go z tego komputera przez SSH, twoim własnym kluczem SSH, i dbam o jego aktualizacje.</string>
+    <string name="devicesAddressFormSetUpOver">Konfiguruję go z %1$s przez SSH, twoim własnym kluczem SSH, i dbam o jego aktualizacje.</string>
     <string name="devicesAddressFormTitle">Dodaj komputer przez jego adres</string>
     <string name="devicesAddressFormTitleNamed">Dodaj swoje urządzenie %1$s przez jego adres</string>
     <string name="devicesAdminBusy">Uruchamianie przez SSH…</string>
@@ -4861,6 +4864,8 @@
     <string name="phoneCardsChoosePhotos">Wybierz zdjęcia</string>
     <string name="phoneCardsChosen">Wybrano</string>
     <string name="phoneCardsDoThisOn">Zrób to na komputerze %1$s.</string>
+    <string name="phoneCardsOnlyOn">Tylko na %1$s</string>
+    <string name="phoneCardsOnlyOnAComputer">Tylko na komputerze</string>
     <string name="phoneCardsPagerPast">Wcześniejsza karta</string>
     <string name="phoneCardsPagerPosition">%1$s z %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Nie udało się dodać tego zdjęcia. Wybierz inne.</string>
@@ -12404,6 +12409,7 @@
     <string name="viewHomeUpdateTryAgain">Spróbuj ponownie</string>
     <string name="viewLineControlOff">nie można nim sterować stąd</string>
     <string name="viewModelCheckUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, zanim sprawdzisz tutaj, czy są nowe modele.</string>
+    <string name="viewOnlyOn">Tylko na %1$s</string>
     <string name="viewOwnListOutOfReach">Komputer %1$s jest poza zasięgiem. Spróbuj ponownie, gdy wróci.</string>
     <string name="viewOwnUpdatePastHome">Ten komputer podąża za komputerem pierwszego oficera, na którym działa wersja %1$s. Najpierw zaktualizuj tamten komputer.</string>
     <string name="viewPillControlOff">Ten komputer przyjmuje pracę dla twojego pierwszego oficera na komputerze %1$s. Nie może nim sterować. Aby sterować nim stąd, włącz dla tego komputera „Może sterować twoim pierwszym oficerem” w sekcji Ustawienia → Urządzenia na komputerze %1$s.</string>

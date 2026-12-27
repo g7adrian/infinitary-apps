@@ -1975,6 +1975,7 @@
 "devicesAddControlOnlyTitle" = "Adicionar um computador que só controla seu imediato";
 "devicesAddControlOnlyTitleNamed" = "Adicionar seu %1$@ só para controlar seu imediato";
 "devicesAddOnlyOpen" = "Abra o formulário aqui com só esse botão ligado e depois adicione-o pelo endereço, por um link ou por um comando.";
+"devicesAddOnlyOpenOnComputer" = "Abra o formulário no Infinitary em um computador, com só esse botão ligado, e depois adicione-o pelo endereço, por um link ou por um comando.";
 "devicesAddWorkOnlyResult" = "Seu imediato continua com %1$@. Aquele computador executa só os projetos que você der a ele e não pode controlar seu imediato.";
 "devicesAddWorkOnlyTitle" = "Adicionar um computador que só aceita trabalho";
 "devicesAddWorkOnlyTitleNamed" = "Adicionar seu %1$@ só para aceitar trabalho";
@@ -1988,7 +1989,9 @@
 "devicesAddressFormNotNow" = "Agora não";
 "devicesAddressFormOpen" = "Abra o formulário aqui e depois digite o endereço dele ou escolha-o entre os computadores desta rede.";
 "devicesAddressFormOpenButton" = "Abrir o formulário";
+"devicesAddressFormOpenOnComputer" = "Abra o formulário no Infinitary em um computador e depois digite o endereço dele ou escolha-o entre os computadores da rede de %1$@.";
 "devicesAddressFormSetUp" = "Eu o configuro a partir deste computador por SSH, com sua própria chave SSH, e o mantenho atualizado.";
+"devicesAddressFormSetUpOver" = "Eu o configuro a partir de %1$@ por SSH, com sua própria chave SSH, e o mantenho atualizado.";
 "devicesAddressFormTitle" = "Adicionar um computador pelo endereço";
 "devicesAddressFormTitleNamed" = "Adicionar seu %1$@ pelo endereço";
 "devicesAdminBusy" = "Executando via SSH…";
@@ -3982,6 +3985,8 @@
 "phoneCardsChoosePhotos" = "Escolher fotos";
 "phoneCardsChosen" = "Escolhido";
 "phoneCardsDoThisOn" = "Faça isso em %1$@.";
+"phoneCardsOnlyOn" = "Só em %1$@";
+"phoneCardsOnlyOnAComputer" = "Somente em um computador";
 "phoneCardsPagerPast" = "Cartão anterior";
 "phoneCardsPagerPosition" = "%1$@ de %2$@";
 "phoneCardsPhotoNotAdded" = "Não foi possível adicionar esta foto. Escolha outra.";
@@ -10211,6 +10216,7 @@
 "viewHomeUpdateTryAgain" = "Tentar de novo";
 "viewLineControlOff" = "não pode ser controlado daqui";
 "viewModelCheckUpdateThere" = "Atualize o Infinitary em %1$@ antes de verificar novos modelos aqui.";
+"viewOnlyOn" = "Só em %1$@";
 "viewOwnListOutOfReach" = "%1$@ está fora de alcance. Tente de novo quando ele voltar.";
 "viewOwnUpdatePastHome" = "Este computador acompanha o computador do imediato, que executa a %1$@. Atualize aquele computador primeiro.";
 "viewPillControlOff" = "Este computador aceita trabalho para seu imediato em %1$@. Ele não pode controlá-lo. Para controlá-lo daqui, ative Pode controlar seu imediato para este computador em Ajustes → Dispositivos em %1$@.";

@@ -73128,6 +73128,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Open the form here with only that switch on, then add it by its address, a link or a command.`;
   }
+  function devicesAddOnlyOpenOnComputer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح النموذج في Infinitary على حاسوب، مع تشغيل ذلك المفتاح وحده، ثم أضِفه بعنوانه أو برابط أو بأمر.`;
+      case "cs":
+        return `V aplikaci Infinitary na počítači otevřete formulář, ve kterém bude zapnutý jen tento přepínač, a pak počítač přidejte podle jeho adresy, odkazem nebo příkazem.`;
+      case "de":
+        return `Öffne das Formular in Infinitary auf einem Computer, in dem nur dieser Schalter an ist, dann füg ihn über seine Adresse, einen Link oder einen Befehl hinzu.`;
+      case "es":
+        return `Abre el formulario en Infinitary en una computadora, con solo ese interruptor activado, y luego agrégala por su dirección, un enlace o un comando.`;
+      case "fr":
+        return `Ouvrez le formulaire dans Infinitary sur un ordinateur, avec seulement cet interrupteur activé, puis ajoutez-le par son adresse, un lien ou une commande.`;
+      case "ja":
+        return `コンピューターの Infinitary で、そのスイッチだけをオンにしたフォームを開き、アドレス、リンク、コマンドのいずれかで追加してください。`;
+      case "ko":
+        return `컴퓨터의 Infinitary에서 그 스위치만 켠 상태로 양식을 열고, 주소나 링크, 명령으로 추가하세요.`;
+      case "pl":
+        return `Otwórz formularz w Infinitary na komputerze, z włączonym tylko tym przełącznikiem, a potem dodaj go przez adres, link lub polecenie.`;
+      case "pt-BR":
+        return `Abra o formulário no Infinitary em um computador, com só esse botão ligado, e depois adicione-o pelo endereço, por um link ou por um comando.`;
+      case "ru":
+        return `Откройте в Infinitary на компьютере форму, где включён только этот переключатель, и добавьте устройство по адресу, ссылке или команде.`;
+      case "vi":
+        return `Mở biểu mẫu trong Infinitary trên một máy tính, với chỉ công tắc đó được bật, sau đó thêm máy bằng địa chỉ, liên kết hoặc lệnh.`;
+      case "zh-Hans":
+        return `在电脑上的 Infinitary 中打开只开启该开关的表单，然后通过它的地址、链接或命令添加它。`;
+      case "zh-Hant":
+        return `在電腦上的 Infinitary 中打開只開啟該開關的表單，然後透過它的位址、連結或指令加入它。`;
+      case "en-XA":
+        return `[Öþéñ ţĥé ƒöŕɱ îñ Îñƒîñîţáŕý öñ á çöɱþûţéŕ, ŵîţĥ öñļý ţĥáţ šŵîţçĥ öñ, ţĥéñ áðð îţ ƀý îţš áððŕéšš, á ļîñķ öŕ á çöɱɱáñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the form in Infinitary on a computer, with only that switch on, then add it by its address, a link or a command.‬`;
+    }
+    return `Open the form in Infinitary on a computer, with only that switch on, then add it by its address, a link or a command.`;
+  }
   function devicesAddWorkOnlyResult(input) {
     const computer = input.computer;
     switch (currentLanguage()) {
@@ -73589,6 +73624,42 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Open the form`;
   }
+  function devicesAddressFormOpenOnComputer(input) {
+    const computer = input.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح النموذج في Infinitary على حاسوب، ثم اكتب عنوانه أو اختره من الحواسيب على شبكة ${computer}.`;
+      case "cs":
+        return `V aplikaci Infinitary na počítači otevřete formulář a pak zadejte adresu počítače nebo ho vyberte z počítačů v síti počítače ${computer}.`;
+      case "de":
+        return `Öffne das Formular in Infinitary auf einem Computer, dann gib seine Adresse ein oder wähl ihn aus den Computern im Netzwerk von ${computer}.`;
+      case "es":
+        return `Abre el formulario en Infinitary en una computadora y luego escribe su dirección o elígela entre las computadoras de la red de ${computer}.`;
+      case "fr":
+        return `Ouvrez le formulaire dans Infinitary sur un ordinateur, puis tapez son adresse ou choisissez-le parmi les ordinateurs du réseau de ${computer}.`;
+      case "ja":
+        return `コンピューターの Infinitary でフォームを開き、アドレスを入力するか、${computer}のネットワーク上のコンピューターから選んでください。`;
+      case "ko":
+        return `컴퓨터의 Infinitary에서 양식을 열고 주소를 입력하거나 ${computer}의 네트워크에 있는 컴퓨터 중에서 선택하세요.`;
+      case "pl":
+        return `Otwórz formularz w Infinitary na komputerze, a potem wpisz jego adres albo wybierz go spośród komputerów w sieci ${computer}.`;
+      case "pt-BR":
+        return `Abra o formulário no Infinitary em um computador e depois digite o endereço dele ou escolha-o entre os computadores da rede de ${computer}.`;
+      case "ru":
+        return `Откройте форму в Infinitary на компьютере, затем введите адрес или выберите устройство среди компьютеров в сети, где находится ${computer}.`;
+      case "vi":
+        return `Mở biểu mẫu trong Infinitary trên một máy tính, sau đó nhập địa chỉ hoặc chọn máy từ các máy tính trên mạng của ${computer}.`;
+      case "zh-Hans":
+        return `在电脑上的 Infinitary 中打开表单，然后输入它的地址，或从${computer}所在网络上的电脑中选择它。`;
+      case "zh-Hant":
+        return `在電腦上的 Infinitary 中打開表單，然後輸入它的位址，或從${computer}所在網路上的電腦中選擇它。`;
+      case "en-XA":
+        return `[Öþéñ ţĥé ƒöŕɱ îñ Îñƒîñîţáŕý öñ á çöɱþûţéŕ, ţĥéñ ţýþé îţš áððŕéšš öŕ þîçķ îţ ƒŕöɱ ţĥé çöɱþûţéŕš öñ ${computer}'š ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the form in Infinitary on a computer, then type its address or pick it from the computers on ‬${computer}‮'s network.‬`;
+    }
+    return `Open the form in Infinitary on a computer, then type its address or pick it from the computers on ${computer}'s network.`;
+  }
   function devicesAddressFormSetUp() {
     switch (currentLanguage()) {
       case "ar":
@@ -73623,6 +73694,42 @@ var PhoneCardCatalog = (function(exports) {
         return `‮I set it up from this computer over SSH, with your own SSH key, and keep it updated.‬`;
     }
     return `I set it up from this computer over SSH, with your own SSH key, and keep it updated.`;
+  }
+  function devicesAddressFormSetUpOver(input) {
+    const computer = input.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُعدّه من ${computer} عبر SSH، بمفتاح SSH الخاص بك، وأُبقيه محدّثًا.`;
+      case "cs":
+        return `Nastavím ho z počítače ${computer} přes SSH vaším vlastním klíčem SSH a budu ho udržovat aktuální.`;
+      case "de":
+        return `Ich richte ihn von ${computer} aus über SSH mit deinem eigenen SSH-Schlüssel ein und halte ihn aktuell.`;
+      case "es":
+        return `La configuro desde ${computer} por SSH, con tu propia clave SSH, y la mantengo actualizada.`;
+      case "fr":
+        return `Je le configure depuis ${computer} par SSH, avec votre propre clé SSH, et je le tiens à jour.`;
+      case "ja":
+        return `${computer}から SSH で、あなた自身の SSH キーを使って設定し、最新に保ちます。`;
+      case "ko":
+        return `${computer}에서 SSH로, 내 SSH 키를 사용해 설정하고 최신으로 유지할게요.`;
+      case "pl":
+        return `Konfiguruję go z ${computer} przez SSH, twoim własnym kluczem SSH, i dbam o jego aktualizacje.`;
+      case "pt-BR":
+        return `Eu o configuro a partir de ${computer} por SSH, com sua própria chave SSH, e o mantenho atualizado.`;
+      case "ru":
+        return `Я настрою его по SSH с вашим собственным ключом SSH и буду поддерживать в актуальном состоянии; настройку выполнит ${computer}.`;
+      case "vi":
+        return `Tôi thiết lập máy đó từ ${computer} qua SSH, bằng khóa SSH của chính bạn, và giữ cho máy đó luôn cập nhật.`;
+      case "zh-Hans":
+        return `我会从${computer}通过 SSH、用你自己的 SSH 密钥设置它，并让它保持最新。`;
+      case "zh-Hant":
+        return `我會從${computer}透過 SSH、用你自己的 SSH 金鑰設定它，並讓它保持最新。`;
+      case "en-XA":
+        return `[Î šéţ îţ ûþ ƒŕöɱ ${computer} öṽéŕ ŠŠĤ, ŵîţĥ ýöûŕ öŵñ ŠŠĤ ķéý, áñð ķééþ îţ ûþðáţéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I set it up from ‬${computer}‮ over SSH, with your own SSH key, and keep it updated.‬`;
+    }
+    return `I set it up from ${computer} over SSH, with your own SSH key, and keep it updated.`;
   }
   function devicesAddressFormTitle() {
     switch (currentLanguage()) {
@@ -353110,6 +353217,42 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Update Infinitary on ${mac} before checking for new models here.`;
   }
+  function viewOnlyOn(input) {
+    const places = input.places;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فقط على ${places}`;
+      case "cs":
+        return `Jen na počítači ${places}`;
+      case "de":
+        return `Nur auf ${places}`;
+      case "es":
+        return `Solo en ${places}`;
+      case "fr":
+        return `Uniquement sur ${places}`;
+      case "ja":
+        return `${places} でのみ`;
+      case "ko":
+        return `${places}에서만`;
+      case "pl":
+        return `Tylko na ${places}`;
+      case "pt-BR":
+        return `Só em ${places}`;
+      case "ru":
+        return `Только на ${places}`;
+      case "vi":
+        return `Chỉ trên ${places}`;
+      case "zh-Hans":
+        return `仅限 ${places}`;
+      case "zh-Hant":
+        return `僅限 ${places}`;
+      case "en-XA":
+        return `[Öñļý öñ ${places} ~~~]`;
+      case "ar-XB":
+        return `‮Only on ‬${places}`;
+    }
+    return `Only on ${places}`;
+  }
   function viewOwnListOutOfReach(input) {
     const mac = input.mac;
     switch (currentLanguage()) {
@@ -358664,6 +358807,7 @@ var PhoneCardCatalog = (function(exports) {
     devicesAddControlOnlyTitle,
     devicesAddControlOnlyTitleNamed,
     devicesAddOnlyOpen,
+    devicesAddOnlyOpenOnComputer,
     devicesAddWorkOnlyResult,
     devicesAddWorkOnlyTitle,
     devicesAddWorkOnlyTitleNamed,
@@ -358677,7 +358821,9 @@ var PhoneCardCatalog = (function(exports) {
     devicesAddressFormNotNow,
     devicesAddressFormOpen,
     devicesAddressFormOpenButton,
+    devicesAddressFormOpenOnComputer,
     devicesAddressFormSetUp,
+    devicesAddressFormSetUpOver,
     devicesAddressFormTitle,
     devicesAddressFormTitleNamed,
     devicesAdminBusy,
@@ -365963,6 +366109,7 @@ var PhoneCardCatalog = (function(exports) {
     viewHomeUpdateTryAgain,
     viewLineControlOff,
     viewModelCheckUpdateThere,
+    viewOnlyOn,
     viewOwnListOutOfReach,
     viewOwnUpdatePastHome,
     viewPillControlOff,
@@ -367947,6 +368094,7 @@ var PhoneCardCatalog = (function(exports) {
     "devicesAddControlOnlyTitle": [],
     "devicesAddControlOnlyTitleNamed": ["device"],
     "devicesAddOnlyOpen": [],
+    "devicesAddOnlyOpenOnComputer": [],
     "devicesAddWorkOnlyResult": ["computer"],
     "devicesAddWorkOnlyTitle": [],
     "devicesAddWorkOnlyTitleNamed": ["device"],
@@ -367960,7 +368108,9 @@ var PhoneCardCatalog = (function(exports) {
     "devicesAddressFormNotNow": [],
     "devicesAddressFormOpen": [],
     "devicesAddressFormOpenButton": [],
+    "devicesAddressFormOpenOnComputer": ["computer"],
     "devicesAddressFormSetUp": [],
+    "devicesAddressFormSetUpOver": ["computer"],
     "devicesAddressFormTitle": [],
     "devicesAddressFormTitleNamed": ["device"],
     "devicesAdminBusy": [],
@@ -375246,6 +375396,7 @@ var PhoneCardCatalog = (function(exports) {
     "viewHomeUpdateTryAgain": [],
     "viewLineControlOff": [],
     "viewModelCheckUpdateThere": ["mac"],
+    "viewOnlyOn": ["places"],
     "viewOwnListOutOfReach": ["mac"],
     "viewOwnUpdatePastHome": ["version"],
     "viewPillControlOff": ["name"],
@@ -377235,6 +377386,7 @@ var PhoneCardCatalog = (function(exports) {
     devicesAddControlOnlyTitle,
     devicesAddControlOnlyTitleNamed,
     devicesAddOnlyOpen,
+    devicesAddOnlyOpenOnComputer,
     devicesAddWorkOnlyResult,
     devicesAddWorkOnlyTitle,
     devicesAddWorkOnlyTitleNamed,
@@ -377248,7 +377400,9 @@ var PhoneCardCatalog = (function(exports) {
     devicesAddressFormNotNow,
     devicesAddressFormOpen,
     devicesAddressFormOpenButton,
+    devicesAddressFormOpenOnComputer,
     devicesAddressFormSetUp,
+    devicesAddressFormSetUpOver,
     devicesAddressFormTitle,
     devicesAddressFormTitleNamed,
     devicesAdminBusy,
@@ -384534,6 +384688,7 @@ var PhoneCardCatalog = (function(exports) {
     viewHomeUpdateTryAgain,
     viewLineControlOff,
     viewModelCheckUpdateThere,
+    viewOnlyOn,
     viewOwnListOutOfReach,
     viewOwnUpdatePastHome,
     viewPillControlOff,
