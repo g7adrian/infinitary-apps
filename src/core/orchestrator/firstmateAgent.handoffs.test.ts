@@ -11,9 +11,9 @@ import { SECRETS_AREAS } from "@shared/secrets";
 import { describe, expect, it, vi } from "vitest";
 import { fakeClockEachTest, setup, tick } from "../../../tests/helpers/firstmateHarness";
 import { asAView } from "../askedFromAView";
+import { CaptainPlaces } from "../devices/captainPlaces";
 import type { CoreDispatch } from "../dispatcher";
 import { SettingPressCards } from "./settingPressCards";
-import { CaptainPlaces } from "../devices/captainPlaces";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).

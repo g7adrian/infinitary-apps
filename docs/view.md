@@ -915,7 +915,10 @@ A drop ends every watch there, so each welcome watches again, with that room.
   When the sign-in cannot be used, the browser stays paused there and the feed says why, as on that Mac (`docs/task-browser.md`, "Signed-in sites").
 - **A first mate too old to send pictures.**
   A first mate older than major 16 whose welcome does not list `browser-from-any-view` answers no watch, so this Mac marks itself `browserNeedsUpdateThere` and asks nothing of a task's browser.
-  The take-over buttons are off under the same tag and send nothing, and the button says why (`browserNotHereWords`, through `doneThereWords`) on rest and at a press: "Update Infinitary on MacBook Pro to show this task's browser here."
+  The take-over buttons are off under the same tag and send nothing,
+  and the button says why (`browserNotHereWords`,
+  through `doneThereWords`) on rest and at a press:
+  "Update Infinitary on MacBook Pro to show this task's browser here."
   The card's door and the record's Open still open the task's browser view, which shows the stopped panel's shape in place of a page (`browserShownThereWords`), with that line over "Until then, only a window on MacBook Pro can show it.", and no Open again.
 
 ## Leave, and Remove at the other Mac
