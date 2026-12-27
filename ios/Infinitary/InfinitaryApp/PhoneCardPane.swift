@@ -676,14 +676,17 @@ struct PhoneCardPane: View {
                 // the foot stands below the card's edge, out of the flow, and rides back in with the end zone's last
                 // lines; it stays in the tree, so a draft in its reply field stays.
                 let away = tucked && (messageContext.chromeHidden || messageContext.composerFocused)
-                PhoneCardFoot(pane: self)
-                    .background(away ? PhoneTheme.surface : .clear)
-                    .frame(height: away ? 0 : nil, alignment: .top)
-                    .offset(y: away && messageContext.chromeHidden ? -messageContext.chromeRide * (footHeight + messageContext.chromeSpan) : 0)
-                    .opacity(away && reduceMotion ? messageContext.chromeRide : 1)
-                    .accessibilityHidden(away && messageContext.chromeRide < 1)
-                    // Drawn below the card's edge while away, where a tap must press nothing.
-                    .allowsHitTesting(!away || messageContext.chromeRide >= 1)
+                Group {
+                    PhonePinnedAnswer(pane: self)
+                    PhoneCardFoot(pane: self)
+                        .background(away ? PhoneTheme.surface : .clear)
+                        .frame(height: away ? 0 : nil, alignment: .top)
+                }
+                .offset(y: away && messageContext.chromeHidden ? -messageContext.chromeRide * (footHeight + messageContext.chromeSpan) : 0)
+                .opacity(away && reduceMotion ? messageContext.chromeRide : 1)
+                .accessibilityHidden(away && messageContext.chromeRide < 1)
+                // Drawn below the card's edge while away, where a tap must press nothing.
+                .allowsHitTesting(!away || messageContext.chromeRide >= 1)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
