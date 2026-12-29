@@ -740,9 +740,8 @@ class CardsMediaJourney : Journey() {
         const val PLAYER_MS = 15_000L
         const val LOG_MS = 20_000L
         const val POLL_MS = 250L
-        /** The pause between two readings of the tag widths. */
         const val TAG_SAMPLE_MS = 20L
-        /** How long they are read once both tags are back. */
+        /** At one tenth speed, a stray pulse would still be growing a second after the Settings tag returns. */
         const val TAG_WINDOW_MS = 1_000L
         /** Fewer readings than this in the window show a run too starved to tell a still tag from a pulse. */
         const val TAG_MIN_READINGS = 10
