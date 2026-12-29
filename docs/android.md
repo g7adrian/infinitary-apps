@@ -187,6 +187,7 @@ A card with a browser attached says who drives it over its thread's latest line,
 The line reads that record again each time the board shows a change to its task and each time the computer comes in reach, so it shows whatever order the first reads answer in.
 `CardBrowserLineTest` answers the first reads in every order and checks the line after each, then drops the connection and checks it again.
 The title, body, sound, files, the thread's latest line, secret fields, reply row and choices scroll under the bar in the card's one scroller (`card-scroll`), in the iPhone's foot order with the choices last; on a phone on its side, a window shorter than 480 dp, or while the keyboard leaves the card less than twice the bar's height, the bar scrolls with them so the card's words and its reply's Send keep the room, and it comes back as the keyboard closes.
+Settings and account restoration show where to act before a tap (`docs/android/computer-actions.md`).
 A card's choices sit at its foot in the iPhone's footer order, quiet ones such as the app's Decline first and the default last at the trailing edge, wrapping onto another line when they do not fit, and a label wider than the row wraps inside its button; a live note has only its one button, Done or Got it.
 The shown page publishes `frame-drawn` to accessibility from the same `PhoneCardDraw` its buttons, answers count and swipes read.
 `CardNodes.waitForDrawn` requires the marker in the requested page or preview window, even for a body as short as its placeholder.
