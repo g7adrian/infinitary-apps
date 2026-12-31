@@ -10,6 +10,7 @@ import {
   type CardThread,
   cardAnswerer,
   onStage,
+  passesHold,
   type ShellEffect,
   scriptChooser,
 } from "@shared/cards";
@@ -22,7 +23,7 @@ import { SHARE_AGREEMENT_FIELD, SHARE_AGREEMENT_VALUE } from "@shared/listingSha
 import { tickedRequests } from "@shared/liveValidation";
 import { heldMerges } from "@shared/mergeHeld";
 import { isTurnReferencedFile } from "@shared/pictureSets";
-import { keptDraftOfAnswers } from "@shared/putOff";
+import { keptDraftOfAnswers, savesToBacklog } from "@shared/putOff";
 import { asksSecondRead } from "@shared/reviewAdvice";
 import { hasModelMenu } from "@shared/reviewModels";
 import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
@@ -76,6 +77,8 @@ import { MergeCardActions } from "./mergeCardActions";
 import { filesRefusal as taskFilesRefusal } from "./messageHandover";
 import { PlanCritiques } from "./planCritiques";
 import type { ProjectFilter } from "./projectFilter";
+import { readerWroteCard, withReaderDataReminder } from "./readerData";
+import { quotedCard, quotedWords } from "./readerReplies";
 import { ReviewAdvices } from "./reviewAdvices";
 import { reviewedTaskOf } from "./reviewCard";
 import { reviewHistory } from "./reviewHistory";
@@ -522,7 +525,7 @@ export class CardActions {
         !captains ||
         chosen.effect ||
         chosen.care ||
-        chosen.passes ||
+        passesHold(chosen) ||
         !card.taskId ||
         !card.offerId ||
         chosen.sendDraft !== this.merges.sendOnlyRound(card) ||
@@ -563,7 +566,11 @@ export class CardActions {
       chosen.passes === "checks" && captains
         ? this.merges.exceptionFromClick(card, actionId)
         : undefined;
-    if (chosen.passes === "checks" && captains && !exception)
+    if (
+      captains &&
+      ((chosen.passes === "checks" && !exception) ||
+        (chosen.withoutApproval && this.merges.mergeWithoutApproval(card) !== actionId))
+    )
       throw new CardChoiceUnavailableError("action-changed");
     // The captain's merge click mints his approval of the offer he was
     // reading, in the resolution's own transaction (FI3-304). A frame or
@@ -589,7 +596,12 @@ export class CardActions {
                 },
                 merge.proceedWithOpen ?? false,
                 merge.review,
-                { after: merge.after },
+                {
+                  after: merge.after,
+                  ...(this.merges.clickNeedsNoApproval(card, chosen)
+                    ? { withoutApproval: true }
+                    : {}),
+                },
               ) === "queued";
           }
         : undefined;
@@ -969,6 +981,14 @@ export class CardActions {
         });
       throw new CardChoiceUnavailableError("action-changed");
     }
+    // The put-off's own write moved the task; the turn it was in stops here.
+    if (card.taskId && savesToBacklog(chosen.until))
+      this.core.hostOps.planSaved(card.taskId, {
+        actor: "captain",
+        via: "shell",
+        decision: null,
+        backlog: true,
+      });
     // An answer task another card keeps open goes on with its crewmate, while
     // the first mate already has the choice (`DeclaredCloses`).
     const closedAnswer = answered === true;
@@ -986,6 +1006,7 @@ export class CardActions {
       ...(valueJson !== undefined ? { value: valueJson } : {}),
       ...(answers ? { answers } : {}),
       ...(kept ? { carried: kept.record } : {}),
+      ...(readerWroteCard(this.core.options.tasks, card) ? { readerCard: true as const } : {}),
     };
     // Where no author hears the choice - the app carried it out, or nobody
     // reads it - the first mate is told once, with what went with it, the
@@ -1503,6 +1524,9 @@ export class CardActions {
     const review = this.core.options.tasks.get(reviewId);
     const builder = review?.parentId ? this.core.options.tasks.get(review.parentId) : undefined;
     if (!builder || TaskService.isClosed(builder)) return;
+    const quoted = quotedCard(this.core.options.tasks, card);
+    const words = quotedWords(quoted);
+    const chosen = `"${words(choice.label)}" on "${words(card.title)}"`;
     const wake: TypedWake = {
       facts: {
         kind: "review-handoff",
@@ -1511,11 +1535,12 @@ export class CardActions {
         // After the review closed, no reviewer reads the answer: the builder
         // delivers a chosen change as a new version.
         stage: review && TaskService.isClosed(review) ? "decided" : "decision",
-        excerpt:
+        excerpt: withReaderDataReminder(
           source === "host"
             ? // i18n-exempt: served to the reviewer, never shown to a person
-              `The app chose "${choice.label}" on "${card.title}" automatically, under the Decision cards setting; the captain did not pick it.`
-            : `The captain chose "${choice.label}" on "${card.title}".${carriedText(forCrewmate(choice).carried)}`,
+              `The app chose ${chosen} automatically, under the Decision cards setting; the captain did not pick it.`
+            : `The captain chose ${chosen}.${carriedText(quoted, forCrewmate(choice).carried)}`,
+        ),
         history: reviewHistory(this.core.options.tasks, builder),
       },
       once: `review-decision:${card.id}:${card.offerId ?? card.lifecycleId ?? ""}`,

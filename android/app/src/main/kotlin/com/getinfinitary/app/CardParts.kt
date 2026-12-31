@@ -364,7 +364,7 @@ internal fun ComputerChoices(
             PhoneButton(
                 card.label(action) ?: PhoneMessages.`phoneCardsChooseFallback`(),
                 primary = action["default"].flag, danger = action["danger"].flag,
-                enabled = enabled, tag = "card-action-${action["id"].text}", away = true,
+                enabled = enabled, tag = "card-action-${action["id"].text}", follows = card.follows(action), away = true,
             ) {
                 // The first tap while the reply field has the keyboard only puts it away, as on every choice.
                 if (!typing) pulse()
