@@ -471,11 +471,11 @@ class CardsSwipeJourney : CardBodyJourney() {
         CardNodes.awaitSettled()
     }
 
-    /** A sideways swipe across the row with the switch off, starting clear of the screen's edges. */
+    /** On a tablet the card row can be narrower than half the screen, so a screen-wide drag can skip the next card. */
     private fun swipeRow(title: UiObject2) {
-        val screen = device.displayWidth
+        val row = requireVisible(By.res("card-row"), "the row of cards").visibleBounds
         val y = title.visibleBounds.centerY()
-        device.swipe(screen * 3 / 4, y, screen / 6, y, THROW_STEPS)
+        device.swipe(row.left + row.width() * 3 / 4, y, row.left + row.width() / 6, y, THROW_STEPS)
         CardNodes.awaitSettled()
     }
 
