@@ -59,7 +59,7 @@
   },
   "cards-media": {
     "iphone": {
-      "reads": 1643,
+      "reads": 2052,
       "launches": 1
     }
   },
@@ -267,11 +267,11 @@
   },
   "rest": {
     "iphone": {
-      "reads": 2414,
+      "reads": 3860,
       "launches": 3
     },
     "ipad": {
-      "reads": 1687,
+      "reads": 4001,
       "launches": 3
     }
   },
